@@ -202,7 +202,7 @@
 .cust-center-stage {
   display: flex;
   flex-direction: column;
-  background: #EEF2F6;
+  background: var(--stage-bg);
   position: relative;
   min-height: 0;
   height: 100%;
@@ -790,6 +790,27 @@
   }
 }
 
+@media (max-width: 640px) {
+  .cust-topbar {
+    padding: 10px 14px;
+    gap: 10px;
+  }
+
+  .cust-viewport-toolbar {
+    padding: 8px 10px;
+    gap: 6px;
+  }
+
+  .cust-view-group {
+    gap: 4px;
+  }
+
+  .cust-vbtn {
+    padding: 5px 8px;
+    font-size: 11px;
+  }
+}
+
 .cust-sport-switcher {
   border: 1px solid var(--border-strong);
   border-radius: var(--radius-sm);
@@ -931,7 +952,7 @@
 
 .cust-audit-summary strong {
   font-size: 20px;
-  color: var(--brand-navy);
+  color: var(--ink-primary);
 }
 
 .cust-audit-summary span {
@@ -957,8 +978,8 @@
 }
 
 .cust-badge-proto {
-  background: #EEF2FF;
-  color: #1E3A8A;
+  background: var(--brand-blue-soft);
+  color: var(--tricolour-chakra);
 }
 
 .cust-badge-pass {

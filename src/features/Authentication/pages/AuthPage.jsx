@@ -2,13 +2,16 @@ import { useState } from "react";
 import { Link, useLocation, useNavigate, useSearchParams } from "react-router-dom";
 import { Lock, LogIn, Mail, User, UserPlus } from "lucide-react";
 import { useAuth, useToast } from "../../../hooks";
+import { adminPortalService } from "../../AdminDashboard/services/adminService";
+import { isAdminRole } from "../../AdminDashboard/utils/adminLogic";
+import { GoogleSignInButton } from "../components/GoogleSignInButton";
 import "../styles/auth.css";
 
 export function AuthPage({ defaultMode = "login" }) {
   const location = useLocation();
   const [searchParams] = useSearchParams();
   const navigate = useNavigate();
-  const { user, login, register } = useAuth();
+  const { user, login, loginWithGoogle, register } = useAuth();
   const { showToast } = useToast();
 
   const initialMode = location.pathname === "/register" ? "register" : defaultMode;
@@ -18,6 +21,9 @@ export function AuthPage({ defaultMode = "login" }) {
   const [password, setPassword] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState("");
+  const [forgotOpen, setForgotOpen] = useState(false);
+  const [resetEmail, setResetEmail] = useState("");
+  const [resetNote, setResetNote] = useState("");
 
   const redirectTo = searchParams.get("redirect") || "/dashboard";
 
@@ -32,8 +38,11 @@ export function AuthPage({ defaultMode = "login" }) {
             <Link to="/dashboard" className="si-btn si-btn-primary">
               Go to My Dashboard
             </Link>
-            {user.role === "admin" && (
-              <Link to="/admin" className="si-btn si-btn-green">
+            <Link to="/orders" className="si-btn si-btn-outline">
+              View My Orders
+            </Link>
+            {isAdminRole(user.role) && (
+              <Link to="/admin/dashboard" className="si-btn si-btn-green">
                 Open Admin Console
               </Link>
             )}
@@ -61,6 +70,39 @@ export function AuthPage({ defaultMode = "login" }) {
       setError(err.message || "Authentication failed. Please check your credentials.");
     } finally {
       setSubmitting(false);
+    }
+  };
+
+  const handleGoogleCredential = async (credential) => {
+    setError("");
+    setSubmitting(true);
+    try {
+      await loginWithGoogle(credential);
+      showToast("Signed in with Google!", "success");
+      navigate(redirectTo);
+    } catch (err) {
+      setError(err.message || "Google authentication failed.");
+      throw err;
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
+  const handleReset = async (event) => {
+    event.preventDefault();
+    setResetNote("");
+    try {
+      const res = await adminPortalService.requestPasswordReset({
+        email: resetEmail.trim(),
+        portal: "customer"
+      });
+      setResetNote(
+        res.supported
+          ? "If an account exists for that email, a reset link has been sent."
+          : "Password reset endpoint POST /api/auth/forgot-password is not yet configured on the Express backend."
+      );
+    } catch (err) {
+      setResetNote(err.message || "Unable to send reset request.");
     }
   };
 
@@ -101,6 +143,16 @@ export function AuthPage({ defaultMode = "login" }) {
         </div>
 
         {error && <div className="si-form-error">{error}</div>}
+
+        <GoogleSignInButton
+          mode={mode}
+          onCredential={handleGoogleCredential}
+          disabled={submitting}
+        />
+
+        <div className="si-auth-divider" aria-hidden="true">
+          <span>or continue with email</span>
+        </div>
 
         <form className="si-auth-form" onSubmit={handleSubmit}>
           {mode === "register" && (
@@ -156,6 +208,35 @@ export function AuthPage({ defaultMode = "login" }) {
                 : "Create Account"}
           </button>
         </form>
+
+        <div className="si-auth-extra">
+          <button
+            type="button"
+            className="si-link-reset"
+            onClick={() => setForgotOpen((prev) => !prev)}
+          >
+            Forgot password?
+          </button>
+          <Link to="/admin/login" style={{ fontSize: 12, fontWeight: 600, color: "var(--ink-muted)" }}>
+            Store Administrator? Admin Portal →
+          </Link>
+        </div>
+
+        {forgotOpen && (
+          <form className="si-auth-forgot" onSubmit={handleReset}>
+            <input
+              type="email"
+              value={resetEmail}
+              onChange={(e) => setResetEmail(e.target.value)}
+              placeholder="Enter registered email"
+              required
+            />
+            <button type="submit" className="si-btn si-btn-outline si-btn-sm">
+              Reset
+            </button>
+            {resetNote && <p>{resetNote}</p>}
+          </form>
+        )}
       </div>
     </div>
   );

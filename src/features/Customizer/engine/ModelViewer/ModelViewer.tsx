@@ -2,10 +2,11 @@ import { Component, Suspense, useEffect, useMemo, useRef, useState } from "react
 import type { ReactNode } from "react";
 import { Canvas } from "@react-three/fiber";
 import * as THREE from "three";
-import { GarmentMeshes } from "../ModelLoader/GarmentMeshes";
+import { GlbGarmentAdapter } from "../ModelLoader/GlbGarmentAdapter";
 import { CameraControls } from "../CameraControls/CameraControls";
 import { StudioLighting } from "../Lighting/StudioLighting";
 import { GarmentIllustration2D } from "../../components/GarmentIllustration2D";
+import { useTheme } from "../../../../hooks";
 import type { CustomizationDesign } from "../../types/customization.types";
 
 function detectSoftwareWebGL(): boolean {
@@ -66,6 +67,7 @@ export function ModelViewer({
   mode = "3d",
   onSnapshotReady
 }: ModelViewerProps) {
+  const { isDark } = useTheme();
   const [contextLost, setContextLost] = useState(false);
   const [loadedLogoImages, setLoadedLogoImages] = useState<Record<string, HTMLImageElement>>({});
   const canvasDomRef = useRef<HTMLCanvasElement | null>(null);
@@ -183,14 +185,14 @@ export function ModelViewer({
             });
           }}
         >
-          <color attach="background" args={["#EEF2F6"]} />
+          <color attach="background" args={[isDark ? "#151E2E" : "#EEF2F6"]} />
           <StudioLighting preset={lightingPreset} isSoftwareGl={isSoftwareGl} />
           <Suspense fallback={null}>
-            <GarmentMeshes design={design} loadedLogoImages={loadedLogoImages} />
+            <GlbGarmentAdapter design={design} loadedLogoImages={loadedLogoImages} />
             <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -1.18, 0]} receiveShadow>
               <circleGeometry args={[1.45, 48]} />
               <meshStandardMaterial
-                color="#D8E0EA"
+                color={isDark ? "#233044" : "#D8E0EA"}
                 roughness={0.95}
                 metalness={0}
                 transparent

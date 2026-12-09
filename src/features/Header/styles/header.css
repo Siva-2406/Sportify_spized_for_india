@@ -125,6 +125,7 @@
 }
 
 .si-nav a {
+  position: relative;
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -136,6 +137,25 @@
   color: var(--ink-secondary);
   white-space: nowrap;
   transition: color var(--transition-fast), background-color var(--transition-fast);
+}
+
+.si-nav a::after {
+  content: "";
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 4px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--tricolour-saffron);
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform var(--transition-fast);
+}
+
+.si-nav a:hover::after,
+.si-nav a.active::after {
+  transform: scaleX(1);
 }
 
 .si-nav a:hover,
@@ -174,12 +194,13 @@
   justify-content: center;
   text-decoration: none;
   cursor: pointer;
-  transition: border-color var(--transition-fast), color var(--transition-fast);
+  transition: transform var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast), background-color var(--transition-fast);
 }
 
 .si-icon-btn:hover {
   border-color: var(--tricolour-saffron);
   color: var(--tricolour-saffron);
+  transform: translateY(-1px);
 }
 
 .si-count-dot {
@@ -264,31 +285,53 @@
 @media (max-width: 600px) {
   .si-header-inner {
     height: 58px;
-    gap: 8px;
+    gap: 6px;
+  }
+
+  .si-brand {
+    gap: 6px;
+  }
+
+  .si-brand-emblem {
+    width: 24px;
+    height: 24px;
+  }
+
+  .si-brand-text {
+    gap: 4px;
   }
 
   .si-brand-text strong {
-    font-size: 20px;
+    font-size: 18px;
   }
 
   .si-brand-text small {
-    font-size: 13px;
+    font-size: 12px;
   }
 
   .si-header-actions {
-    gap: 5px;
+    gap: 4px;
   }
 
   .si-icon-btn {
-    width: 34px;
-    height: 34px;
+    width: 32px;
+    height: 32px;
   }
 
   .si-account-link {
-    padding: 6px 8px;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    justify-content: center;
   }
 
   .si-account-link span {
+    display: none;
+  }
+}
+
+@media (max-width: 380px) {
+  .si-brand-text small {
     display: none;
   }
 }

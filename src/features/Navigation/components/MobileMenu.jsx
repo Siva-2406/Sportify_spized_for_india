@@ -1,10 +1,12 @@
 import { Link } from "react-router-dom";
 import { X } from "lucide-react";
 import { ALL_SPORTS } from "../../Sports";
+import { ThemeToggle } from "../../../components/ThemeToggle";
 import "../styles/navigation.css";
 
 export function MobileMenu({ open, onClose, user }) {
   if (!open) return null;
+  const isAdmin = user?.role === "admin" || user?.role === "super_admin";
 
   return (
     <div className="si-mobile-drawer-backdrop" onClick={onClose} role="dialog" aria-modal="true">
@@ -14,6 +16,11 @@ export function MobileMenu({ open, onClose, user }) {
           <button type="button" onClick={onClose} aria-label="Close navigation menu">
             <X size={20} />
           </button>
+        </div>
+
+        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8 }}>
+          <span style={{ fontSize: 12, fontWeight: 700, color: "var(--ink-muted)" }}>Theme</span>
+          <ThemeToggle variant="segmented" />
         </div>
 
         <nav className="si-mobile-links">
@@ -30,12 +37,15 @@ export function MobileMenu({ open, onClose, user }) {
             <>
               <Link to="/dashboard" onClick={onClose}>My Account ({user.name})</Link>
               <Link to="/orders" onClick={onClose}>My Orders</Link>
-              {user.role === "admin" && (
-                <Link to="/admin" onClick={onClose}>Admin Dashboard</Link>
+              {isAdmin && (
+                <Link to="/admin/dashboard" onClick={onClose}>Admin Dashboard</Link>
               )}
             </>
           ) : (
-            <Link to="/login" onClick={onClose}>Sign In / Register</Link>
+            <>
+              <Link to="/login" onClick={onClose}>Customer Sign In / Register</Link>
+              <Link to="/admin/login" onClick={onClose}>Admin Portal Login</Link>
+            </>
           )}
         </nav>
 

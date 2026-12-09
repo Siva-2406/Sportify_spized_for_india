@@ -1,9 +1,11 @@
-const API_BASE = import.meta.env.VITE_API_BASE_URL || "";
+const API_BASE =
+  (typeof import.meta !== "undefined" && import.meta.env?.VITE_API_BASE_URL) || "";
 
 export async function apiRequest(path, options = {}) {
   const { method = "GET", body, signal } = options;
 
   const headers = {
+    "X-Requested-With": "XMLHttpRequest",
     ...(body !== undefined ? { "Content-Type": "application/json" } : {}),
     ...(options.headers || {})
   };

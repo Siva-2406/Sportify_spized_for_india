@@ -73,6 +73,7 @@ export function Footer() {
             <li><Link to="/shipping-returns">Shipping & Returns</Link></li>
             <li><Link to="/privacy">Privacy Policy</Link></li>
             <li><Link to="/terms">Terms & Conditions</Link></li>
+            <li><Link to="/admin/login">Admin Portal</Link></li>
             <li><span>{BRAND.supportEmail}</span></li>
             <li><span>{BRAND.supportCity}</span></li>
           </ul>

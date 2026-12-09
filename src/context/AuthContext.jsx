@@ -64,6 +64,12 @@ export function AuthProvider({ children }) {
     return data.user;
   }, []);
 
+  const loginWithGoogle = useCallback(async (credential) => {
+    const data = await authApi.googleSignIn({ credential });
+    setUser(data.user);
+    return data.user;
+  }, []);
+
   const register = useCallback(async (details) => {
     const data = await authApi.register(details);
     setUser(data.user);
@@ -80,6 +86,17 @@ export function AuthProvider({ children }) {
     setOrders((prev) => [order, ...prev]);
   }, []);
 
+  const upsertOrder = useCallback((updatedOrder) => {
+    if (!updatedOrder?.orderId) return;
+    setOrders((prev) => {
+      const exists = prev.some((o) => o.orderId === updatedOrder.orderId);
+      if (!exists) return [updatedOrder, ...prev];
+      return prev.map((o) =>
+        o.orderId === updatedOrder.orderId ? { ...o, ...updatedOrder } : o
+      );
+    });
+  }, []);
+
   return (
     <AuthContext.Provider
       value={{
@@ -88,10 +105,12 @@ export function AuthProvider({ children }) {
         orders,
         ordersLoading,
         login,
+        loginWithGoogle,
         register,
         logout,
         refreshOrders,
-        prependOrder
+        prependOrder,
+        upsertOrder
       }}
     >
       {children}

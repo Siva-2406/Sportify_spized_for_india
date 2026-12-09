@@ -9,9 +9,26 @@ import { WishlistPage } from "../../features/Wishlist";
 import { CartPage } from "../../features/Cart";
 import { CheckoutPage } from "../../features/Checkout";
 import { AuthPage } from "../../features/Authentication";
-import { OrderHistoryPage, OrderSuccessPage } from "../../features/Orders";
+import { OrderDetailPage, OrderHistoryPage, OrderSuccessPage } from "../../features/Orders";
 import { CustomerDashboardPage } from "../../features/UserDashboard";
-import { AdminDashboardPage } from "../../features/AdminDashboard";
+import {
+  AdminDataProvider,
+  AdminDesignsPage,
+  AdminLayout,
+  AdminLoginPage,
+  AdminNotificationsPage,
+  AdminOrderDetailPage,
+  AdminOrdersPage,
+  AdminOverviewPage,
+  AdminProductsPage,
+  AdminRegisterPage,
+  AdminRouteGuard,
+  AdminSettingsPage,
+  AdminSportsPage,
+  AdminUserDetailPage,
+  AdminUsersPage,
+  useAdminData
+} from "../../features/AdminDashboard";
 import { ContactPage } from "../../features/Contact";
 import {
   AboutPage,
@@ -23,11 +40,45 @@ import {
   TermsPage
 } from "../../features/About";
 
+function AdminShellWithUnreadCount() {
+  const { unreadNotifications } = useAdminData();
+  return <AdminLayout unreadNotifications={unreadNotifications} />;
+}
+
 export function AppRoutes() {
   return (
     <Routes>
+      {/* Separate Sportify India Administration Authentication Portal */}
+      <Route path="/admin/login" element={<AdminLoginPage />} />
+      <Route path="/admin/register" element={<AdminRegisterPage />} />
+
+      {/* Protected Administration Dashboard Portal */}
+      <Route
+        path="/admin"
+        element={
+          <AdminRouteGuard>
+            <AdminDataProvider>
+              <AdminShellWithUnreadCount />
+            </AdminDataProvider>
+          </AdminRouteGuard>
+        }
+      >
+        <Route index element={<Navigate to="/admin/dashboard" replace />} />
+        <Route path="dashboard" element={<AdminOverviewPage />} />
+        <Route path="users" element={<AdminUsersPage />} />
+        <Route path="users/:id" element={<AdminUserDetailPage />} />
+        <Route path="orders" element={<AdminOrdersPage />} />
+        <Route path="orders/:id" element={<AdminOrderDetailPage />} />
+        <Route path="products" element={<AdminProductsPage />} />
+        <Route path="sports" element={<AdminSportsPage />} />
+        <Route path="designs" element={<AdminDesignsPage />} />
+        <Route path="notifications" element={<AdminNotificationsPage />} />
+        <Route path="settings" element={<AdminSettingsPage />} />
+      </Route>
+
       {/* Full-bleed 3D Studio Routes — all 15 independent sport customizers */}
       <Route element={<StudioLayout />}>
+        <Route path="/customizer" element={<Navigate to="/customize/cricket" replace />} />
         <Route path="/customize" element={<Navigate to="/customize/cricket" replace />} />
         {SPORT_REGISTRY.map((sport) => {
           const CustomizerComponent = sport.CustomizerComponent;
@@ -71,9 +122,11 @@ export function AppRoutes() {
         <Route path="/login" element={<AuthPage defaultMode="login" />} />
         <Route path="/register" element={<AuthPage defaultMode="register" />} />
         <Route path="/orders" element={<OrderHistoryPage />} />
+        <Route path="/orders/:orderId" element={<OrderDetailPage />} />
         <Route path="/order-success" element={<OrderSuccessPage />} />
-        <Route path="/dashboard" element={<CustomerDashboardPage />} />
-        <Route path="/admin" element={<AdminDashboardPage />} />
+        <Route path="/dashboard" element={<CustomerDashboardPage defaultTab="profile" />} />
+        <Route path="/profile" element={<CustomerDashboardPage defaultTab="profile" />} />
+        <Route path="/designs" element={<CustomerDashboardPage defaultTab="designs" />} />
 
         <Route path="/how-it-works" element={<HowItWorksPage />} />
         <Route path="/about" element={<AboutPage />} />

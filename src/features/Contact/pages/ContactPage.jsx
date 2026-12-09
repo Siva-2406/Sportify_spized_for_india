@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useSearchParams } from "react-router-dom";
 import { Mail, MapPin, Send, Users } from "lucide-react";
 import { Breadcrumbs } from "../../Navigation";
 import { ALL_SPORTS } from "../../Sports";
@@ -8,6 +9,8 @@ import { isValidIndianMobile } from "../../../utils/validators";
 import "../styles/contact.css";
 
 export function ContactPage() {
+  const [searchParams] = useSearchParams();
+  const orderIdParam = searchParams.get("orderId") || "";
   const { addBulkEnquiry } = useUserLibrary();
   const { showToast } = useToast();
   const [form, setForm] = useState({
@@ -16,8 +19,8 @@ export function ContactPage() {
     phone: "",
     email: "",
     sport: "Cricket",
-    quantity: "20",
-    notes: ""
+    quantity: orderIdParam ? "1" : "20",
+    notes: orderIdParam ? `Support request regarding Order #${orderIdParam}: ` : ""
   });
   const [error, setError] = useState("");
   const [submitted, setSubmitted] = useState(false);

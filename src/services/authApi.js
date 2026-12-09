@@ -5,6 +5,17 @@ export const authApi = {
     return apiRequest("/api/auth/me", { signal });
   },
 
+  getGoogleConfig(signal) {
+    return apiRequest("/api/auth/google-config", { signal });
+  },
+
+  googleSignIn({ credential }) {
+    return apiRequest("/api/auth/google", {
+      method: "POST",
+      body: { credential }
+    });
+  },
+
   login({ email, password }) {
     return apiRequest("/api/auth/login", {
       method: "POST",

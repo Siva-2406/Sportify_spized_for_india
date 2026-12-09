@@ -9,7 +9,7 @@
   --tricolour-green-soft: #EAF5EF;
   --tricolour-chakra: #06038D;
 
-  /* Semantic Theme Tokens */
+  /* Semantic Theme Tokens — Light Mode */
   --brand-navy: #0D1B2A;
   --brand-navy-light: #172A45;
   --brand-orange: var(--tricolour-saffron);
@@ -21,6 +21,7 @@
   --bg-canvas: #F8FAFC;
   --bg-surface: #FFFFFF;
   --bg-subtle: #F1F5F9;
+  --bg-elevated: #FFFFFF;
 
   --ink-primary: #0F172A;
   --ink-secondary: #475569;
@@ -31,8 +32,14 @@
   --border-strong: #CBD5E1;
 
   --status-success: #046A38;
+  --status-success-soft: #EAF5EF;
   --status-warning: #B45309;
+  --status-warning-soft: #FEF3C7;
   --status-error: #C81E1E;
+  --status-error-soft: #FEE2E2;
+
+  --stage-bg: #EEF2F6;
+  --stage-floor: #D8E0EA;
 
   --font-display: 'Barlow Condensed', system-ui, sans-serif;
   --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
@@ -46,5 +53,48 @@
   --shadow-lift: 0 14px 30px rgba(15, 23, 42, 0.09);
 
   --container-max: 1280px;
-  --transition-fast: 160ms cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-fast: 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+:root.dark {
+  color-scheme: dark;
+
+  /* Optical Dark Mode Brand & Accent Calibration (AA Contrast Safe) */
+  --tricolour-saffron: #FF7833;
+  --tricolour-saffron-hover: #FF8C52;
+  --tricolour-saffron-soft: rgba(255, 103, 31, 0.16);
+  --tricolour-green: #10B981;
+  --tricolour-green-hover: #059669;
+  --tricolour-green-soft: rgba(16, 185, 129, 0.16);
+  --tricolour-chakra: #60A5FA;
+
+  --brand-navy: #0B1324;
+  --brand-navy-light: #162238;
+  --brand-blue-soft: rgba(96, 165, 250, 0.16);
+
+  --bg-canvas: #0B1120;
+  --bg-surface: #111827;
+  --bg-subtle: #1E293B;
+  --bg-elevated: #1E293B;
+
+  --ink-primary: #F8FAFC;
+  --ink-secondary: #CBD5E1;
+  --ink-muted: #94A3B8;
+  --ink-inverse: #FFFFFF;
+
+  --border-hairline: #1F2937;
+  --border-strong: #334155;
+
+  --status-success: #34D399;
+  --status-success-soft: rgba(16, 185, 129, 0.16);
+  --status-warning: #FBBF24;
+  --status-warning-soft: rgba(245, 158, 11, 0.16);
+  --status-error: #F87171;
+  --status-error-soft: rgba(239, 68, 68, 0.16);
+
+  --stage-bg: #151E2E;
+  --stage-floor: #233044;
+
+  --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.36), 0 1px 2px rgba(0, 0, 0, 0.24);
+  --shadow-lift: 0 18px 36px rgba(0, 0, 0, 0.45);
 }

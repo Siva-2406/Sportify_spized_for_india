@@ -1,11 +1,29 @@
+import { useState } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { CheckCircle2, Package, ShoppingBag } from "lucide-react";
+import { CheckCircle2, Eye, FileDown, Package, ShoppingBag } from "lucide-react";
 import { formatINR } from "../../../utils/formatters";
+import { useToast } from "../../../hooks";
+import { downloadOrderProofPdf } from "../services/orderPdfGenerator";
 import "../styles/orders.css";
 
 export function OrderSuccessPage() {
   const { state } = useLocation();
+  const { showToast } = useToast();
+  const [downloadingPdf, setDownloadingPdf] = useState(false);
   const order = state?.order;
+
+  const handleDownloadProof = async () => {
+    if (!order) return;
+    setDownloadingPdf(true);
+    try {
+      const filename = await downloadOrderProofPdf(order);
+      showToast(`Downloaded ${filename}`, "success");
+    } catch (err) {
+      showToast(err?.message || "Unable to generate order proof PDF.", "error");
+    } finally {
+      setDownloadingPdf(false);
+    }
+  };
 
   return (
     <div className="si-order-success-page">
@@ -23,7 +41,7 @@ export function OrderSuccessPage() {
             <div className="si-success-summary">
               <div>
                 <span>Order ID</span>
-                <strong>{order.orderId}</strong>
+                <strong className="si-mono">{order.orderId}</strong>
               </div>
               <div>
                 <span>Status</span>
@@ -37,11 +55,28 @@ export function OrderSuccessPage() {
           )}
 
           <div className="si-hero-actions" style={{ justifyContent: "center" }}>
-            <Link to="/orders" className="si-btn si-btn-primary">
+            {order?.orderId ? (
+              <Link to={`/orders/${order.orderId}`} className="si-btn si-btn-primary">
+                <Eye size={16} />
+                View Order Details
+              </Link>
+            ) : null}
+            <Link to="/orders" className="si-btn si-btn-outline">
               <Package size={16} />
-              View My Orders
+              My Orders
             </Link>
-            <Link to="/products" className="si-btn si-btn-outline">
+            {order ? (
+              <button
+                type="button"
+                className="si-btn si-btn-outline"
+                onClick={handleDownloadProof}
+                disabled={downloadingPdf}
+              >
+                <FileDown size={16} />
+                {downloadingPdf ? "Generating PDF..." : "Download Proof"}
+              </button>
+            ) : null}
+            <Link to="/products" className="si-btn si-btn-ghost">
               <ShoppingBag size={16} />
               Continue Shopping
             </Link>

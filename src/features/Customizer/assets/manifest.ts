@@ -348,3 +348,10 @@ export const GARMENT_ASSET_MANIFEST: Record<SportId, SportAssetManifest> = {
 };
 
 export const ALL_MANIFEST_SPORTS = Object.values(GARMENT_ASSET_MANIFEST);
+
+export function getGarmentManifestDescriptor(sportSlug?: string, productId?: string) {
+  const sport = sportSlug ? GARMENT_ASSET_MANIFEST[sportSlug as SportId] : undefined;
+  if (!sport) return null;
+  if (!productId) return sport.garments[0] || null;
+  return sport.garments.find((g) => g.garmentId === productId) || sport.garments[0] || null;
+}

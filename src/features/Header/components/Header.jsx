@@ -10,6 +10,7 @@ import {
   User
 } from "lucide-react";
 import { useAuth, useCart, useUserLibrary } from "../../../hooks";
+import { ThemeToggle } from "../../../components/ThemeToggle";
 import { MobileMenu } from "../../Navigation";
 import "../styles/header.css";
 
@@ -21,6 +22,8 @@ export function Header() {
   const [searchOpen, setSearchOpen] = useState(false);
   const [query, setQuery] = useState("");
   const navigate = useNavigate();
+
+  const isAdmin = user?.role === "admin" || user?.role === "super_admin";
 
   const handleSearch = (event) => {
     event.preventDefault();
@@ -41,7 +44,7 @@ export function Header() {
             <span>·</span>
             <Link to="/contact">Bulk Team Enquiry</Link>
             <span>·</span>
-            <span title="Regional languages planned for upcoming release">EN (IN)</span>
+            <Link to="/admin/login">Admin Portal</Link>
           </div>
         </div>
       </div>
@@ -73,6 +76,8 @@ export function Header() {
           </nav>
 
           <div className="si-header-actions">
+            <ThemeToggle />
+
             <button
               type="button"
               className="si-icon-btn"
@@ -96,8 +101,8 @@ export function Header() {
               )}
             </Link>
 
-            {user?.role === "admin" && (
-              <Link to="/admin" className="si-account-link si-admin-link">
+            {isAdmin && (
+              <Link to="/admin/dashboard" className="si-account-link si-admin-link">
                 <ShieldCheck size={16} />
                 <span>Admin</span>
               </Link>

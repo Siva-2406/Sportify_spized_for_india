@@ -91,16 +91,27 @@ export function CheckoutPage() {
     try {
       const payloadItems = items.map((item) => ({
         id: item.id,
+        catalogProductId: item.catalogProductId || item.id,
         productName: item.productName,
         sport: item.sport,
+        sportSlug: item.sportSlug,
+        garmentType: item.garmentType || "jersey",
+        sleeveStyle: item.sleeveStyle || "half",
+        collarStyle: item.collarStyle || "round",
         size: item.size,
         quantity: item.quantity,
         name: item.name || "",
         number: item.number || "",
         colour: item.colour || "#06038D",
+        secondary: item.secondary || "#FF671F",
+        accent: item.accent || "#046A38",
         pattern: item.pattern || "solid",
         fabric: item.fabric || "mesh",
         teamName: item.teamName || "",
+        clubName: item.clubName || "",
+        logoCount: item.logoCount || 0,
+        savedDesignId: item.savedDesignId || null,
+        previewDataUrl: item.previewDataUrl || null,
         unitPrice: item.unitPrice
       }));
 

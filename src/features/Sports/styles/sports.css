@@ -180,12 +180,13 @@
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast), border-color var(--transition-fast);
 }
 
 .sport-product-card:hover {
-  transform: translateY(-2px);
+  transform: translateY(-3px);
   box-shadow: var(--shadow-lift);
+  border-color: var(--tricolour-saffron);
 }
 
 .sport-product-media {
@@ -289,7 +290,7 @@
 }
 
 .all-sports-filter .sport-tab-btn.active {
-  background: #FFFFFF;
+  background: var(--bg-surface);
   color: var(--ink-primary);
 }
 

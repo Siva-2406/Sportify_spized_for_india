@@ -16,6 +16,7 @@ import { Breadcrumbs } from "../../Navigation";
 import { GarmentIllustration2D } from "../../Customizer";
 import { useAuth, useToast, useUserLibrary } from "../../../hooks";
 import { formatDateIN, formatINR } from "../../../utils/formatters";
+import { isAdminRole } from "../../AdminDashboard/utils/adminLogic";
 import "../styles/dashboard.css";
 
 const TABS = [
@@ -26,7 +27,7 @@ const TABS = [
   { id: "enquiries", label: "Bulk Enquiries", icon: Users }
 ];
 
-export function CustomerDashboardPage() {
+export function CustomerDashboardPage({ defaultTab = "profile" }) {
   const { user, orders, logout } = useAuth();
   const {
     savedDesigns,
@@ -38,7 +39,7 @@ export function CustomerDashboardPage() {
   } = useUserLibrary();
   const { showToast } = useToast();
   const navigate = useNavigate();
-  const [activeTab, setActiveTab] = useState("profile");
+  const [activeTab, setActiveTab] = useState(defaultTab);
 
   if (!user) {
     return (
@@ -64,14 +65,36 @@ export function CustomerDashboardPage() {
         <Breadcrumbs items={[{ label: "My Account Dashboard" }]} />
 
         <div className="si-dash-head">
-          <div>
-            <span className="si-kicker">Sportify India Member</span>
-            <h1>Hello, {user.name}</h1>
-            <p>{user.email} · Role: {user.role}</p>
+          <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
+            {user.pictureUrl && (
+              <img
+                src={user.pictureUrl}
+                alt={user.name}
+                referrerPolicy="no-referrer"
+                style={{
+                  width: 54,
+                  height: 54,
+                  borderRadius: "50%",
+                  objectFit: "cover",
+                  border: "2px solid var(--border-strong)"
+                }}
+              />
+            )}
+            <div>
+              <span className="si-kicker">
+                Sportify India Member{user.authProvider === "google" ? " · Google Verified" : ""}
+              </span>
+              <h1>Hello, {user.name}</h1>
+              <p>{user.email} · Role: {user.role}</p>
+            </div>
           </div>
           <div className="si-hero-actions">
-            {user.role === "admin" && (
-              <Link to="/admin" className="si-btn si-btn-green si-btn-sm">
+            <Link to="/orders" className="si-btn si-btn-primary si-btn-sm">
+              <Package size={15} />
+              My Orders ({orders.length})
+            </Link>
+            {isAdminRole(user.role) && (
+              <Link to="/admin/dashboard" className="si-btn si-btn-green si-btn-sm">
                 <ShieldCheck size={15} />
                 Admin Console
               </Link>
