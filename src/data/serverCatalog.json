@@ -95,6 +95,64 @@
     "defaultFabric": "polyester"
   },
   {
+    "id": "cricket-polo-jersey",
+    "backendProductId": 4,
+    "name": "Premier League Cricket Polo Jersey",
+    "sport": "Cricket",
+    "sportSlug": "cricket",
+    "garmentType": "polo",
+    "garmentLabel": "Polo Jersey",
+    "price": 1049,
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL",
+      "3XL"
+    ],
+    "defaultFabric": "microfiber"
+  },
+  {
+    "id": "cricket-shorts",
+    "backendProductId": 5,
+    "name": "Boundary Training & Match Shorts",
+    "sport": "Cricket",
+    "sportSlug": "cricket",
+    "garmentType": "shorts",
+    "garmentLabel": "Cricket Shorts",
+    "price": 799,
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "defaultFabric": "stretch"
+  },
+  {
+    "id": "cricket-training-vest",
+    "backendProductId": 6,
+    "name": "Pavilion Sleeveless Training Vest",
+    "sport": "Cricket",
+    "sportSlug": "cricket",
+    "garmentType": "singlet",
+    "garmentLabel": "Training Vest",
+    "price": 799,
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "defaultFabric": "mesh"
+  },
+  {
     "id": "kabaddi-comp-jersey",
     "backendProductId": 7,
     "name": "Pro League Competition Jersey",
@@ -187,6 +245,25 @@
     "defaultFabric": "polyester"
   },
   {
+    "id": "kabaddi-match-vest",
+    "backendProductId": 7,
+    "name": "Federation Mat Match Vest",
+    "sport": "Kabaddi",
+    "sportSlug": "kabaddi",
+    "garmentType": "singlet",
+    "garmentLabel": "Match Vest",
+    "price": 949,
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "defaultFabric": "compression"
+  },
+  {
     "id": "khokho-match-jersey",
     "backendProductId": 13,
     "name": "Chaser Pro Kho-Kho Jersey",
@@ -260,6 +337,25 @@
       "XXL"
     ],
     "defaultFabric": "polyester"
+  },
+  {
+    "id": "khokho-tshirt",
+    "backendProductId": 13,
+    "name": "Sprint Performance Kho-Kho T-Shirt",
+    "sport": "Kho-Kho",
+    "sportSlug": "kho-kho",
+    "garmentType": "jersey",
+    "garmentLabel": "Kho-Kho T-Shirt",
+    "price": 699,
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "defaultFabric": "microfiber"
   },
   {
     "id": "badminton-match-tee",
@@ -353,6 +449,25 @@
       "XXL"
     ],
     "defaultFabric": "polyester"
+  },
+  {
+    "id": "badminton-round-jersey",
+    "backendProductId": 10,
+    "name": "Rally Pro Round-Neck Jersey",
+    "sport": "Badminton",
+    "sportSlug": "badminton",
+    "garmentType": "jersey",
+    "garmentLabel": "Round-Neck Jersey",
+    "price": 879,
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "defaultFabric": "microfiber"
   },
   {
     "id": "football-home-jersey",
@@ -468,6 +583,45 @@
     "defaultFabric": "polyester"
   },
   {
+    "id": "football-away-jersey",
+    "backendProductId": 1,
+    "name": "Striker Pro Away Jersey",
+    "sport": "Football",
+    "sportSlug": "football",
+    "garmentType": "jersey",
+    "garmentLabel": "Away Jersey",
+    "price": 899,
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL",
+      "3XL"
+    ],
+    "defaultFabric": "microfiber"
+  },
+  {
+    "id": "football-third-jersey",
+    "backendProductId": 1,
+    "name": "Striker Pro Third Kit Jersey",
+    "sport": "Football",
+    "sportSlug": "football",
+    "garmentType": "jersey",
+    "garmentLabel": "Third Jersey",
+    "price": 949,
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "defaultFabric": "microfiber"
+  },
+  {
     "id": "archery-comp-polo",
     "backendProductId": 16,
     "name": "Bullseye Pro Competition Polo",
@@ -542,6 +696,25 @@
     "defaultFabric": "polyester"
   },
   {
+    "id": "archery-performance-shirt",
+    "backendProductId": 17,
+    "name": "Bowline Performance Shirt",
+    "sport": "Archery",
+    "sportSlug": "archery",
+    "garmentType": "jersey",
+    "garmentLabel": "Performance Shirt",
+    "price": 849,
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "defaultFabric": "microfiber"
+  },
+  {
     "id": "boxing-comp-singlet",
     "backendProductId": 7,
     "name": "Amateur Corner Boxing Singlet",
@@ -614,6 +787,25 @@
       "XXL"
     ],
     "defaultFabric": "polyester"
+  },
+  {
+    "id": "boxing-comp-vest",
+    "backendProductId": 7,
+    "name": "Elite Corner Competition Vest",
+    "sport": "Boxing",
+    "sportSlug": "boxing",
+    "garmentType": "singlet",
+    "garmentLabel": "Competition Vest",
+    "price": 849,
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "defaultFabric": "microfiber"
   },
   {
     "id": "athletics-running-singlet",
@@ -821,6 +1013,25 @@
     "defaultFabric": "polyester"
   },
   {
+    "id": "hockey-polo",
+    "backendProductId": 1,
+    "name": "National Club Hockey Polo",
+    "sport": "Hockey",
+    "sportSlug": "hockey",
+    "garmentType": "polo",
+    "garmentLabel": "Hockey Polo",
+    "price": 949,
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "defaultFabric": "microfiber"
+  },
+  {
     "id": "volleyball-match-jersey",
     "backendProductId": 10,
     "name": "Spike Pro Volleyball Jersey",
@@ -915,6 +1126,25 @@
     "defaultFabric": "polyester"
   },
   {
+    "id": "volleyball-training-tee",
+    "backendProductId": 11,
+    "name": "Court Drill Training T-Shirt",
+    "sport": "Volleyball",
+    "sportSlug": "volleyball",
+    "garmentType": "jersey",
+    "garmentLabel": "Training T-Shirt",
+    "price": 699,
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "defaultFabric": "dryFit"
+  },
+  {
     "id": "chess-club-polo",
     "backendProductId": 16,
     "name": "Grandmaster Club Polo",
@@ -991,6 +1221,25 @@
     "defaultFabric": "polyester"
   },
   {
+    "id": "chess-sweatshirt",
+    "backendProductId": 18,
+    "name": "Grandmaster Club Sweatshirt",
+    "sport": "Chess",
+    "sportSlug": "chess",
+    "garmentType": "tracksuit",
+    "garmentLabel": "Club Sweatshirt",
+    "price": 1399,
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "defaultFabric": "cotton"
+  },
+  {
     "id": "swimming-womens-swimsuit",
     "backendProductId": 13,
     "name": "HydroStream One-Piece Swimsuit + Cap",
@@ -1063,6 +1312,24 @@
       "XXL"
     ],
     "defaultFabric": "polyester"
+  },
+  {
+    "id": "swimming-competitive-swimsuit",
+    "backendProductId": 13,
+    "name": "Velocity Competitive Race Swimsuit",
+    "sport": "Swimming",
+    "sportSlug": "swimming",
+    "garmentType": "swimsuit",
+    "garmentLabel": "Competitive Swimsuit",
+    "price": 1299,
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "defaultFabric": "waterResistant"
   },
   {
     "id": "basketball-sleeveless-jersey",
@@ -1325,5 +1592,23 @@
       "XXL"
     ],
     "defaultFabric": "polyester"
+  },
+  {
+    "id": "tennis-court-dress",
+    "backendProductId": 17,
+    "name": "Center Court Pleated Tennis Dress",
+    "sport": "Tennis",
+    "sportSlug": "tennis",
+    "garmentType": "dress",
+    "garmentLabel": "Tennis Dress",
+    "price": 1199,
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "defaultFabric": "microfiber"
   }
 ]

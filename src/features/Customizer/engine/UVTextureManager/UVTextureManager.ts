@@ -19,6 +19,7 @@ export const PATTERN_LIBRARY: Array<{ id: PatternId; label: string }> = [
   { id: "camo", label: "Tactical Camo" },
   { id: "wave", label: "Aquatic Wave" },
   { id: "grid", label: "Court Grid" },
+  { id: "honeycomb", label: "Honeycomb Hex" },
   { id: "speedlines", label: "Speed Lines" },
   { id: "chessboard", label: "Chessboard Squares" },
   { id: "target", label: "Archery Target Rings" },
@@ -193,6 +194,36 @@ function drawPattern(
         ctx.moveTo(0, y);
         ctx.lineTo(w, y);
         ctx.stroke();
+      }
+      break;
+    }
+    case "honeycomb": {
+      const r = 34;
+      const dx = r * 1.5;
+      const dy = r * Math.sqrt(3);
+      ctx.lineWidth = 4;
+      for (let col = -1; col <= Math.ceil(w / dx) + 1; col++) {
+        for (let row = -1; row <= Math.ceil(h / dy) + 1; row++) {
+          const cx = col * dx;
+          const cy = row * dy + (col % 2 === 0 ? 0 : dy / 2);
+          ctx.beginPath();
+          for (let k = 0; k < 6; k++) {
+            const a = (Math.PI / 3) * k;
+            const px = cx + r * 0.9 * Math.cos(a);
+            const py = cy + r * 0.9 * Math.sin(a);
+            if (k === 0) ctx.moveTo(px, py);
+            else ctx.lineTo(px, py);
+          }
+          ctx.closePath();
+          ctx.strokeStyle = secondaryColor;
+          ctx.globalAlpha = 0.42;
+          ctx.stroke();
+          if ((row + col) % 3 === 0) {
+            ctx.fillStyle = accentColor;
+            ctx.globalAlpha = 0.16;
+            ctx.fill();
+          }
+        }
       }
       break;
     }

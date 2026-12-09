@@ -161,6 +161,44 @@ export const footballConfig = {
       fits: ["Regular Fit"],
       sizes: ["S", "M", "L", "XL", "XXL"],
       description: "Pre-match walkout tracksuit top with stand collar and team crest placement."
+    },
+    {
+      id: "football-away-jersey",
+      backendProductId: 1,
+      name: "Striker Pro Away Jersey",
+      sport: "Football",
+      sportSlug: "football",
+      garmentType: "jersey",
+      garmentLabel: "Away Jersey",
+      price: 899,
+      colour: "#FFFFFF",
+      secondary: "#1D4ED8",
+      pattern: "diagonal",
+      defaultFabric: "microfiber",
+      collarOptions: ["vneck", "round", "polo"],
+      sleeveOptions: ["half", "full"],
+      fits: ["Pro Slim Fit", "Regular Fit"],
+      sizes: ["XS", "S", "M", "L", "XL", "XXL", "3XL"],
+      description: "High-contrast club away match jersey engineered for road fixtures and tournaments."
+    },
+    {
+      id: "football-third-jersey",
+      backendProductId: 1,
+      name: "Striker Pro Third Kit Jersey",
+      sport: "Football",
+      sportSlug: "football",
+      garmentType: "jersey",
+      garmentLabel: "Third Jersey",
+      price: 949,
+      colour: "#0F172A",
+      secondary: "#FF671F",
+      pattern: "honeycomb",
+      defaultFabric: "microfiber",
+      collarOptions: ["vneck", "round"],
+      sleeveOptions: ["half", "full"],
+      fits: ["Pro Slim Fit", "Regular Fit"],
+      sizes: ["XS", "S", "M", "L", "XL", "XXL"],
+      description: "Alternate cup-edition third jersey with honeycomb sublimation graphic and crest zones."
     }
   ]
 };

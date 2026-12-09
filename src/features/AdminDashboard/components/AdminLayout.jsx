@@ -9,6 +9,7 @@ import {
   LayoutDashboard,
   LogOut,
   Menu,
+  MessageSquare,
   Package,
   Palette,
   Settings,
@@ -18,22 +19,25 @@ import {
   Users,
   X
 } from "lucide-react";
+import { useTranslation } from "react-i18next";
 import { useAuth, useToast } from "../../../hooks";
 import { ThemeToggle } from "../../../components/ThemeToggle";
 import "../styles/admin.css";
 
 const NAV_ITEMS = [
-  { to: "/admin/dashboard", label: "Overview", icon: LayoutDashboard, end: true },
-  { to: "/admin/orders", label: "Orders", icon: ShoppingBag },
-  { to: "/admin/users", label: "Customers", icon: Users },
-  { to: "/admin/products", label: "Products", icon: Package },
-  { to: "/admin/sports", label: "15 Sports", icon: Trophy },
-  { to: "/admin/designs", label: "3D Designs", icon: Palette },
-  { to: "/admin/notifications", label: "Notifications", icon: Bell },
-  { to: "/admin/settings", label: "Settings", icon: Settings }
+  { to: "/admin/dashboard", labelKey: "admin.overview", label: "Overview", icon: LayoutDashboard, end: true },
+  { to: "/admin/orders", labelKey: "admin.orders", label: "Orders", icon: ShoppingBag },
+  { to: "/admin/users", labelKey: "admin.customers", label: "Customers", icon: Users },
+  { to: "/admin/products", labelKey: "admin.products", label: "Products", icon: Package },
+  { to: "/admin/sports", labelKey: "admin.sports", label: "15 Sports", icon: Trophy },
+  { to: "/admin/designs", labelKey: "admin.designs", label: "3D Designs", icon: Palette },
+  { to: "/admin/reviews", labelKey: "admin.reviews", label: "Reviews", icon: MessageSquare },
+  { to: "/admin/notifications", labelKey: "admin.notifications", label: "Notifications", icon: Bell },
+  { to: "/admin/settings", labelKey: "admin.settings", label: "Settings", icon: Settings }
 ];
 
 export function AdminLayout({ unreadNotifications = 0 }) {
+  const { t } = useTranslation();
   const { user, logout } = useAuth();
   const { showToast } = useToast();
   const navigate = useNavigate();
@@ -41,10 +45,10 @@ export function AdminLayout({ unreadNotifications = 0 }) {
   const [collapsed, setCollapsed] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
 
-  const currentSection =
-    NAV_ITEMS.find((item) =>
-      item.end ? location.pathname === item.to : location.pathname.startsWith(item.to)
-    )?.label || "Operations";
+  const activeNav = NAV_ITEMS.find((item) =>
+    item.end ? location.pathname === item.to : location.pathname.startsWith(item.to)
+  );
+  const currentSection = activeNav ? t(activeNav.labelKey, { defaultValue: activeNav.label }) : "Operations";
 
   const handleLogout = async () => {
     await logout();
@@ -96,6 +100,7 @@ export function AdminLayout({ unreadNotifications = 0 }) {
         <nav className="si-admin-nav">
           {NAV_ITEMS.map((item) => {
             const Icon = item.icon;
+            const itemLabel = t(item.labelKey, { defaultValue: item.label });
             return (
               <NavLink
                 key={item.to}
@@ -103,27 +108,27 @@ export function AdminLayout({ unreadNotifications = 0 }) {
                 end={item.end}
                 onClick={() => setMobileOpen(false)}
                 className={({ isActive }) => `si-admin-nav-link ${isActive ? "active" : ""}`}
-                title={collapsed ? item.label : undefined}
+                title={collapsed ? itemLabel : undefined}
               >
                 <Icon size={17} />
-                {!collapsed && <span>{item.label}</span>}
+                {!collapsed && <span>{itemLabel}</span>}
               </NavLink>
             );
           })}
         </nav>
 
         <div className="si-admin-sidebar-foot">
-          <Link to="/" className="si-admin-nav-link" title="Open Customer Storefront">
+          <Link to="/" className="si-admin-nav-link" title={t("admin.storefront")}>
             <ExternalLink size={16} />
-            {!collapsed && <span>Storefront</span>}
+            {!collapsed && <span>{t("admin.storefront")}</span>}
           </Link>
-          <Link to="/customize/cricket" className="si-admin-nav-link" title="Open 3D Studio">
+          <Link to="/customize/cricket" className="si-admin-nav-link" title={t("admin.studio3d")}>
             <Box size={16} />
-            {!collapsed && <span>3D Studio</span>}
+            {!collapsed && <span>{t("admin.studio3d")}</span>}
           </Link>
           <button type="button" className="si-admin-nav-link si-admin-logout" onClick={handleLogout}>
             <LogOut size={16} />
-            {!collapsed && <span>Sign Out</span>}
+            {!collapsed && <span>{t("admin.signOut")}</span>}
           </button>
         </div>
       </aside>

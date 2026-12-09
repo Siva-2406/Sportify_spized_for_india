@@ -51,7 +51,7 @@ export const SIZE_CHARTS = {
 
 export function getSizeChartForGarment(garmentType) {
   if (["swimsuit", "swimcap"].includes(garmentType)) return SIZE_CHARTS.swimsuit;
-  if (["shorts", "trousers", "skirt"].includes(garmentType)) return SIZE_CHARTS.bottoms;
-  if (garmentType === "singlet") return SIZE_CHARTS.singlet;
+  if (["shorts", "trousers", "skirt", "jammers"].includes(garmentType)) return SIZE_CHARTS.bottoms;
+  if (garmentType === "singlet" || garmentType === "dress") return SIZE_CHARTS.singlet;
   return SIZE_CHARTS.jersey;
 }

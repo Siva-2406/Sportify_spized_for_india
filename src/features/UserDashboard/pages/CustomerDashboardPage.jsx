@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 import {
   Box,
   Copy,
@@ -20,14 +21,15 @@ import { isAdminRole } from "../../AdminDashboard/utils/adminLogic";
 import "../styles/dashboard.css";
 
 const TABS = [
-  { id: "profile", label: "Profile", icon: User },
-  { id: "orders", label: "My Orders", icon: Package },
-  { id: "designs", label: "Saved 3D Designs", icon: Palette },
-  { id: "addresses", label: "Saved Addresses", icon: MapPin },
-  { id: "enquiries", label: "Bulk Enquiries", icon: Users }
+  { id: "profile", labelKey: "dashboard.profile", icon: User },
+  { id: "orders", labelKey: "dashboard.myOrders", icon: Package },
+  { id: "designs", labelKey: "dashboard.savedDesigns", icon: Palette },
+  { id: "addresses", labelKey: "dashboard.savedAddresses", icon: MapPin },
+  { id: "enquiries", labelKey: "dashboard.bulkEnquiries", icon: Users }
 ];
 
 export function CustomerDashboardPage({ defaultTab = "profile" }) {
+  const { t } = useTranslation();
   const { user, orders, logout } = useAuth();
   const {
     savedDesigns,
@@ -82,26 +84,26 @@ export function CustomerDashboardPage({ defaultTab = "profile" }) {
             )}
             <div>
               <span className="si-kicker">
-                Sportify India Member{user.authProvider === "google" ? " · Google Verified" : ""}
+                {t("dashboard.memberLabel")}{user.authProvider === "google" ? " · Google Verified" : ""}
               </span>
-              <h1>Hello, {user.name}</h1>
+              <h1>{user.name}</h1>
               <p>{user.email} · Role: {user.role}</p>
             </div>
           </div>
           <div className="si-hero-actions">
             <Link to="/orders" className="si-btn si-btn-primary si-btn-sm">
               <Package size={15} />
-              My Orders ({orders.length})
+              {t("dashboard.myOrders")} ({orders.length})
             </Link>
             {isAdminRole(user.role) && (
               <Link to="/admin/dashboard" className="si-btn si-btn-green si-btn-sm">
                 <ShieldCheck size={15} />
-                Admin Console
+                {t("nav.adminDashboard")}
               </Link>
             )}
             <button type="button" className="si-btn si-btn-outline si-btn-sm" onClick={handleLogout}>
               <LogOut size={15} />
-              Sign Out
+              {t("dashboard.signOut")}
             </button>
           </div>
         </div>
@@ -118,7 +120,7 @@ export function CustomerDashboardPage({ defaultTab = "profile" }) {
                   onClick={() => setActiveTab(tab.id)}
                 >
                   <Icon size={16} />
-                  <span>{tab.label}</span>
+                  <span>{t(tab.labelKey)}</span>
                 </button>
               );
             })}
@@ -127,7 +129,7 @@ export function CustomerDashboardPage({ defaultTab = "profile" }) {
           <section className="si-dash-panel">
             {activeTab === "profile" && (
               <div className="si-card si-dash-card">
-                <h2>Account Summary</h2>
+                <h2>{t("dashboard.accountSummary")}</h2>
                 <div className="si-dash-kpis tabular-nums">
                   <div>
                     <strong>{orders.length}</strong>

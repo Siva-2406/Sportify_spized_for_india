@@ -123,6 +123,25 @@ export const boxingConfig = {
       fits: ["Regular Fit"],
       sizes: ["S", "M", "L", "XL", "XXL"],
       description: "Ring-entry warm-up tracksuit top with bold back fighter name and academy crest."
+    },
+    {
+      id: "boxing-comp-vest",
+      backendProductId: 7,
+      name: "Elite Corner Competition Vest",
+      sport: "Boxing",
+      sportSlug: "boxing",
+      garmentType: "singlet",
+      garmentLabel: "Competition Vest",
+      price: 849,
+      colour: "#1D4ED8",
+      secondary: "#FFFFFF",
+      pattern: "diagonal",
+      defaultFabric: "microfiber",
+      collarOptions: ["round", "vneck"],
+      sleeveOptions: ["sleeveless"],
+      fits: ["Athletic Fit"],
+      sizes: ["XS", "S", "M", "L", "XL", "XXL"],
+      description: "Blue/Red corner lightweight bout vest with racer shoulder straps and sweat-wicking mesh back."
     }
   ]
 };

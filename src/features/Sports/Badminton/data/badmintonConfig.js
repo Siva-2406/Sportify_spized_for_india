@@ -140,6 +140,25 @@ export const badmintonConfig = {
       fits: ["Regular Fit"],
       sizes: ["S", "M", "L", "XL", "XXL"],
       description: "Tournament walk-on tracksuit jacket with customizable back country or academy lettering."
+    },
+    {
+      id: "badminton-round-jersey",
+      backendProductId: 10,
+      name: "Rally Pro Round-Neck Jersey",
+      sport: "Badminton",
+      sportSlug: "badminton",
+      garmentType: "jersey",
+      garmentLabel: "Round-Neck Jersey",
+      price: 879,
+      colour: "#046A38",
+      secondary: "#FFFFFF",
+      pattern: "honeycomb",
+      defaultFabric: "microfiber",
+      collarOptions: ["round", "vneck"],
+      sleeveOptions: ["half", "sleeveless"],
+      fits: ["Athletic Fit", "Regular Fit"],
+      sizes: ["XS", "S", "M", "L", "XL", "XXL"],
+      description: "Ergonomic round-neck match jersey built for high-intensity badminton singles and doubles."
     }
   ]
 };

@@ -28,6 +28,9 @@ export function GarmentIllustration2D({
   } else if (garmentType === "skirt") {
     silhouette =
       "M120 95 L280 95 L340 320 L60 320 Z";
+  } else if (garmentType === "dress") {
+    silhouette =
+      "M148 48 L170 48 L176 92 Q200 112 224 92 L230 48 L252 48 L272 150 L256 205 L322 365 L78 365 L144 205 L128 150 Z";
   } else if (garmentType === "swimsuit") {
     silhouette =
       "M145 55 L170 55 L175 115 Q200 135 225 115 L230 55 L255 55 L268 155 L275 260 Q255 340 200 370 Q145 340 125 260 L132 155 Z";
@@ -115,6 +118,16 @@ export function GarmentIllustration2D({
         )}
         {pattern === "lightning" && (
           <path d="M235 60 L145 210 L205 210 L165 365 L265 185 L205 185 Z" fill={secondary} opacity="0.78" />
+        )}
+        {pattern === "honeycomb" && (
+          <g stroke={secondary} strokeWidth="3" fill="none" opacity="0.55">
+            <polygon points="150,115 172,102 194,115 194,140 172,153 150,140" />
+            <polygon points="194,115 216,102 238,115 238,140 216,153 194,140" />
+            <polygon points="172,153 194,140 216,153 216,178 194,191 172,178" fill={accent} fillOpacity="0.22" />
+            <polygon points="150,191 172,178 194,191 194,216 172,229 150,216" />
+            <polygon points="194,191 216,178 238,191 238,216 216,229 194,216" />
+            <polygon points="172,229 194,216 216,229 216,254 194,267 172,254" fill={accent} fillOpacity="0.22" />
+          </g>
         )}
         {(pattern === "geometric" || pattern === "gradient" || pattern === "abstract" || pattern === "grid" || pattern === "dotted" || pattern === "camo") && (
           <>

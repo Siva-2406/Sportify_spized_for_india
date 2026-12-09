@@ -29,6 +29,14 @@ const googleClient = GOOGLE_CLIENT_ID
 let nextUserId = 1;
 const users = [];
 const orders = [];
+const reviews = [];
+const reviewHelpfulVotes = new Map(); // reviewId -> Set<userId>
+const reviewReports = []; // { id, reviewId, reporterUserId, reason, createdAt }
+const reviewModerationLogs = [];
+
+const SUPPORTED_LANGUAGES = ["en", "ta", "hi", "bn", "mr", "te"];
+const ALLOWED_REVIEW_STATUSES = ["approved", "pending", "hidden", "rejected"];
+const ALLOWED_FIT_FEEDBACK = ["runs_small", "true_to_size", "runs_large"];
 
 const ALLOWED_ORDER_STATUSES = [
   "Order Placed",
@@ -51,6 +59,9 @@ function toSafeUser(user) {
     pictureUrl: user.picture_url || null,
     emailVerified: Boolean(user.email_verified),
     authProvider: user.auth_provider || "local",
+    preferredLanguage: SUPPORTED_LANGUAGES.includes(user.preferred_language)
+      ? user.preferred_language
+      : "en",
     createdAt: user.created_at || null,
     lastLoginAt: user.last_login_at || null
   };
@@ -75,6 +86,131 @@ function serializeOrderForOwner(order) {
   return rest;
 }
 
+function computeReviewSummary(reviewList) {
+  const breakdown = { 5: 0, 4: 0, 3: 0, 2: 0, 1: 0 };
+  let sum = 0;
+  let verifiedCount = 0;
+  for (const r of reviewList) {
+    const rating = Math.min(5, Math.max(1, Number(r.rating) || 0));
+    breakdown[rating] = (breakdown[rating] || 0) + 1;
+    sum += rating;
+    if (r.verifiedPurchase) verifiedCount += 1;
+  }
+  const totalCount = reviewList.length;
+  const averageRating = totalCount > 0 ? Number((sum / totalCount).toFixed(2)) : 0;
+  return { averageRating, totalCount, verifiedCount, breakdown };
+}
+
+function serializeReview(review, viewerUser = null) {
+  const votesSet = reviewHelpfulVotes.get(review.id);
+  const helpfulCount = votesSet ? votesSet.size : 0;
+  const viewerHasVoted = Boolean(viewerUser && votesSet && votesSet.has(viewerUser.id));
+  const isOwner = Boolean(viewerUser && viewerUser.id === review.userId);
+  return {
+    id: review.id,
+    userId: review.userId,
+    authorName: review.authorName,
+    productId: review.productId,
+    productName: review.productName,
+    sportSlug: review.sportSlug,
+    sportName: review.sportName,
+    rating: review.rating,
+    title: review.title,
+    comment: review.comment,
+    fitFeedback: review.fitFeedback || null,
+    photos: review.photos || [],
+    verifiedPurchase: Boolean(review.verifiedPurchase),
+    status: review.status,
+    helpfulCount,
+    viewerHasVoted,
+    isOwner,
+    reportCount: review.reportCount || 0,
+    createdAt: review.createdAt,
+    updatedAt: review.updatedAt
+  };
+}
+
+function checkUserVerifiedPurchase(userId, product) {
+  if (!userId || !product) return false;
+  return orders.some((order) => {
+    if (order.userId !== userId || order.status === "Cancelled") return false;
+    return (order.items || []).some((item) => {
+      if (item.catalogProductId && item.catalogProductId === product.id) return true;
+      if (product.backendProductId && Number(item.id) === Number(product.backendProductId)) {
+        return true;
+      }
+      return false;
+    });
+  });
+}
+
+function queryFilteredReviews(query = {}, viewerUser = null, includeAllStatuses = false) {
+  const sportSlug = sanitizeOptionalText(query.sportSlug, 48).toLowerCase();
+  const productId = sanitizeOptionalText(query.productId, 100);
+  const ratingFilter = Number(query.rating);
+  const verifiedOnly = query.verifiedOnly === "true" || query.verifiedOnly === true;
+  const statusFilter = sanitizeOptionalText(query.status, 24).toLowerCase();
+  const q = sanitizeOptionalText(query.q, 80).toLowerCase();
+  const sort = sanitizeOptionalText(query.sort, 24) || "recent";
+  const page = Math.max(1, Number.parseInt(query.page, 10) || 1);
+  const limit = Math.min(50, Math.max(1, Number.parseInt(query.limit, 10) || 20));
+
+  const baseVisible = reviews.filter((r) => {
+    if (includeAllStatuses) {
+      if (statusFilter && statusFilter !== "all" && r.status !== statusFilter) return false;
+    } else if (r.status !== "approved") {
+      return false;
+    }
+    if (sportSlug && sportSlug !== "all" && r.sportSlug.toLowerCase() !== sportSlug) {
+      return false;
+    }
+    if (productId && r.productId !== productId) {
+      return false;
+    }
+    return true;
+  });
+
+  const summary = computeReviewSummary(baseVisible);
+
+  const filtered = baseVisible.filter((r) => {
+    if (Number.isInteger(ratingFilter) && ratingFilter >= 1 && ratingFilter <= 5) {
+      if (r.rating !== ratingFilter) return false;
+    }
+    if (verifiedOnly && !r.verifiedPurchase) return false;
+    if (q) {
+      const hay = `${r.title} ${r.comment} ${r.productName} ${r.sportName} ${r.authorName}`.toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+
+  filtered.sort((a, b) => {
+    if (sort === "highest") return b.rating - a.rating || b.createdAt.localeCompare(a.createdAt);
+    if (sort === "lowest") return a.rating - b.rating || b.createdAt.localeCompare(a.createdAt);
+    if (sort === "helpful") {
+      const aVotes = reviewHelpfulVotes.get(a.id)?.size || 0;
+      const bVotes = reviewHelpfulVotes.get(b.id)?.size || 0;
+      return bVotes - aVotes || b.createdAt.localeCompare(a.createdAt);
+    }
+    return b.createdAt.localeCompare(a.createdAt);
+  });
+
+  const totalFiltered = filtered.length;
+  const start = (page - 1) * limit;
+  const paged = filtered.slice(start, start + limit).map((r) => serializeReview(r, viewerUser));
+
+  return {
+    reviews: paged,
+    summary,
+    pagination: {
+      page,
+      limit,
+      total: totalFiltered,
+      totalPages: Math.max(1, Math.ceil(totalFiltered / limit))
+    }
+  };
+}
+
 async function seedDefaultData() {
   const adminPasswordHash = await bcrypt.hash("admin1234", 10);
   const now = new Date().toISOString();
@@ -88,6 +224,7 @@ async function seedDefaultData() {
     picture_url: null,
     email_verified: true,
     auth_provider: "local",
+    preferred_language: "en",
     created_at: now,
     last_login_at: null
   });
@@ -477,6 +614,26 @@ async function startServer() {
   app.get("/api/auth/me", (req, res) => {
     const user = getUserFromRequest(req);
     res.json({ user });
+  });
+
+  // UPDATE PREFERRED LANGUAGE API
+  app.patch("/api/auth/language", verifyCsrf, requireAuth, (req, res) => {
+    const lang = String(req.body?.language || "").trim().toLowerCase();
+    if (!SUPPORTED_LANGUAGES.includes(lang)) {
+      return res.status(400).json({
+        message: "Unsupported language code."
+      });
+    }
+
+    const user = users.find((u) => u.id === req.user.id);
+    if (!user) {
+      return res.status(404).json({ message: "User not found." });
+    }
+    user.preferred_language = lang;
+    return res.json({
+      message: "Language preference saved.",
+      user: toSafeUser(user)
+    });
   });
 
   // LOGOUT API
@@ -966,6 +1123,296 @@ async function startServer() {
       });
     }
   );
+
+  // PUBLIC REVIEWS LISTING API
+  app.get("/api/reviews", (req, res) => {
+    const viewerUser = getUserFromRequest(req);
+    const result = queryFilteredReviews(req.query, viewerUser, false);
+    res.json(result);
+  });
+
+  // PRODUCT REVIEWS API
+  app.get("/api/products/:productId/reviews", (req, res) => {
+    const viewerUser = getUserFromRequest(req);
+    const result = queryFilteredReviews(
+      { ...req.query, productId: req.params.productId },
+      viewerUser,
+      false
+    );
+    res.json(result);
+  });
+
+  // SPORT REVIEWS API
+  app.get("/api/sports/:sportSlug/reviews", (req, res) => {
+    const viewerUser = getUserFromRequest(req);
+    const result = queryFilteredReviews(
+      { ...req.query, sportSlug: req.params.sportSlug },
+      viewerUser,
+      false
+    );
+    res.json(result);
+  });
+
+  // CREATE REVIEW API
+  app.post("/api/reviews", verifyCsrf, requireAuth, (req, res) => {
+    try {
+      const { productId, rating, title, comment, fitFeedback, photos } = req.body || {};
+      const cleanProductId = sanitizeOptionalText(productId, 100);
+      const product = resolveCatalogProduct({
+        catalogProductId: cleanProductId,
+        id: cleanProductId
+      });
+
+      if (!product) {
+        return res.status(400).json({
+          message: "Please select a valid Sportify India product to review."
+        });
+      }
+
+      const existing = reviews.find(
+        (r) => r.userId === req.user.id && r.productId === product.id
+      );
+      if (existing) {
+        return res.status(409).json({
+          message: "You have already submitted a review for this product. You can edit your existing review."
+        });
+      }
+
+      const numericRating = Number(rating);
+      if (!Number.isInteger(numericRating) || numericRating < 1 || numericRating > 5) {
+        return res.status(400).json({
+          message: "Rating must be a whole number between 1 and 5 stars."
+        });
+      }
+
+      const cleanTitle = sanitizeOptionalText(title, 120);
+      const cleanComment = sanitizeOptionalText(comment, 1500);
+      if (cleanTitle.length < 3 || cleanComment.length < 10) {
+        return res.status(400).json({
+          message: "Please provide a review headline (min 3 characters) and detailed feedback (min 10 characters)."
+        });
+      }
+
+      const cleanFit = ALLOWED_FIT_FEEDBACK.includes(fitFeedback) ? fitFeedback : null;
+      const rawPhotos = Array.isArray(photos) ? photos.slice(0, 3) : [];
+      const sanitizedPhotos = [];
+      for (const rawPhoto of rawPhotos) {
+        const cleanDataUrl = sanitizeImageDataUrl(rawPhoto);
+        if (!cleanDataUrl) {
+          return res.status(400).json({
+            message: "Review photos must be PNG, JPEG, or WebP images under 650 KB."
+          });
+        }
+        sanitizedPhotos.push(cleanDataUrl);
+      }
+
+      const now = new Date().toISOString();
+      const reviewRecord = {
+        id: "REV-" + crypto.randomUUID().toUpperCase().slice(0, 10),
+        userId: req.user.id,
+        authorName: req.user.name || "Sportify Athlete",
+        productId: product.id,
+        productName: product.name,
+        sportSlug: product.sportSlug || "cricket",
+        sportName: product.sport || "Sportswear",
+        rating: numericRating,
+        title: cleanTitle,
+        comment: cleanComment,
+        fitFeedback: cleanFit,
+        photos: sanitizedPhotos,
+        verifiedPurchase: checkUserVerifiedPurchase(req.user.id, product),
+        status: "approved",
+        reportCount: 0,
+        createdAt: now,
+        updatedAt: now
+      };
+
+      reviews.unshift(reviewRecord);
+
+      return res.status(201).json({
+        message: "Thank you! Your review has been published.",
+        review: serializeReview(reviewRecord, req.user)
+      });
+    } catch (error) {
+      console.error("Create review error:", error.message);
+      return res.status(500).json({ message: "Unable to submit review." });
+    }
+  });
+
+  // UPDATE OWN REVIEW API
+  app.put("/api/reviews/:reviewId", verifyCsrf, requireAuth, (req, res) => {
+    const review = reviews.find((r) => r.id === req.params.reviewId);
+    if (!review) {
+      return res.status(404).json({ message: "Review not found." });
+    }
+    if (review.userId !== req.user.id) {
+      return res.status(403).json({ message: "You can only edit your own reviews." });
+    }
+
+    const { rating, title, comment, fitFeedback, photos } = req.body || {};
+    const numericRating = Number(rating);
+    if (!Number.isInteger(numericRating) || numericRating < 1 || numericRating > 5) {
+      return res.status(400).json({ message: "Rating must be between 1 and 5." });
+    }
+
+    const cleanTitle = sanitizeOptionalText(title, 120);
+    const cleanComment = sanitizeOptionalText(comment, 1500);
+    if (cleanTitle.length < 3 || cleanComment.length < 10) {
+      return res.status(400).json({
+        message: "Headline (min 3 chars) and review comment (min 10 chars) are required."
+      });
+    }
+
+    const rawPhotos = Array.isArray(photos) ? photos.slice(0, 3) : review.photos;
+    const sanitizedPhotos = [];
+    for (const rawPhoto of rawPhotos) {
+      const cleanDataUrl = sanitizeImageDataUrl(rawPhoto);
+      if (!cleanDataUrl) {
+        return res.status(400).json({
+          message: "Review photos must be valid PNG, JPEG, or WebP images."
+        });
+      }
+      sanitizedPhotos.push(cleanDataUrl);
+    }
+
+    review.rating = numericRating;
+    review.title = cleanTitle;
+    review.comment = cleanComment;
+    review.fitFeedback = ALLOWED_FIT_FEEDBACK.includes(fitFeedback) ? fitFeedback : null;
+    review.photos = sanitizedPhotos;
+    review.updatedAt = new Date().toISOString();
+
+    return res.json({
+      message: "Review updated.",
+      review: serializeReview(review, req.user)
+    });
+  });
+
+  // DELETE REVIEW API (OWNER OR ADMIN)
+  app.delete("/api/reviews/:reviewId", verifyCsrf, requireAuth, (req, res) => {
+    const idx = reviews.findIndex((r) => r.id === req.params.reviewId);
+    if (idx === -1) {
+      return res.status(404).json({ message: "Review not found." });
+    }
+    const review = reviews[idx];
+    const isAdmin = req.user.role === "admin" || req.user.role === "super_admin";
+    if (review.userId !== req.user.id && !isAdmin) {
+      return res.status(403).json({ message: "You do not have permission to delete this review." });
+    }
+    reviews.splice(idx, 1);
+    reviewHelpfulVotes.delete(review.id);
+    return res.json({ message: "Review deleted." });
+  });
+
+  // TOGGLE HELPFUL VOTE API
+  app.post("/api/reviews/:reviewId/helpful", verifyCsrf, requireAuth, (req, res) => {
+    const review = reviews.find((r) => r.id === req.params.reviewId);
+    if (!review) {
+      return res.status(404).json({ message: "Review not found." });
+    }
+    let set = reviewHelpfulVotes.get(review.id);
+    if (!set) {
+      set = new Set();
+      reviewHelpfulVotes.set(review.id, set);
+    }
+    if (set.has(req.user.id)) {
+      set.delete(req.user.id);
+    } else {
+      set.add(req.user.id);
+    }
+    return res.json({
+      reviewId: review.id,
+      helpfulCount: set.size,
+      viewerHasVoted: set.has(req.user.id)
+    });
+  });
+
+  // REPORT REVIEW API
+  app.post("/api/reviews/:reviewId/report", verifyCsrf, requireAuth, (req, res) => {
+    const review = reviews.find((r) => r.id === req.params.reviewId);
+    if (!review) {
+      return res.status(404).json({ message: "Review not found." });
+    }
+    const alreadyReported = reviewReports.some(
+      (rep) => rep.reviewId === review.id && rep.reporterUserId === req.user.id
+    );
+    if (alreadyReported) {
+      return res.status(409).json({ message: "You have already reported this review." });
+    }
+    const reason = sanitizeOptionalText(req.body?.reason, 200) || "Inappropriate content";
+    reviewReports.push({
+      id: "REP-" + crypto.randomUUID().toUpperCase().slice(0, 8),
+      reviewId: review.id,
+      reporterUserId: req.user.id,
+      reason,
+      createdAt: new Date().toISOString()
+    });
+    review.reportCount = (review.reportCount || 0) + 1;
+    return res.json({
+      message: "Review flagged for moderation.",
+      reportCount: review.reportCount
+    });
+  });
+
+  // ADMIN REVIEWS MODERATION LIST API
+  app.get("/api/admin/reviews", requireAuth, requireAdmin, (req, res) => {
+    const result = queryFilteredReviews(req.query, req.user, true);
+    const countsByStatus = {
+      total: reviews.length,
+      approved: reviews.filter((r) => r.status === "approved").length,
+      pending: reviews.filter((r) => r.status === "pending").length,
+      hidden: reviews.filter((r) => r.status === "hidden").length,
+      rejected: reviews.filter((r) => r.status === "rejected").length,
+      flagged: reviews.filter((r) => (r.reportCount || 0) > 0).length
+    };
+    res.json({
+      ...result,
+      counts: countsByStatus,
+      moderationLogs: reviewModerationLogs.slice(0, 30)
+    });
+  });
+
+  // ADMIN REVIEW STATUS UPDATE API
+  app.patch("/api/admin/reviews/:reviewId/status", verifyCsrf, requireAuth, requireAdmin, (req, res) => {
+    const review = reviews.find((r) => r.id === req.params.reviewId);
+    if (!review) {
+      return res.status(404).json({ message: "Review not found." });
+    }
+    const status = String(req.body?.status || "").trim().toLowerCase();
+    if (!ALLOWED_REVIEW_STATUSES.includes(status)) {
+      return res.status(400).json({ message: "Invalid review moderation status." });
+    }
+    const previousStatus = review.status;
+    review.status = status;
+    review.updatedAt = new Date().toISOString();
+
+    reviewModerationLogs.unshift({
+      id: "MOD-" + crypto.randomUUID().toUpperCase().slice(0, 8),
+      reviewId: review.id,
+      adminUserId: req.user.id,
+      adminName: req.user.name,
+      previousStatus,
+      newStatus: status,
+      note: sanitizeOptionalText(req.body?.note, 200) || `Status changed to ${status}`,
+      createdAt: review.updatedAt
+    });
+
+    return res.json({
+      message: `Review marked as ${status}.`,
+      review: serializeReview(review, req.user)
+    });
+  });
+
+  // ADMIN DELETE REVIEW API
+  app.delete("/api/admin/reviews/:reviewId", verifyCsrf, requireAuth, requireAdmin, (req, res) => {
+    const idx = reviews.findIndex((r) => r.id === req.params.reviewId);
+    if (idx === -1) {
+      return res.status(404).json({ message: "Review not found." });
+    }
+    const [removed] = reviews.splice(idx, 1);
+    reviewHelpfulVotes.delete(removed.id);
+    return res.json({ message: "Review permanently deleted." });
+  });
 
   if (process.env.NODE_ENV === "production") {
     const distDir = path.resolve(__dirname, "dist");

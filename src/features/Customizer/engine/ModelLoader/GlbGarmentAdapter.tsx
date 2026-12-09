@@ -13,11 +13,14 @@ interface GlbGarmentAdapterProps {
   loadedLogoImages: Record<string, HTMLImageElement>;
 }
 
+const gltfSceneCache = new Map<string, THREE.Group>();
+
 /**
  * Unified 3D Garment Loader Bridge:
  * Checks GARMENT_ASSET_MANIFEST for a verified production .glb binary at
  * `/models/sports/<sport>/<garmentId>.glb`. When marked `"glb-verified"`, loads
- * via GLTFLoader and binds live Sportify PBR fabrics + UV-mapped textures.
+ * via GLTFLoader (with in-memory caching + cloned instance disposal) and binds
+ * live Sportify PBR fabrics + UV-mapped textures.
  * Falls back cleanly to sculpted parametric anatomical meshes while assets are
  * in `"parametric-prototype"` status or if a GLB fails to load.
  */
@@ -28,40 +31,67 @@ export function GlbGarmentAdapter({ design, loadedLogoImages }: GlbGarmentAdapte
     [design.sportSlug, design.productId]
   );
 
-  const [glbScene, setGlbScene] = useState<THREE.Group | null>(null);
-  const [glbFailed, setGlbFailed] = useState(false);
+  const [loadedState, setLoadedState] = useState<{
+    path: string | null;
+    scene: THREE.Group | null;
+    failed: boolean;
+  }>({ path: null, scene: null, failed: false });
 
   const shouldAttemptGlb = descriptor?.status === "glb-verified";
+  const expectedGlbPath = descriptor?.expectedGlbPath || null;
 
   useEffect(() => {
-    if (!shouldAttemptGlb || !descriptor?.expectedGlbPath) {
+    if (!shouldAttemptGlb || !expectedGlbPath) {
       return undefined;
+    }
+
+    const cached = gltfSceneCache.get(expectedGlbPath);
+    if (cached) {
+      const cloned = cached.clone(true);
+      setLoadedState({ path: expectedGlbPath, scene: cloned, failed: false });
+      invalidate();
+      return () => {
+        cloned.traverse((child) => {
+          if (child instanceof THREE.Mesh) {
+            if (Array.isArray(child.material)) {
+              child.material.forEach((m) => m.dispose());
+            } else {
+              child.material?.dispose();
+            }
+          }
+        });
+      };
     }
 
     let cancelled = false;
     const loader = new GLTFLoader();
     loader.load(
-      descriptor.expectedGlbPath,
+      expectedGlbPath,
       (gltf) => {
         if (cancelled) return;
-        setGlbFailed(false);
-        setGlbScene(gltf.scene);
+        gltfSceneCache.set(expectedGlbPath, gltf.scene);
+        const cloned = gltf.scene.clone(true);
+        setLoadedState({ path: expectedGlbPath, scene: cloned, failed: false });
         invalidate();
       },
       undefined,
       () => {
         if (cancelled) return;
-        setGlbFailed(true);
-        setGlbScene(null);
+        setLoadedState({ path: expectedGlbPath, scene: null, failed: true });
       }
     );
 
     return () => {
       cancelled = true;
     };
-  }, [shouldAttemptGlb, descriptor?.expectedGlbPath, invalidate]);
+  }, [shouldAttemptGlb, expectedGlbPath, invalidate]);
 
-  const activeGlbScene = shouldAttemptGlb ? glbScene : null;
+  const activeGlbScene =
+    shouldAttemptGlb &&
+    loadedState.path === expectedGlbPath &&
+    !loadedState.failed
+      ? loadedState.scene
+      : null;
 
   const fabricProps = useMemo(() => getFabricProps(design.fabric || "polyester"), [design.fabric]);
   const texBundle = useMemo(
@@ -85,16 +115,35 @@ export function GlbGarmentAdapter({ design, loadedLogoImages }: GlbGarmentAdapte
     });
   }, [activeGlbScene, design, loadedLogoImages]);
 
+  const backTexture = useMemo(() => {
+    if (!activeGlbScene) return null;
+    return createSurfaceCanvasTexture({
+      side: "back",
+      baseColor: design.colours?.back || design.colours?.body || "#06038D",
+      secondaryColor: design.colours?.secondary || "#FF671F",
+      accentColor: design.colours?.trim || "#046A38",
+      patternId: design.patternId || "diagonal",
+      text: design.text || {},
+      logos: design.logos || [],
+      loadedImages: loadedLogoImages,
+      garmentType: design.garmentType || "jersey",
+      captainBar: false
+    });
+  }, [activeGlbScene, design, loadedLogoImages]);
+
   useEffect(() => {
     return () => {
       frontTexture?.dispose();
+      backTexture?.dispose();
     };
-  }, [frontTexture]);
+  }, [frontTexture, backTexture]);
 
   useEffect(() => {
     if (!activeGlbScene) return;
 
     const colours = design.colours || {};
+    const createdMats: THREE.Material[] = [];
+
     activeGlbScene.traverse((child) => {
       if (!(child instanceof THREE.Mesh)) return;
       child.castShadow = true;
@@ -108,7 +157,8 @@ export function GlbGarmentAdapter({ design, loadedLogoImages }: GlbGarmentAdapte
         regionColor = "#FFFFFF";
         mapTex = frontTexture || undefined;
       } else if (node.includes("back")) {
-        regionColor = colours.back || colours.body || "#06038D";
+        regionColor = "#FFFFFF";
+        mapTex = backTexture || undefined;
       } else if (node.includes("sleeve_left")) {
         regionColor = colours.leftSleeve || colours.body || "#06038D";
       } else if (node.includes("sleeve_right")) {
@@ -123,7 +173,7 @@ export function GlbGarmentAdapter({ design, loadedLogoImages }: GlbGarmentAdapte
         regionColor = colours.waistband || colours.secondary || "#FF671F";
       }
 
-      child.material = new THREE.MeshPhysicalMaterial({
+      const mat = new THREE.MeshPhysicalMaterial({
         color: regionColor,
         map: mapTex,
         roughness: fabricProps.roughness,
@@ -133,11 +183,17 @@ export function GlbGarmentAdapter({ design, loadedLogoImages }: GlbGarmentAdapte
         normalMap: texBundle?.normalMap || null,
         roughnessMap: texBundle?.roughnessMap || null
       });
+      createdMats.push(mat);
+      child.material = mat;
     });
     invalidate();
-  }, [activeGlbScene, design.colours, frontTexture, fabricProps, texBundle, invalidate]);
 
-  if (shouldAttemptGlb && activeGlbScene && !glbFailed) {
+    return () => {
+      createdMats.forEach((m) => m.dispose());
+    };
+  }, [activeGlbScene, design.colours, frontTexture, backTexture, fabricProps, texBundle, invalidate]);
+
+  if (shouldAttemptGlb && activeGlbScene) {
     return <primitive object={activeGlbScene} />;
   }
 

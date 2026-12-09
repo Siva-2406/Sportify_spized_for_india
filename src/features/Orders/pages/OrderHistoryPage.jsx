@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 import {
   Box,
   ChevronLeft,
@@ -39,6 +40,7 @@ const SORT_OPTIONS = [
 ];
 
 export function OrderHistoryPage() {
+  const { t } = useTranslation();
   const { user, orders, ordersLoading, refreshOrders } = useAuth();
   const {
     busyActionId,
@@ -113,16 +115,13 @@ export function OrderHistoryPage() {
   return (
     <div className="si-orders-page">
       <div className="si-container">
-        <Breadcrumbs items={[{ label: "My Orders" }]} />
+        <Breadcrumbs items={[{ label: t("orders.title") }]} />
 
         <div className="si-orders-head">
           <div>
             <span className="si-kicker">Order Management &amp; Tracking</span>
-            <h1>My Orders</h1>
-            <p className="si-orders-subtitle">
-              Track custom kit production, download confirmation proofs, reorder team kits, or share
-              your order receipt.
-            </p>
+            <h1>{t("orders.title")}</h1>
+            <p className="si-orders-subtitle">{t("orders.subtitle")}</p>
           </div>
           <div className="si-orders-head-actions">
             <button
@@ -245,7 +244,7 @@ export function OrderHistoryPage() {
         ) : orders.length === 0 ? (
           <div className="si-card si-orders-empty-panel">
             <Package size={40} className="si-orders-empty-icon" aria-hidden="true" />
-            <h2>No orders yet</h2>
+            <h2>{t("orders.emptyTitle")}</h2>
             <p>
               Customize a match jersey in our 3D studio or browse any of our 15 sport divisions to
               place your first order.

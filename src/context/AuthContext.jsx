@@ -97,6 +97,14 @@ export function AuthProvider({ children }) {
     });
   }, []);
 
+  const updatePreferredLanguage = useCallback(async (language) => {
+    const data = await authApi.updateLanguage(language);
+    if (data?.user) {
+      setUser(data.user);
+    }
+    return data?.user || null;
+  }, []);
+
   return (
     <AuthContext.Provider
       value={{
@@ -110,7 +118,8 @@ export function AuthProvider({ children }) {
         logout,
         refreshOrders,
         prependOrder,
-        upsertOrder
+        upsertOrder,
+        updatePreferredLanguage
       }}
     >
       {children}

@@ -22,9 +22,10 @@ export const badmintonModelConfig = {
     "diagonal",
     "speedlines",
     "geometric",
+    "honeycomb",
     "abstract",
     "tricolour",
     "solid"
   ],
-  supportedFabrics: ["lightweight", "mesh", "stretch"]
+  supportedFabrics: ["lightweight", "microfiber", "mesh", "stretch"]
 };

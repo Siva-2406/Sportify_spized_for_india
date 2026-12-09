@@ -34,5 +34,12 @@ export const authApi = {
     return apiRequest("/api/auth/logout", {
       method: "POST"
     });
+  },
+
+  updateLanguage(language) {
+    return apiRequest("/api/auth/language", {
+      method: "PATCH",
+      body: { language }
+    });
   }
 };

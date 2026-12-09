@@ -140,6 +140,23 @@ export const tennisConfig = {
       fits: ["Regular Fit"],
       sizes: ["S", "M", "L", "XL", "XXL"],
       description: "Full-zip club jacket tailored for cool morning court sessions and inter-club ties."
+    },
+    {
+      id: "tennis-court-dress",
+      backendProductId: 17,
+      name: "Center Court Pleated Tennis Dress",
+      sport: "Tennis",
+      sportSlug: "tennis",
+      garmentType: "dress",
+      garmentLabel: "Tennis Dress",
+      price: 1199,
+      colour: "#FFFFFF",
+      secondary: "#046A38",
+      pattern: "tricolour",
+      defaultFabric: "microfiber",
+      fits: ["Contoured Court Fit"],
+      sizes: ["XS", "S", "M", "L", "XL"],
+      description: "Sleeveless tournament tennis dress featuring sculpted bodice, contrast waist band, and flared court skirt."
     }
   ]
 };

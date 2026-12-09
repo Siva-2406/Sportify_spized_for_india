@@ -20,9 +20,10 @@ export const kabaddiModelConfig = {
     "lightning",
     "diagonal",
     "geometric",
+    "honeycomb",
     "speedlines",
     "tricolour",
     "solid"
   ],
-  supportedFabrics: ["stretch", "compression", "polyester"]
+  supportedFabrics: ["stretch", "compression", "microfiber", "polyester"]
 };

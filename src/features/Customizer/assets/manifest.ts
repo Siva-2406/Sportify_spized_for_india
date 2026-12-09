@@ -65,18 +65,19 @@ function buildGarmentEntry(
   const isBottoms = ["shorts", "trousers", "skirt", "jammers"].includes(archetype);
   const isSleeveless = archetype === "singlet";
   const isSwim = archetype === "swimsuit";
+  const isDress = archetype === "dress";
 
   const materialRegions = isBottoms
     ? BOTTOMS_REGIONS
-    : isSwim
-      ? SWIM_REGIONS
+    : isSwim || isDress
+      ? [...SWIM_REGIONS, "waistband" as MaterialRegionId]
       : isSleeveless
         ? SLEEVELESS_REGIONS
         : TOP_REGIONS;
 
   const uvPlacements = isBottoms
     ? BOTTOMS_UV_SLOTS
-    : isSleeveless || isSwim
+    : isSleeveless || isSwim || isDress
       ? SLEEVELESS_UV_SLOTS
       : TOP_UV_SLOTS;
 
@@ -84,9 +85,11 @@ function buildGarmentEntry(
     ? ["Pelvis_Main", "Waistband", "Leg_Left", "Leg_Right", "Side_Panels", "Hem_Trim"]
     : isSwim
       ? ["Swim_Torso", "Racerback_Straps", "Leg_Cut_Trim", "Side_Streamline", "Swim_Cap"]
-      : isSleeveless
-        ? ["Torso_Front", "Torso_Back", "Armhole_Binding", "Collar_Rib", "Side_Panels", "Waist_Hem"]
-        : ["Torso_Front", "Torso_Back", "Sleeve_Left", "Sleeve_Right", "Collar_Main", "Cuffs", "Side_Panels", "Waist_Hem"];
+      : isDress
+        ? ["Dress_Bodice_Front", "Dress_Bodice_Back", "Pleated_Skirt", "Waist_Belt", "Armhole_Binding", "Hem_Band"]
+        : isSleeveless
+          ? ["Torso_Front", "Torso_Back", "Armhole_Binding", "Collar_Rib", "Side_Panels", "Waist_Hem"]
+          : ["Torso_Front", "Torso_Back", "Sleeve_Left", "Sleeve_Right", "Collar_Main", "Cuffs", "Side_Panels", "Waist_Hem"];
 
   return {
     garmentId,
@@ -116,7 +119,10 @@ export const GARMENT_ASSET_MANIFEST: Record<SportId, SportAssetManifest> = {
       buildGarmentEntry("cricket", "cricket-long-sleeve-jersey", "Long-Sleeve Match Jersey", "jersey"),
       buildGarmentEntry("cricket", "cricket-trousers", "Cricket Match Trousers", "trousers"),
       buildGarmentEntry("cricket", "cricket-training-tee", "Training T-Shirt", "jersey"),
-      buildGarmentEntry("cricket", "cricket-tracksuit", "Team Tracksuit", "tracksuit")
+      buildGarmentEntry("cricket", "cricket-tracksuit", "Team Tracksuit", "tracksuit"),
+      buildGarmentEntry("cricket", "cricket-polo-jersey", "Cricket Polo Jersey", "polo"),
+      buildGarmentEntry("cricket", "cricket-shorts", "Cricket Shorts", "shorts"),
+      buildGarmentEntry("cricket", "cricket-training-vest", "Sleeveless Training Vest", "singlet")
     ]
   },
   kabaddi: {
@@ -133,7 +139,8 @@ export const GARMENT_ASSET_MANIFEST: Record<SportId, SportAssetManifest> = {
       buildGarmentEntry("kabaddi", "kabaddi-sleeveless-jersey", "Sleeveless Vest", "singlet"),
       buildGarmentEntry("kabaddi", "kabaddi-shorts", "Kabaddi Shorts", "shorts"),
       buildGarmentEntry("kabaddi", "kabaddi-training-tee", "Training T-Shirt", "jersey"),
-      buildGarmentEntry("kabaddi", "kabaddi-tracksuit", "Team Tracksuit", "tracksuit")
+      buildGarmentEntry("kabaddi", "kabaddi-tracksuit", "Team Tracksuit", "tracksuit"),
+      buildGarmentEntry("kabaddi", "kabaddi-match-vest", "Mat Match Vest", "singlet")
     ]
   },
   "kho-kho": {
@@ -148,7 +155,8 @@ export const GARMENT_ASSET_MANIFEST: Record<SportId, SportAssetManifest> = {
       buildGarmentEntry("kho-kho", "khokho-match-jersey", "Competition Jersey", "jersey"),
       buildGarmentEntry("kho-kho", "khokho-sprint-shorts", "Kho-Kho Shorts", "shorts"),
       buildGarmentEntry("kho-kho", "khokho-training-tee", "Team Training T-Shirt", "jersey"),
-      buildGarmentEntry("kho-kho", "khokho-tracksuit", "Team Tracksuit", "tracksuit")
+      buildGarmentEntry("kho-kho", "khokho-tracksuit", "Team Tracksuit", "tracksuit"),
+      buildGarmentEntry("kho-kho", "khokho-tshirt", "Kho-Kho T-Shirt", "jersey")
     ]
   },
   badminton: {
@@ -165,7 +173,8 @@ export const GARMENT_ASSET_MANIFEST: Record<SportId, SportAssetManifest> = {
       buildGarmentEntry("badminton", "badminton-polo-jersey", "Court Polo Jersey", "polo"),
       buildGarmentEntry("badminton", "badminton-court-shorts", "Badminton Shorts", "shorts"),
       buildGarmentEntry("badminton", "badminton-sports-skirt", "Women's Pleated Skirt", "skirt"),
-      buildGarmentEntry("badminton", "badminton-tracksuit", "Warm-Up Tracksuit", "tracksuit")
+      buildGarmentEntry("badminton", "badminton-tracksuit", "Warm-Up Tracksuit", "tracksuit"),
+      buildGarmentEntry("badminton", "badminton-round-jersey", "Round-Neck Jersey", "jersey")
     ]
   },
   football: {
@@ -184,7 +193,9 @@ export const GARMENT_ASSET_MANIFEST: Record<SportId, SportAssetManifest> = {
       buildGarmentEntry("football", "football-shorts", "Football Shorts", "shorts"),
       buildGarmentEntry("football", "football-gk-jersey", "Goalkeeper Jersey", "jersey"),
       buildGarmentEntry("football", "football-training-jersey", "Training Jersey", "jersey"),
-      buildGarmentEntry("football", "football-tracksuit", "Club Tracksuit", "tracksuit")
+      buildGarmentEntry("football", "football-tracksuit", "Club Tracksuit", "tracksuit"),
+      buildGarmentEntry("football", "football-away-jersey", "Away Jersey", "jersey"),
+      buildGarmentEntry("football", "football-third-jersey", "Third Kit Jersey", "jersey")
     ]
   },
   archery: {
@@ -195,7 +206,8 @@ export const GARMENT_ASSET_MANIFEST: Record<SportId, SportAssetManifest> = {
       buildGarmentEntry("archery", "archery-comp-polo", "Team Polo", "polo"),
       buildGarmentEntry("archery", "archery-comp-tee", "Competition T-Shirt", "jersey"),
       buildGarmentEntry("archery", "archery-training-trousers", "Athletic Trousers", "trousers"),
-      buildGarmentEntry("archery", "archery-tracksuit", "Squad Tracksuit", "tracksuit")
+      buildGarmentEntry("archery", "archery-tracksuit", "Squad Tracksuit", "tracksuit"),
+      buildGarmentEntry("archery", "archery-performance-shirt", "Performance Shirt", "jersey")
     ]
   },
   boxing: {
@@ -211,7 +223,8 @@ export const GARMENT_ASSET_MANIFEST: Record<SportId, SportAssetManifest> = {
       buildGarmentEntry("boxing", "boxing-comp-singlet", "Competition Singlet", "singlet"),
       buildGarmentEntry("boxing", "boxing-ring-shorts", "Wide-Waist Boxing Shorts", "shorts"),
       buildGarmentEntry("boxing", "boxing-gym-tee", "Training T-Shirt", "jersey"),
-      buildGarmentEntry("boxing", "boxing-tracksuit", "Boxing Tracksuit", "tracksuit")
+      buildGarmentEntry("boxing", "boxing-tracksuit", "Boxing Tracksuit", "tracksuit"),
+      buildGarmentEntry("boxing", "boxing-comp-vest", "Competition Vest", "singlet")
     ]
   },
   athletics: {
@@ -247,7 +260,8 @@ export const GARMENT_ASSET_MANIFEST: Record<SportId, SportAssetManifest> = {
       buildGarmentEntry("hockey", "hockey-turf-shorts", "Hockey Shorts", "shorts"),
       buildGarmentEntry("hockey", "hockey-training-tee", "Training T-Shirt", "jersey"),
       buildGarmentEntry("hockey", "hockey-gk-jersey", "Goalkeeper Smock", "jersey"),
-      buildGarmentEntry("hockey", "hockey-tracksuit", "Team Tracksuit", "tracksuit")
+      buildGarmentEntry("hockey", "hockey-tracksuit", "Team Tracksuit", "tracksuit"),
+      buildGarmentEntry("hockey", "hockey-polo", "Hockey Polo", "polo")
     ]
   },
   volleyball: {
@@ -264,18 +278,20 @@ export const GARMENT_ASSET_MANIFEST: Record<SportId, SportAssetManifest> = {
       buildGarmentEntry("volleyball", "volleyball-sleeveless-jersey", "Sleeveless Jersey", "singlet"),
       buildGarmentEntry("volleyball", "volleyball-shorts", "Volleyball Shorts", "shorts"),
       buildGarmentEntry("volleyball", "volleyball-libero-jersey", "Libero Contrast Jersey", "jersey"),
-      buildGarmentEntry("volleyball", "volleyball-tracksuit", "Warm-Up Tracksuit", "tracksuit")
+      buildGarmentEntry("volleyball", "volleyball-tracksuit", "Warm-Up Tracksuit", "tracksuit"),
+      buildGarmentEntry("volleyball", "volleyball-training-tee", "Training T-Shirt", "jersey")
     ]
   },
   chess: {
     sportId: "chess",
     sportName: "Chess",
-    requiredGarments: ["Team polo", "Competition T-shirt", "Team jacket"],
+    requiredGarments: ["Team polo", "Competition T-shirt", "Team jacket", "Club sweatshirt"],
     garments: [
       buildGarmentEntry("chess", "chess-club-polo", "Team Polo", "polo"),
       buildGarmentEntry("chess", "chess-club-tee", "Competition T-Shirt", "jersey"),
       buildGarmentEntry("chess", "chess-tournament-jersey", "Tournament Shirt", "jersey"),
-      buildGarmentEntry("chess", "chess-club-jacket", "Team Jacket", "tracksuit")
+      buildGarmentEntry("chess", "chess-club-jacket", "Team Jacket", "tracksuit"),
+      buildGarmentEntry("chess", "chess-sweatshirt", "Club Sweatshirt", "tracksuit")
     ]
   },
   swimming: {
@@ -291,7 +307,8 @@ export const GARMENT_ASSET_MANIFEST: Record<SportId, SportAssetManifest> = {
       buildGarmentEntry("swimming", "swimming-womens-swimsuit", "Competitive One-Piece Swimsuit", "swimsuit"),
       buildGarmentEntry("swimming", "swimming-mens-jammers", "Competition Swim Jammers", "jammers"),
       buildGarmentEntry("swimming", "swimming-training-tee", "Poolside Training T-Shirt", "jersey"),
-      buildGarmentEntry("swimming", "swimming-deck-tracksuit", "Team Tracksuit", "tracksuit")
+      buildGarmentEntry("swimming", "swimming-deck-tracksuit", "Team Tracksuit", "tracksuit"),
+      buildGarmentEntry("swimming", "swimming-competitive-swimsuit", "Competitive Race Swimsuit", "swimsuit")
     ]
   },
   basketball: {
@@ -334,6 +351,7 @@ export const GARMENT_ASSET_MANIFEST: Record<SportId, SportAssetManifest> = {
       "Tennis polo",
       "Sports T-shirt",
       "Pleated tennis skirt",
+      "Tennis dress",
       "Tennis shorts",
       "Tennis tracksuit"
     ],
@@ -342,7 +360,8 @@ export const GARMENT_ASSET_MANIFEST: Record<SportId, SportAssetManifest> = {
       buildGarmentEntry("tennis", "tennis-match-tee", "Sports T-Shirt", "jersey"),
       buildGarmentEntry("tennis", "tennis-pleated-skirt", "Pleated Tennis Skirt", "skirt"),
       buildGarmentEntry("tennis", "tennis-court-shorts", "Tennis Shorts", "shorts"),
-      buildGarmentEntry("tennis", "tennis-tracksuit", "Tennis Tracksuit", "tracksuit")
+      buildGarmentEntry("tennis", "tennis-tracksuit", "Tennis Tracksuit", "tracksuit"),
+      buildGarmentEntry("tennis", "tennis-court-dress", "Center Court Tennis Dress", "dress")
     ]
   }
 };

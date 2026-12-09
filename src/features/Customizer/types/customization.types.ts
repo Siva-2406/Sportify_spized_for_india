@@ -17,6 +17,7 @@ export interface TeamRosterEntry {
   name: string;
   number: string;
   size: string;
+  isCaptain?: boolean;
 }
 
 export interface CustomizationDesign {

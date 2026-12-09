@@ -7,6 +7,7 @@ import {
 } from "../MaterialManager/MaterialManager";
 import { createSurfaceCanvasTexture } from "../UVTextureManager/UVTextureManager";
 import {
+  buildDressGeometrySet,
   buildLowerGarmentGeometrySet,
   buildPleatedSkirtGeometrySet,
   buildSwimsuitGeometrySet,
@@ -238,9 +239,14 @@ export function GarmentMeshes({ design, loadedLogoImages }: GarmentMeshesProps) 
     [garmentType]
   );
 
+  const dressSet = useMemo(
+    () => (garmentType === "dress" ? buildDressGeometrySet() : null),
+    [garmentType]
+  );
+
   const upperSet = useMemo(
     () =>
-      !["swimsuit", "shorts", "jammers", "trousers", "skirt"].includes(garmentType)
+      !["swimsuit", "shorts", "jammers", "trousers", "skirt", "dress"].includes(garmentType)
         ? buildUpperGarmentGeometrySet(garmentType, sleeveStyle, collarStyle)
         : null,
     [garmentType, sleeveStyle, collarStyle]
@@ -257,11 +263,14 @@ export function GarmentMeshes({ design, loadedLogoImages }: GarmentMeshesProps) 
       if (skirtSet) {
         Object.values(skirtSet).forEach((g) => g?.dispose());
       }
+      if (dressSet) {
+        Object.values(dressSet).forEach((g) => g?.dispose());
+      }
       if (upperSet) {
         Object.values(upperSet).forEach((g) => g?.dispose());
       }
     };
-  }, [swimsuitSet, lowerSet, skirtSet, upperSet]);
+  }, [swimsuitSet, lowerSet, skirtSet, dressSet, upperSet]);
 
   // Multi-material arrays mapped to sculpted torso/body groups
   const upperTorsoMaterials = useMemo(() => {
@@ -419,6 +428,35 @@ export function GarmentMeshes({ design, loadedLogoImages }: GarmentMeshesProps) 
         </mesh>
         <mesh geometry={skirtSet.innerLiner} receiveShadow>
           <meshPhysicalMaterial color={waistbandColor} roughness={0.62} />
+        </mesh>
+      </group>
+    );
+  }
+
+  // 3B. ATHLETIC COURT DRESS (TENNIS DRESS)
+  if (garmentType === "dress" && dressSet) {
+    return (
+      <group position={[0, 0.02, 0]} name="CourtDress_Group">
+        <mesh
+          geometry={dressSet.dressShell}
+          material={swimsuitMaterials}
+          castShadow
+          receiveShadow
+        />
+        <mesh geometry={dressSet.waistBelt} castShadow>
+          <meshPhysicalMaterial color={waistbandColor} {...ribbedTrimMatProps} />
+        </mesh>
+        <mesh geometry={dressSet.neckTrim}>
+          <meshPhysicalMaterial color={collarColor} {...ribbedTrimMatProps} />
+        </mesh>
+        <mesh geometry={dressSet.armholeLeft}>
+          <meshPhysicalMaterial color={trimColor} {...ribbedTrimMatProps} />
+        </mesh>
+        <mesh geometry={dressSet.armholeRight}>
+          <meshPhysicalMaterial color={trimColor} {...ribbedTrimMatProps} />
+        </mesh>
+        <mesh geometry={dressSet.hemBand}>
+          <meshPhysicalMaterial color={trimColor} {...ribbedTrimMatProps} />
         </mesh>
       </group>
     );

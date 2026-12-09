@@ -33,7 +33,8 @@ export function downloadDesignSpecJson(design: CustomizationDesign): boolean {
 
 export function buildCartPayloadFromDesign(
   design: CustomizationDesign,
-  previewDataUrl: string | null
+  previewDataUrl: string | null,
+  backPreviewDataUrl: string | null = null
 ) {
   const playerName = (design.text?.playerName || "").trim();
   const playerNumber = String(design.text?.playerNumber || "").trim();
@@ -61,6 +62,7 @@ export function buildCartPayloadFromDesign(
     logoCount: (design.logos || []).length,
     teamRoster: design.teamRoster || [],
     previewDataUrl: previewDataUrl || null,
+    backPreviewDataUrl: backPreviewDataUrl || null,
     designSnapshot: design,
     quantity: pricing.effectiveQuantity,
     unitPrice: pricing.unitPrice,

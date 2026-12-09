@@ -9,6 +9,7 @@ export { AdminOrderDetailPage } from "./pages/AdminOrderDetailPage";
 export { AdminProductsPage } from "./pages/AdminProductsPage";
 export { AdminSportsPage } from "./pages/AdminSportsPage";
 export { AdminDesignsPage } from "./pages/AdminDesignsPage";
+export { AdminReviewsPage } from "./pages/AdminReviewsPage";
 export { AdminNotificationsPage } from "./pages/AdminNotificationsPage";
 export { AdminSettingsPage } from "./pages/AdminSettingsPage";
 export { AdminLayout } from "./components/AdminLayout";

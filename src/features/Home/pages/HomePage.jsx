@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 import {
   ArrowRight,
   Box,
@@ -8,7 +9,6 @@ import {
   Sparkles,
   Users
 } from "lucide-react";
-import { BRAND } from "../../../constants/brand";
 import { MEDIA_ASSETS } from "../../../constants/mediaAssets";
 import { formatINR } from "../../../utils/formatters";
 import { ALL_CATALOG_PRODUCTS, ALL_SPORTS } from "../../Sports";
@@ -17,7 +17,7 @@ import "../styles/home.css";
 
 const FEATURED_PRODUCT_IDS = [
   "cricket-match-jersey",
-  "kabaddi-pro-jersey",
+  "kabaddi-comp-jersey",
   "football-home-jersey",
   "basketball-sleeveless-jersey",
   "swimming-womens-swimsuit",
@@ -27,6 +27,7 @@ const FEATURED_PRODUCT_IDS = [
 ];
 
 export function HomePage() {
+  const { t } = useTranslation();
   const featuredProducts = FEATURED_PRODUCT_IDS.map((id) =>
     ALL_CATALOG_PRODUCTS.find((p) => p.id === id)
   ).filter(Boolean);
@@ -44,40 +45,35 @@ export function HomePage() {
         <div className="si-hero-scrim" aria-hidden="true" />
 
         <div className="si-container si-hero-content">
-          <span className="si-hero-kicker">
-            SPORTIFY INDIA · 15 SPORTS · 75 EDITABLE 3D TEMPLATES
-          </span>
-          <h1>{BRAND.tagline}</h1>
-          <p>
-            Custom athletic jerseys, singlets, polos, skirts, swimsuits, and squad tracksuits
-            designed live in interactive 3D for Indian schools, clubs, academies, and tournament teams.
-          </p>
+          <span className="si-hero-kicker">{t("hero.kicker")}</span>
+          <h1>{t("hero.title")}</h1>
+          <p>{t("hero.subtitle")}</p>
           <div className="si-hero-actions">
             <Link to="/customize/cricket" className="si-btn si-btn-primary">
               <Box size={17} />
-              Launch 3D Customizer
+              {t("hero.ctaStudio")}
             </Link>
             <Link to="/sports" className="si-btn si-btn-green">
-              Explore All 15 Sports
+              {t("hero.ctaSports")}
               <ArrowRight size={16} />
             </Link>
           </div>
           <div className="si-hero-metrics">
             <div>
               <strong className="tabular-nums">15</strong>
-              <span>Dedicated Sports</span>
+              <span>{t("hero.metricSportsLabel")}</span>
             </div>
             <div>
               <strong className="tabular-nums">75</strong>
-              <span>Editable Templates</span>
+              <span>{t("hero.metricTemplatesLabel")}</span>
             </div>
             <div>
               <strong className="tabular-nums">360°</strong>
-              <span>Live 3D Preview</span>
+              <span>{t("hero.metricPreviewLabel")}</span>
             </div>
             <div>
               <strong className="tabular-nums">INR ₹</strong>
-              <span>Pan-India Sizing</span>
+              <span>{t("hero.metricCurrencyLabel")}</span>
             </div>
           </div>
         </div>
@@ -87,15 +83,12 @@ export function HomePage() {
       <section className="si-container si-section">
         <div className="si-section-header">
           <div>
-            <span className="si-kicker">Dedicated Sport Divisions</span>
-            <h2 className="si-section-title">Choose Your Sport. Enter Its 3D Studio.</h2>
-            <p className="si-section-subtitle">
-              Every sport features tailored garment silhouettes, dedicated colour palettes,
-              5 ready-to-edit design templates, and accurate centimetre sizing.
-            </p>
+            <span className="si-kicker">{t("home.sportsKicker")}</span>
+            <h2 className="si-section-title">{t("home.sportsTitle")}</h2>
+            <p className="si-section-subtitle">{t("home.sportsSubtitle")}</p>
           </div>
           <Link to="/sports" className="si-btn si-btn-outline">
-            View Full Directory
+            {t("home.viewDirectory")}
             <ArrowRight size={15} />
           </Link>
         </div>
@@ -104,6 +97,7 @@ export function HomePage() {
           {ALL_SPORTS.map((sport) => {
             const lead = sport.products[0];
             const tpl = sport.templates[0];
+            const sportDisplayName = t(`sports.names.${sport.slug}`, { defaultValue: sport.name });
             return (
               <Link
                 key={sport.id}
@@ -125,8 +119,10 @@ export function HomePage() {
                   />
                 </div>
                 <div className="si-home-sport-copy">
-                  <h3>{sport.name}</h3>
-                  <span>{sport.categoryTag} · {sport.products.length} Kits</span>
+                  <h3>{sportDisplayName}</h3>
+                  <span>
+                    {sport.categoryTag} · {t("common.kitsCount", { count: sport.products.length })}
+                  </span>
                 </div>
               </Link>
             );
@@ -137,41 +133,29 @@ export function HomePage() {
       {/* 3. How It Works (4-Step Flow) */}
       <section className="si-steps-band">
         <div className="si-container">
-          <span className="si-kicker">Simple 4-Step Studio Workflow</span>
-          <h2 className="si-section-title">From Blank Kit to Match Day</h2>
+          <span className="si-kicker">{t("home.stepsKicker")}</span>
+          <h2 className="si-section-title">{t("home.stepsTitle")}</h2>
 
           <div className="si-steps-grid">
             <div className="si-step-card si-card">
               <span className="si-step-num tabular-nums">01</span>
-              <h3>Pick Your Sport & Garment</h3>
-              <p>
-                Choose from 15 Indian sports and distinct garments — jerseys, polos, singlets,
-                shorts, skirts, swimsuits, jammers, or tracksuits.
-              </p>
+              <h3>{t("home.step1Title")}</h3>
+              <p>{t("home.step1Desc")}</p>
             </div>
             <div className="si-step-card si-card">
               <span className="si-step-num tabular-nums">02</span>
-              <h3>Customize Colours & Patterns in 3D</h3>
-              <p>
-                Style torso, sleeves, collar, and side panels with 16 athletic patterns including
-                Indian Tricolour stripes, speedlines, and wave motifs.
-              </p>
+              <h3>{t("home.step2Title")}</h3>
+              <p>{t("home.step2Desc")}</p>
             </div>
             <div className="si-step-card si-card">
               <span className="si-step-num tabular-nums">03</span>
-              <h3>Add Names, Numbers & Crests</h3>
-              <p>
-                Upload PNG/JPG/WebP team emblems, set player names and numbers, choose performance
-                fabrics, and inspect from every 360° camera angle.
-              </p>
+              <h3>{t("home.step3Title")}</h3>
+              <p>{t("home.step3Desc")}</p>
             </div>
             <div className="si-step-card si-card">
               <span className="si-step-num tabular-nums">04</span>
-              <h3>Order Individual or Full Team Roster</h3>
-              <p>
-                Add individual kits or multi-player squad rosters to your cart and check out smoothly
-                in INR with Indian PIN code and state delivery validation.
-              </p>
+              <h3>{t("home.step4Title")}</h3>
+              <p>{t("home.step4Desc")}</p>
             </div>
           </div>
         </div>
@@ -181,24 +165,20 @@ export function HomePage() {
       <section className="si-container si-section">
         <div className="si-studio-promo si-card">
           <div className="si-studio-promo-copy">
-            <span className="si-kicker">Interactive 3D Kit Engine</span>
-            <h2>SEE YOUR DESIGN COME TO LIFE.</h2>
-            <p>
-              Rotate your jersey 360°, compare Studio, Stadium Floodlight, and Outdoor Daylight
-              lighting presets, switch fabrics, undo/redo edits, and download high-resolution PNG
-              previews before ordering.
-            </p>
+            <span className="si-kicker">{t("home.promoKicker")}</span>
+            <h2>{t("home.promoTitle")}</h2>
+            <p>{t("home.promoDesc")}</p>
             <ul className="si-studio-bullets">
-              <li><Palette size={16} /> Panel-by-panel colour controls & 16 live patterns</li>
-              <li><Layers size={16} /> 7 performance fabric profiles with weave texture</li>
-              <li><Sparkles size={16} /> Automatic 2D vector fallback on low-WebGL devices</li>
+              <li><Palette size={16} /> {t("home.promoBullet1")}</li>
+              <li><Layers size={16} /> {t("home.promoBullet2")}</li>
+              <li><Sparkles size={16} /> {t("home.promoBullet3")}</li>
             </ul>
             <div className="si-hero-actions">
               <Link to="/customize/cricket/cricket-match-jersey" className="si-btn si-btn-primary">
-                Try Cricket 3D Studio
+                {t("home.promoBtnCricket")}
               </Link>
-              <Link to="/customize/kabaddi/kabaddi-pro-jersey" className="si-btn si-btn-outline">
-                Try Kabaddi 3D Studio
+              <Link to="/customize/kabaddi/kabaddi-comp-jersey" className="si-btn si-btn-outline">
+                {t("home.promoBtnKabaddi")}
               </Link>
             </div>
           </div>
@@ -217,11 +197,11 @@ export function HomePage() {
       <section className="si-container si-section">
         <div className="si-section-header">
           <div>
-            <span className="si-kicker">Featured Custom Apparel</span>
-            <h2 className="si-section-title">Popular Team Kits Across India</h2>
+            <span className="si-kicker">{t("home.featuredKicker")}</span>
+            <h2 className="si-section-title">{t("home.featuredTitle")}</h2>
           </div>
           <Link to="/products" className="si-btn si-btn-outline">
-            Browse All {ALL_CATALOG_PRODUCTS.length} Products
+            {t("home.browseAllProducts", { count: ALL_CATALOG_PRODUCTS.length })}
             <ArrowRight size={15} />
           </Link>
         </div>
@@ -245,7 +225,7 @@ export function HomePage() {
               </div>
               <div className="si-featured-body">
                 <div className="sport-product-meta">
-                  <span>{product.sportName}</span>
+                  <span>{t(`sports.names.${product.sportSlug}`, { defaultValue: product.sportName })}</span>
                   <span>·</span>
                   <span>{product.garmentLabel}</span>
                 </div>
@@ -258,7 +238,7 @@ export function HomePage() {
                     to={`/customize/${product.sportSlug}/${product.id}`}
                     className="si-btn si-btn-primary si-btn-sm"
                   >
-                    Customize 3D
+                    {t("home.customize3d")}
                   </Link>
                 </div>
               </div>
@@ -277,14 +257,11 @@ export function HomePage() {
               referrerPolicy="no-referrer"
             />
             <div className="si-editorial-body">
-              <span className="si-kicker">Cricket · Flagship Division</span>
-              <h3>T20, ODI & Club Whites — Built to Your Crest</h3>
-              <p>
-                Customize collar style, half or full sleeves, chest sponsor logos, and squad
-                rosters for corporate leagues, district tournaments, and college XI teams.
-              </p>
+              <span className="si-kicker">{t("home.editorialCricketKicker")}</span>
+              <h3>{t("home.editorialCricketTitle")}</h3>
+              <p>{t("home.editorialCricketDesc")}</p>
               <Link to="/sports/cricket" className="si-btn si-btn-navy si-btn-sm">
-                Explore Cricket Kits
+                {t("home.editorialCricketBtn")}
                 <ArrowRight size={14} />
               </Link>
             </div>
@@ -297,15 +274,12 @@ export function HomePage() {
               referrerPolicy="no-referrer"
             />
             <div className="si-editorial-body">
-              <span className="si-kicker">Schools · Colleges · Academies</span>
-              <h3>Bulk Team Orders & Tournament Kits</h3>
-              <p>
-                Outfitting 15 to 200+ players across multiple sports? Share your roster sizes and
-                preferred templates via our Bulk Team Enquiry form.
-              </p>
+              <span className="si-kicker">{t("home.editorialBulkKicker")}</span>
+              <h3>{t("home.editorialBulkTitle")}</h3>
+              <p>{t("home.editorialBulkDesc")}</p>
               <Link to="/contact" className="si-btn si-btn-green si-btn-sm">
                 <Users size={15} />
-                Request Bulk Quote
+                {t("home.editorialBulkBtn")}
               </Link>
             </div>
           </div>
@@ -317,18 +291,18 @@ export function HomePage() {
         <div className="si-container si-trust-grid">
           <div>
             <ShieldCheck size={22} />
-            <h4>Transparent Pricing in INR</h4>
-            <p>Clear per-garment pricing with instant print customization calculations before checkout.</p>
+            <h4>{t("home.trust1Title")}</h4>
+            <p>{t("home.trust1Desc")}</p>
           </div>
           <div>
             <Box size={22} />
-            <h4>Honest 3D Prototype Preview</h4>
-            <p>Real-time procedural 3D garments with GLB drop-in architecture ready for production models.</p>
+            <h4>{t("home.trust2Title")}</h4>
+            <p>{t("home.trust2Desc")}</p>
           </div>
           <div>
             <Users size={22} />
-            <h4>Built for Indian Teams</h4>
-            <p>Supports Indian states & UTs, 6-digit PIN validation, centimetre sizing, and squad rosters.</p>
+            <h4>{t("home.trust3Title")}</h4>
+            <p>{t("home.trust3Desc")}</p>
           </div>
         </div>
       </section>

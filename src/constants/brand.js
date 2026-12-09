@@ -11,8 +11,11 @@ export const BRAND = {
   supportEmail: "support@sportifyindia.in",
   supportCity: "Bengaluru, India",
   supportedLanguages: [
-    { code: "en-IN", label: "English (India)", active: true },
-    { code: "ta-IN", label: "Tamil (Coming Soon)", active: false },
-    { code: "hi-IN", label: "Hindi (Coming Soon)", active: false }
+    { code: "en", label: "English", nativeLabel: "English", active: true },
+    { code: "ta", label: "Tamil", nativeLabel: "தமிழ்", active: true },
+    { code: "hi", label: "Hindi", nativeLabel: "हिन्दी", active: true },
+    { code: "bn", label: "Bengali", nativeLabel: "বাংলা", active: true },
+    { code: "mr", label: "Marathi", nativeLabel: "मराठी", active: true },
+    { code: "te", label: "Telugu", nativeLabel: "తెలుగు", active: true }
   ]
 };

@@ -123,6 +123,25 @@ export const khoKhoConfig = {
       fits: ["Regular Fit"],
       sizes: ["S", "M", "L", "XL", "XXL"],
       description: "Full-zip warm-up tracksuit top featuring team crest and tricolour shoulder stripe."
+    },
+    {
+      id: "khokho-tshirt",
+      backendProductId: 13,
+      name: "Sprint Performance Kho-Kho T-Shirt",
+      sport: "Kho-Kho",
+      sportSlug: "kho-kho",
+      garmentType: "jersey",
+      garmentLabel: "Kho-Kho T-Shirt",
+      price: 699,
+      colour: "#06038D",
+      secondary: "#FF671F",
+      pattern: "honeycomb",
+      defaultFabric: "microfiber",
+      collarOptions: ["round", "vneck"],
+      sleeveOptions: ["half"],
+      fits: ["Athletic Fit", "Regular Fit"],
+      sizes: ["XS", "S", "M", "L", "XL", "XXL"],
+      description: "Quick-dry everyday Kho-Kho T-shirt tailored for school, college, and zonal tournaments."
     }
   ]
 };

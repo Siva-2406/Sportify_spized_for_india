@@ -1,7 +1,12 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import fs from "node:fs";
+import path from "node:path";
 
 import { inspectGarmentGeometrySignature } from "../engine/ModelLoader/parametricGarments";
+import { FABRIC_PROFILES } from "../engine/MaterialManager/MaterialManager";
+import { PATTERN_LIBRARY } from "../engine/UVTextureManager/UVTextureManager";
+import { GARMENT_ASSET_MANIFEST } from "../assets/manifest";
 import {
   generateSportAssetValidationReport,
   sanitizeSvgMarkup,
@@ -12,6 +17,7 @@ import {
   buildDesignExportSpec,
   calculateDesignPricing,
   createInitialDesign,
+  findDuplicateRosterNumber,
   reorderLogoLayer,
   useCustomizerStore
 } from "../store/customizerStore";
@@ -60,6 +66,7 @@ test("Parametric 3D geometries generate smooth anatomical meshes with distinct s
     "shorts",
     "trousers",
     "skirt",
+    "dress",
     "swimsuit",
     "jammers"
   ];
@@ -230,3 +237,67 @@ test("Zustand customizer store handles init, isolated colouring, undo/redo, and 
   useCustomizerStore.getState().duplicateLogo("crest-1");
   assert.equal(useCustomizerStore.getState().design!.logos.length, 2);
 });
+
+test("Fabric profiles and pattern library include microfiber, cotton, and honeycomb", () => {
+  assert.ok(FABRIC_PROFILES.microfiber, "FABRIC_PROFILES must include microfiber");
+  assert.ok(FABRIC_PROFILES.cotton, "FABRIC_PROFILES must include cotton");
+  assert.equal(Object.keys(FABRIC_PROFILES).length >= 11, true);
+
+  const patternIds = PATTERN_LIBRARY.map((p) => p.id);
+  assert.ok(patternIds.includes("honeycomb"), "PATTERN_LIBRARY must include honeycomb");
+  assert.ok(patternIds.includes("tricolour"), "PATTERN_LIBRARY must include tricolour");
+  assert.ok(patternIds.length >= 17);
+});
+
+test("Team roster enforces unique jersey numbers, Captain toggle, and smart duplication", () => {
+  const initial = createInitialDesign(cricketConfig);
+  useCustomizerStore.getState().initDesign(initial);
+
+  useCustomizerStore.getState().addRosterPlayer({
+    id: "p1",
+    name: "GILL",
+    number: "77",
+    size: "M",
+    isCaptain: false
+  });
+  useCustomizerStore.getState().addRosterPlayer({
+    id: "p2",
+    name: "JADEJA",
+    number: "8",
+    size: "L",
+    isCaptain: false
+  });
+
+  const currentRoster = useCustomizerStore.getState().design!.teamRoster || [];
+  assert.ok(findDuplicateRosterNumber(currentRoster, "77"));
+  assert.equal(findDuplicateRosterNumber(currentRoster, "77", "p1"), null);
+  assert.equal(findDuplicateRosterNumber(currentRoster, ""), null);
+
+  useCustomizerStore.getState().toggleCaptainRosterPlayer("p1");
+  assert.equal(useCustomizerStore.getState().design!.teamRoster![0].isCaptain, true);
+
+  useCustomizerStore.getState().duplicateRosterPlayer("p1");
+  const updatedRoster = useCustomizerStore.getState().design!.teamRoster!;
+  assert.equal(updatedRoster.length, 3);
+  assert.equal(updatedRoster[2].number, "78");
+  assert.equal(updatedRoster[2].isCaptain, false);
+});
+
+test("All 15 sport configs, manifest, and serverCatalog.json stay synced at 86 products", () => {
+  const catalogProducts = ALL_SPORT_CONFIGS.flatMap((s) => s.products);
+  const manifestGarments = Object.values(GARMENT_ASSET_MANIFEST).flatMap((m) => m.garments);
+  const serverCatalog = JSON.parse(
+    fs.readFileSync(path.resolve(process.cwd(), "src/data/serverCatalog.json"), "utf8")
+  );
+
+  assert.equal(ALL_SPORT_CONFIGS.length, 15);
+  assert.equal(catalogProducts.length, 86);
+  assert.equal(manifestGarments.length, 86);
+  assert.equal(serverCatalog.length, 86);
+
+  const serverIds = new Set(serverCatalog.map((item: { id: string }) => item.id));
+  for (const prod of catalogProducts) {
+    assert.ok(serverIds.has(prod.id), `serverCatalog.json missing product ${prod.id}`);
+  }
+});
+

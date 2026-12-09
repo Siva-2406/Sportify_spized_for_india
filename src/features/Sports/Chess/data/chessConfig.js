@@ -125,6 +125,25 @@ export const chessConfig = {
       fits: ["Regular Fit"],
       sizes: ["S", "M", "L", "XL", "XXL"],
       description: "Clean-cut travel and air-conditioned tournament hall jacket with custom crest zone."
+    },
+    {
+      id: "chess-sweatshirt",
+      backendProductId: 18,
+      name: "Grandmaster Club Sweatshirt",
+      sport: "Chess",
+      sportSlug: "chess",
+      garmentType: "tracksuit",
+      garmentLabel: "Club Sweatshirt",
+      price: 1399,
+      colour: "#0F172A",
+      secondary: "#EAB308",
+      pattern: "chessboard",
+      defaultFabric: "cotton",
+      collarOptions: ["round", "zip"],
+      sleeveOptions: ["full"],
+      fits: ["Regular Fit", "Relaxed Fit"],
+      sizes: ["XS", "S", "M", "L", "XL", "XXL"],
+      description: "Warm soft-knit club sweatshirt engineered for chilled tournament halls and academy travel."
     }
   ]
 };

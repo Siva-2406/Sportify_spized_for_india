@@ -1,11 +1,13 @@
 import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 import { ArrowRight, Box, Search } from "lucide-react";
 import { GarmentIllustration2D } from "../Customizer";
 import { ALL_SPORTS } from "./registry";
 import "./styles/sports.css";
 
 export function AllSportsPage() {
+  const { t } = useTranslation();
   const [search, setSearch] = useState("");
   const [group, setGroup] = useState("All");
 
@@ -27,12 +29,9 @@ export function AllSportsPage() {
     <div className="all-sports-page">
       <section className="sport-hero all-sports-hero">
         <div className="si-container">
-          <span className="sport-hero-kicker">15 Dedicated Sport Divisions · 75 Editable Templates</span>
-          <h1>Every Indian Sport, Built in Its Own 3D Studio</h1>
-          <p>
-            Select any of our 15 custom sportswear disciplines to browse sport-specific garments,
-            preview 5 ready-to-edit design templates, and launch the live 3D Customizer.
-          </p>
+          <span className="sport-hero-kicker">{t("sports.allSportsKicker")}</span>
+          <h1>{t("sports.allSportsTitle")}</h1>
+          <p>{t("sports.allSportsSubtitle")}</p>
 
           <div className="sport-filter-bar all-sports-filter">
             <div className="sport-tabs" role="tablist">
@@ -43,7 +42,7 @@ export function AllSportsPage() {
                   className={`sport-tab-btn ${group === item ? "active" : ""}`}
                   onClick={() => setGroup(item)}
                 >
-                  {item}
+                  {item === "All" ? t("sports.allGroup") : item}
                 </button>
               ))}
             </div>
@@ -51,7 +50,7 @@ export function AllSportsPage() {
               <Search size={15} />
               <input
                 type="search"
-                placeholder="Search 15 sports..."
+                placeholder={t("sports.searchPlaceholder")}
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
               />
@@ -65,6 +64,10 @@ export function AllSportsPage() {
           {filteredSports.map((sport) => {
             const heroProduct = sport.products[0];
             const leadTemplate = sport.templates[0];
+            const sportDisplayName = t(`sports.names.${sport.slug}`, { defaultValue: sport.name });
+            const sportDesc = t(`sports.descriptions.${sport.slug}`, {
+              defaultValue: sport.shortDescription
+            });
             return (
               <article key={sport.id} className="all-sport-card si-card">
                 <div
@@ -90,15 +93,15 @@ export function AllSportsPage() {
                   <div className="sport-product-meta">
                     <span>{sport.categoryTag}</span>
                     <span>·</span>
-                    <span>{sport.products.length} Kits</span>
+                    <span>{t("common.kitsCount", { count: sport.products.length })}</span>
                     <span>·</span>
-                    <span>{sport.templates.length} Templates</span>
+                    <span>{t("common.templatesCount", { count: sport.templates.length })}</span>
                   </div>
-                  <h2>{sport.name}</h2>
-                  <p>{sport.shortDescription}</p>
+                  <h2>{sportDisplayName}</h2>
+                  <p>{sportDesc}</p>
                   <div className="all-sport-card-actions">
                     <Link to={`/sports/${sport.slug}`} className="si-btn si-btn-outline si-btn-sm">
-                      Explore {sport.name}
+                      {t("sports.exploreSport", { name: sportDisplayName })}
                       <ArrowRight size={14} />
                     </Link>
                     <Link
@@ -106,7 +109,7 @@ export function AllSportsPage() {
                       className="si-btn si-btn-primary si-btn-sm"
                     >
                       <Box size={14} />
-                      3D Studio
+                      {t("common.studio3d")}
                     </Link>
                   </div>
                 </div>

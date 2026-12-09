@@ -142,6 +142,25 @@ export const volleyballConfig = {
       fits: ["Regular Fit"],
       sizes: ["S", "M", "L", "XL", "XXL"],
       description: "Full-zip court arrival tracksuit jacket with team emblem and back city printing."
+    },
+    {
+      id: "volleyball-training-tee",
+      backendProductId: 11,
+      name: "Court Drill Training T-Shirt",
+      sport: "Volleyball",
+      sportSlug: "volleyball",
+      garmentType: "jersey",
+      garmentLabel: "Training T-Shirt",
+      price: 699,
+      colour: "#06038D",
+      secondary: "#FF671F",
+      pattern: "honeycomb",
+      defaultFabric: "dryFit",
+      collarOptions: ["round", "vneck"],
+      sleeveOptions: ["half"],
+      fits: ["Athletic Fit", "Regular Fit"],
+      sizes: ["XS", "S", "M", "L", "XL", "XXL"],
+      description: "Breathable court drill training T-shirt tailored for warm-ups and practice sessions."
     }
   ]
 };

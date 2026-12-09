@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Link, useLocation, useNavigate, useSearchParams } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 import { Lock, LogIn, Mail, User, UserPlus } from "lucide-react";
 import { useAuth, useToast } from "../../../hooks";
 import { adminPortalService } from "../../AdminDashboard/services/adminService";
@@ -8,6 +9,7 @@ import { GoogleSignInButton } from "../components/GoogleSignInButton";
 import "../styles/auth.css";
 
 export function AuthPage({ defaultMode = "login" }) {
+  const { t } = useTranslation();
   const location = useLocation();
   const [searchParams] = useSearchParams();
   const navigate = useNavigate();
@@ -110,12 +112,9 @@ export function AuthPage({ defaultMode = "login" }) {
     <div className="si-auth-page">
       <div className="si-card si-auth-card">
         <div className="tricolour-bar" style={{ borderRadius: 4, marginBottom: 20 }} />
-        <span className="si-kicker">Sportify India Account</span>
-        <h1>{mode === "login" ? "Sign In to Your Account" : "Create Customer Account"}</h1>
-        <p>
-          Track your custom jersey orders, manage team rosters, and access your saved 3D kit
-          designs.
-        </p>
+        <span className="si-kicker">{t("auth.kicker")}</span>
+        <h1>{mode === "login" ? t("auth.signInTitle") : t("auth.registerTitle")}</h1>
+        <p>{t("auth.subtitle")}</p>
 
         <div className="si-auth-tabs" role="tablist">
           <button
@@ -127,7 +126,7 @@ export function AuthPage({ defaultMode = "login" }) {
             }}
           >
             <LogIn size={15} />
-            Sign In
+            {t("auth.signInTab")}
           </button>
           <button
             type="button"
@@ -138,7 +137,7 @@ export function AuthPage({ defaultMode = "login" }) {
             }}
           >
             <UserPlus size={15} />
-            Register
+            {t("auth.registerTab")}
           </button>
         </div>
 
@@ -151,13 +150,13 @@ export function AuthPage({ defaultMode = "login" }) {
         />
 
         <div className="si-auth-divider" aria-hidden="true">
-          <span>or continue with email</span>
+          <span>{t("auth.googleOr")}</span>
         </div>
 
         <form className="si-auth-form" onSubmit={handleSubmit}>
           {mode === "register" && (
             <label>
-              Full Name
+              {t("auth.fullName")}
               <div className="si-input-icon">
                 <User size={15} />
                 <input
@@ -172,7 +171,7 @@ export function AuthPage({ defaultMode = "login" }) {
           )}
 
           <label>
-            Email Address
+            {t("auth.email")}
             <div className="si-input-icon">
               <Mail size={15} />
               <input
@@ -186,7 +185,7 @@ export function AuthPage({ defaultMode = "login" }) {
           </label>
 
           <label>
-            Password
+            {t("auth.password")}
             <div className="si-input-icon">
               <Lock size={15} />
               <input
@@ -202,10 +201,10 @@ export function AuthPage({ defaultMode = "login" }) {
 
           <button type="submit" className="si-btn si-btn-primary si-btn-full" disabled={submitting}>
             {submitting
-              ? "Please wait..."
+              ? t("common.submitting")
               : mode === "login"
-                ? "Sign In"
-                : "Create Account"}
+                ? t("auth.submitLogin")
+                : t("auth.submitRegister")}
           </button>
         </form>
 
@@ -215,10 +214,10 @@ export function AuthPage({ defaultMode = "login" }) {
             className="si-link-reset"
             onClick={() => setForgotOpen((prev) => !prev)}
           >
-            Forgot password?
+            {t("auth.forgotPassword")}
           </button>
           <Link to="/admin/login" style={{ fontSize: 12, fontWeight: 600, color: "var(--ink-muted)" }}>
-            Store Administrator? Admin Portal →
+            {t("auth.adminPortalLink")}
           </Link>
         </div>
 

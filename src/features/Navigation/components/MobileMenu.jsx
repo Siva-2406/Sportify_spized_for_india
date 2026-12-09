@@ -1,10 +1,13 @@
 import { Link } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 import { X } from "lucide-react";
 import { ALL_SPORTS } from "../../Sports";
 import { ThemeToggle } from "../../../components/ThemeToggle";
+import { LanguageSelector } from "../../Header/components/LanguageSelector";
 import "../styles/navigation.css";
 
 export function MobileMenu({ open, onClose, user }) {
+  const { t } = useTranslation();
   if (!open) return null;
   const isAdmin = user?.role === "admin" || user?.role === "super_admin";
 
@@ -19,42 +22,49 @@ export function MobileMenu({ open, onClose, user }) {
         </div>
 
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8 }}>
-          <span style={{ fontSize: 12, fontWeight: 700, color: "var(--ink-muted)" }}>Theme</span>
+          <span style={{ fontSize: 12, fontWeight: 700, color: "var(--ink-muted)" }}>{t("nav.theme")}</span>
           <ThemeToggle variant="segmented" />
         </div>
 
+        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8 }}>
+          <span style={{ fontSize: 12, fontWeight: 700, color: "var(--ink-muted)" }}>{t("nav.languageLabel")}</span>
+          <LanguageSelector />
+        </div>
+
         <nav className="si-mobile-links">
-          <Link to="/" onClick={onClose}>Home</Link>
-          <Link to="/sports" onClick={onClose}>All 15 Sports</Link>
-          <Link to="/products" onClick={onClose}>Shop Catalog</Link>
-          <Link to="/customize/cricket" onClick={onClose}>3D Customizer Studio</Link>
-          <Link to="/how-it-works" onClick={onClose}>How It Works</Link>
-          <Link to="/about" onClick={onClose}>About Us</Link>
-          <Link to="/contact" onClick={onClose}>Team & Bulk Orders</Link>
-          <Link to="/size-guide" onClick={onClose}>Size Guide (cm)</Link>
+          <Link to="/" onClick={onClose}>{t("nav.home")}</Link>
+          <Link to="/sports" onClick={onClose}>{t("nav.all15Sports")}</Link>
+          <Link to="/products" onClick={onClose}>{t("nav.shopCatalog")}</Link>
+          <Link to="/customize/cricket" onClick={onClose}>{t("nav.studio3d")}</Link>
+          <Link to="/reviews" onClick={onClose}>{t("nav.reviews")}</Link>
+          <Link to="/wishlist" onClick={onClose}>{t("nav.wishlist")}</Link>
+          <Link to="/how-it-works" onClick={onClose}>{t("nav.howItWorks")}</Link>
+          <Link to="/about" onClick={onClose}>{t("nav.about")}</Link>
+          <Link to="/contact" onClick={onClose}>{t("nav.teamBulkOrders")}</Link>
+          <Link to="/size-guide" onClick={onClose}>{t("nav.sizeGuide")}</Link>
           <hr />
           {user ? (
             <>
-              <Link to="/dashboard" onClick={onClose}>My Account ({user.name})</Link>
-              <Link to="/orders" onClick={onClose}>My Orders</Link>
+              <Link to="/dashboard" onClick={onClose}>{t("nav.myAccount")} ({user.name})</Link>
+              <Link to="/orders" onClick={onClose}>{t("nav.myOrders")}</Link>
               {isAdmin && (
-                <Link to="/admin/dashboard" onClick={onClose}>Admin Dashboard</Link>
+                <Link to="/admin/dashboard" onClick={onClose}>{t("nav.adminDashboard")}</Link>
               )}
             </>
           ) : (
             <>
-              <Link to="/login" onClick={onClose}>Customer Sign In / Register</Link>
-              <Link to="/admin/login" onClick={onClose}>Admin Portal Login</Link>
+              <Link to="/login" onClick={onClose}>{t("nav.customerAuth")}</Link>
+              <Link to="/admin/login" onClick={onClose}>{t("nav.adminPortalLogin")}</Link>
             </>
           )}
         </nav>
 
         <div className="si-mobile-sports">
-          <span>Quick Sport Links</span>
+          <span>{t("nav.quickSportLinks")}</span>
           <div className="si-mobile-sport-grid">
             {ALL_SPORTS.map((sport) => (
               <Link key={sport.id} to={`/sports/${sport.slug}`} onClick={onClose}>
-                {sport.name}
+                {t(`sports.names.${sport.slug}`, { defaultValue: sport.name })}
               </Link>
             ))}
           </div>

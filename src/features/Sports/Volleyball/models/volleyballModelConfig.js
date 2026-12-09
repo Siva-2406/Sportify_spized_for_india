@@ -21,10 +21,11 @@ export const volleyballModelConfig = {
     "wave",
     "diagonal",
     "geometric",
+    "honeycomb",
     "gradient",
     "tricolour",
     "stripes",
     "solid"
   ],
-  supportedFabrics: ["stretch", "mesh", "lightweight"]
+  supportedFabrics: ["stretch", "microfiber", "mesh", "lightweight"]
 };

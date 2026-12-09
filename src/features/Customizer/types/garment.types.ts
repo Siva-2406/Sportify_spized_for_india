@@ -23,6 +23,7 @@ export type GarmentArchetype =
   | "shorts"
   | "trousers"
   | "skirt"
+  | "dress"
   | "swimsuit"
   | "jammers";
 
@@ -47,6 +48,8 @@ export type FabricId =
   | "dryFit"
   | "mesh"
   | "lightweight"
+  | "microfiber"
+  | "cotton"
   | "knit"
   | "stretch"
   | "smooth"
@@ -73,6 +76,7 @@ export type PatternId =
   | "camo"
   | "wave"
   | "grid"
+  | "honeycomb"
   | "speedlines"
   | "chessboard"
   | "target"

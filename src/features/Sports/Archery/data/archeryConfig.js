@@ -123,6 +123,25 @@ export const archeryConfig = {
       fits: ["Regular Fit"],
       sizes: ["S", "M", "L", "XL", "XXL"],
       description: "Full-zip range jacket featuring crisp tricolour accents and space for state federation badges."
+    },
+    {
+      id: "archery-performance-shirt",
+      backendProductId: 17,
+      name: "Bowline Performance Shirt",
+      sport: "Archery",
+      sportSlug: "archery",
+      garmentType: "jersey",
+      garmentLabel: "Performance Shirt",
+      price: 849,
+      colour: "#111827",
+      secondary: "#FF671F",
+      pattern: "target",
+      defaultFabric: "microfiber",
+      collarOptions: ["zip", "polo", "round"],
+      sleeveOptions: ["half", "full"],
+      fits: ["Slim Sleeve Fit", "Athletic Fit"],
+      sizes: ["XS", "S", "M", "L", "XL", "XXL"],
+      description: "Articulated quarter-zip / round-neck archery shirt built for zero bowstring interference."
     }
   ]
 };

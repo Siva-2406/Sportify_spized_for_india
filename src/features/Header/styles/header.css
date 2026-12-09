@@ -272,6 +272,39 @@
   color: var(--ink-primary);
 }
 
+.si-lang-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 38px;
+  padding: 0 8px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-hairline);
+  background: var(--bg-surface);
+  color: var(--ink-primary);
+}
+
+.si-lang-icon {
+  color: var(--tricolour-chakra);
+  flex-shrink: 0;
+}
+
+.si-lang-select {
+  border: none;
+  background: transparent;
+  color: var(--ink-primary);
+  font-size: 12px;
+  font-weight: 600;
+  font-family: var(--font-body);
+  cursor: pointer;
+  padding-right: 2px;
+  max-width: 108px;
+}
+
+.si-lang-wrap.is-compact .si-lang-select {
+  max-width: 66px;
+}
+
 @media (max-width: 980px) {
   .si-nav,
   .si-utility-links {
@@ -288,6 +321,10 @@
     gap: 6px;
   }
 
+  .si-desktop-only-action {
+    display: none;
+  }
+
   .si-brand {
     gap: 6px;
   }
@@ -302,11 +339,11 @@
   }
 
   .si-brand-text strong {
-    font-size: 18px;
+    font-size: 17px;
   }
 
   .si-brand-text small {
-    font-size: 12px;
+    font-size: 11px;
   }
 
   .si-header-actions {
@@ -314,13 +351,28 @@
   }
 
   .si-icon-btn {
-    width: 32px;
-    height: 32px;
+    width: 31px;
+    height: 31px;
+  }
+
+  .si-lang-wrap {
+    height: 31px;
+    padding: 0 5px;
+    gap: 3px;
+  }
+
+  .si-lang-icon {
+    display: none;
+  }
+
+  .si-lang-wrap.is-compact .si-lang-select {
+    max-width: 54px;
+    font-size: 11px;
   }
 
   .si-account-link {
-    width: 32px;
-    height: 32px;
+    width: 31px;
+    height: 31px;
     padding: 0;
     justify-content: center;
   }

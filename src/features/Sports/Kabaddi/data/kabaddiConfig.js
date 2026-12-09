@@ -142,6 +142,25 @@ export const kabaddiConfig = {
       fits: ["Regular Fit"],
       sizes: ["S", "M", "L", "XL", "XXL"],
       description: "Full-sleeve arena walkout jacket with academy badge and sponsor placement."
+    },
+    {
+      id: "kabaddi-match-vest",
+      backendProductId: 7,
+      name: "Federation Mat Match Vest",
+      sport: "Kabaddi",
+      sportSlug: "kabaddi",
+      garmentType: "singlet",
+      garmentLabel: "Match Vest",
+      price: 949,
+      colour: "#0F172A",
+      secondary: "#FF671F",
+      pattern: "honeycomb",
+      defaultFabric: "compression",
+      collarOptions: ["round", "vneck"],
+      sleeveOptions: ["sleeveless"],
+      fits: ["Compression Fit"],
+      sizes: ["XS", "S", "M", "L", "XL", "XXL"],
+      description: "Anti-grab compression match vest with reinforced shoulder binding and back squad numbers."
     }
   ]
 };

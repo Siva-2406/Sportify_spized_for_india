@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 import { CreditCard, MapPin, ShieldCheck } from "lucide-react";
 import { Breadcrumbs } from "../../Navigation";
 import { INDIAN_STATES_AND_UTS } from "../../../constants/indianStates";
@@ -10,6 +11,7 @@ import { isValidEmail, isValidIndianMobile, isValidIndianPincode } from "../../.
 import "../styles/checkout.css";
 
 export function CheckoutPage() {
+  const { t } = useTranslation();
   const { user, prependOrder } = useAuth();
   const { items, subtotal, shipping, total, clearCart } = useCart();
   const { savedAddresses, addAddress } = useUserLibrary();
@@ -151,14 +153,14 @@ export function CheckoutPage() {
       <div className="si-container">
         <Breadcrumbs
           items={[
-            { label: "Cart", to: "/cart" },
-            { label: "Indian Checkout" }
+            { label: t("cart.title"), to: "/cart" },
+            { label: t("checkout.title") }
           ]}
         />
 
         <div className="si-page-head">
-          <span className="si-kicker">Pan-India Delivery · INR Checkout</span>
-          <h1>Checkout</h1>
+          <span className="si-kicker">{t("checkout.kicker")}</span>
+          <h1>{t("checkout.title")}</h1>
         </div>
 
         <form className="si-checkout-layout" onSubmit={handleSubmit}>
@@ -187,14 +189,14 @@ export function CheckoutPage() {
             <section className="si-card si-checkout-panel">
               <h2>
                 <MapPin size={18} />
-                Delivery Details (India)
+                {t("checkout.shippingAddress")}
               </h2>
 
               {error && <div className="si-form-error">{error}</div>}
 
               <div className="si-form-row">
                 <label>
-                  Full Name *
+                  {t("checkout.fullName")} *
                   <input
                     type="text"
                     value={details.fullName}
@@ -203,7 +205,7 @@ export function CheckoutPage() {
                   />
                 </label>
                 <label>
-                  Email Address *
+                  {t("checkout.email")} *
                   <input
                     type="email"
                     value={details.email}
@@ -215,7 +217,7 @@ export function CheckoutPage() {
 
               <div className="si-form-row">
                 <label>
-                  Indian Mobile (10 digits) *
+                  {t("checkout.phone")} *
                   <input
                     type="tel"
                     maxLength={10}
@@ -228,7 +230,7 @@ export function CheckoutPage() {
                   />
                 </label>
                 <label>
-                  PIN Code (6 digits) *
+                  {t("checkout.pincode")} *
                   <input
                     type="text"
                     inputMode="numeric"
@@ -244,7 +246,7 @@ export function CheckoutPage() {
               </div>
 
               <label>
-                Street Address / House / Academy *
+                {t("checkout.address")} *
                 <textarea
                   rows={3}
                   placeholder="House/Flat No., Street, Landmark"
@@ -256,7 +258,7 @@ export function CheckoutPage() {
 
               <div className="si-form-row">
                 <label>
-                  City / Town *
+                  {t("checkout.city")} *
                   <input
                     type="text"
                     placeholder="Bengaluru"
@@ -266,7 +268,7 @@ export function CheckoutPage() {
                   />
                 </label>
                 <label>
-                  State / Union Territory *
+                  {t("checkout.state")} *
                   <select
                     value={details.state}
                     onChange={(e) => setDetails({ ...details, state: e.target.value })}
@@ -287,14 +289,14 @@ export function CheckoutPage() {
                   checked={saveAddressLocally}
                   onChange={(e) => setSaveAddressLocally(e.target.checked)}
                 />
-                <span>Save this delivery address locally in this browser for faster checkout</span>
+                <span>{t("checkout.saveAddress")}</span>
               </label>
             </section>
 
             <section className="si-card si-checkout-panel">
               <h2>
                 <CreditCard size={18} />
-                Payment Option
+                {t("checkout.paymentMethod")}
               </h2>
 
               <label className={`si-pay-card ${payment === "cod" ? "active" : ""}`}>
@@ -328,14 +330,14 @@ export function CheckoutPage() {
           </div>
 
           <aside className="si-card si-cart-summary">
-            <h2>Order Summary</h2>
+            <h2>{t("checkout.orderSummary")}</h2>
             <div className="si-checkout-mini-list">
               {items.map((item) => (
                 <div key={item.cartId} className="si-checkout-mini-item">
                   <div>
                     <strong>{item.productName}</strong>
                     <span>
-                      Size {item.size} · Qty {item.quantity}
+                      {t("cart.size")} {item.size} · Qty {item.quantity}
                       {item.name ? ` · ${item.name}` : ""}
                     </span>
                   </div>
@@ -347,15 +349,15 @@ export function CheckoutPage() {
             </div>
 
             <div className="si-summary-row tabular-nums">
-              <span>Subtotal</span>
+              <span>{t("cart.subtotal", { count: items.length })}</span>
               <span>{formatINR(subtotal)}</span>
             </div>
             <div className="si-summary-row tabular-nums">
-              <span>Shipping</span>
-              <span>{shipping === 0 ? "FREE" : formatINR(shipping)}</span>
+              <span>{t("cart.shipping")}</span>
+              <span>{shipping === 0 ? t("cart.free") : formatINR(shipping)}</span>
             </div>
             <div className="si-summary-row si-summary-total tabular-nums">
-              <strong>Total</strong>
+              <strong>{t("cart.totalInr")}</strong>
               <strong>{formatINR(total)}</strong>
             </div>
 
@@ -365,7 +367,7 @@ export function CheckoutPage() {
               disabled={submitting}
             >
               <ShieldCheck size={17} />
-              {submitting ? "Placing Order..." : "Confirm & Place Order"}
+              {submitting ? t("common.submitting") : t("checkout.placeOrder")}
             </button>
           </aside>
         </form>

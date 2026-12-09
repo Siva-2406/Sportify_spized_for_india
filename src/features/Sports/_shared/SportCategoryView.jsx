@@ -1,5 +1,6 @@
 import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 import { ArrowRight, Box, Heart, Search, SlidersHorizontal } from "lucide-react";
 import { GarmentIllustration2D } from "../../Customizer";
 import { useUserLibrary } from "../../../hooks";
@@ -7,10 +8,14 @@ import { formatINR } from "../../../utils/formatters";
 import "../styles/sports.css";
 
 export function SportCategoryView({ sportConfig }) {
+  const { t } = useTranslation();
   const [garmentFilter, setGarmentFilter] = useState("All");
   const [search, setSearch] = useState("");
   const [sort, setSort] = useState("featured");
   const { wishlist, toggleWishlist } = useUserLibrary();
+  const sportDisplayName = t(`sports.names.${sportConfig.slug}`, {
+    defaultValue: sportConfig.name
+  });
 
   const garmentCategories = useMemo(() => {
     const labels = Array.from(new Set(sportConfig.products.map((p) => p.garmentLabel)));
@@ -46,7 +51,7 @@ export function SportCategoryView({ sportConfig }) {
             <span className="sport-hero-kicker">
               Sportify India · {sportConfig.categoryTag}
             </span>
-            <h1>{sportConfig.name} Custom Sportswear</h1>
+            <h1>{t("sports.customSportswearTitle", { name: sportDisplayName })}</h1>
             <p>{sportConfig.heroDescription}</p>
             <div className="sport-hero-actions">
               <Link
@@ -54,10 +59,10 @@ export function SportCategoryView({ sportConfig }) {
                 className="si-btn si-btn-primary"
               >
                 <Box size={16} />
-                Open {sportConfig.name} 3D Studio
+                {t("sports.openSportStudio", { name: sportDisplayName })}
               </Link>
               <a href="#sport-templates" className="si-btn si-btn-outline">
-                Explore {sportConfig.templates.length} Templates
+                {t("sports.exploreTemplates", { count: sportConfig.templates.length })}
               </a>
             </div>
           </div>
@@ -83,14 +88,16 @@ export function SportCategoryView({ sportConfig }) {
       <section className="si-container sport-section" id="sport-templates">
         <div className="sport-section-head">
           <div>
-            <span className="si-kicker">Ready-to-Edit 3D Blueprints</span>
-            <h2 className="si-section-title">{sportConfig.name} Design Templates</h2>
+            <span className="si-kicker">{t("sports.readyBlueprints")}</span>
+            <h2 className="si-section-title">
+              {t("sports.designTemplatesTitle", { name: sportDisplayName })}
+            </h2>
           </div>
           <Link
             to={`/customize/${sportConfig.slug}/${sportConfig.products[0].id}`}
             className="si-btn si-btn-outline si-btn-sm"
           >
-            Start Blank Design
+            {t("sports.startBlank")}
           </Link>
         </div>
 
@@ -117,7 +124,7 @@ export function SportCategoryView({ sportConfig }) {
               </div>
               <div className="sport-template-body">
                 <h3>{tpl.name}</h3>
-                <p>{tpl.patternId} · Editable in 3D</p>
+                <p>{tpl.patternId} · {t("sports.editableIn3d")}</p>
               </div>
             </Link>
           ))}
@@ -128,8 +135,8 @@ export function SportCategoryView({ sportConfig }) {
       <section className="si-container sport-section">
         <div className="sport-section-head">
           <div>
-            <span className="si-kicker">Apparel Lineup</span>
-            <h2 className="si-section-title">{sportConfig.name} Gear & Kits</h2>
+            <span className="si-kicker">{t("sports.apparelLineup")}</span>
+            <h2 className="si-section-title">{t("sports.gearAndKits", { name: sportDisplayName })}</h2>
           </div>
         </div>
 
@@ -142,7 +149,7 @@ export function SportCategoryView({ sportConfig }) {
                 className={`sport-tab-btn ${garmentFilter === cat ? "active" : ""}`}
                 onClick={() => setGarmentFilter(cat)}
               >
-                {cat}
+                {cat === "All" ? t("sports.allGroup") : cat}
               </button>
             ))}
           </div>
@@ -152,7 +159,7 @@ export function SportCategoryView({ sportConfig }) {
               <Search size={15} />
               <input
                 type="search"
-                placeholder={`Search ${sportConfig.name} apparel...`}
+                placeholder={`${t("common.search")} ${sportDisplayName}...`}
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
               />
@@ -161,9 +168,9 @@ export function SportCategoryView({ sportConfig }) {
             <div className="sport-sort-wrap">
               <SlidersHorizontal size={15} />
               <select value={sort} onChange={(e) => setSort(e.target.value)}>
-                <option value="featured">Featured</option>
-                <option value="low">Price: Low to High</option>
-                <option value="high">Price: High to Low</option>
+                <option value="featured">{t("sports.sortFeatured")}</option>
+                <option value="low">{t("sports.sortLow")}</option>
+                <option value="high">{t("sports.sortHigh")}</option>
               </select>
             </div>
           </div>
@@ -201,7 +208,7 @@ export function SportCategoryView({ sportConfig }) {
                   <div className="sport-product-meta">
                     <span>{product.garmentLabel}</span>
                     <span>·</span>
-                    <span>{product.sizes.length} Sizes</span>
+                    <span>{t("common.sizesCount", { count: product.sizes.length })}</span>
                   </div>
                   <h3>
                     <Link to={`/products/${product.id}`}>{product.name}</Link>
@@ -214,13 +221,13 @@ export function SportCategoryView({ sportConfig }) {
                         to={`/products/${product.id}`}
                         className="si-btn si-btn-outline si-btn-sm"
                       >
-                        Details
+                        {t("common.details")}
                       </Link>
                       <Link
                         to={`/customize/${sportConfig.slug}/${product.id}`}
                         className="si-btn si-btn-primary si-btn-sm"
                       >
-                        3D Studio
+                        {t("common.studio3d")}
                         <ArrowRight size={14} />
                       </Link>
                     </div>

@@ -121,6 +121,23 @@ export const swimmingConfig = {
       fits: ["Regular Fit"],
       sizes: ["S", "M", "L", "XL", "XXL"],
       description: "Fast-drying poolside jacket for pre-heat marshalling and medal ceremonies."
+    },
+    {
+      id: "swimming-competitive-swimsuit",
+      backendProductId: 13,
+      name: "Velocity Competitive Race Swimsuit",
+      sport: "Swimming",
+      sportSlug: "swimming",
+      garmentType: "swimsuit",
+      garmentLabel: "Competitive Swimsuit",
+      price: 1299,
+      colour: "#06038D",
+      secondary: "#FF671F",
+      pattern: "tricolour",
+      defaultFabric: "waterResistant",
+      fits: ["Hydrodynamic Race Fit"],
+      sizes: ["XS", "S", "M", "L", "XL"],
+      description: "Finals-grade hydrodynamic competition swimsuit with high-cut leg arch and team cap."
     }
   ]
 };

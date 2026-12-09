@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 import {
   ArrowLeft,
   Undo2,
@@ -19,7 +20,12 @@ import {
   Trash2,
   Repeat,
   FileJson,
-  ShieldCheck
+  ShieldCheck,
+  Award,
+  Copy,
+  Pencil,
+  Check,
+  X
 } from "lucide-react";
 import { ModelViewer } from "../engine/ModelViewer/ModelViewer";
 import { FABRIC_PROFILES } from "../engine/MaterialManager/MaterialManager";
@@ -32,6 +38,7 @@ import { ValidationReportModal } from "./ValidationReportModal";
 import {
   calculateDesignPricing,
   createInitialDesign,
+  findDuplicateRosterNumber,
   normalizeDesignColours,
   useCustomizerStore
 } from "../store/customizerStore";
@@ -45,16 +52,17 @@ import { useCart, useToast, useUserLibrary } from "../../../hooks";
 import { formatINR } from "../../../utils/formatters";
 import { getSizeChartForGarment } from "../../../constants/sizeCharts";
 import type { MaterialRegionId } from "../types/garment.types";
+import type { TeamRosterEntry } from "../types/customization.types";
 import "../styles/customizer.css";
 
 const TABS = [
-  { id: "garment", label: "Garment", icon: Shirt },
-  { id: "colours", label: "Colours", icon: Palette },
-  { id: "patterns", label: "Patterns", icon: Grid },
-  { id: "text", label: "Text", icon: Type },
-  { id: "logos", label: "Logos", icon: ImageIcon },
-  { id: "fabric", label: "Fabric", icon: Sliders },
-  { id: "team", label: "Team Roster", icon: Users }
+  { id: "garment", label: "Garment", labelKey: "common.details", icon: Shirt },
+  { id: "colours", label: "Colours", labelKey: "customizer.colours", icon: Palette },
+  { id: "patterns", label: "Patterns", labelKey: "customizer.pattern", icon: Grid },
+  { id: "text", label: "Text", labelKey: "customizer.teamText", icon: Type },
+  { id: "logos", label: "Logos", labelKey: "customizer.logos", icon: ImageIcon },
+  { id: "fabric", label: "Fabric", labelKey: "customizer.fabric", icon: Sliders },
+  { id: "team", label: "Team Roster", labelKey: "customizer.roster", icon: Users }
 ];
 
 interface CustomizerStudioShellProps {
@@ -68,6 +76,7 @@ export function CustomizerStudioShell({
   initialProduct,
   initialSavedDesign
 }: CustomizerStudioShellProps) {
+  const { t } = useTranslation();
   const navigate = useNavigate();
   const { addItem } = useCart();
   const { showToast } = useToast();
@@ -101,6 +110,9 @@ export function CustomizerStudioShell({
   const duplicateLogo = useCustomizerStore((s) => s.duplicateLogo);
   const moveLogoLayer = useCustomizerStore((s) => s.moveLogoLayer);
   const addRosterPlayer = useCustomizerStore((s) => s.addRosterPlayer);
+  const updateRosterPlayer = useCustomizerStore((s) => s.updateRosterPlayer);
+  const duplicateRosterPlayer = useCustomizerStore((s) => s.duplicateRosterPlayer);
+  const toggleCaptainRosterPlayer = useCustomizerStore((s) => s.toggleCaptainRosterPlayer);
   const removeRosterPlayer = useCustomizerStore((s) => s.removeRosterPlayer);
   const undo = useCustomizerStore((s) => s.undo);
   const redo = useCustomizerStore((s) => s.redo);
@@ -120,7 +132,16 @@ export function CustomizerStudioShell({
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [designTitle, setDesignTitle] = useState(startDesign.title || `${sportConfig.name} Custom Kit`);
   const [showSizeGuide, setShowSizeGuide] = useState(false);
-  const [rosterDraft, setRosterDraft] = useState({ name: "", number: "", size: "M" });
+  const [rosterDraft, setRosterDraft] = useState({
+    name: "",
+    number: "",
+    size: "M",
+    isCaptain: false
+  });
+  const [preventDuplicateNumbers, setPreventDuplicateNumbers] = useState(true);
+  const [rosterError, setRosterError] = useState("");
+  const [editingRosterId, setEditingRosterId] = useState<string | null>(null);
+  const [editDraft, setEditDraft] = useState({ name: "", number: "", size: "M" });
   const [zoomStepTrigger, setZoomStepTrigger] = useState({ dir: 0, seq: 0 });
 
   useEffect(() => {
@@ -145,7 +166,9 @@ export function CustomizerStudioShell({
   );
   const isSwimwear = ["swimsuit", "jammers"].includes(design.garmentType);
   const isSleeveless =
-    design.garmentType === "singlet" || design.sleeveStyle === "sleeveless";
+    design.garmentType === "singlet" ||
+    design.garmentType === "dress" ||
+    design.sleeveStyle === "sleeveless";
 
   const colourZones = useMemo(() => {
     if (isBottomGarment) {
@@ -165,6 +188,17 @@ export function CustomizerStudioShell({
         { id: "sidePanels", label: "Side Panels" },
         { id: "secondary", label: "Pattern & Cap" },
         { id: "trim", label: "Leg & Cap Trim" }
+      ];
+    }
+    if (design.garmentType === "dress") {
+      return [
+        { id: "body", label: "Front Bodice & Skirt" },
+        { id: "back", label: "Back Bodice" },
+        { id: "collar", label: "Neckline Trim" },
+        { id: "waistband", label: "Waist Seam" },
+        { id: "sidePanels", label: "Side Panels" },
+        { id: "secondary", label: "Pattern Accent" },
+        { id: "trim", label: "Skirt Hem Trim" }
       ];
     }
     const zones = [
@@ -281,17 +315,68 @@ export function CustomizerStudioShell({
   }
 
   function handleAddRosterRow() {
-    if (!rosterDraft.name.trim() && !rosterDraft.number.trim()) return;
+    setRosterError("");
+    const cleanName = rosterDraft.name.trim().toUpperCase();
+    const cleanNum = rosterDraft.number.trim();
+    if (!cleanName && !cleanNum) {
+      setRosterError("Enter a player name or jersey number.");
+      return;
+    }
+    if (preventDuplicateNumbers && cleanNum) {
+      const conflict = findDuplicateRosterNumber(design.teamRoster || [], cleanNum);
+      if (conflict) {
+        setRosterError(
+          `Jersey #${cleanNum} is already assigned to ${conflict.name || "another player"}.`
+        );
+        return;
+      }
+    }
     addRosterPlayer({
       id:
         typeof crypto !== "undefined" && crypto.randomUUID
           ? crypto.randomUUID()
           : `player-${Date.now()}`,
-      name: rosterDraft.name.trim().toUpperCase(),
-      number: rosterDraft.number.trim(),
-      size: rosterDraft.size
+      name: cleanName,
+      number: cleanNum,
+      size: rosterDraft.size,
+      isCaptain: rosterDraft.isCaptain
     });
-    setRosterDraft({ name: "", number: "", size: rosterDraft.size });
+    setRosterDraft({
+      name: "",
+      number: "",
+      size: rosterDraft.size,
+      isCaptain: false
+    });
+  }
+
+  function handleStartEditRoster(player: TeamRosterEntry) {
+    setRosterError("");
+    setEditingRosterId(player.id);
+    setEditDraft({
+      name: player.name || "",
+      number: player.number || "",
+      size: player.size || "M"
+    });
+  }
+
+  function handleSaveRosterEdit(id: string) {
+    setRosterError("");
+    const cleanNum = editDraft.number.trim();
+    if (preventDuplicateNumbers && cleanNum) {
+      const conflict = findDuplicateRosterNumber(design.teamRoster || [], cleanNum, id);
+      if (conflict) {
+        setRosterError(
+          `Jersey #${cleanNum} is already assigned to ${conflict.name || "another player"}.`
+        );
+        return;
+      }
+    }
+    updateRosterPlayer(id, {
+      name: editDraft.name.trim().toUpperCase(),
+      number: cleanNum,
+      size: editDraft.size
+    });
+    setEditingRosterId(null);
   }
 
   return (
@@ -404,7 +489,7 @@ export function CustomizerStudioShell({
                     onClick={() => setActiveTab(tab.id)}
                   >
                     <Icon size={16} />
-                    <span>{tab.label}</span>
+                    <span>{tab.id === "garment" ? tab.label : t(tab.labelKey)}</span>
                   </button>
                 );
               })}
@@ -539,6 +624,12 @@ export function CustomizerStudioShell({
                       ))}
                     </div>
                   </div>
+                )}
+
+                {isSwimwear && (
+                  <p className="cust-hint">
+                    Hydrodynamic chlorine-resistant construction with streamlined flatlock seams.
+                  </p>
                 )}
 
                 {sportConfig.slug === "volleyball" && !isBottomGarment && (
@@ -721,35 +812,52 @@ export function CustomizerStudioShell({
               <div className="cust-panel-stack">
                 <span className="cust-field-label">Squad / Team Roster Ordering</span>
                 <p className="cust-hint">
-                  Add individual player names, numbers & sizes for college, academy, or club team kits.
+                  Add individual player names, numbers, sizes & captain designations for your squad.
                 </p>
+
+                <label className="cust-check-row">
+                  <input
+                    type="checkbox"
+                    checked={preventDuplicateNumbers}
+                    onChange={(e) => {
+                      setPreventDuplicateNumbers(e.target.checked);
+                      setRosterError("");
+                    }}
+                  />
+                  <span>Prevent duplicate jersey numbers</span>
+                </label>
 
                 <div className="cust-roster-form">
                   <input
                     type="text"
+                    aria-label="Player Name"
                     className="cust-input"
                     placeholder="Player Name"
                     maxLength={18}
                     value={rosterDraft.name}
-                    onChange={(e) =>
-                      setRosterDraft((r) => ({ ...r, name: e.target.value }))
-                    }
+                    onChange={(e) => {
+                      setRosterError("");
+                      setRosterDraft((r) => ({ ...r, name: e.target.value }));
+                    }}
                   />
                   <div className="cust-two-col">
                     <input
                       type="text"
+                      aria-label="Jersey Number"
                       className="cust-input tabular-nums"
                       placeholder="No."
                       maxLength={3}
                       value={rosterDraft.number}
-                      onChange={(e) =>
+                      onChange={(e) => {
+                        setRosterError("");
                         setRosterDraft((r) => ({
                           ...r,
                           number: e.target.value.replace(/\D/g, "").slice(0, 3)
-                        }))
-                      }
+                        }));
+                      }}
                     />
                     <select
+                      aria-label="Player Size"
                       className="cust-select"
                       value={rosterDraft.size}
                       onChange={(e) =>
@@ -763,6 +871,23 @@ export function CustomizerStudioShell({
                       ))}
                     </select>
                   </div>
+                  <label className="cust-check-row">
+                    <input
+                      type="checkbox"
+                      checked={rosterDraft.isCaptain}
+                      onChange={(e) =>
+                        setRosterDraft((r) => ({ ...r, isCaptain: e.target.checked }))
+                      }
+                    />
+                    <span>Designate as Team Captain (C)</span>
+                  </label>
+
+                  {rosterError && (
+                    <p className="cust-error-msg" role="alert">
+                      {rosterError}
+                    </p>
+                  )}
+
                   <button
                     type="button"
                     className="si-btn si-btn-outline si-btn-sm"
@@ -775,20 +900,127 @@ export function CustomizerStudioShell({
 
                 {design.teamRoster?.length > 0 && (
                   <div className="cust-roster-list">
-                    {design.teamRoster.map((player) => (
-                      <div key={player.id} className="cust-roster-row">
-                        <span className="tabular-nums">#{player.number || "—"}</span>
-                        <strong>{player.name || "Unnamed"}</strong>
-                        <span>{player.size}</span>
-                        <button
-                          type="button"
-                          aria-label={`Remove ${player.name || "player"}`}
-                          onClick={() => removeRosterPlayer(player.id)}
-                        >
-                          <Trash2 size={14} />
-                        </button>
-                      </div>
-                    ))}
+                    {design.teamRoster.map((player) => {
+                      const isEditing = editingRosterId === player.id;
+                      if (isEditing) {
+                        return (
+                          <div key={player.id} className="cust-roster-edit-card">
+                            <input
+                              type="text"
+                              aria-label="Edit player name"
+                              className="cust-input"
+                              maxLength={18}
+                              value={editDraft.name}
+                              onChange={(e) =>
+                                setEditDraft((d) => ({ ...d, name: e.target.value }))
+                              }
+                            />
+                            <div className="cust-two-col">
+                              <input
+                                type="text"
+                                aria-label="Edit jersey number"
+                                className="cust-input tabular-nums"
+                                maxLength={3}
+                                value={editDraft.number}
+                                onChange={(e) =>
+                                  setEditDraft((d) => ({
+                                    ...d,
+                                    number: e.target.value.replace(/\D/g, "").slice(0, 3)
+                                  }))
+                                }
+                              />
+                              <select
+                                aria-label="Edit player size"
+                                className="cust-select"
+                                value={editDraft.size}
+                                onChange={(e) =>
+                                  setEditDraft((d) => ({ ...d, size: e.target.value }))
+                                }
+                              >
+                                {(activeProduct.sizes || ["S", "M", "L", "XL", "XXL"]).map(
+                                  (sz: string) => (
+                                    <option key={sz} value={sz}>
+                                      {sz}
+                                    </option>
+                                  )
+                                )}
+                              </select>
+                            </div>
+                            <div className="cust-roster-edit-actions">
+                              <button
+                                type="button"
+                                className="cust-mini-btn"
+                                onClick={() => handleSaveRosterEdit(player.id)}
+                              >
+                                <Check size={13} />
+                                Save
+                              </button>
+                              <button
+                                type="button"
+                                className="cust-mini-btn"
+                                onClick={() => setEditingRosterId(null)}
+                              >
+                                <X size={13} />
+                                Cancel
+                              </button>
+                            </div>
+                          </div>
+                        );
+                      }
+
+                      return (
+                        <div key={player.id} className="cust-roster-row">
+                          <div className="cust-roster-info">
+                            <span className="tabular-nums cust-roster-num">
+                              #{player.number || "—"}
+                            </span>
+                            <strong>{player.name || "Unnamed"}</strong>
+                            <span className="cust-roster-size">{player.size}</span>
+                            {player.isCaptain && (
+                              <span className="cust-captain-badge">CAPTAIN</span>
+                            )}
+                          </div>
+                          <div className="cust-roster-actions">
+                            <button
+                              type="button"
+                              className={`cust-icon-btn ${player.isCaptain ? "active" : ""}`}
+                              title="Toggle Captain"
+                              aria-label={`Toggle captain for ${player.name || "player"}`}
+                              onClick={() => toggleCaptainRosterPlayer(player.id)}
+                            >
+                              <Award size={13} />
+                            </button>
+                            <button
+                              type="button"
+                              className="cust-icon-btn"
+                              title="Edit Player"
+                              aria-label={`Edit ${player.name || "player"}`}
+                              onClick={() => handleStartEditRoster(player)}
+                            >
+                              <Pencil size={13} />
+                            </button>
+                            <button
+                              type="button"
+                              className="cust-icon-btn"
+                              title="Duplicate Player"
+                              aria-label={`Duplicate ${player.name || "player"}`}
+                              onClick={() => duplicateRosterPlayer(player.id)}
+                            >
+                              <Copy size={13} />
+                            </button>
+                            <button
+                              type="button"
+                              className="cust-icon-danger"
+                              title="Remove Player"
+                              aria-label={`Remove ${player.name || "player"}`}
+                              onClick={() => removeRosterPlayer(player.id)}
+                            >
+                              <Trash2 size={14} />
+                            </button>
+                          </div>
+                        </div>
+                      );
+                    })}
                   </div>
                 )}
               </div>
@@ -847,7 +1079,7 @@ export function CustomizerStudioShell({
             }}
           >
             <RotateCcw size={15} />
-            Reset
+            {t("customizer.resetDesign")}
           </button>
         </div>
 
@@ -866,15 +1098,16 @@ export function CustomizerStudioShell({
             onClick={handleSaveDesign}
           >
             <Bookmark size={15} />
-            Save Design
+            {t("customizer.saveDraft")}
           </button>
           <button
             type="button"
             className="si-btn si-btn-outline si-btn-sm"
             onClick={handleDownloadPreview}
+            title="Download a 3D snapshot PNG of the current viewport angle"
           >
             <Download size={15} />
-            Download PNG
+            {t("customizer.downloadPng")}
           </button>
           <button
             type="button"
@@ -882,7 +1115,7 @@ export function CustomizerStudioShell({
             onClick={handleAddToCart}
           >
             <ShoppingBag size={16} />
-            Add to Cart · {formatINR(pricing.estimatedTotal)}
+            {t("customizer.addToCart")} · {formatINR(pricing.estimatedTotal)}
           </button>
         </div>
       </footer>

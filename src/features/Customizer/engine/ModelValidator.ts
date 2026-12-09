@@ -17,6 +17,7 @@ export const GarmentArchetypeSchema = z.enum([
   "shorts",
   "trousers",
   "skirt",
+  "dress",
   "swimsuit",
   "jammers"
 ]);
@@ -223,6 +224,12 @@ export function validateSportManifest(
     const hasShorts = manifest.garments.some((g) => g.archetype === "shorts");
     if (!hasSkirt || !hasShorts) {
       issues.push(`${manifest.sportName} must include dedicated skirt and shorts archetypes.`);
+    }
+  }
+  if (manifest.sportId === "tennis") {
+    const hasDress = manifest.garments.some((g) => g.archetype === "dress");
+    if (!hasDress) {
+      issues.push("Tennis must include dedicated dress silhouette archetype.");
     }
   }
 

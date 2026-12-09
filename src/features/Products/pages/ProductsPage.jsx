@@ -1,5 +1,6 @@
 import { useMemo, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 import { ArrowRight, Box, Heart, Search, SlidersHorizontal, X } from "lucide-react";
 import { Breadcrumbs } from "../../Navigation";
 import { ALL_CATALOG_PRODUCTS, ALL_SPORTS } from "../../Sports";
@@ -11,6 +12,7 @@ import "../styles/products.css";
 const PAGE_SIZE = 12;
 
 export function ProductsPage() {
+  const { t } = useTranslation();
   const [searchParams, setSearchParams] = useSearchParams();
   const initialQ = searchParams.get("q") || "";
   const initialSport = searchParams.get("sport") || "All";
@@ -69,23 +71,26 @@ export function ProductsPage() {
   return (
     <div className="si-products-page">
       <div className="si-container">
-        <Breadcrumbs items={[{ label: "Shop All Sportswear" }]} />
+        <Breadcrumbs items={[{ label: t("nav.shopCatalog") }]} />
 
         <div className="si-products-head">
           <div>
-            <span className="si-kicker">All 15 Sports · Custom Apparel Catalog</span>
-            <h1>Custom Teamwear & Athletic Apparel</h1>
+            <span className="si-kicker">{t("products.catalogKicker")}</span>
+            <h1>{t("products.catalogTitle")}</h1>
             <p className="tabular-nums">
-              Showing {visibleProducts.length} of {filtered.length} products across 15 sports
+              {t("products.showingCount", {
+                shown: visibleProducts.length,
+                total: filtered.length
+              })}
             </p>
           </div>
           <div className="si-products-sort">
             <SlidersHorizontal size={15} />
             <select value={sort} onChange={(e) => setSort(e.target.value)} aria-label="Sort products">
-              <option value="featured">Featured</option>
-              <option value="low">Price: Low to High</option>
-              <option value="high">Price: High to Low</option>
-              <option value="name">Name: A to Z</option>
+              <option value="featured">{t("products.sortFeatured")}</option>
+              <option value="low">{t("products.sortLow")}</option>
+              <option value="high">{t("products.sortHigh")}</option>
+              <option value="name">{t("products.sortName")}</option>
             </select>
           </div>
         </div>
@@ -93,14 +98,14 @@ export function ProductsPage() {
         <div className="si-products-layout">
           <aside className="si-card si-filter-sidebar" aria-label="Product Filters">
             <div className="si-filter-head">
-              <h2>Filters</h2>
+              <h2>{t("products.filters")}</h2>
               <button type="button" className="si-link-reset" onClick={resetFilters}>
-                <X size={13} /> Clear
+                <X size={13} /> {t("common.clear")}
               </button>
             </div>
 
             <div className="si-filter-group">
-              <label htmlFor="catalog-search">Search</label>
+              <label htmlFor="catalog-search">{t("products.searchLabel")}</label>
               <div className="si-input-icon">
                 <Search size={14} />
                 <input
@@ -111,13 +116,13 @@ export function ProductsPage() {
                     setSearch(e.target.value);
                     setVisibleCount(PAGE_SIZE);
                   }}
-                  placeholder="Jersey, polo, skirt, swim..."
+                  placeholder={t("products.searchPlaceholder")}
                 />
               </div>
             </div>
 
             <div className="si-filter-group">
-              <label htmlFor="catalog-sport">Sport</label>
+              <label htmlFor="catalog-sport">{t("products.sportLabel")}</label>
               <select
                 id="catalog-sport"
                 value={selectedSport}
@@ -126,17 +131,17 @@ export function ProductsPage() {
                   setVisibleCount(PAGE_SIZE);
                 }}
               >
-                <option value="All">All 15 Sports</option>
+                <option value="All">{t("products.all15Sports")}</option>
                 {ALL_SPORTS.map((sport) => (
                   <option key={sport.id} value={sport.slug}>
-                    {sport.name}
+                    {t(`sports.names.${sport.slug}`, { defaultValue: sport.name })}
                   </option>
                 ))}
               </select>
             </div>
 
             <div className="si-filter-group">
-              <label htmlFor="catalog-garment">Garment Type</label>
+              <label htmlFor="catalog-garment">{t("products.garmentTypeLabel")}</label>
               <select
                 id="catalog-garment"
                 value={garmentType}
@@ -147,14 +152,16 @@ export function ProductsPage() {
               >
                 {garmentTypes.map((type) => (
                   <option key={type} value={type}>
-                    {type === "All" ? "All Garments" : type.charAt(0).toUpperCase() + type.slice(1)}
+                    {type === "All"
+                      ? t("products.allGarments")
+                      : type.charAt(0).toUpperCase() + type.slice(1)}
                   </option>
                 ))}
               </select>
             </div>
 
             <div className="si-filter-group">
-              <label>Size</label>
+              <label>{t("products.sizeLabel")}</label>
               <div className="si-size-filter-grid">
                 {allSizes.map((sz) => (
                   <button
@@ -166,7 +173,7 @@ export function ProductsPage() {
                       setVisibleCount(PAGE_SIZE);
                     }}
                   >
-                    {sz}
+                    {sz === "All" ? t("sports.allGroup") : sz}
                   </button>
                 ))}
               </div>
@@ -174,7 +181,7 @@ export function ProductsPage() {
 
             <div className="si-filter-group">
               <label htmlFor="catalog-price" className="tabular-nums">
-                Max Price: {formatINR(maxPrice)}
+                {t("products.maxPrice", { price: formatINR(maxPrice) })}
               </label>
               <input
                 id="catalog-price"
@@ -191,10 +198,10 @@ export function ProductsPage() {
           <section>
             {visibleProducts.length === 0 ? (
               <div className="si-card si-empty-box">
-                <h3>No matching sportswear found</h3>
-                <p>Try widening your price range or clearing active sport and size filters.</p>
+                <h3>{t("products.emptyTitle")}</h3>
+                <p>{t("products.emptySubtitle")}</p>
                 <button type="button" className="si-btn si-btn-primary si-btn-sm" onClick={resetFilters}>
-                  Reset All Filters
+                  {t("products.resetFilters")}
                 </button>
               </div>
             ) : (
@@ -228,7 +235,7 @@ export function ProductsPage() {
                         </div>
                         <div className="sport-product-info">
                           <div className="sport-product-meta">
-                            <span>{product.sportName}</span>
+                            <span>{t(`sports.names.${product.sportSlug}`, { defaultValue: product.sportName })}</span>
                             <span>·</span>
                             <span>{product.garmentLabel}</span>
                           </div>
@@ -243,7 +250,7 @@ export function ProductsPage() {
                                 to={`/products/${product.id}`}
                                 className="si-btn si-btn-outline si-btn-sm"
                               >
-                                Details
+                                {t("common.details")}
                               </Link>
                               <Link
                                 to={`/customize/${product.sportSlug}/${product.id}`}
@@ -267,7 +274,7 @@ export function ProductsPage() {
                       className="si-btn si-btn-outline"
                       onClick={() => setVisibleCount((prev) => prev + PAGE_SIZE)}
                     >
-                      Load More Products ({filtered.length - visibleCount} remaining)
+                      {t("products.loadMore", { remaining: filtered.length - visibleCount })}
                       <ArrowRight size={15} />
                     </button>
                   </div>

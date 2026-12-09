@@ -684,18 +684,69 @@
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  padding: 7px 10px;
+  padding: 7px 9px;
   border-radius: var(--radius-sm);
   background: var(--bg-canvas);
   border: 1px solid var(--border-hairline);
   font-size: 12px;
 }
 
-.cust-roster-row button {
-  border: none;
-  background: transparent;
-  color: var(--status-error);
-  cursor: pointer;
+.cust-roster-info {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  flex: 1;
+  flex-wrap: wrap;
+}
+
+.cust-roster-num {
+  font-weight: 700;
+  color: var(--brand-navy);
+}
+
+.cust-roster-size {
+  font-size: 11px;
+  color: var(--ink-muted);
+}
+
+.cust-captain-badge {
+  font-size: 10px;
+  font-weight: 700;
+  padding: 1px 5px;
+  border-radius: 3px;
+  background: var(--tricolour-saffron-soft);
+  color: var(--tricolour-saffron);
+  border: 1px solid var(--tricolour-saffron);
+  letter-spacing: 0.04em;
+}
+
+.cust-roster-actions {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  flex-shrink: 0;
+}
+
+.cust-icon-btn.active {
+  border-color: var(--tricolour-saffron);
+  background: var(--tricolour-saffron-soft);
+  color: var(--tricolour-saffron);
+}
+
+.cust-roster-edit-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 9px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-canvas);
+  border: 1px solid var(--brand-navy);
+}
+
+.cust-roster-edit-actions {
+  display: flex;
+  gap: 6px;
 }
 
 .cust-price-box {

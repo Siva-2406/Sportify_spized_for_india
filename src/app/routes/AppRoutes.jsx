@@ -11,6 +11,7 @@ import { CheckoutPage } from "../../features/Checkout";
 import { AuthPage } from "../../features/Authentication";
 import { OrderDetailPage, OrderHistoryPage, OrderSuccessPage } from "../../features/Orders";
 import { CustomerDashboardPage } from "../../features/UserDashboard";
+import { ReviewsPage } from "../../features/Reviews";
 import {
   AdminDataProvider,
   AdminDesignsPage,
@@ -22,6 +23,7 @@ import {
   AdminOverviewPage,
   AdminProductsPage,
   AdminRegisterPage,
+  AdminReviewsPage,
   AdminRouteGuard,
   AdminSettingsPage,
   AdminSportsPage,
@@ -72,6 +74,7 @@ export function AppRoutes() {
         <Route path="products" element={<AdminProductsPage />} />
         <Route path="sports" element={<AdminSportsPage />} />
         <Route path="designs" element={<AdminDesignsPage />} />
+        <Route path="reviews" element={<AdminReviewsPage />} />
         <Route path="notifications" element={<AdminNotificationsPage />} />
         <Route path="settings" element={<AdminSettingsPage />} />
       </Route>
@@ -116,6 +119,7 @@ export function AppRoutes() {
 
         <Route path="/products" element={<ProductsPage />} />
         <Route path="/products/:productId" element={<ProductDetailsPage />} />
+        <Route path="/reviews" element={<ReviewsPage />} />
         <Route path="/wishlist" element={<WishlistPage />} />
         <Route path="/cart" element={<CartPage />} />
         <Route path="/checkout" element={<CheckoutPage />} />

@@ -142,6 +142,25 @@ export const hockeyConfig = {
       fits: ["Regular Fit"],
       sizes: ["S", "M", "L", "XL", "XXL"],
       description: "Team anthem and travel tracksuit featuring stand collar and full crest customization."
+    },
+    {
+      id: "hockey-polo",
+      backendProductId: 1,
+      name: "National Club Hockey Polo",
+      sport: "Hockey",
+      sportSlug: "hockey",
+      garmentType: "polo",
+      garmentLabel: "Hockey Polo",
+      price: 949,
+      colour: "#06038D",
+      secondary: "#FF671F",
+      pattern: "honeycomb",
+      defaultFabric: "microfiber",
+      collarOptions: ["polo", "zip"],
+      sleeveOptions: ["half"],
+      fits: ["Athletic Fit", "Regular Fit"],
+      sizes: ["XS", "S", "M", "L", "XL", "XXL"],
+      description: "Matchday and coach-staff collared hockey polo with contrast collar flaps and turf breathability."
     }
   ]
 };

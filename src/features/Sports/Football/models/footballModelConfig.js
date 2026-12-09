@@ -23,9 +23,10 @@ export const footballModelConfig = {
     "diagonal",
     "gradient",
     "geometric",
+    "honeycomb",
     "abstract",
     "tricolour",
     "solid"
   ],
-  supportedFabrics: ["mesh", "lightweight", "polyester"]
+  supportedFabrics: ["mesh", "microfiber", "lightweight", "polyester"]
 };

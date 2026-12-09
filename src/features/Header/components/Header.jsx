@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Link, NavLink, useNavigate } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 import {
   Box,
   Heart,
@@ -12,9 +13,11 @@ import {
 import { useAuth, useCart, useUserLibrary } from "../../../hooks";
 import { ThemeToggle } from "../../../components/ThemeToggle";
 import { MobileMenu } from "../../Navigation";
+import { LanguageSelector } from "./LanguageSelector";
 import "../styles/header.css";
 
 export function Header() {
+  const { t } = useTranslation();
   const { user } = useAuth();
   const { count: cartCount } = useCart();
   const { wishlist } = useUserLibrary();
@@ -38,13 +41,13 @@ export function Header() {
 
       <div className="si-utility-strip">
         <div className="si-container si-utility-inner">
-          <span>Custom 3D Teamwear across 15 Indian Sports · Prices in INR (₹)</span>
+          <span>{t("nav.utilityBanner")}</span>
           <div className="si-utility-links">
-            <Link to="/size-guide">Size Guide</Link>
+            <Link to="/size-guide">{t("nav.sizeGuide")}</Link>
             <span>·</span>
-            <Link to="/contact">Bulk Team Enquiry</Link>
+            <Link to="/contact">{t("nav.bulkEnquiry")}</Link>
             <span>·</span>
-            <Link to="/admin/login">Admin Portal</Link>
+            <Link to="/admin/login">{t("nav.adminPortal")}</Link>
           </div>
         </div>
       </div>
@@ -64,37 +67,41 @@ export function Header() {
           </Link>
 
           <nav className="si-nav" aria-label="Primary">
-            <NavLink to="/" end>Home</NavLink>
-            <NavLink to="/sports">Sports</NavLink>
-            <NavLink to="/products">Shop</NavLink>
+            <NavLink to="/" end>{t("nav.home")}</NavLink>
+            <NavLink to="/sports">{t("nav.sports")}</NavLink>
+            <NavLink to="/products">{t("nav.shop")}</NavLink>
             <NavLink to="/customize/cricket" className="si-nav-studio">
               <Box size={14} />
-              3D Studio
+              {t("nav.studio3d")}
             </NavLink>
-            <NavLink to="/how-it-works">How It Works</NavLink>
-            <NavLink to="/about">About</NavLink>
+            <NavLink to="/reviews">{t("nav.reviews")}</NavLink>
+            <NavLink to="/how-it-works">{t("nav.howItWorks")}</NavLink>
+            <NavLink to="/about">{t("nav.about")}</NavLink>
           </nav>
 
           <div className="si-header-actions">
-            <ThemeToggle />
+            <LanguageSelector compact />
+            <span className="si-desktop-only-action">
+              <ThemeToggle />
+            </span>
 
             <button
               type="button"
               className="si-icon-btn"
               onClick={() => setSearchOpen((prev) => !prev)}
-              aria-label="Search sportswear"
+              aria-label={t("nav.searchButton")}
             >
               <Search size={18} />
             </button>
 
-            <Link to="/wishlist" className="si-icon-btn" aria-label="Wishlist">
+            <Link to="/wishlist" className="si-icon-btn si-desktop-only-action" aria-label={t("nav.wishlist")}>
               <Heart size={18} />
               {wishlist.length > 0 && (
                 <span className="si-count-dot tabular-nums">{wishlist.length}</span>
               )}
             </Link>
 
-            <Link to="/cart" className="si-icon-btn" aria-label="Shopping Cart">
+            <Link to="/cart" className="si-icon-btn" aria-label={t("nav.cart")}>
               <ShoppingBag size={18} />
               {cartCount > 0 && (
                 <span className="si-count-dot tabular-nums">{cartCount}</span>
@@ -104,13 +111,13 @@ export function Header() {
             {isAdmin && (
               <Link to="/admin/dashboard" className="si-account-link si-admin-link">
                 <ShieldCheck size={16} />
-                <span>Admin</span>
+                <span>{t("nav.admin")}</span>
               </Link>
             )}
 
             <Link to={user ? "/dashboard" : "/login"} className="si-account-link">
               <User size={16} />
-              <span>{user ? user.name.split(" ")[0] : "Sign In"}</span>
+              <span>{user ? user.name.split(" ")[0] : t("nav.signIn")}</span>
             </Link>
 
             <button
@@ -133,10 +140,10 @@ export function Header() {
                 autoFocus
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder="Search Cricket jerseys, Kabaddi kits, Swimming jammers, Chess polos..."
+                placeholder={t("nav.searchPlaceholder")}
               />
               <button type="submit" className="si-btn si-btn-primary si-btn-sm">
-                Search
+                {t("nav.searchButton")}
               </button>
             </form>
           </div>

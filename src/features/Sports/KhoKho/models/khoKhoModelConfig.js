@@ -21,10 +21,11 @@ export const khoKhoModelConfig = {
     "speedlines",
     "diagonal",
     "gradient",
+    "honeycomb",
     "tricolour",
     "geometric",
     "stripes",
     "solid"
   ],
-  supportedFabrics: ["lightweight", "mesh", "stretch"]
+  supportedFabrics: ["lightweight", "microfiber", "mesh", "stretch"]
 };

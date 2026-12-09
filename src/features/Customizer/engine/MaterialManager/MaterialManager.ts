@@ -63,6 +63,30 @@ export const FABRIC_PROFILES: Record<FabricId, FabricProfile> = {
     bumpScale: 0.006,
     normalScale: 0.28
   },
+  microfiber: {
+    id: "microfiber",
+    label: "Ultra-Fine Microfiber",
+    description: "Silky high-density microfilament fabric with rapid moisture dispersion.",
+    weavePattern: "micro",
+    roughness: 0.52,
+    metalness: 0.02,
+    sheen: 0.48,
+    sheenRoughness: 0.4,
+    bumpScale: 0.004,
+    normalScale: 0.22
+  },
+  cotton: {
+    id: "cotton",
+    label: "Combed Pique Cotton",
+    description: "Soft breathable club cotton-poly pique ideal for Chess, Archery & Polos.",
+    weavePattern: "knit",
+    roughness: 0.86,
+    metalness: 0.0,
+    sheen: 0.14,
+    sheenRoughness: 0.88,
+    bumpScale: 0.013,
+    normalScale: 0.52
+  },
   knit: {
     id: "knit",
     label: "Heavyweight Pro Knit",

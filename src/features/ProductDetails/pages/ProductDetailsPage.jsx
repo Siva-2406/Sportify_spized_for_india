@@ -1,15 +1,18 @@
 import { useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { ArrowRight, Box, Check, Heart, ShoppingBag } from "lucide-react";
+import { useTranslation } from "react-i18next";
 import { Breadcrumbs } from "../../Navigation";
 import { getProductById, getSportBySlug } from "../../Sports";
 import { GarmentIllustration2D, FABRIC_PROFILES } from "../../Customizer";
+import { ProductReviewsSection } from "../../Reviews";
 import { getSizeChartForGarment } from "../../../constants/sizeCharts";
 import { useCart, useToast, useUserLibrary } from "../../../hooks";
 import { formatINR } from "../../../utils/formatters";
 import "../styles/product-details.css";
 
 export function ProductDetailsPage() {
+  const { t } = useTranslation();
   const { productId } = useParams();
   const navigate = useNavigate();
   const product = getProductById(productId);
@@ -23,10 +26,10 @@ export function ProductDetailsPage() {
   if (!product) {
     return (
       <div className="si-container si-pdp-missing">
-        <h1>Product Not Found</h1>
-        <p>This custom sportswear item does not exist in the current catalog.</p>
+        <h1>{t("pdp.notFoundTitle")}</h1>
+        <p>{t("pdp.notFoundDesc")}</p>
         <Link to="/products" className="si-btn si-btn-primary">
-          Back to Catalog
+          {t("pdp.backCatalog")}
         </Link>
       </div>
     );
@@ -95,13 +98,13 @@ export function ProductDetailsPage() {
               size={310}
             />
             <div className="si-pdp-gallery-caption">
-              <span>2D Kit Preview · Launch 3D Studio to rotate 360°, edit panels & add crests</span>
+              <span>{t("pdp.previewCaption")}</span>
             </div>
           </div>
 
           <div className="si-pdp-info">
             <span className="si-kicker">
-              {product.sportName} · {product.garmentLabel}
+              {t(`sports.names.${product.sportSlug}`, { defaultValue: product.sportName })} · {product.garmentLabel}
             </span>
             <h1>{product.name}</h1>
             <p className="si-pdp-price tabular-nums">{formatINR(product.price)}</p>
@@ -109,23 +112,23 @@ export function ProductDetailsPage() {
 
             <div className="si-pdp-specs">
               <div>
-                <span>Default Fabric</span>
+                <span>{t("pdp.defaultFabric")}</span>
                 <strong>{fabricInfo.label}</strong>
               </div>
               <div>
-                <span>Fit Profile</span>
+                <span>{t("pdp.fitProfile")}</span>
                 <strong>{(product.fits || ["Athletic Fit"]).join(" / ")}</strong>
               </div>
               <div>
-                <span>Pattern</span>
+                <span>{t("pdp.pattern")}</span>
                 <strong style={{ textTransform: "capitalize" }}>{product.pattern}</strong>
               </div>
             </div>
 
             <div className="si-pdp-option-block">
               <div className="si-pdp-option-head">
-                <label>Select Size</label>
-                <a href="#pdp-size-chart">View Centimetre Chart</a>
+                <label>{t("pdp.selectSize")}</label>
+                <a href="#pdp-size-chart">{t("pdp.viewSizeChart")}</a>
               </div>
               <div className="si-pdp-sizes">
                 {product.sizes.map((sz) => (
@@ -142,7 +145,7 @@ export function ProductDetailsPage() {
             </div>
 
             <div className="si-pdp-option-block">
-              <label htmlFor="pdp-qty">Quantity</label>
+              <label htmlFor="pdp-qty">{t("pdp.quantity")}</label>
               <div className="si-qty-control">
                 <button type="button" onClick={() => setQuantity((q) => Math.max(1, q - 1))}>
                   −
@@ -168,11 +171,11 @@ export function ProductDetailsPage() {
                 className="si-btn si-btn-primary"
               >
                 <Box size={16} />
-                Customize in 3D Studio
+                {t("pdp.customizeIn3d")}
               </Link>
               <button type="button" className="si-btn si-btn-green" onClick={handleQuickAdd}>
                 <ShoppingBag size={16} />
-                Add Standard Kit to Cart
+                {t("pdp.addStandardCart")}
               </button>
               <button
                 type="button"
@@ -180,14 +183,14 @@ export function ProductDetailsPage() {
                 onClick={() => toggleWishlist(product.id)}
               >
                 <Heart size={16} fill={isWished ? "currentColor" : "none"} />
-                {isWished ? "Saved" : "Wishlist"}
+                {isWished ? t("pdp.savedWishlist") : t("pdp.addWishlist")}
               </button>
             </div>
 
             <ul className="si-pdp-checks">
-              <li><Check size={15} /> Custom player names, numbers & PNG/JPG/WebP team logos supported</li>
-              <li><Check size={15} /> Individual kits or multi-player team rosters in 3D Studio</li>
-              <li><Check size={15} /> Free standard India delivery on orders above ₹2,000</li>
+              <li><Check size={15} /> {t("pdp.check1")}</li>
+              <li><Check size={15} /> {t("pdp.check2")}</li>
+              <li><Check size={15} /> {t("pdp.check3")}</li>
             </ul>
           </div>
         </div>
@@ -216,15 +219,19 @@ export function ProductDetailsPage() {
           </div>
         </section>
 
+        <ProductReviewsSection product={product} />
+
         {related.length > 0 && (
           <section className="si-pdp-related">
             <div className="sport-section-head">
               <div>
-                <span className="si-kicker">More {product.sportName} Gear</span>
-                <h2 className="si-section-title">Complete Your Squad Kit</h2>
+                <span className="si-kicker">
+                  {t("pdp.moreGear", { name: t(`sports.names.${product.sportSlug}`, { defaultValue: product.sportName }) })}
+                </span>
+                <h2 className="si-section-title">{t("pdp.completeSquad")}</h2>
               </div>
               <Link to={`/sports/${product.sportSlug}`} className="si-btn si-btn-outline si-btn-sm">
-                All {product.sportName} Kits
+                {t("pdp.allSportKits", { name: t(`sports.names.${product.sportSlug}`, { defaultValue: product.sportName }) })}
                 <ArrowRight size={14} />
               </Link>
             </div>
@@ -256,7 +263,7 @@ export function ProductDetailsPage() {
                         to={`/customize/${product.sportSlug}/${item.id}`}
                         className="si-btn si-btn-primary si-btn-sm"
                       >
-                        3D Studio
+                        {t("common.studio3d")}
                       </Link>
                     </div>
                   </div>

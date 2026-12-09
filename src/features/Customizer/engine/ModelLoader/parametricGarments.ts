@@ -58,6 +58,15 @@ export interface SwimsuitGeometrySet {
   swimCapBand: THREE.BufferGeometry;
 }
 
+export interface DressGeometrySet {
+  dressShell: THREE.BufferGeometry; // Group 0=front, 1=back, 2=sidePanels
+  waistBelt: THREE.BufferGeometry;
+  neckTrim: THREE.BufferGeometry;
+  armholeLeft: THREE.BufferGeometry;
+  armholeRight: THREE.BufferGeometry;
+  hemBand: THREE.BufferGeometry;
+}
+
 function clamp(v: number, min: number, max: number): number {
   return Math.max(min, Math.min(max, v));
 }
@@ -1124,6 +1133,172 @@ export function buildSwimsuitGeometrySet(): SwimsuitGeometrySet {
 }
 
 /**
+ * Builds Sport 15 Tennis Court Dress silhouette:
+ * Fitted sculpted sleeveless athletic bodice tapering into an anatomical waist,
+ * flaring smoothly below the waist into an A-line pleated court skirt with contrast hem.
+ */
+export function buildDressGeometrySet(): DressGeometrySet {
+  const uSegs = 84;
+  const vSegs = 44;
+  const yBot = -0.92;
+  const yTop = 0.72;
+
+  function evalDressPoint(v: number, theta: number): THREE.Vector3 {
+    const sinT = Math.sin(theta);
+    const cosT = Math.cos(theta);
+    const absSin = Math.abs(sinT);
+    const frontness = clamp(cosT, 0, 1);
+    const backness = clamp(-cosT, 0, 1);
+
+    // Waist sits at v = 0.44; below 0.44 flares with athletic court pleats; above fits chest/shoulders
+    const waistMask = Math.exp(-Math.pow((v - 0.44) / 0.14, 2));
+    const skirtFlare = smoothstep(0.44, 0.0, v);
+    const bustLift = Math.exp(-Math.pow((v - 0.75) / 0.14, 2)) * frontness;
+    const upperShoulderTaper = 1 - smoothstep(0.84, 1.0, v) * 0.48;
+
+    const baseRx =
+      (0.39 - 0.055 * waistMask + 0.055 * smoothstep(0.48, 0.82, v) + 0.29 * skirtFlare) *
+      upperShoulderTaper;
+    const baseRz =
+      (0.215 - 0.028 * waistMask + 0.042 * bustLift + 0.21 * skirtFlare) *
+      (1 - smoothstep(0.88, 1.0, v) * 0.25);
+
+    const pleat = Math.sin(theta * 14) * 0.022 * Math.pow(skirtFlare, 0.9);
+    let x = sinT * (baseRx + pleat);
+    let z = cosT * (baseRz + pleat * 0.85);
+
+    // Sleeveless athletic armhole carve
+    if (v > 0.6) {
+      const scoop = smoothstep(0.6, 1.0, v) * Math.pow(absSin, 2.2);
+      x *= 1 - 0.24 * scoop;
+    }
+
+    const neckDipFront = 0.18 * Math.pow(frontness, 1.8);
+    const neckDipBack = 0.12 * Math.pow(backness, 1.8);
+    const yArchTop = yTop - 0.09 * Math.pow(absSin, 1.5) - neckDipFront - neckDipBack;
+    const y = THREE.MathUtils.lerp(yBot, yArchTop, v);
+
+    return new THREE.Vector3(x, y, z);
+  }
+
+  const posGrid: THREE.Vector3[][] = [];
+  const normGrid: THREE.Vector3[][] = [];
+  const eps = 0.014;
+
+  for (let iv = 0; iv <= vSegs; iv++) {
+    const v = iv / vSegs;
+    const pRow: THREE.Vector3[] = [];
+    const nRow: THREE.Vector3[] = [];
+    for (let iu = 0; iu <= uSegs; iu++) {
+      const th = (iu / uSegs - 0.5) * Math.PI * 2;
+      const p = evalDressPoint(v, th);
+      const dU = new THREE.Vector3().subVectors(
+        evalDressPoint(v, th + eps),
+        evalDressPoint(v, th - eps)
+      );
+      const dV = new THREE.Vector3().subVectors(
+        evalDressPoint(clamp(v + eps, 0, 1), th),
+        evalDressPoint(clamp(v - eps, 0, 1), th)
+      );
+      const n = new THREE.Vector3().crossVectors(dU, dV).normalize();
+      if (n.lengthSq() < 0.001) n.set(Math.sin(th), 0, Math.cos(th)).normalize();
+      pRow.push(p);
+      nRow.push(n);
+    }
+    posGrid.push(pRow);
+    normGrid.push(nRow);
+  }
+
+  const buckets = [
+    { pos: [] as number[], norm: [] as number[], uv: [] as number[] }, // 0 = front
+    { pos: [] as number[], norm: [] as number[], uv: [] as number[] }, // 1 = back
+    { pos: [] as number[], norm: [] as number[], uv: [] as number[] }  // 2 = side panels
+  ];
+
+  for (let iv = 0; iv < vSegs; iv++) {
+    for (let iu = 0; iu < uSegs; iu++) {
+      const thMid = ((iu + 0.5) / uSegs - 0.5) * Math.PI * 2;
+      const absT = Math.abs(thMid);
+      const region =
+        Math.abs(absT - Math.PI * 0.5) < 0.16
+          ? 2
+          : absT <= Math.PI * 0.5
+            ? 0
+            : 1;
+      const b = buckets[region];
+      const tris: Array<[number, number]> = [
+        [iv, iu], [iv, iu + 1], [iv + 1, iu + 1],
+        [iv, iu], [iv + 1, iu + 1], [iv + 1, iu]
+      ];
+      for (const [r, c] of tris) {
+        const p = posGrid[r][c];
+        const n = normGrid[r][c];
+        b.pos.push(p.x, p.y, p.z);
+        b.norm.push(n.x, n.y, n.z);
+        if (region === 0) {
+          b.uv.push(clamp(0.5 + p.x / 0.92, 0.04, 0.96), clamp((p.y + 0.92) / 1.64, 0.04, 0.96));
+        } else if (region === 1) {
+          b.uv.push(clamp(0.5 - p.x / 0.92, 0.04, 0.96), clamp((p.y + 0.92) / 1.64, 0.04, 0.96));
+        } else {
+          b.uv.push(0.5, r / vSegs);
+        }
+      }
+    }
+  }
+
+  const dressShell = new THREE.BufferGeometry();
+  const mPos: number[] = [];
+  const mNorm: number[] = [];
+  const mUv: number[] = [];
+  let vOff = 0;
+  buckets.forEach((b, idx) => {
+    const count = b.pos.length / 3;
+    if (count > 0) {
+      mPos.push(...b.pos);
+      mNorm.push(...b.norm);
+      mUv.push(...b.uv);
+      dressShell.addGroup(vOff, count, idx);
+      vOff += count;
+    }
+  });
+  dressShell.setAttribute("position", new THREE.Float32BufferAttribute(mPos, 3));
+  dressShell.setAttribute("normal", new THREE.Float32BufferAttribute(mNorm, 3));
+  dressShell.setAttribute("uv", new THREE.Float32BufferAttribute(mUv, 2));
+  dressShell.setAttribute("uv2", dressShell.attributes.uv);
+
+  const waistPts: THREE.Vector3[] = [];
+  const neckPts: THREE.Vector3[] = [];
+  for (let i = 0; i < 48; i++) {
+    const th = (i / 48) * Math.PI * 2;
+    waistPts.push(evalDressPoint(0.44, th));
+    neckPts.push(evalDressPoint(1.0, th));
+  }
+  const waistBelt = buildContourRingFromLoop(waistPts, 0.022, 10);
+  const neckTrim = buildContourRingFromLoop(neckPts, 0.018, 10);
+  const hemBand = buildContourRingFromLoop(posGrid[0].slice(0, uSegs), 0.014, 10);
+
+  const makeArmhole = (sign: number) => {
+    const pts: THREE.Vector3[] = [];
+    for (let i = 0; i < 24; i++) {
+      const a = (i / 24) * Math.PI * 2;
+      const thBase = sign * Math.PI * 0.5 + Math.cos(a) * 0.36;
+      const vBase = clamp(0.79 + Math.sin(a) * 0.17, 0.62, 0.99);
+      pts.push(evalDressPoint(vBase, thBase));
+    }
+    return buildContourRingFromLoop(pts, 0.016, 8);
+  };
+
+  return {
+    dressShell,
+    waistBelt,
+    neckTrim,
+    armholeLeft: makeArmhole(-1),
+    armholeRight: makeArmhole(1),
+    hemBand
+  };
+}
+
+/**
  * Pure inspection helper used in automated Node tests to validate silhouette distinctiveness & mesh health.
  */
 export function inspectGarmentGeometrySignature(
@@ -1135,6 +1310,9 @@ export function inspectGarmentGeometrySignature(
   if (archetype === "swimsuit") {
     const s = buildSwimsuitGeometrySet();
     parts = [s.bodyShell, s.straps, s.legTrimLeft, s.legTrimRight, s.neckTrim, s.swimCap, s.swimCapBand];
+  } else if (archetype === "dress") {
+    const s = buildDressGeometrySet();
+    parts = [s.dressShell, s.waistBelt, s.neckTrim, s.armholeLeft, s.armholeRight, s.hemBand];
   } else if (archetype === "skirt") {
     const s = buildPleatedSkirtGeometrySet();
     parts = [s.skirtShell, s.waistband, s.hemBand, s.innerLiner];

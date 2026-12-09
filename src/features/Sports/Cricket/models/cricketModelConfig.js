@@ -23,8 +23,9 @@ export const cricketModelConfig = {
     "speedlines",
     "stripes",
     "geometric",
+    "honeycomb",
     "gradient",
     "tricolour"
   ],
-  supportedFabrics: ["mesh", "polyester", "lightweight"]
+  supportedFabrics: ["mesh", "microfiber", "polyester", "lightweight"]
 };

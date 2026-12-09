@@ -22,8 +22,9 @@ export const tennisModelConfig = {
     "stripes",
     "diagonal",
     "geometric",
+    "honeycomb",
     "grid",
     "solid"
   ],
-  supportedFabrics: ["lightweight", "stretch", "cotton"]
+  supportedFabrics: ["lightweight", "microfiber", "stretch", "cotton"]
 };

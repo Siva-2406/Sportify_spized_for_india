@@ -21,10 +21,11 @@ export const hockeyModelConfig = {
     "diagonal",
     "stripes",
     "geometric",
+    "honeycomb",
     "tricolour",
     "speedlines",
     "gradient",
     "solid"
   ],
-  supportedFabrics: ["mesh", "polyester", "lightweight"]
+  supportedFabrics: ["mesh", "microfiber", "polyester", "lightweight"]
 };

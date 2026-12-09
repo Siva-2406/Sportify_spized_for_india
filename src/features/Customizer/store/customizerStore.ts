@@ -101,6 +101,21 @@ export function reorderLogoLayer(
   return copy;
 }
 
+export function findDuplicateRosterNumber(
+  roster: TeamRosterEntry[],
+  jerseyNumber: string,
+  excludeId?: string
+): TeamRosterEntry | null {
+  const clean = String(jerseyNumber || "").trim();
+  if (!clean) return null;
+  return (
+    roster.find(
+      (entry) =>
+        entry.id !== excludeId && String(entry.number || "").trim() === clean
+    ) || null
+  );
+}
+
 export function calculateDesignPricing(design: CustomizationDesign): DesignPricingBreakdown {
   const basePrice = Number(design.basePrice) || 0;
   const supportsNumberPrint =
@@ -234,6 +249,9 @@ interface CustomizerStoreState {
   duplicateLogo: (id: string) => void;
   moveLogoLayer: (id: string, direction: "up" | "down") => void;
   addRosterPlayer: (entry: TeamRosterEntry) => void;
+  updateRosterPlayer: (id: string, patch: Partial<TeamRosterEntry>) => void;
+  duplicateRosterPlayer: (id: string) => void;
+  toggleCaptainRosterPlayer: (id: string) => void;
   removeRosterPlayer: (id: string) => void;
   undo: () => void;
   redo: () => void;
@@ -369,6 +387,58 @@ export const useCustomizerStore = create<CustomizerStoreState>((set, get) => ({
     get().updateDesign((curr) => ({
       ...curr,
       teamRoster: [...(curr.teamRoster || []), entry]
+    }));
+  },
+
+  updateRosterPlayer: (id, patch) => {
+    get().updateDesign((curr) => ({
+      ...curr,
+      teamRoster: (curr.teamRoster || []).map((r) =>
+        r.id === id ? { ...r, ...patch } : r
+      )
+    }));
+  },
+
+  duplicateRosterPlayer: (id) => {
+    get().updateDesign((curr) => {
+      const list = curr.teamRoster || [];
+      const src = list.find((r) => r.id === id);
+      if (!src) return curr;
+      const usedNums = new Set(
+        list.map((r) => String(r.number || "").trim()).filter(Boolean)
+      );
+      let nextNum = "";
+      const parsed = parseInt(String(src.number || ""), 10);
+      if (!Number.isNaN(parsed)) {
+        let candidate = parsed + 1;
+        while (usedNums.has(String(candidate)) && candidate < 999) {
+          candidate += 1;
+        }
+        nextNum = String(candidate);
+      }
+      const copy: TeamRosterEntry = {
+        ...src,
+        id:
+          typeof crypto !== "undefined" && crypto.randomUUID
+            ? crypto.randomUUID()
+            : `player-${Date.now()}`,
+        name: src.name ? `${src.name} (2)` : "PLAYER",
+        number: nextNum,
+        isCaptain: false
+      };
+      return {
+        ...curr,
+        teamRoster: [...list, copy]
+      };
+    });
+  },
+
+  toggleCaptainRosterPlayer: (id) => {
+    get().updateDesign((curr) => ({
+      ...curr,
+      teamRoster: (curr.teamRoster || []).map((r) =>
+        r.id === id ? { ...r, isCaptain: !r.isCaptain } : r
+      )
     }));
   },
 
