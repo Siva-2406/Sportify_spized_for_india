@@ -25,7 +25,8 @@ import {
   Copy,
   Pencil,
   Check,
-  X
+  X,
+  Sparkles
 } from "lucide-react";
 import { ModelViewer } from "../engine/ModelViewer/ModelViewer";
 import { FABRIC_PROFILES } from "../engine/MaterialManager/MaterialManager";
@@ -35,6 +36,7 @@ import { TextEditor } from "./TextEditor/TextEditor";
 import { LogoUploader } from "./LogoUploader/LogoUploader";
 import { PreviewControls } from "./PreviewControls/PreviewControls";
 import { ValidationReportModal } from "./ValidationReportModal";
+import { AIDesignAssistant } from "./AIDesignAssistant";
 import {
   calculateDesignPricing,
   createInitialDesign,
@@ -56,6 +58,7 @@ import type { TeamRosterEntry } from "../types/customization.types";
 import "../styles/customizer.css";
 
 const TABS = [
+  { id: "ai", label: "AI Design", labelKey: "customizer.aiDesign", icon: Sparkles },
   { id: "garment", label: "Garment", labelKey: "common.details", icon: Shirt },
   { id: "colours", label: "Colours", labelKey: "customizer.colours", icon: Palette },
   { id: "patterns", label: "Patterns", labelKey: "customizer.pattern", icon: Grid },
@@ -418,6 +421,14 @@ export function CustomizerStudioShell({
           <span className="tabular-nums">{formatINR(pricing.unitPrice)} / unit</span>
           <button
             type="button"
+            className={`cust-ai-topbar-btn ${activeTab === "ai" ? "active" : ""}`}
+            onClick={() => setActiveTab("ai")}
+          >
+            <Sparkles size={14} />
+            {t("customizer.aiDesign", { defaultValue: "AI Design" })}
+          </button>
+          <button
+            type="button"
             className="cust-audit-btn"
             onClick={() => setValidationDrawerOpen(true)}
           >
@@ -554,6 +565,22 @@ export function CustomizerStudioShell({
         {/* RIGHT PANEL: Active Controls + Live Price Estimate */}
         <aside className="cust-right-panel">
           <div className="cust-right-scroll">
+            {activeTab === "ai" && (
+              <AIDesignAssistant
+                design={design}
+                sportConfig={sportConfig}
+                activeProduct={activeProduct}
+                updateDesign={updateDesign}
+                onResetAll={() => {
+                  resetDesign(
+                    createInitialDesign(sportConfig, activeProduct, sportConfig.templates[0])
+                  );
+                  showToast("Design reset to sport default.");
+                }}
+                onShowToast={showToast}
+              />
+            )}
+
             {activeTab === "garment" && (
               <div className="cust-panel-stack">
                 <span className="cust-field-label">Garment Configuration</span>

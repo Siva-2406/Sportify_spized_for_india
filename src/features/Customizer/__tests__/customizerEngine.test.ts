@@ -21,6 +21,7 @@ import {
   reorderLogoLayer,
   useCustomizerStore
 } from "../store/customizerStore";
+import { applyAIDesignPatch, hasAIDesignChanges } from "../utils/aiDesignMerge";
 
 import { archeryConfig } from "../../Sports/Archery/data/archeryConfig";
 import { athleticsConfig } from "../../Sports/Athletics/data/athleticsConfig";
@@ -300,4 +301,44 @@ test("All 15 sport configs, manifest, and serverCatalog.json stay synced at 86 p
     assert.ok(serverIds.has(prod.id), `serverCatalog.json missing product ${prod.id}`);
   }
 });
+
+test("AI Design patch merge updates only requested properties and repositions existing uploaded logos without overwriting unrelated fields", () => {
+  const base = createInitialDesign(cricketConfig);
+  base.logos = [
+    {
+      id: "crest-ai",
+      name: "crest.png",
+      slotLabel: "Left Chest",
+      placement: "front",
+      x: 34,
+      y: 28,
+      scale: 0.7,
+      rotation: 0,
+      dataUrl: "data:image/png;base64,AAA"
+    }
+  ];
+  base.text.playerName = "DHONI";
+  base.text.playerNumber = "7";
+
+  assert.equal(hasAIDesignChanges({}), false);
+  const patch = {
+    colours: { body: "#1D4ED8", secondary: "#FF671F" },
+    patternId: "diagonal" as const,
+    logoUpdate: { index: 0, placement: "front" as const, x: 50, y: 36, scale: 0.9 }
+  };
+  assert.equal(hasAIDesignChanges(patch), true);
+
+  const merged = applyAIDesignPatch(base, patch);
+  assert.equal(merged.colours.body, "#1D4ED8");
+  assert.equal(merged.colours.secondary, "#FF671F");
+  assert.equal(merged.colours.trim, base.colours.trim);
+  assert.equal(merged.patternId, "diagonal");
+  assert.equal(merged.text.playerName, "DHONI");
+  assert.equal(merged.text.playerNumber, "7");
+  assert.equal(merged.logos[0].x, 50);
+  assert.equal(merged.logos[0].y, 36);
+  assert.equal(merged.logos[0].scale, 0.9);
+  assert.equal(merged.logos[0].dataUrl, "data:image/png;base64,AAA");
+});
+
 

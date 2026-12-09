@@ -8,6 +8,7 @@ import bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken";
 import { OAuth2Client } from "google-auth-library";
 import { resolveCatalogProduct } from "./src/data/serverCatalog.js";
+import { registerChatRoutes } from "./server/chat/chatRoutes.js";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -324,6 +325,34 @@ async function startServer() {
 
   const app = express();
   app.set("trust proxy", 1);
+  const allowedCorsOrigins = (process.env.ALLOWED_CORS_ORIGINS || "")
+    .split(",")
+    .map((s) => s.trim())
+    .filter(Boolean);
+
+  if (allowedCorsOrigins.length > 0) {
+    app.use((req, res, next) => {
+      const origin = req.get("origin");
+      if (origin && allowedCorsOrigins.includes(origin)) {
+        res.setHeader("Access-Control-Allow-Origin", origin);
+        res.setHeader("Vary", "Origin");
+        res.setHeader("Access-Control-Allow-Credentials", "true");
+        res.setHeader(
+          "Access-Control-Allow-Headers",
+          "Content-Type, X-Requested-With, Authorization"
+        );
+        res.setHeader(
+          "Access-Control-Allow-Methods",
+          "GET, POST, PUT, PATCH, DELETE, OPTIONS"
+        );
+      }
+      if (req.method === "OPTIONS") {
+        return res.status(204).end();
+      }
+      return next();
+    });
+  }
+
   app.use(express.json({ limit: "2mb" }));
   app.use(cookieParser());
 
@@ -1412,6 +1441,16 @@ async function startServer() {
     const [removed] = reviews.splice(idx, 1);
     reviewHelpfulVotes.delete(removed.id);
     return res.json({ message: "Review permanently deleted." });
+  });
+
+  // ASK DISEK AI CHATBOT + RAG KNOWLEDGE + AI 3D DESIGN ROUTES
+  await registerChatRoutes(app, {
+    orders,
+    getUserFromRequest,
+    requireAuth,
+    requireAdmin,
+    verifyCsrf,
+    getCookieOptions
   });
 
   if (process.env.NODE_ENV === "production") {

@@ -294,7 +294,8 @@
     "saveDraft": "খসড়া সংরক্ষণ",
     "addToCart": "কার্টে যোগ করুন",
     "downloadPng": "PNG প্রিভিউ",
-    "resetDesign": "রিসেট"
+    "resetDesign": "রিসেট",
+    "aiDesign": "AI ডিজাইন"
   },
   "reviews": {
     "pageKicker": "যাচাইকৃত গ্রাহক সম্প্রদায় · সব ১৫টি খেলা",
@@ -361,6 +362,7 @@
     "sports": "১৫টি খেলা",
     "designs": "3D ডিজাইন",
     "reviews": "রিভিউ",
+    "chatbot": "ডিসেক AI",
     "notifications": "বিজ্ঞপ্তি",
     "settings": "সেটিংস",
     "storefront": "স্টোরফ্রন্ট",

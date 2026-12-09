@@ -294,7 +294,8 @@
     "saveDraft": "मसुदा जतन करा",
     "addToCart": "कार्टमध्ये जोडा",
     "downloadPng": "PNG प्रिव्ह्यू",
-    "resetDesign": "रीसेट"
+    "resetDesign": "रीसेट",
+    "aiDesign": "AI डिझाइन"
   },
   "reviews": {
     "pageKicker": "पडताळणी केलेला ग्राहक समुदाय · सर्व १५ खेळ",
@@ -361,6 +362,7 @@
     "sports": "१५ खेळ",
     "designs": "3D डिझाइन",
     "reviews": "पुनरावलोकने",
+    "chatbot": "डिसेक AI",
     "notifications": "सूचना",
     "settings": "सेटिंग्ज",
     "storefront": "स्टोरफ्रंट",

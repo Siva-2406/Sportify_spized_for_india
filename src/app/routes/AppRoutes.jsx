@@ -24,6 +24,7 @@ import {
   AdminProductsPage,
   AdminRegisterPage,
   AdminReviewsPage,
+  AdminChatbotPage,
   AdminRouteGuard,
   AdminSettingsPage,
   AdminSportsPage,
@@ -75,6 +76,7 @@ export function AppRoutes() {
         <Route path="sports" element={<AdminSportsPage />} />
         <Route path="designs" element={<AdminDesignsPage />} />
         <Route path="reviews" element={<AdminReviewsPage />} />
+        <Route path="chatbot" element={<AdminChatbotPage />} />
         <Route path="notifications" element={<AdminNotificationsPage />} />
         <Route path="settings" element={<AdminSettingsPage />} />
       </Route>

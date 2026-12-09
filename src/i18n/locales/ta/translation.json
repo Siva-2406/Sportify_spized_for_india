@@ -294,7 +294,8 @@
     "saveDraft": "வரைவைச் சேமி",
     "addToCart": "கூடையில் சேர்",
     "downloadPng": "PNG முன்னோட்டம்",
-    "resetDesign": "மீட்டமை"
+    "resetDesign": "மீட்டமை",
+    "aiDesign": "AI வடிவமைப்பு"
   },
   "reviews": {
     "pageKicker": "சரிபார்க்கப்பட்ட வாடிக்கையாளர் சமூகம் · 15 விளையாட்டுகள்",
@@ -361,6 +362,7 @@
     "sports": "15 விளையாட்டுகள்",
     "designs": "3D வடிவமைப்புகள்",
     "reviews": "மதிப்புரைகள்",
+    "chatbot": "டிசெக் AI",
     "notifications": "அறிவிப்புகள்",
     "settings": "அமைப்புகள்",
     "storefront": "கடை முகப்பு",

@@ -294,7 +294,8 @@
     "saveDraft": "డ్రాఫ్ట్ సేవ్",
     "addToCart": "కార్ట్‌లో చేర్చు",
     "downloadPng": "PNG ప్రివ్యూ",
-    "resetDesign": "రీసెట్"
+    "resetDesign": "రీసెట్",
+    "aiDesign": "AI డిజైన్"
   },
   "reviews": {
     "pageKicker": "ధృవీకరించబడిన కస్టమర్ కమ్యూనిటీ · అన్ని 15 క్రీడలు",
@@ -361,6 +362,7 @@
     "sports": "15 క్రీడలు",
     "designs": "3D డిజైన్లు",
     "reviews": "సమీక్షలు",
+    "chatbot": "డిసెక్ AI",
     "notifications": "నోటిఫికేషన్లు",
     "settings": "సెట్టింగ్స్",
     "storefront": "స్టోర్‌ఫ్రంట్",

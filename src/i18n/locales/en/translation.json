@@ -294,7 +294,8 @@
     "saveDraft": "Save Draft",
     "addToCart": "Add to Cart",
     "downloadPng": "PNG Preview",
-    "resetDesign": "Reset"
+    "resetDesign": "Reset",
+    "aiDesign": "AI Design"
   },
   "reviews": {
     "pageKicker": "Verified Customer Community · All 15 Sports",
@@ -361,6 +362,7 @@
     "sports": "15 Sports",
     "designs": "3D Designs",
     "reviews": "Reviews",
+    "chatbot": "Disek AI",
     "notifications": "Notifications",
     "settings": "Settings",
     "storefront": "Storefront",

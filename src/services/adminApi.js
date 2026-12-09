@@ -34,5 +34,55 @@ export const adminApi = {
     return apiRequest(`/api/admin/reviews/${encodeURIComponent(reviewId)}`, {
       method: "DELETE"
     });
+  },
+
+  getChatOverview(signal) {
+    return apiRequest("/api/admin/chat/overview", { signal });
+  },
+
+  getChatKnowledge(signal) {
+    return apiRequest("/api/admin/chat/knowledge", { signal });
+  },
+
+  syncChatKnowledge(force = false) {
+    return apiRequest("/api/admin/chat/knowledge/sync", {
+      method: "POST",
+      body: { force }
+    });
+  },
+
+  toggleChatSource(sourceKey, enabled) {
+    return apiRequest(`/api/admin/chat/knowledge/sources/${encodeURIComponent(sourceKey)}`, {
+      method: "PATCH",
+      body: { enabled }
+    });
+  },
+
+  createChatFaq(payload) {
+    return apiRequest("/api/admin/chat/knowledge/faq", {
+      method: "POST",
+      body: payload
+    });
+  },
+
+  updateChatFaq(id, payload) {
+    return apiRequest(`/api/admin/chat/knowledge/faq/${encodeURIComponent(id)}`, {
+      method: "PATCH",
+      body: payload
+    });
+  },
+
+  deleteChatFaq(id) {
+    return apiRequest(`/api/admin/chat/knowledge/faq/${encodeURIComponent(id)}`, {
+      method: "DELETE"
+    });
+  },
+
+  uploadChatKnowledgeDoc(payload) {
+    return apiRequest("/api/admin/chat/knowledge/upload", {
+      method: "POST",
+      body: payload
+    });
   }
 };
+

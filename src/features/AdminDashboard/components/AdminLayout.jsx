@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link, NavLink, Outlet, useLocation, useNavigate } from "react-router-dom";
 import {
   Bell,
+  Bot,
   Box,
   ChevronLeft,
   ChevronRight,
@@ -32,6 +33,7 @@ const NAV_ITEMS = [
   { to: "/admin/sports", labelKey: "admin.sports", label: "15 Sports", icon: Trophy },
   { to: "/admin/designs", labelKey: "admin.designs", label: "3D Designs", icon: Palette },
   { to: "/admin/reviews", labelKey: "admin.reviews", label: "Reviews", icon: MessageSquare },
+  { to: "/admin/chatbot", labelKey: "admin.chatbot", label: "Disek AI", icon: Bot },
   { to: "/admin/notifications", labelKey: "admin.notifications", label: "Notifications", icon: Bell },
   { to: "/admin/settings", labelKey: "admin.settings", label: "Settings", icon: Settings }
 ];
