@@ -1,0 +1,1098 @@
+# SPORTIFY INDIA — ADVANCED 3D SPORTSWEAR CUSTOMIZATION ENGINE
+## Complete 15-Sport Realistic 3D Model Upgrade | Production-Oriented Implementation
+
+Act as a Senior 3D Graphics Engineer, Three.js Developer, React Architect, Sportswear Product Designer, and Full-Stack Engineer.
+
+Your task is to upgrade the existing Sportify India website into a professional, realistic, interactive 3D sportswear customization platform inspired by leading international custom sportswear websites.
+
+The current 3D models look blocky, square, low-poly, and similar to Minecraft. Completely eliminate this appearance.
+
+I need realistic athletic garments that resemble actual manufactured sportswear.
+
+**PRIMARY PRIORITY: REALISTIC GARMENT GEOMETRY, SPORT-SPECIFIC DESIGNS, ACCURATE CUSTOMIZATION, AND HIGH-QUALITY 3D RENDERING.**
+
+---
+
+# 1. PROJECT OBJECTIVE
+
+Build a complete reusable 3D customization engine supporting 15 different sports.
+
+The customer should be able to:
+
+1. Select a sport.
+2. Select a garment.
+3. View the garment in realistic 3D.
+4. Rotate the garment through 360 degrees.
+5. Change individual garment panel colours.
+6. Select patterns and fabric designs.
+7. Upload college, academy, club, team and sponsor logos.
+8. Add player names and numbers.
+9. Resize, rotate, reposition and delete logos.
+10. View every modification immediately on the 3D garment.
+11. Save the customized design.
+12. Add customized products to the cart.
+13. Preserve customization information during checkout.
+
+This must be a genuine interactive 3D customization system, not a collection of static product images.
+
+# 2. SUPPORTED 15 SPORTS AND GARMENT MODELS
+
+Create a separate sport configuration and appropriate garment assets for every sport.
+
+Do not use one generic T-shirt model for all sports.
+
+## SPORT 01 — CRICKET
+
+Required garment models:
+- Short-sleeve cricket jersey.
+- Long-sleeve cricket jersey.
+- Cricket trousers.
+- Cricket training T-shirt.
+- Cricket team tracksuit.
+
+Customization:
+- Front chest team logo.
+- Left and right chest sponsor logos.
+- Sleeve sponsor logos.
+- Back player name.
+- Back player number.
+- Collar and sleeve colours.
+- Front and back fabric patterns.
+
+## SPORT 02 — KABADDI
+
+Required garment models:
+- Kabaddi competition jersey.
+- Sleeveless kabaddi vest.
+- Kabaddi shorts.
+- Kabaddi training T-shirt.
+
+Customization:
+- Team logo.
+- Player name and number.
+- Shoulder and side panel colours.
+- Sponsor logos.
+- Athletic side patterns.
+
+## SPORT 03 — KHO-KHO
+
+Required garment models:
+- Kho-Kho competition jersey.
+- Kho-Kho shorts.
+- Team training T-shirt.
+
+Customization:
+- Front team emblem.
+- Back player number.
+- Player name.
+- Side panel colours.
+- Team patterns.
+
+## SPORT 04 — BADMINTON
+
+Required garment models:
+- Badminton sports T-shirt.
+- Badminton polo jersey.
+- Badminton shorts.
+- Women's athletic sportswear option.
+
+Customization:
+- Chest logos.
+- Shoulder patterns.
+- Sleeve colours.
+- Player name.
+- Team branding.
+
+## SPORT 05 — FOOTBALL
+
+Required garment models:
+- Short-sleeve football jersey.
+- Long-sleeve football jersey.
+- Football shorts.
+- Goalkeeper jersey.
+- Training jersey.
+
+Customization:
+- Club crest.
+- Front sponsor logo.
+- Sleeve badges.
+- Back player name and number.
+- Shorts number.
+- Collar and sleeve styles.
+
+## SPORT 06 — ARCHERY
+
+Required garment models:
+- Archery team polo.
+- Archery competition T-shirt.
+- Athletic trousers.
+
+Customization:
+- Chest team logo.
+- Back team name.
+- Sleeve sponsor.
+- Shoulder and side panels.
+
+## SPORT 07 — BOXING
+
+Required garment models:
+- Boxing competition singlet.
+- Boxing shorts.
+- Boxing training T-shirt.
+- Boxing tracksuit.
+
+Customization:
+- Chest team logo.
+- Competition name.
+- Athlete name.
+- Shorts side patterns.
+- Waistband colours.
+
+## SPORT 08 — ATHLETICS
+
+Required garment models:
+- Running singlet.
+- Running T-shirt.
+- Running shorts.
+- Athletic tracksuit.
+- Competition vest.
+
+Customization:
+- Chest logo.
+- Team name.
+- Athlete number.
+- Side stripes.
+- Shoulder and panel colours.
+
+## SPORT 09 — HOCKEY
+
+Required garment models:
+- Field hockey jersey.
+- Hockey shorts.
+- Hockey training T-shirt.
+- Team tracksuit.
+
+Customization:
+- Team crest.
+- Player number.
+- Back name.
+- Sleeve sponsor.
+- Collar and panel colours.
+
+## SPORT 10 — VOLLEYBALL
+
+Required garment models:
+- Volleyball jersey.
+- Sleeveless volleyball jersey.
+- Volleyball shorts.
+- Libero jersey.
+
+Customization:
+- Chest logo.
+- Player number.
+- Back player name.
+- Contrasting libero colours.
+- Side panels.
+
+## SPORT 11 — CHESS
+
+Required garment models:
+- Chess team polo.
+- Chess competition T-shirt.
+- Team jacket.
+
+Customization:
+- Chess club logo.
+- College name.
+- Player name.
+- Sponsor logos.
+- Chess-themed patterns.
+
+## SPORT 12 — SWIMMING
+
+Required garment models:
+- Competitive swimsuit.
+- Swimming jammer.
+- Swimming training T-shirt.
+- Swimming team tracksuit.
+
+Customization:
+- Team logo in suitable garment areas.
+- Team colours.
+- Athlete name where appropriate.
+- Swimming team graphics.
+
+IMPORTANT: Swimsuits and jammers must have proper swimming garment geometry. Never use a regular T-shirt mesh as a swimsuit.
+
+## SPORT 13 — BASKETBALL
+
+Required garment models:
+- Sleeveless basketball jersey.
+- Basketball shorts.
+- Reversible basketball jersey.
+- Basketball training T-shirt.
+
+Customization:
+- Front team name.
+- Front player number.
+- Back player name.
+- Back number.
+- Side panel patterns.
+- Neckline and armhole colours.
+
+## SPORT 14 — HANDBALL
+
+Required garment models:
+- Handball jersey.
+- Handball shorts.
+- Goalkeeper jersey.
+- Training T-shirt.
+
+Customization:
+- Team logo.
+- Front and back numbers.
+- Player name.
+- Sleeve sponsor.
+- Panel colours.
+
+## SPORT 15 — TENNIS
+
+Required garment models:
+- Tennis polo.
+- Tennis sports T-shirt.
+- Tennis skirt.
+- Tennis shorts.
+- Tennis tracksuit.
+
+Customization:
+- Chest logo.
+- Shoulder and sleeve patterns.
+- Team name.
+- Player name.
+- Collar and fabric colours.
+
+Each sport must have independent garment configurations, model assets, material definitions, customization locations and supported garment types.
+
+---
+
+# 3. ADVANCED TECHNOLOGY STACK
+
+Use the following technologies where compatible with the existing project.
+
+Do not unnecessarily replace the existing frontend architecture.
+
+## Frontend
+
+- React
+- TypeScript
+- Vite, if already used or suitable
+- Tailwind CSS
+- Zustand for 3D customization state
+- React Router for navigation if required
+
+## 3D Rendering Engine
+
+- Three.js
+- React Three Fiber
+- @react-three/drei
+- GLTFLoader
+- GLTF/GLB model support
+- TextureLoader
+- DecalGeometry where appropriate
+- OrbitControls
+- WebGLRenderer
+
+## 3D Asset Pipeline
+
+- Blender for optional mesh cleanup and UV correction.
+- GLB/GLTF as the primary model format.
+- glTF Transform for optimization.
+- Draco or Meshopt compression.
+- KTX2/Basis Universal for optimized textures.
+- PBR material maps.
+- UV texture mapping.
+- Normal maps.
+- Roughness maps.
+- Ambient occlusion maps.
+
+## Image and Texture Processing
+
+- HTML Canvas API for texture composition.
+- Fabric colour and panel texture generation.
+- PNG and JPEG upload support.
+- SVG upload only after secure sanitization.
+- TextureCanvas or an equivalent reusable texture composition module.
+
+## Validation and Data
+
+- Zod for configuration validation.
+- TypeScript interfaces for garment and customization data.
+- Zustand for maintaining editor state.
+- Existing backend APIs for persistence and image storage.
+
+IMPORTANT: Use a compatible, stable set of library versions. Inspect package.json before adding dependencies. Do not install duplicate or unnecessary libraries.
+
+---
+
+# 4. REALISTIC 3D GARMENT GEOMETRY
+
+This is the most important requirement.
+
+Remove the existing block-shaped garment geometry from the final production preview.
+
+Never use simple cubes, boxes, cylinders or joined primitives as the finished garment models.
+
+Every garment must have:
+
+- Natural human clothing proportions.
+- Curved chest and torso shape.
+- Proper shoulder slopes.
+- Anatomically appropriate sleeve construction.
+- Proper neck openings.
+- Natural armholes.
+- Correct waist and hem proportions.
+- Realistic garment thickness.
+- Smooth transitions between fabric panels.
+- Collar and cuff geometry.
+- Natural cloth folds.
+- Realistic seams and stitching.
+- Proper front, back and side construction.
+
+Use high-quality garment meshes with suitable topology and smooth shading.
+
+Prefer professionally modelled garment assets with correct UV maps.
+
+If suitable external assets are unavailable, create a clearly identified temporary parametric garment prototype with smooth geometry. Never present a basic primitive as a finished realistic garment.
+
+Do not claim that AI-generated assets are manufacturing-ready without inspection.
+
+---
+
+# 5. REALISTIC 3D ASSET ACQUISITION STRATEGY
+
+Do not waste development time attempting to generate every garment mesh from scratch.
+
+Implement an asset-first workflow.
+
+Potential asset sources and creation tools:
+
+- Sketchfab downloadable 3D models.
+- CGTrader sportswear models.
+- TurboSquid garment models.
+- Meshy AI for initial 3D asset generation.
+- Tripo AI for initial 3D asset generation.
+- Blender for optional mesh cleanup and UV mapping.
+
+Asset requirements:
+
+1. Realistic garment appearance.
+2. GLB or GLTF compatibility.
+3. Proper UV maps.
+4. Separate material regions where possible.
+5. Appropriate garment topology.
+6. Correct garment orientation and scale.
+7. Suitable texture resolution.
+8. Commercial-use licensing where applicable.
+
+Do not automatically download copyrighted assets or assume that publicly viewable models are commercially reusable.
+
+Create an asset manifest for every sport.
+
+Example:
+
+- cricket-jersey-short-sleeve.glb
+- cricket-jersey-long-sleeve.glb
+- football-jersey.glb
+- football-shorts.glb
+- basketball-jersey.glb
+- basketball-shorts.glb
+- swimming-jammer.glb
+- boxing-singlet.glb
+
+If an asset is missing, show a clear development status and an appropriate temporary preview.
+
+Never use a static image as a substitute for a working 3D garment.
+
+---
+
+# 6. ADVANCED GARMENT MATERIAL SYSTEM
+
+Implement PBR materials.
+
+Required materials:
+
+- Polyester sports fabric.
+- Dry-fit fabric.
+- Breathable mesh fabric.
+- Performance knit fabric.
+- Smooth athletic fabric.
+- Ribbed collar material.
+- Ribbed cuff material.
+- Printed fabric appearance.
+
+Support:
+
+- Base colour maps.
+- Roughness maps.
+- Normal maps.
+- Ambient occlusion maps.
+- Fabric texture maps.
+- Material-specific adjustments.
+
+The final result must look like actual sportswear, not plastic, cardboard, metallic armour or Minecraft blocks.
+
+---
+
+# 7. ADVANCED COLOUR CUSTOMIZATION
+
+Allow customers to customize individual garment sections.
+
+Examples:
+
+- Main body colour.
+- Front panel colour.
+- Back panel colour.
+- Left sleeve colour.
+- Right sleeve colour.
+- Collar colour.
+- Cuff colour.
+- Side panel colour.
+- Shorts colour.
+- Waistband colour.
+
+Use named material regions or UV texture masks.
+
+When the customer changes one panel colour, only that panel should change.
+
+Do not recolour the complete garment when a specific panel is selected.
+
+Include:
+
+- Colour picker.
+- HEX colour input.
+- Preset sports colour combinations.
+- Custom colour palettes.
+- Reset to default.
+
+---
+
+# 8. ADVANCED LOGO AND CUSTOM IMAGE UPLOAD
+
+Allow customers to upload their own artwork.
+
+Supported:
+- PNG.
+- JPG.
+- JPEG.
+- SVG after secure sanitization.
+
+Required features:
+
+- Multiple logo uploads.
+- Transparent PNG support.
+- Drag and drop.
+- Resize.
+- Rotate.
+- Move.
+- Duplicate.
+- Delete.
+- Undo and redo.
+- Layer ordering.
+- Lock and unlock.
+- Maintain aspect ratio.
+- Reset placement.
+
+Provide sport-specific placement positions.
+
+Examples:
+
+Cricket:
+- Left chest.
+- Right chest.
+- Centre chest.
+- Sleeve.
+- Upper back.
+- Lower back.
+
+Football:
+- Left chest crest.
+- Right chest logo.
+- Front sponsor.
+- Sleeve badge.
+- Back player name.
+- Back number.
+
+Basketball:
+- Front team name.
+- Front number.
+- Back name.
+- Back number.
+- Shorts logo.
+
+Swimming:
+- Suitable team branding areas that do not compromise the garment design.
+
+IMPORTANT:
+
+The uploaded image must attach to the actual garment surface.
+
+It must follow the garment when the model rotates.
+
+Never allow logos to float independently in front of the garment.
+
+Use UV texture composition for reliable artwork placement and DecalGeometry for suitable localized projections.
+
+Save original image references and their transformation data.
+
+---
+
+# 9. PLAYER NAME AND NUMBER CUSTOMIZATION
+
+Implement a dedicated text editor.
+
+Features:
+
+- Player name input.
+- Player number input.
+- Font selection.
+- Font size.
+- Font weight.
+- Text colour.
+- Outline colour.
+- Text alignment.
+- Position controls.
+- Rotation controls.
+- Front and back placement.
+- Live 3D preview.
+
+Use appropriate text placement for each garment.
+
+Ensure that names and numbers remain attached to the garment surface.
+
+---
+
+# 10. ADVANCED PATTERN LIBRARY
+
+Create a reusable sportswear pattern system.
+
+Include:
+
+- Solid colour.
+- Horizontal stripes.
+- Vertical stripes.
+- Diagonal stripes.
+- Gradient patterns.
+- Geometric patterns.
+- Abstract patterns.
+- Camouflage-inspired patterns.
+- Mesh-inspired patterns.
+- Indian tricolour-inspired combinations.
+- Custom team patterns.
+
+Allow customers to select patterns and customize their colours.
+
+Do not copy protected club or national-team trademarks without permission.
+
+---
+
+# 11. PROFESSIONAL 3D VIEWER
+
+Build a polished 3D product viewer.
+
+Required features:
+
+- 360-degree rotation.
+- Smooth zoom.
+- Pan controls.
+- Front view.
+- Back view.
+- Left view.
+- Right view.
+- Reset camera.
+- Realistic studio lighting.
+- Ground shadows.
+- Ambient lighting.
+- Anti-aliasing.
+- High-quality materials.
+- Responsive layout.
+
+The garment must remain centred and correctly scaled.
+
+Use Drei OrbitControls or an equivalent implementation.
+
+Avoid excessive camera movement and unstable lighting.
+
+Provide desktop and mobile controls.
+
+---
+
+# 12. ADVANCED CUSTOMIZATION EDITOR UI
+
+Create a professional sportswear editor.
+
+Suggested layout:
+
+LEFT SIDEBAR:
+- Sports selection.
+- Garment selection.
+- Colour selection.
+- Fabric selection.
+- Pattern library.
+- Logo upload.
+- Text editor.
+- Customization layers.
+
+CENTRE:
+- Interactive 3D garment preview.
+- Rotation controls.
+- Front/back/side view controls.
+- Zoom controls.
+
+RIGHT SIDEBAR:
+- Selected garment details.
+- Current customization summary.
+- Selected colours.
+- Uploaded artwork list.
+- Player name and number.
+- Price summary.
+
+BOTTOM:
+- Undo.
+- Redo.
+- Reset design.
+- Save design.
+- Add to cart.
+
+Use a clean, modern, premium e-commerce interface.
+
+Do not overload the editor with unnecessary controls.
+
+---
+
+# 13. ADVANCED 3D ENGINE ARCHITECTURE
+
+Create a reusable engine.
+
+Suggested structure:
+
+src/
+  features/
+    Customizer/
+      components/
+        GarmentViewer.tsx
+        GarmentLoader.tsx
+        CameraControls.tsx
+        LightingSetup.tsx
+        MaterialEditor.tsx
+        PanelColorEditor.tsx
+        LogoUploader.tsx
+        LogoPlacementEditor.tsx
+        PlayerTextEditor.tsx
+        PatternSelector.tsx
+        DesignToolbar.tsx
+      engine/
+        CustomizationEngine.ts
+        GarmentMaterialManager.ts
+        TextureComposer.ts
+        UVPlacementManager.ts
+        DecalManager.ts
+        ModelValidator.ts
+      store/
+        customizerStore.ts
+      types/
+        garment.types.ts
+        customization.types.ts
+      assets/
+        manifest.ts
+
+    Sports/
+      Cricket/
+        config.ts
+        garmentAssets.ts
+        customizationPositions.ts
+      Kabaddi/
+        config.ts
+        garmentAssets.ts
+        customizationPositions.ts
+      KhoKho/
+        config.ts
+        garmentAssets.ts
+        customizationPositions.ts
+      Badminton/
+        config.ts
+        garmentAssets.ts
+        customizationPositions.ts
+      Football/
+        config.ts
+        garmentAssets.ts
+        customizationPositions.ts
+      Archery/
+        config.ts
+        garmentAssets.ts
+        customizationPositions.ts
+      Boxing/
+        config.ts
+        garmentAssets.ts
+        customizationPositions.ts
+      Athletics/
+        config.ts
+        garmentAssets.ts
+        customizationPositions.ts
+      Hockey/
+        config.ts
+        garmentAssets.ts
+        customizationPositions.ts
+      Volleyball/
+        config.ts
+        garmentAssets.ts
+        customizationPositions.ts
+      Chess/
+        config.ts
+        garmentAssets.ts
+        customizationPositions.ts
+      Swimming/
+        config.ts
+        garmentAssets.ts
+        customizationPositions.ts
+      Basketball/
+        config.ts
+        garmentAssets.ts
+        customizationPositions.ts
+      Handball/
+        config.ts
+        garmentAssets.ts
+        customizationPositions.ts
+      Tennis/
+        config.ts
+        garmentAssets.ts
+        customizationPositions.ts
+
+Adapt this architecture to the existing repository rather than blindly creating duplicate folders.
+
+All sports must use the same reusable engine with independent configurations and assets.
+
+---
+
+# 14. MODEL ASSET REGISTRY
+
+Create a central model registry.
+
+Each garment configuration must contain:
+
+- Sport ID.
+- Garment ID.
+- Display name.
+- Model path.
+- Thumbnail path.
+- Supported material regions.
+- Supported customization locations.
+- Default colour palette.
+- Supported patterns.
+- Supported text placements.
+- Supported image placements.
+- Asset loading status.
+
+Example TypeScript concept:
+
+type GarmentConfig = {
+  id: string;
+  sportId: string;
+  name: string;
+  modelPath: string;
+  thumbnail?: string;
+  materialRegions: string[];
+  logoPositions: string[];
+  textPositions: string[];
+  supportsPanelColors: boolean;
+  supportsPatterns: boolean;
+};
+
+Validate configurations before rendering.
+
+Missing models must produce a clear asset status rather than a broken viewer.
+
+---
+
+# 15. SAVE AND RESTORE CUSTOM DESIGNS
+
+Save the complete customization state.
+
+Store:
+
+- Sport.
+- Garment.
+- Model version.
+- Selected colours.
+- Panel configurations.
+- Fabric and pattern selection.
+- Uploaded image references.
+- Logo positions.
+- Logo dimensions.
+- Rotation.
+- Player name.
+- Player number.
+- Text positions.
+- Layer order.
+- Design preview information.
+
+Use the existing backend and database architecture.
+
+Inspect existing API contracts before implementing persistence.
+
+Do not connect the frontend directly to MySQL.
+
+Do not hardcode database credentials, JWT secrets or private API keys.
+
+Do not invent backend endpoints without checking the existing backend.
+
+---
+
+# 16. PRODUCTION DESIGN EXPORT
+
+Prepare a structured design export system.
+
+Where proper UV maps and manufacturing templates exist, support:
+
+- Front design.
+- Back design.
+- Side design.
+- Fabric panel information.
+- Colour values.
+- Logo artwork.
+- Logo dimensions.
+- Player names and numbers.
+- UV coordinates.
+- Garment asset reference.
+- Customization specification.
+
+Provide a design specification export for manufacturing review.
+
+IMPORTANT:
+
+Do not call an output print-ready or manufacturing-ready unless it has been validated against the actual garment UV layout, print boundaries, bleed requirements and manufacturing specifications.
+
+Keep preview rendering and production artwork generation as separate processes.
+
+---
+
+# 17. INDIA-SPECIFIC E-COMMERCE INTEGRATION
+
+The 3D engine must work with Sportify India's e-commerce features.
+
+Support:
+
+- INR pricing.
+- Indian size charts.
+- Sizes in centimetres.
+- Men's and women's garment options where applicable.
+- College and university team orders.
+- School sports teams.
+- Sports academies.
+- Clubs.
+- Team bulk orders.
+- Individual player names and numbers.
+- Quantity-based pricing.
+- Cart and checkout integration.
+
+Ensure the selected garment and saved customization are preserved when adding to cart.
+
+---
+
+# 18. PERFORMANCE OPTIMIZATION
+
+The 3D editor must run smoothly on normal laptops and modern smartphones.
+
+Implement:
+
+- Lazy loading of garment models.
+- Model caching.
+- Texture compression.
+- GLB optimization.
+- Draco or Meshopt where suitable.
+- KTX2 textures where suitable.
+- Responsive rendering resolution.
+- Proper disposal of unused geometries and materials.
+- Avoid unnecessary React re-renders.
+- Debounce expensive texture updates.
+- Limit texture resolution based on device capability.
+- Loading indicators.
+- Model error handling.
+- Fallback states.
+
+Avoid loading all 15 sports' 3D models simultaneously.
+
+Only load the selected sport and garment.
+
+Provide a lightweight preview mode for low-performance devices.
+
+---
+
+# 19. SECURITY AND UPLOAD VALIDATION
+
+Implement safe image upload handling.
+
+- Validate file MIME types.
+- Validate file extensions.
+- Enforce file-size limits.
+- Sanitize SVG files before use.
+- Reject unsupported files.
+- Avoid executing uploaded content.
+- Use secure backend storage.
+- Preserve original file references.
+- Avoid exposing private storage credentials.
+
+Do not trust the file extension alone.
+
+---
+
+# 20. QUALITY ASSURANCE AND VALIDATION
+
+Test every sport and garment configuration.
+
+A garment is NOT accepted if:
+
+- It looks like Minecraft.
+- It has box-shaped sleeves.
+- It has square torso geometry.
+- It has disconnected parts.
+- It resembles plastic armour.
+- It has incorrect proportions.
+- It has broken UV mapping.
+- Uploaded logos float in front of the garment.
+- Material colours do not update correctly.
+- Rotation breaks customization placement.
+- The model is missing or invisible.
+
+Test:
+
+1. Model loading.
+2. Front and back views.
+3. 360-degree rotation.
+4. Colour changes.
+5. Panel colour changes.
+6. Logo uploads.
+7. Logo resizing and rotation.
+8. Player name and number.
+9. Pattern changes.
+10. Save and restore.
+11. Cart integration.
+12. Mobile performance.
+
+Create a validation report for all 15 sports showing:
+
+- Model asset availability.
+- Geometry quality.
+- UV mapping status.
+- Material status.
+- Logo placement status.
+- Customization status.
+- Performance status.
+
+Never mark a sport as fully completed if its actual garment model is missing.
+
+---
+
+# 21. IMPLEMENTATION PRIORITY
+
+Develop in the following order.
+
+PHASE 1 — FOUNDATION
+- Inspect existing project.
+- Inspect current 3D implementation.
+- Identify and remove box-shaped final garment geometry.
+- Set up reusable garment loading architecture.
+- Implement the shared 3D viewer.
+- Test one realistic cricket jersey.
+
+PHASE 2 — CORE CUSTOMIZATION
+- Colour editing.
+- Material regions.
+- Logo upload.
+- UV mapping.
+- Player name and number.
+- Pattern system.
+- Save and restore.
+
+PHASE 3 — ALL 15 SPORTS
+- Add independent configurations.
+- Connect sport-specific garment assets.
+- Implement garment-specific customization locations.
+- Validate each model.
+
+PHASE 4 — E-COMMERCE INTEGRATION
+- Save design.
+- Add to cart.
+- Preserve customization.
+- Connect existing backend.
+- Support bulk team orders.
+
+PHASE 5 — OPTIMIZATION
+- Optimize GLB assets.
+- Compress textures.
+- Test browser performance.
+- Test mobile responsiveness.
+- Complete quality validation.
+
+Do not wait until every sport has been modelled before testing the shared engine.
+
+---
+
+# 22. STRICT DEVELOPMENT RULES
+
+1. Inspect the existing GitHub repository before editing.
+2. Understand the existing React and 3D architecture.
+3. Preserve existing frontend features.
+4. Preserve authentication.
+5. Preserve backend APIs.
+6. Preserve MySQL integration.
+7. Do not delete existing working code.
+8. Do not rewrite the complete website unnecessarily.
+9. Do not create fake 3D models.
+10. Do not use Minecraft-style primitive geometry.
+11. Do not use one generic T-shirt for all 15 sports.
+12. Do not pretend missing assets are completed.
+13. Keep the code modular.
+14. Use TypeScript types.
+15. Use reusable components.
+16. Use realistic GLB/GLTF garment assets.
+17. Keep each sport independently configurable.
+18. Make sure all customizations work with the actual garment surface.
+19. Maintain existing project conventions and package versions.
+20. Test changes before declaring completion.
+
+Before major changes, create or recommend a Git backup branch.
+
+If an important model asset is unavailable, explain exactly which asset is missing and provide its required specifications. Do not block all other development because one model is missing.
+
+---
+
+# 23. FINAL EXPECTED RESULT
+
+Sportify India must have a professional 3D sportswear customization platform.
+
+I expect:
+
+- 15 independently configurable sports.
+- Realistic sport-specific garment models.
+- Proper garment geometry.
+- Natural fabric appearance.
+- High-quality 3D viewer.
+- 360-degree rotation.
+- Real-time panel colour customization.
+- Logo and custom image upload.
+- Player name and number customization.
+- Fabric patterns.
+- Design saving.
+- Cart integration.
+- Mobile-friendly rendering.
+- Optimized 3D asset loading.
+
+The final visual quality should resemble a professional sportswear product configurator, not a low-poly game or Minecraft character.
+
+**MOST IMPORTANT:**
+
+REALISTIC GARMENT MODELS > CORRECT SPORT-SPECIFIC SHAPES > FUNCTIONAL CUSTOMIZATION > PERFORMANCE > VISUAL POLISH.
+
+Start by inspecting the existing code and report the current 3D implementation, missing assets and recommended upgrade plan. Then implement the upgrade in phases without breaking existing functionality.
+
+Do not simply explain what needs to be done. Make the actual code changes in the existing project wherever possible.

@@ -1,0 +1,166 @@
+.si-admin-page {
+  padding-bottom: 64px;
+}
+
+.si-admin-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding: 12px 0 24px;
+}
+
+.si-admin-head h1 {
+  margin: 0 0 6px;
+  font-size: clamp(2rem, 3.4vw, 2.8rem);
+}
+
+.si-admin-head p {
+  margin: 0;
+  font-size: 13px;
+  color: var(--ink-muted);
+}
+
+.si-admin-kpis {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.si-admin-kpi {
+  padding: 20px;
+}
+
+.si-admin-kpi svg {
+  color: var(--tricolour-saffron);
+  margin-bottom: 8px;
+}
+
+.si-admin-kpi span {
+  display: block;
+  font-size: 12px;
+  color: var(--ink-muted);
+}
+
+.si-admin-kpi strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 32px;
+  color: var(--ink-primary);
+  margin-top: 4px;
+}
+
+.si-admin-orders {
+  padding: 24px;
+  margin-bottom: 20px;
+}
+
+.si-admin-orders-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.si-admin-orders-head h2 {
+  margin: 0;
+  font-size: 24px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.si-admin-controls {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.si-admin-controls input,
+.si-admin-controls select {
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  font-size: 13px;
+  background: var(--bg-surface);
+  color: var(--ink-primary);
+}
+
+.si-admin-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.si-admin-table th,
+.si-admin-table td {
+  padding: 12px;
+  text-align: left;
+  border-bottom: 1px solid var(--border-hairline);
+  vertical-align: top;
+}
+
+.si-admin-table th {
+  background: var(--bg-subtle);
+  font-size: 12px;
+  color: var(--ink-secondary);
+}
+
+.si-admin-table small {
+  display: block;
+  color: var(--ink-muted);
+  font-size: 11px;
+}
+
+.si-admin-table select {
+  padding: 6px 8px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.si-mono {
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+
+.si-admin-empty {
+  text-align: center !important;
+  padding: 32px !important;
+  color: var(--ink-muted);
+}
+
+.si-admin-roadmap {
+  padding: 20px 24px;
+  background: var(--tricolour-green-soft);
+  border-color: #BBF7D0;
+}
+
+.si-admin-roadmap h3 {
+  margin: 0 0 6px;
+  font-size: 18px;
+  color: var(--tricolour-green);
+}
+
+.si-admin-roadmap p {
+  margin: 0;
+  font-size: 13px;
+  color: var(--ink-secondary);
+}
+
+@media (max-width: 900px) {
+  .si-admin-kpis {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .si-admin-kpis {
+    grid-template-columns: 1fr;
+  }
+}

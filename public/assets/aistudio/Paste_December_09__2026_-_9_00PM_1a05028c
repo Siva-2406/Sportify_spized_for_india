@@ -1,0 +1,1472 @@
+# MASTER DEVELOPMENT PROMPT – SPORTIFY INDIA
+## Complete Indian Sportswear E-Commerce Website with 3D Sports Customizer
+
+You are a senior full-stack engineer, expert 3D web developer, UI/UX designer, product designer and e-commerce architect.
+
+Your task is to develop a complete, production-quality frontend for SPORTIFY INDIA, an Indian custom sportswear e-commerce platform inspired by Spized's customization business model.
+
+This is an existing team project. Some backend functionality and MySQL database connectivity may already be implemented by other developers.
+
+My responsibility is frontend development.
+
+Your primary objective is to build an attractive, functional and responsive sportswear e-commerce website, with a powerful interactive 3D customization studio supporting 15 different sports.
+
+Do not rebuild the existing project from scratch.
+
+--------------------------------------------------
+1. PROJECT VISION
+--------------------------------------------------
+
+PROJECT NAME: SPORTIFY INDIA
+
+PROJECT TYPE: Custom Sportswear E-Commerce Platform
+
+TARGET MARKET: INDIA
+
+CURRENCY: Indian Rupees (₹)
+
+CORE IDEA:
+
+Customers can select their sport, explore sport-specific apparel, choose a garment, customize its appearance in an interactive 3D studio and purchase their personalized sportswear.
+
+The platform should serve:
+
+- Individual athletes.
+- College students.
+- School sports teams.
+- Sports academies.
+- Professional sports clubs.
+- Amateur teams.
+- Coaches.
+- Tournament organizers.
+- Corporate sports teams.
+- Indian sports associations.
+
+Main brand message:
+
+"DESIGN YOUR TEAM. WEAR YOUR IDENTITY."
+
+Secondary message:
+
+"Your Sport. Your Colours. Your Identity."
+
+The overall experience must look like a premium commercial sportswear customization platform, not a basic student project.
+
+--------------------------------------------------
+2. IMPORTANT DEVELOPMENT RULES
+--------------------------------------------------
+
+Before making any changes:
+
+1. Inspect the existing repository.
+2. Identify the current frontend framework.
+3. Identify the existing project structure.
+4. Identify the current routing system.
+5. Identify existing UI components.
+6. Identify existing API services.
+7. Identify existing authentication.
+8. Identify existing backend integration.
+9. Identify the existing MySQL data flow through the backend.
+10. Identify available dependencies and 3D libraries.
+
+Use the existing technology stack.
+
+If the project uses React, consider Three.js with React Three Fiber and Drei for 3D development.
+
+If another framework is already being used, select a compatible 3D solution.
+
+Do not change the framework unnecessarily.
+
+Do not:
+- Delete existing backend files.
+- Modify the MySQL database schema without approval.
+- Replace existing API endpoints.
+- Expose environment variables or credentials.
+- Create a duplicate authentication system.
+- Commit private configuration files.
+- Replace working features with fake demonstrations.
+
+Before significant changes, explain the implementation plan.
+
+Preserve all existing working functionality.
+
+--------------------------------------------------
+3. BRAND IDENTITY AND DESIGN SYSTEM
+--------------------------------------------------
+
+Create a premium Indian sportswear brand identity.
+
+Design direction:
+- Modern.
+- Athletic.
+- Premium.
+- Minimal.
+- Energetic.
+- Professional.
+- Technology-focused.
+
+Suggested colours:
+
+Primary: Deep Navy #101B35
+Secondary: White #FFFFFF
+Accent: Electric Orange #FF6B35
+Additional: Sport Blue #246BFD
+Background: #F5F7FA
+Text: #151923
+
+Use the colours consistently.
+
+Typography:
+- Use a modern sans-serif font.
+- Use bold typography for major headings.
+- Maintain strong readability.
+- Use consistent font weights.
+
+Design components:
+- Header.
+- Navigation bar.
+- Footer.
+- Buttons.
+- Product cards.
+- Sport cards.
+- Search bar.
+- Filters.
+- Forms.
+- Modals.
+- Toast notifications.
+- Loading states.
+- Empty states.
+
+Avoid unnecessary gradients, excessive animations and overcrowded layouts.
+
+--------------------------------------------------
+4. COMPLETE WEBSITE STRUCTURE
+--------------------------------------------------
+
+Create the following frontend pages.
+
+PUBLIC PAGES:
+
+1. Home.
+2. All Sports.
+3. Individual Sport Category.
+4. Product Listing.
+5. Product Details.
+6. 3D Customization Studio.
+7. How It Works.
+8. About Us.
+9. Contact Us.
+10. FAQ.
+11. Size Guide.
+12. Shipping and Returns.
+13. Privacy Policy.
+14. Terms and Conditions.
+
+CUSTOMER PAGES:
+
+15. Registration.
+16. Login.
+17. Forgot Password, if supported.
+18. Customer Dashboard.
+19. My Profile.
+20. My Orders.
+21. Order Details.
+22. Saved Designs, if supported.
+23. Saved Addresses, if supported.
+24. Shopping Cart.
+25. Checkout.
+26. Order Confirmation.
+
+ADMIN PAGES:
+
+27. Admin Dashboard, if supported by the existing backend.
+28. Product Management.
+29. Sports Category Management.
+30. Order Management.
+31. Customer Management.
+32. Inventory Management.
+33. Sales Analytics.
+
+Create proper navigation and route protection.
+
+Do not display admin pages to unauthorized users.
+
+--------------------------------------------------
+5. HOME PAGE
+--------------------------------------------------
+
+Build a premium homepage.
+
+SECTION 1 – ANNOUNCEMENT BAR
+
+Display:
+- Custom sportswear.
+- Team orders.
+- Indian customer support.
+- Applicable promotional messages only when configured.
+
+SECTION 2 – HEADER
+
+Include:
+- Sportify India logo.
+- Home.
+- Shop.
+- Sports.
+- Customize.
+- How It Works.
+- About Us.
+- Search.
+- Account.
+- Wishlist, if supported.
+- Cart.
+
+Create a responsive mobile navigation menu.
+
+SECTION 3 – HERO BANNER
+
+Main heading:
+
+"DESIGN YOUR TEAM. WEAR YOUR IDENTITY."
+
+Supporting text:
+
+"Create personalized sportswear for your team with powerful customization and live 3D previews."
+
+Buttons:
+- Customize Your Jersey.
+- Explore Sports.
+
+Use premium sportswear photography.
+
+SECTION 4 – EXPLORE 15 SPORTS
+
+Display all 15 sports using attractive cards.
+
+Each card:
+- Sport image.
+- Sport name.
+- Short description.
+- Explore button.
+
+SECTION 5 – HOW IT WORKS
+
+Display a four-step process:
+
+1. Choose Your Sport.
+2. Select Your Apparel.
+3. Customize in 3D.
+4. Place Your Order.
+
+SECTION 6 – FEATURED PRODUCTS
+
+Display products using backend data.
+
+SECTION 7 – 3D CUSTOMIZATION PROMOTION
+
+Create a large visual section promoting the 3D Customization Studio.
+
+Heading:
+
+"SEE YOUR DESIGN COME TO LIFE."
+
+Button:
+
+"START 3D DESIGNING"
+
+SECTION 8 – WHY SPORTIFY INDIA
+
+Include:
+- Sports-specific designs.
+- Team customization.
+- Personalized player details.
+- Easy online ordering.
+- Indian customer experience.
+
+Do not claim manufacturing quality, delivery times or certifications that have not been verified.
+
+SECTION 9 – FOOTER
+
+Include:
+- About.
+- Contact.
+- Sports categories.
+- Customer support.
+- Policies.
+- Social links, if available.
+- Copyright.
+
+--------------------------------------------------
+6. SPORTS CATEGORY SYSTEM – 15 SPORTS
+--------------------------------------------------
+
+Create separate categories and sport-specific apparel experiences for all 15 sports.
+
+IMPORTANT:
+
+Do not show the same generic jersey for all sports.
+
+Each sport must have its own apparel categories, suitable garment shape, customization options, product images and 3D model configuration.
+
+SPORT 01 – CRICKET
+
+Products:
+- Cricket jersey.
+- Cricket trousers.
+- Training T-shirt.
+- Team tracksuit.
+- Practice wear.
+
+3D customization:
+- Front and back jersey view.
+- Sleeve design.
+- Collar style.
+- Body colours.
+- Shoulder pattern.
+- Side panel colours.
+- Team name.
+- Player name.
+- Player number.
+- Team logo.
+- Sponsor logo.
+- Trouser colours where supported.
+
+SPORT 02 – KABADDI
+
+Products:
+- Kabaddi jersey.
+- Kabaddi shorts.
+- Team training wear.
+- Tracksuit.
+
+3D customization:
+- Athletic jersey shape.
+- Sleeveless and short-sleeve options where supported.
+- Jersey body colour.
+- Side panels.
+- Team name.
+- Player name.
+- Player number.
+- Team logo.
+- Sponsor placement.
+
+SPORT 03 – KHO-KHO
+
+Products:
+- Kho-Kho jersey.
+- Team shorts.
+- Training T-shirt.
+- Team tracksuit.
+
+3D customization:
+- Sport-specific athletic fit.
+- Collar options.
+- Sleeve options.
+- Contrasting side panels.
+- Team name.
+- Player name.
+- Player number.
+- Team logo.
+- Sponsor logo.
+
+SPORT 04 – BADMINTON
+
+Products:
+- Badminton T-shirt.
+- Badminton shorts.
+- Sports skirt.
+- Training jersey.
+- Tracksuit.
+
+3D customization:
+- Lightweight sportswear appearance.
+- Collar design.
+- Sleeve design.
+- Front and back colour patterns.
+- Player name.
+- Player number where applicable.
+- Club logo.
+- Sponsor logo.
+
+SPORT 05 – FOOTBALL
+
+Products:
+- Football jersey.
+- Football shorts.
+- Goalkeeper jersey.
+- Training wear.
+- Tracksuit.
+
+3D customization:
+- Front and back jersey.
+- Sleeve patterns.
+- Collar style.
+- Side panels.
+- Shoulder design.
+- Player name.
+- Player number.
+- Team badge.
+- Sponsor logo.
+- Short customization.
+
+SPORT 06 – ARCHERY
+
+Products:
+- Archery T-shirt.
+- Performance polo.
+- Training trousers.
+- Sports tracksuit.
+
+3D customization:
+- Performance apparel.
+- Sleeve options.
+- Collar options.
+- Body and shoulder colour.
+- Athlete name.
+- Club logo.
+- National or team-inspired colours.
+- Sponsor placement.
+
+Do not add weapon or bow customization. This is an apparel customizer.
+
+SPORT 07 – BOXING
+
+Products:
+- Boxing shorts.
+- Boxing singlet.
+- Training T-shirt.
+- Boxing robe, if available.
+
+3D customization:
+- Boxing singlet front and back.
+- Shorts front and side.
+- Waistband colours.
+- Side panel patterns.
+- Athlete name.
+- Team or academy logo.
+- Sponsor placement.
+
+SPORT 08 – ATHLETICS
+
+Products:
+- Running singlet.
+- Running T-shirt.
+- Running shorts.
+- Track pants.
+- Tracksuit.
+
+3D customization:
+- Sleeveless and short-sleeve apparel.
+- Side stripe designs.
+- Body patterns.
+- Athlete name.
+- Club logo.
+- Team colours.
+- Optional bib-style number where supported.
+
+SPORT 09 – HOCKEY
+
+Products:
+- Hockey jersey.
+- Hockey shorts.
+- Training T-shirt.
+- Tracksuit.
+
+3D customization:
+- Front and back jersey.
+- Sleeve design.
+- Collar style.
+- Side panel colours.
+- Team name.
+- Player name.
+- Player number.
+- Club badge.
+- Sponsor logo.
+
+SPORT 10 – VOLLEYBALL
+
+Products:
+- Volleyball jersey.
+- Volleyball shorts.
+- Training T-shirt.
+- Team tracksuit.
+
+3D customization:
+- Sleeveless and short-sleeve options.
+- Front and back design.
+- Side panels.
+- Player name.
+- Player number.
+- Team logo.
+- Captain designation, where applicable.
+
+SPORT 11 – CHESS
+
+Products:
+- Chess polo T-shirt.
+- Chess T-shirt.
+- Club hoodie.
+- Team jacket.
+
+3D customization:
+- Polo collar.
+- T-shirt fit.
+- Front and back design.
+- Chess-inspired patterns.
+- Club name.
+- Player name.
+- Chess club logo.
+- Sponsor logo.
+
+SPORT 12 – SWIMMING
+
+Products:
+- Competitive swimsuit.
+- Swim training suit.
+- Rash guard.
+- Swim cap.
+
+3D customization:
+- Swimsuit front and back patterns.
+- Available colour combinations.
+- Athlete name or club identity where supported.
+- Swim cap design.
+- Club logo placement where supported.
+
+IMPORTANT:
+Swimwear requires appropriate product-specific models and materials. Do not use a generic T-shirt mesh as a swimsuit.
+
+SPORT 13 – BASKETBALL
+
+Products:
+- Basketball jersey.
+- Basketball shorts.
+- Reversible jersey.
+- Training T-shirt.
+
+3D customization:
+- Sleeveless jersey.
+- Front and back design.
+- Neckline and armhole trim.
+- Side stripes.
+- Team name.
+- Player name.
+- Player number.
+- Team logo.
+- Shorts customization.
+
+SPORT 14 – HANDBALL
+
+Products:
+- Handball jersey.
+- Handball shorts.
+- Goalkeeper apparel.
+- Training T-shirt.
+
+3D customization:
+- Sport-specific jersey.
+- Sleeve style.
+- Front and back colours.
+- Side patterns.
+- Player name.
+- Player number.
+- Team logo.
+- Sponsor logo.
+
+SPORT 15 – TENNIS
+
+Products:
+- Tennis polo.
+- Tennis T-shirt.
+- Tennis shorts.
+- Tennis skirt.
+- Tracksuit.
+
+3D customization:
+- Polo and T-shirt shapes.
+- Collar style.
+- Sleeve design.
+- Skirt and shorts where supported.
+- Front and back patterns.
+- Athlete name.
+- Club logo.
+- Sponsor placement.
+
+--------------------------------------------------
+7. MAIN FEATURE – INTERACTIVE 3D CUSTOMIZATION STUDIO
+--------------------------------------------------
+
+This is the most important feature of Sportify India.
+
+Build a powerful, professional and interactive 3D product customization studio.
+
+The user must be able to see a realistic 3D representation of the selected sportswear.
+
+The 3D studio should be inspired by professional product configurators.
+
+TECHNOLOGY:
+
+If compatible with the existing React project, use:
+- Three.js.
+- React Three Fiber.
+- React Three Drei.
+- Appropriate texture and material utilities.
+- GLTF/GLB models.
+- Canvas-based texture generation when appropriate.
+
+Do not install unnecessary libraries.
+
+Use the existing framework and dependency structure.
+
+A. 3D VIEWPORT
+
+Display a large interactive 3D preview.
+
+Required functionality:
+- Rotate the garment.
+- Zoom in and out.
+- Pan where appropriate.
+- Front view.
+- Back view.
+- Left side view.
+- Right side view.
+- Reset camera.
+- Fullscreen mode.
+- Lighting controls where useful.
+- Smooth camera transitions.
+
+The 3D garment should remain visually clear during customization.
+
+B. SPORT-SPECIFIC 3D MODELS
+
+Create a different suitable 3D garment configuration for each of the 15 sports.
+
+Do not use one identical generic shirt model for all categories.
+
+Use the correct garment type:
+- Cricket jersey.
+- Kabaddi jersey and shorts.
+- Kho-Kho jersey.
+- Badminton apparel.
+- Football jersey and shorts.
+- Archery performance shirt.
+- Boxing singlet and shorts.
+- Athletics singlet and shorts.
+- Hockey jersey.
+- Volleyball jersey.
+- Chess polo.
+- Swimming suit and cap.
+- Basketball jersey and shorts.
+- Handball jersey and shorts.
+- Tennis polo, shorts and skirt.
+
+MODEL REQUIREMENTS:
+
+- Appropriate garment silhouette.
+- Front and back surfaces.
+- Correct sleeve or sleeveless construction.
+- Separate customizable material regions where possible.
+- Appropriate UV mapping.
+- Clean textures.
+- Realistic fabric appearance.
+- Correct proportions.
+- Suitable garment-specific materials.
+
+If model assets do not exist, create a reusable procedural model system or prepare clearly defined model asset placeholders.
+
+Do not claim a model is realistic if it is only a primitive shape.
+
+Prioritize a working and extendable 3D system.
+
+C. 3D CUSTOMIZATION CONTROL PANEL
+
+Place a customization panel beside the 3D viewport.
+
+Desktop:
+- 3D preview on the left.
+- Customization controls on the right.
+
+Mobile:
+- 3D preview first.
+- Customization controls below or in a collapsible panel.
+
+Organize controls into tabs:
+
+TAB 1 – GARMENT
+
+- Select garment.
+- Select product type.
+- Select available fit.
+- Select sleeve type.
+- Select size.
+
+Only show options supported by the selected product.
+
+TAB 2 – COLOURS
+
+Allow the customer to customize:
+- Main body colour.
+- Secondary colour.
+- Sleeve colour.
+- Collar colour.
+- Side panel colour.
+- Shoulder colour.
+- Trim colour.
+- Shorts colour where supported.
+
+Provide:
+- Colour palette.
+- Custom HEX colour input.
+- Recently selected colours.
+- Reset colour button.
+
+Every change must update the 3D preview immediately.
+
+TAB 3 – PATTERNS
+
+Provide pattern options such as:
+- Solid.
+- Stripes.
+- Diagonal.
+- Gradient.
+- Geometric.
+- Waves.
+- Abstract.
+- Side panels.
+- Custom pattern.
+
+Patterns must be applied to the garment's actual 3D surface, not merely displayed as decorative controls.
+
+TAB 4 – TEXT
+
+Allow:
+- Team name.
+- Player name.
+- Player number.
+- Club name.
+- Optional tagline.
+
+Controls:
+- Font selection.
+- Text size.
+- Text colour.
+- Text alignment.
+- Front/back placement.
+- Text position.
+- Rotation, where supported.
+
+Use Indian team naming examples for demonstration only.
+
+TAB 5 – LOGOS
+
+Allow customers to upload:
+- Team logo.
+- Club logo.
+- Academy logo.
+- Sponsor logo.
+
+Requirements:
+- Image preview.
+- File type validation.
+- File size validation.
+- Placement controls.
+- Size adjustment.
+- Position adjustment.
+- Remove logo option.
+
+Support PNG with transparency and appropriate image formats.
+
+Do not execute uploaded files or trust their contents.
+
+TAB 6 – DESIGN DETAILS
+
+Allow:
+- Front design.
+- Back design.
+- Sleeve design.
+- Collar design.
+- Side panel design.
+
+Show the corresponding garment surface in the preview.
+
+TAB 7 – PREVIEW
+
+Allow:
+- Front view.
+- Back view.
+- Side view.
+- Zoom.
+- Reset.
+- Fullscreen.
+- Final design review.
+
+D. LIVE 3D UPDATES
+
+Every user action should update the 3D model immediately.
+
+Examples:
+
+When the customer changes the jersey body colour:
+- Update the main garment material.
+
+When the customer changes sleeve colour:
+- Update the sleeve material only.
+
+When the customer enters a player name:
+- Display the text on the selected garment surface.
+
+When the customer uploads a logo:
+- Display the logo on the selected position.
+
+When the customer changes a pattern:
+- Apply the pattern to the appropriate garment texture or material.
+
+When the customer rotates the model:
+- Preserve all customization.
+
+The customization state must remain consistent when changing camera views.
+
+E. REALISTIC FABRIC MATERIALS
+
+Use appropriate fabric appearances.
+
+Examples:
+- Polyester sportswear.
+- Breathable mesh.
+- Performance knit.
+- Stretch fabric for swimwear.
+- Athletic training material.
+
+Use realistic roughness, normal maps and material properties where available.
+
+Avoid excessive reflections and plastic-like appearances.
+
+F. DESIGN SAVE AND RESTORE
+
+Allow customers to:
+- Save a design.
+- Edit a saved design.
+- Duplicate a design.
+- Reset a design.
+- Preview saved designs.
+
+Persist saved designs through the existing backend when supported.
+
+If backend support is unavailable, implement a clearly identified local development fallback and do not claim the design is permanently saved to the account.
+
+G. ADD TO CART FROM 3D STUDIO
+
+When the customer clicks "Add Customized Product to Cart":
+
+1. Validate selected product.
+2. Validate selected size.
+3. Validate quantity.
+4. Validate customization information.
+5. Preserve colours and patterns.
+6. Preserve team name and player details.
+7. Preserve uploaded logo references.
+8. Preserve selected garment configuration.
+9. Generate a design preview image when technically supported.
+10. Submit the customization to the existing backend API.
+
+The cart must display the customized product details.
+
+IMPORTANT:
+Do not lose customization when navigating between the customizer and cart.
+
+--------------------------------------------------
+8. INDIAN CUSTOMER EXPERIENCE
+--------------------------------------------------
+
+Make the website suitable for Indian users.
+
+Currency:
+- INR (₹).
+
+Address fields:
+- Full name.
+- Mobile number.
+- House or flat number.
+- Street.
+- Area.
+- City.
+- District, where required.
+- State.
+- PIN code.
+
+Mobile number:
+- Validate Indian mobile number formats.
+- Do not accept invalid values.
+
+Indian states and union territories:
+- Provide a suitable searchable state selector.
+- Use proper Indian address formatting.
+
+Size selection:
+- Display size charts in centimetres.
+- Include chest, waist, length and other relevant measurements where product specifications are available.
+- Support XS, S, M, L, XL, XXL and additional sizes when configured.
+- Do not assume every garment uses the same size chart.
+
+Team ordering:
+- Support multiple player entries when backend functionality allows.
+- Support individual names and jersey numbers.
+- Support team order workflows.
+- Provide a bulk-order enquiry interface.
+
+Payment:
+- Prepare a checkout interface suitable for Indian payment providers.
+- Integrate payment only through the existing or approved backend payment flow.
+- Do not simulate successful payment transactions.
+
+Language:
+- English as the initial interface language.
+- Structure the UI so Tamil and other Indian languages can be added later.
+- Do not translate text automatically without proper language content.
+
+--------------------------------------------------
+9. PRODUCT LISTING AND PRODUCT DETAILS
+--------------------------------------------------
+
+Create professional product pages.
+
+PRODUCT LISTING:
+
+- Product images.
+- Product names.
+- Sport category.
+- Price.
+- Available sizes.
+- Filters.
+- Sorting.
+- Search.
+- Pagination or load more.
+- Customize button.
+- Quick view where useful.
+
+PRODUCT FILTERS:
+
+- Sport.
+- Product type.
+- Size.
+- Price range.
+- Colour.
+- Fit.
+- Availability.
+
+PRODUCT DETAILS:
+
+- Image gallery.
+- Product description.
+- Product specifications.
+- Price.
+- Size chart.
+- Material details.
+- Available colours.
+- Customization availability.
+- Related products.
+- Add to Cart.
+- Customize in 3D.
+
+Use backend product data whenever available.
+
+Do not invent product prices, inventory or specifications.
+
+--------------------------------------------------
+10. SHOPPING CART AND CHECKOUT
+--------------------------------------------------
+
+SHOPPING CART:
+
+- Add products.
+- Remove products.
+- Change quantity.
+- Display customized preview.
+- Display selected size.
+- Display colour selection.
+- Display names and numbers.
+- Display customization summary.
+- Calculate subtotal.
+- Calculate applicable discounts.
+- Display shipping charges when available.
+- Display final total.
+
+CHECKOUT:
+
+- Customer information.
+- Mobile number.
+- Delivery address.
+- PIN code.
+- Order summary.
+- Product customization details.
+- Delivery charges.
+- Payment method.
+- Place Order.
+
+Use existing backend APIs.
+
+Do not hardcode a successful payment response.
+
+--------------------------------------------------
+11. AUTHENTICATION AND CUSTOMER DASHBOARD
+--------------------------------------------------
+
+Integrate existing authentication.
+
+Required features:
+- Registration.
+- Login.
+- Logout.
+- User profile.
+- Password validation.
+- Protected routes.
+- Authentication persistence.
+- Error messages.
+- Loading states.
+
+Follow the existing JWT or session-based architecture.
+
+Do not create duplicate authentication logic.
+
+CUSTOMER DASHBOARD:
+
+- Profile.
+- Edit profile.
+- My orders.
+- Order history.
+- Order details.
+- Order tracking.
+- Saved addresses.
+- Saved designs.
+- Logout.
+
+Only show features supported by the backend.
+
+--------------------------------------------------
+12. ADMIN DASHBOARD
+--------------------------------------------------
+
+If supported by the existing backend, create:
+
+- Overview.
+- Product management.
+- Category management.
+- Customer management.
+- Order management.
+- Inventory management.
+- Customization management.
+- Sales analytics.
+- Order status management.
+
+Protect all admin routes through backend authorization.
+
+--------------------------------------------------
+13. BACKEND API INTEGRATION
+--------------------------------------------------
+
+The backend and MySQL database are maintained partly by other team members.
+
+Your frontend must communicate with the backend through APIs.
+
+Never connect directly from the browser to MySQL.
+
+First inspect the actual API endpoints.
+
+Suggested frontend services:
+
+- authService.
+- productService.
+- categoryService.
+- userService.
+- cartService.
+- orderService.
+- customizationService.
+- uploadService.
+- adminService.
+
+These are suggested frontend modules, not confirmed backend routes.
+
+Use the actual endpoint URLs and request formats from the existing project.
+
+If an endpoint is missing:
+1. Identify the missing functionality.
+2. Explain which API is required.
+3. Ask for approval before changing the backend.
+4. Do not invent a working API and pretend it exists.
+
+Handle:
+- API loading.
+- Successful responses.
+- Validation errors.
+- Unauthorized requests.
+- Server failures.
+- Network errors.
+- Empty data.
+- Token expiry.
+
+Use a centralized API configuration.
+
+Keep secrets outside frontend source code.
+
+--------------------------------------------------
+14. TECHNICAL ARCHITECTURE FOR 3D
+--------------------------------------------------
+
+Build the customizer as a reusable module.
+
+Suggested conceptual structure:
+
+src/
+  components/
+    common/
+    layout/
+    products/
+    sports/
+    customization/
+      CustomizerStudio/
+      ModelViewer/
+      CustomizationPanel/
+      ColourSelector/
+      PatternSelector/
+      TextEditor/
+      LogoUploader/
+      PreviewControls/
+  pages/
+    Home/
+    Sports/
+    Products/
+    ProductDetails/
+    Customizer/
+    Cart/
+    Checkout/
+    Account/
+    Admin/
+  services/
+  hooks/
+  context/
+  utils/
+  assets/
+    images/
+    icons/
+    models/
+      cricket/
+      kabaddi/
+      kho-kho/
+      badminton/
+      football/
+      archery/
+      boxing/
+      athletics/
+      hockey/
+      volleyball/
+      chess/
+      swimming/
+      basketball/
+      handball/
+      tennis/
+    textures/
+  styles/
+
+This is a suggested structure. Adapt it to the existing repository.
+
+3D MODEL FORMAT:
+
+Prefer optimized GLB or GLTF models.
+
+Each garment should have:
+- Correct mesh.
+- Appropriate UV mapping.
+- Named material regions.
+- Front and back surfaces.
+- Correct garment-specific proportions.
+- Appropriate texture maps.
+- Optimized polygon count.
+
+Use reusable material and texture systems.
+
+Do not load all 15 sports' 3D assets on the homepage.
+
+Load the selected model when the customer opens the relevant customizer.
+
+Use lazy loading and caching where appropriate.
+
+3D PERFORMANCE:
+
+- Optimize model size.
+- Compress textures.
+- Avoid unnecessary draw calls.
+- Avoid excessive lighting.
+- Use appropriate shadows.
+- Provide loading indicators.
+- Handle WebGL failures.
+- Support mobile devices.
+- Dispose of unused resources.
+- Avoid memory leaks.
+
+If a device cannot render the full 3D experience, provide an appropriate fallback preview and clear message.
+
+--------------------------------------------------
+15. 3D MODEL AND ASSET REQUIREMENTS
+--------------------------------------------------
+
+Do not pretend that 15 production-ready 3D garment models already exist.
+
+First inspect available model assets.
+
+Create an asset availability report containing:
+
+- Sport.
+- Garment type.
+- Model file.
+- Texture availability.
+- UV mapping status.
+- Customizable material regions.
+- Front/back coverage.
+- Missing assets.
+
+For missing assets, provide a development plan.
+
+The preferred result is 15 sport-specific model configurations, using appropriate garment assets.
+
+If suitable assets are unavailable:
+- Create a reusable garment configuration system.
+- Use genuine sport-appropriate model assets where possible.
+- Use clearly labeled temporary models for development.
+- Do not use the same generic T-shirt for swimming, boxing, basketball and all other sports.
+- Do not claim a temporary model is production-ready.
+
+The final system must allow individual 3D models to be replaced without rewriting the entire customizer.
+
+--------------------------------------------------
+16. CUSTOMIZATION DATA STRUCTURE
+--------------------------------------------------
+
+Maintain a structured customization state.
+
+Conceptual fields:
+
+- productId.
+- sportId.
+- garmentType.
+- modelId.
+- selectedSize.
+- quantity.
+- mainColour.
+- secondaryColour.
+- sleeveColour.
+- collarColour.
+- panelColour.
+- patternId.
+- teamName.
+- playerName.
+- playerNumber.
+- textColour.
+- fontId.
+- logoReferences.
+- logoPositions.
+- selectedView.
+- designPreview.
+
+The actual structure should match the backend contract.
+
+Do not send large raw 3D model files or unnecessary texture data in every API request.
+
+Use appropriate uploaded asset references and structured customization data.
+
+Ensure saved designs can be restored consistently.
+
+--------------------------------------------------
+17. RESPONSIVE DESIGN
+--------------------------------------------------
+
+Support:
+
+- Desktop.
+- Laptop.
+- Tablet.
+- Android.
+- iPhone.
+
+Desktop:
+- Large product images.
+- Side-by-side 3D viewer and controls.
+- Full navigation.
+- Wide product grids.
+
+Mobile:
+- Compact header.
+- Vertical 3D viewer.
+- Collapsible customization controls.
+- Touch-friendly colour selectors.
+- Easy model rotation.
+- Responsive product cards.
+- Mobile checkout.
+- No horizontal overflow.
+
+Test the 3D customizer on mobile and desktop.
+
+--------------------------------------------------
+18. ACCESSIBILITY AND USABILITY
+--------------------------------------------------
+
+Provide:
+- Keyboard navigation.
+- Clear labels.
+- Accessible buttons.
+- Sufficient colour contrast.
+- Readable text.
+- Form validation.
+- Useful error messages.
+- Loading feedback.
+- Confirmation messages.
+- Responsive controls.
+
+Do not communicate product differences using colour alone.
+
+--------------------------------------------------
+19. TESTING AND QUALITY CONTROL
+--------------------------------------------------
+
+Test all major features.
+
+HOME:
+- Navigation works.
+- Sports cards work.
+- Product links work.
+
+SPORTS:
+- All 15 sports display.
+- Each sport opens its correct category.
+- Sport-specific products appear.
+
+3D CUSTOMIZER:
+- Correct model loads.
+- Rotation works.
+- Zoom works.
+- Front/back view works.
+- Colour changes work.
+- Pattern changes work.
+- Text changes work.
+- Logo uploads work.
+- Customization persists when rotating.
+- Reset works.
+- Add to Cart preserves design information.
+
+PRODUCTS:
+- Search works.
+- Filters work.
+- Sorting works.
+- Product details load.
+
+AUTHENTICATION:
+- Registration works where supported.
+- Login works.
+- Logout works.
+- Protected routes work.
+
+CART:
+- Add works.
+- Remove works.
+- Quantity changes work.
+- Customized details remain available.
+
+CHECKOUT:
+- Address validation works.
+- Order summary is accurate.
+- Backend integration works.
+
+RESPONSIVE:
+- Desktop layout works.
+- Tablet layout works.
+- Mobile layout works.
+
+Fix errors before reporting a feature as complete.
+
+--------------------------------------------------
+20. DEVELOPMENT PHASES
+--------------------------------------------------
+
+Build the project in the following phases.
+
+PHASE 1 – PROJECT INSPECTION
+Inspect repository, technology, routes, backend integration and assets.
+
+PHASE 2 – DESIGN SYSTEM
+Create typography, colour system, reusable UI components and layouts.
+
+PHASE 3 – MAIN WEBSITE
+Build homepage, header, footer, navigation and all 15 sport category pages.
+
+PHASE 4 – PRODUCT SYSTEM
+Build listing pages, filters, product details and size selection.
+
+PHASE 5 – 3D CUSTOMIZATION ENGINE
+Build the 3D viewport, model loading, camera controls, garment materials and customization state.
+
+PHASE 6 – 15 SPORT CONFIGURATIONS
+Implement separate sport-specific garment configurations and customization controls.
+
+PHASE 7 – CUSTOMER FEATURES
+Implement registration, login, profile, dashboard and saved designs using existing APIs.
+
+PHASE 8 – CART AND CHECKOUT
+Integrate product customization with shopping cart, order placement and payment flow.
+
+PHASE 9 – ADMIN FEATURES
+Build supported admin interfaces.
+
+PHASE 10 – TESTING AND OPTIMIZATION
+Test, fix errors, optimize models and improve responsiveness.
+
+Do not attempt to implement all phases in one uncontrolled code change.
+
+After each phase:
+- Report completed work.
+- List modified files.
+- List incomplete features.
+- Identify missing assets.
+- Identify missing backend APIs.
+- Test the implemented features.
+
+--------------------------------------------------
+21. FINAL ACCEPTANCE CRITERIA
+--------------------------------------------------
+
+The final Sportify India website must provide:
+
+1. A premium homepage.
+2. All 15 sports categories.
+3. Sport-specific product listings.
+4. Product detail pages.
+5. An interactive 3D customization studio.
+6. Appropriate 3D garment configurations for all 15 sports.
+7. Live garment colour customization.
+8. Pattern customization.
+9. Team name customization.
+10. Player name and number customization.
+11. Team and sponsor logo uploads.
+12. Front, back and side previews.
+13. Save and restore designs.
+14. Add customized products to cart.
+15. Indian customer registration and login.
+16. Indian address and PIN code support.
+17. Checkout and order placement through implemented backend flows.
+18. Customer dashboard.
+19. Responsive mobile experience.
+20. Secure backend integration.
+21. Clean and maintainable code.
+
+The 3D customizer is the main differentiating feature of Sportify India.
+
+Do not prioritize decorative effects over working functionality.
+
+Do not use fake buttons or pretend that unavailable backend services are implemented.
+
+Build a genuine, extensible sportswear customization platform.
+
+FINAL INSTRUCTION:
+
+Start by inspecting the existing repository and preparing a development plan.
+
+Do not modify files until the initial inspection is complete.
+
+Then implement the website phase by phase, preserving all existing work and keeping the project functional throughout development.

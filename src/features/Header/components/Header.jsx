@@ -1,0 +1,144 @@
+import { useState } from "react";
+import { Link, NavLink, useNavigate } from "react-router-dom";
+import {
+  Box,
+  Heart,
+  Menu,
+  Search,
+  ShieldCheck,
+  ShoppingBag,
+  User
+} from "lucide-react";
+import { useAuth, useCart, useUserLibrary } from "../../../hooks";
+import { MobileMenu } from "../../Navigation";
+import "../styles/header.css";
+
+export function Header() {
+  const { user } = useAuth();
+  const { count: cartCount } = useCart();
+  const { wishlist } = useUserLibrary();
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [searchOpen, setSearchOpen] = useState(false);
+  const [query, setQuery] = useState("");
+  const navigate = useNavigate();
+
+  const handleSearch = (event) => {
+    event.preventDefault();
+    const cleaned = query.trim();
+    setSearchOpen(false);
+    navigate(cleaned ? `/products?q=${encodeURIComponent(cleaned)}` : "/products");
+  };
+
+  return (
+    <header className="si-header">
+      <div className="tricolour-bar" aria-hidden="true" />
+
+      <div className="si-utility-strip">
+        <div className="si-container si-utility-inner">
+          <span>Custom 3D Teamwear across 15 Indian Sports · Prices in INR (₹)</span>
+          <div className="si-utility-links">
+            <Link to="/size-guide">Size Guide</Link>
+            <span>·</span>
+            <Link to="/contact">Bulk Team Enquiry</Link>
+            <span>·</span>
+            <span title="Regional languages planned for upcoming release">EN (IN)</span>
+          </div>
+        </div>
+      </div>
+
+      <div className="si-header-main">
+        <div className="si-container si-header-inner">
+          <Link to="/" className="si-brand" aria-label="Sportify India Home">
+            <span className="si-brand-emblem" aria-hidden="true">
+              <span className="si-emblem-saffron" />
+              <span className="si-emblem-white" />
+              <span className="si-emblem-green" />
+            </span>
+            <span className="si-brand-text">
+              <strong>SPORTIFY</strong>
+              <small>INDIA</small>
+            </span>
+          </Link>
+
+          <nav className="si-nav" aria-label="Primary">
+            <NavLink to="/" end>Home</NavLink>
+            <NavLink to="/sports">Sports</NavLink>
+            <NavLink to="/products">Shop</NavLink>
+            <NavLink to="/customize/cricket" className="si-nav-studio">
+              <Box size={14} />
+              3D Studio
+            </NavLink>
+            <NavLink to="/how-it-works">How It Works</NavLink>
+            <NavLink to="/about">About</NavLink>
+          </nav>
+
+          <div className="si-header-actions">
+            <button
+              type="button"
+              className="si-icon-btn"
+              onClick={() => setSearchOpen((prev) => !prev)}
+              aria-label="Search sportswear"
+            >
+              <Search size={18} />
+            </button>
+
+            <Link to="/wishlist" className="si-icon-btn" aria-label="Wishlist">
+              <Heart size={18} />
+              {wishlist.length > 0 && (
+                <span className="si-count-dot tabular-nums">{wishlist.length}</span>
+              )}
+            </Link>
+
+            <Link to="/cart" className="si-icon-btn" aria-label="Shopping Cart">
+              <ShoppingBag size={18} />
+              {cartCount > 0 && (
+                <span className="si-count-dot tabular-nums">{cartCount}</span>
+              )}
+            </Link>
+
+            {user?.role === "admin" && (
+              <Link to="/admin" className="si-account-link si-admin-link">
+                <ShieldCheck size={16} />
+                <span>Admin</span>
+              </Link>
+            )}
+
+            <Link to={user ? "/dashboard" : "/login"} className="si-account-link">
+              <User size={16} />
+              <span>{user ? user.name.split(" ")[0] : "Sign In"}</span>
+            </Link>
+
+            <button
+              type="button"
+              className="si-icon-btn si-menu-toggle"
+              onClick={() => setMenuOpen(true)}
+              aria-label="Open menu"
+            >
+              <Menu size={20} />
+            </button>
+          </div>
+        </div>
+
+        {searchOpen && (
+          <div className="si-search-bar">
+            <form className="si-container si-search-form" onSubmit={handleSearch}>
+              <Search size={16} />
+              <input
+                type="search"
+                autoFocus
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                placeholder="Search Cricket jerseys, Kabaddi kits, Swimming jammers, Chess polos..."
+              />
+              <button type="submit" className="si-btn si-btn-primary si-btn-sm">
+                Search
+              </button>
+            </form>
+          </div>
+        )}
+      </div>
+
+      <MobileMenu open={menuOpen} onClose={() => setMenuOpen(false)} user={user} />
+    </header>
+  );
+}

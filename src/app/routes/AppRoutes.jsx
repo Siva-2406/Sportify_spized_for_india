@@ -1,0 +1,91 @@
+import { Navigate, Route, Routes } from "react-router-dom";
+import { MainLayout } from "../layouts/MainLayout";
+import { StudioLayout } from "../layouts/StudioLayout";
+import { HomePage } from "../../features/Home";
+import { AllSportsPage, SPORT_REGISTRY } from "../../features/Sports";
+import { ProductsPage } from "../../features/Products";
+import { ProductDetailsPage } from "../../features/ProductDetails";
+import { WishlistPage } from "../../features/Wishlist";
+import { CartPage } from "../../features/Cart";
+import { CheckoutPage } from "../../features/Checkout";
+import { AuthPage } from "../../features/Authentication";
+import { OrderHistoryPage, OrderSuccessPage } from "../../features/Orders";
+import { CustomerDashboardPage } from "../../features/UserDashboard";
+import { AdminDashboardPage } from "../../features/AdminDashboard";
+import { ContactPage } from "../../features/Contact";
+import {
+  AboutPage,
+  FaqPage,
+  HowItWorksPage,
+  PrivacyPolicyPage,
+  ShippingReturnsPage,
+  SizeGuidePage,
+  TermsPage
+} from "../../features/About";
+
+export function AppRoutes() {
+  return (
+    <Routes>
+      {/* Full-bleed 3D Studio Routes — all 15 independent sport customizers */}
+      <Route element={<StudioLayout />}>
+        <Route path="/customize" element={<Navigate to="/customize/cricket" replace />} />
+        {SPORT_REGISTRY.map((sport) => {
+          const CustomizerComponent = sport.CustomizerComponent;
+          return [
+            <Route
+              key={`cust-${sport.slug}`}
+              path={`/customize/${sport.slug}`}
+              element={<CustomizerComponent />}
+            />,
+            <Route
+              key={`cust-prod-${sport.slug}`}
+              path={`/customize/${sport.slug}/:productId`}
+              element={<CustomizerComponent />}
+            />
+          ];
+        })}
+      </Route>
+
+      {/* Main Storefront Routes */}
+      <Route element={<MainLayout />}>
+        <Route path="/" element={<HomePage />} />
+        <Route path="/sports" element={<AllSportsPage />} />
+
+        {/* All 15 independent sport storefront routes */}
+        {SPORT_REGISTRY.map((sport) => {
+          const PageComponent = sport.PageComponent;
+          return (
+            <Route
+              key={`sport-${sport.slug}`}
+              path={`/sports/${sport.slug}`}
+              element={<PageComponent />}
+            />
+          );
+        })}
+
+        <Route path="/products" element={<ProductsPage />} />
+        <Route path="/products/:productId" element={<ProductDetailsPage />} />
+        <Route path="/wishlist" element={<WishlistPage />} />
+        <Route path="/cart" element={<CartPage />} />
+        <Route path="/checkout" element={<CheckoutPage />} />
+        <Route path="/login" element={<AuthPage defaultMode="login" />} />
+        <Route path="/register" element={<AuthPage defaultMode="register" />} />
+        <Route path="/orders" element={<OrderHistoryPage />} />
+        <Route path="/order-success" element={<OrderSuccessPage />} />
+        <Route path="/dashboard" element={<CustomerDashboardPage />} />
+        <Route path="/admin" element={<AdminDashboardPage />} />
+
+        <Route path="/how-it-works" element={<HowItWorksPage />} />
+        <Route path="/about" element={<AboutPage />} />
+        <Route path="/contact" element={<ContactPage />} />
+        <Route path="/faq" element={<FaqPage />} />
+        <Route path="/size-guide" element={<SizeGuidePage />} />
+        <Route path="/shipping-returns" element={<ShippingReturnsPage />} />
+        <Route path="/privacy" element={<PrivacyPolicyPage />} />
+        <Route path="/terms" element={<TermsPage />} />
+
+        <Route path="*" element={<Navigate to="/" replace />} />
+      </Route>
+    </Routes>
+  );
+}

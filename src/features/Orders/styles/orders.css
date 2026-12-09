@@ -1,0 +1,144 @@
+.si-orders-page,
+.si-order-success-page {
+  padding-bottom: 64px;
+}
+
+.si-orders-empty {
+  padding: 72px 24px;
+  text-align: center;
+}
+
+.si-orders-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 0 24px;
+}
+
+.si-orders-head h1 {
+  margin: 0;
+  font-size: clamp(2rem, 3.4vw, 2.8rem);
+}
+
+.si-orders-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.si-order-card {
+  padding: 20px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.si-order-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.si-order-id {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink-primary);
+}
+
+.si-order-top small {
+  font-size: 12px;
+  color: var(--ink-muted);
+}
+
+.si-order-status-group {
+  text-align: right;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.si-status-label {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--tricolour-green);
+}
+
+.si-order-items {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.si-order-item-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 14px;
+  color: var(--ink-secondary);
+}
+
+.si-order-foot {
+  padding-top: 12px;
+  border-top: 1px solid var(--border-hairline);
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--ink-muted);
+}
+
+.si-success-card {
+  max-width: 580px;
+  margin: 48px auto;
+  padding: 36px;
+  text-align: center;
+}
+
+.si-success-icon {
+  color: var(--tricolour-green);
+  margin-bottom: 12px;
+}
+
+.si-success-card h1 {
+  margin: 0 0 8px;
+  font-size: 36px;
+}
+
+.si-success-card p {
+  margin: 0 0 24px;
+  color: var(--ink-secondary);
+}
+
+.si-success-summary {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  padding: 16px;
+  border-radius: var(--radius-md);
+  background: var(--bg-subtle);
+  margin-bottom: 24px;
+}
+
+.si-success-summary span {
+  display: block;
+  font-size: 11px;
+  color: var(--ink-muted);
+}
+
+.si-success-summary strong {
+  font-size: 14px;
+  color: var(--ink-primary);
+}
+
+@media (max-width: 600px) {
+  .si-success-summary {
+    grid-template-columns: 1fr;
+  }
+}
