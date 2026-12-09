@@ -1,0 +1,180 @@
+.si-pdp-page {
+  padding-bottom: 64px;
+}
+
+.si-pdp-missing {
+  padding: 72px 24px;
+  text-align: center;
+}
+
+.si-pdp-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.05fr;
+  gap: 32px;
+  align-items: start;
+  margin-bottom: 40px;
+}
+
+.si-pdp-gallery {
+  padding: 40px 24px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  background: linear-gradient(180deg, var(--bg-subtle) 0%, var(--bg-surface) 100%);
+}
+
+.si-pdp-gallery-caption {
+  font-size: 12px;
+  color: var(--ink-muted);
+  text-align: center;
+}
+
+.si-pdp-info h1 {
+  margin: 0 0 8px;
+  font-size: clamp(2.1rem, 3.6vw, 3rem);
+  line-height: 1.06;
+}
+
+.si-pdp-price {
+  margin: 0 0 14px;
+  font-size: 28px;
+  font-weight: 800;
+  color: var(--tricolour-green);
+}
+
+.si-pdp-desc {
+  margin: 0 0 22px;
+  font-size: 15px;
+  color: var(--ink-secondary);
+}
+
+.si-pdp-specs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  padding: 14px;
+  border-radius: var(--radius-md);
+  background: var(--bg-subtle);
+  margin-bottom: 22px;
+}
+
+.si-pdp-specs span {
+  display: block;
+  font-size: 11px;
+  color: var(--ink-muted);
+}
+
+.si-pdp-specs strong {
+  font-size: 13px;
+  color: var(--ink-primary);
+}
+
+.si-pdp-option-block {
+  margin-bottom: 20px;
+}
+
+.si-pdp-option-block label {
+  display: block;
+  font-size: 13px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.si-pdp-option-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.si-pdp-option-head a {
+  font-size: 12px;
+  color: var(--tricolour-saffron);
+  font-weight: 600;
+}
+
+.si-pdp-sizes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.si-pdp-sizes .si-size-btn {
+  min-width: 48px;
+  padding: 9px 12px;
+}
+
+.si-qty-control {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: var(--bg-surface);
+}
+
+.si-qty-control button {
+  width: 38px;
+  height: 38px;
+  border: none;
+  background: var(--bg-subtle);
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.si-qty-control input {
+  width: 56px;
+  height: 38px;
+  border: none;
+  text-align: center;
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.si-pdp-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 24px 0;
+}
+
+.si-pdp-checks {
+  list-style: none;
+  margin: 0;
+  padding: 18px 0 0;
+  border-top: 1px solid var(--border-hairline);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--ink-secondary);
+}
+
+.si-pdp-checks li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.si-pdp-checks svg {
+  color: var(--tricolour-green);
+  flex-shrink: 0;
+}
+
+.si-pdp-chart {
+  padding: 24px;
+  margin-bottom: 48px;
+}
+
+.si-pdp-chart h2 {
+  margin: 0 0 14px;
+  font-size: 24px;
+}
+
+@media (max-width: 860px) {
+  .si-pdp-grid,
+  .si-pdp-specs {
+    grid-template-columns: 1fr;
+  }
+}

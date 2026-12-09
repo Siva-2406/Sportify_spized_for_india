@@ -1,0 +1,1614 @@
+[
+  {
+    "id": "cricket-match-jersey",
+    "backendProductId": 4,
+    "name": "Power Play Match Jersey",
+    "sport": "Cricket",
+    "sportSlug": "cricket",
+    "garmentType": "jersey",
+    "garmentLabel": "Cricket Jersey",
+    "price": 999,
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL",
+      "3XL"
+    ],
+    "defaultFabric": "mesh"
+  },
+  {
+    "id": "cricket-long-sleeve-jersey",
+    "backendProductId": 4,
+    "name": "Test Pro Long-Sleeve Jersey",
+    "sport": "Cricket",
+    "sportSlug": "cricket",
+    "garmentType": "jersey",
+    "garmentLabel": "Long-Sleeve Jersey",
+    "price": 1149,
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL",
+      "3XL"
+    ],
+    "defaultFabric": "dryFit"
+  },
+  {
+    "id": "cricket-trousers",
+    "backendProductId": 5,
+    "name": "Boundary King Match Trousers",
+    "sport": "Cricket",
+    "sportSlug": "cricket",
+    "garmentType": "trousers",
+    "garmentLabel": "Cricket Trousers",
+    "price": 1199,
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "defaultFabric": "polyester"
+  },
+  {
+    "id": "cricket-training-tee",
+    "backendProductId": 6,
+    "name": "Pitch Master Training T-Shirt",
+    "sport": "Cricket",
+    "sportSlug": "cricket",
+    "garmentType": "jersey",
+    "garmentLabel": "Training T-Shirt",
+    "price": 1399,
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "defaultFabric": "lightweight"
+  },
+  {
+    "id": "cricket-tracksuit",
+    "backendProductId": 6,
+    "name": "Pavilion Pro Team Tracksuit",
+    "sport": "Cricket",
+    "sportSlug": "cricket",
+    "garmentType": "tracksuit",
+    "garmentLabel": "Team Tracksuit",
+    "price": 1399,
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "defaultFabric": "polyester"
+  },
+  {
+    "id": "cricket-polo-jersey",
+    "backendProductId": 4,
+    "name": "Premier League Cricket Polo Jersey",
+    "sport": "Cricket",
+    "sportSlug": "cricket",
+    "garmentType": "polo",
+    "garmentLabel": "Polo Jersey",
+    "price": 1049,
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL",
+      "3XL"
+    ],
+    "defaultFabric": "microfiber"
+  },
+  {
+    "id": "cricket-shorts",
+    "backendProductId": 5,
+    "name": "Boundary Training & Match Shorts",
+    "sport": "Cricket",
+    "sportSlug": "cricket",
+    "garmentType": "shorts",
+    "garmentLabel": "Cricket Shorts",
+    "price": 799,
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "defaultFabric": "stretch"
+  },
+  {
+    "id": "cricket-training-vest",
+    "backendProductId": 6,
+    "name": "Pavilion Sleeveless Training Vest",
+    "sport": "Cricket",
+    "sportSlug": "cricket",
+    "garmentType": "singlet",
+    "garmentLabel": "Training Vest",
+    "price": 799,
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "defaultFabric": "mesh"
+  },
+  {
+    "id": "kabaddi-comp-jersey",
+    "backendProductId": 7,
+    "name": "Pro League Competition Jersey",
+    "sport": "Kabaddi",
+    "sportSlug": "kabaddi",
+    "garmentType": "jersey",
+    "garmentLabel": "Competition Jersey",
+    "price": 949,
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "defaultFabric": "stretch"
+  },
+  {
+    "id": "kabaddi-sleeveless-jersey",
+    "backendProductId": 7,
+    "name": "Mat Warrior Sleeveless Jersey",
+    "sport": "Kabaddi",
+    "sportSlug": "kabaddi",
+    "garmentType": "singlet",
+    "garmentLabel": "Kabaddi Jersey",
+    "price": 899,
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "defaultFabric": "stretch"
+  },
+  {
+    "id": "kabaddi-shorts",
+    "backendProductId": 8,
+    "name": "Raider Pro Kabaddi Shorts",
+    "sport": "Kabaddi",
+    "sportSlug": "kabaddi",
+    "garmentType": "shorts",
+    "garmentLabel": "Kabaddi Shorts",
+    "price": 1099,
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "defaultFabric": "stretch"
+  },
+  {
+    "id": "kabaddi-training-tee",
+    "backendProductId": 9,
+    "name": "Arena Training T-Shirt",
+    "sport": "Kabaddi",
+    "sportSlug": "kabaddi",
+    "garmentType": "jersey",
+    "garmentLabel": "Training Wear",
+    "price": 1299,
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "defaultFabric": "polyester"
+  },
+  {
+    "id": "kabaddi-tracksuit",
+    "backendProductId": 9,
+    "name": "Pro Mat Team Tracksuit",
+    "sport": "Kabaddi",
+    "sportSlug": "kabaddi",
+    "garmentType": "tracksuit",
+    "garmentLabel": "Tracksuit",
+    "price": 1299,
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "defaultFabric": "polyester"
+  },
+  {
+    "id": "kabaddi-match-vest",
+    "backendProductId": 7,
+    "name": "Federation Mat Match Vest",
+    "sport": "Kabaddi",
+    "sportSlug": "kabaddi",
+    "garmentType": "singlet",
+    "garmentLabel": "Match Vest",
+    "price": 949,
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "defaultFabric": "compression"
+  },
+  {
+    "id": "khokho-match-jersey",
+    "backendProductId": 13,
+    "name": "Chaser Pro Kho-Kho Jersey",
+    "sport": "Kho-Kho",
+    "sportSlug": "kho-kho",
+    "garmentType": "jersey",
+    "garmentLabel": "Kho-Kho Jersey",
+    "price": 749,
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "defaultFabric": "lightweight"
+  },
+  {
+    "id": "khokho-sprint-shorts",
+    "backendProductId": 14,
+    "name": "Pole-Dive Agile Shorts",
+    "sport": "Kho-Kho",
+    "sportSlug": "kho-kho",
+    "garmentType": "shorts",
+    "garmentLabel": "Kho-Kho Shorts",
+    "price": 599,
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "defaultFabric": "stretch"
+  },
+  {
+    "id": "khokho-training-tee",
+    "backendProductId": 14,
+    "name": "Academy Velocity Training Tee",
+    "sport": "Kho-Kho",
+    "sportSlug": "kho-kho",
+    "garmentType": "jersey",
+    "garmentLabel": "Training T-Shirt",
+    "price": 649,
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "defaultFabric": "mesh"
+  },
+  {
+    "id": "khokho-tracksuit",
+    "backendProductId": 15,
+    "name": "State Squad Kho-Kho Tracksuit",
+    "sport": "Kho-Kho",
+    "sportSlug": "kho-kho",
+    "garmentType": "tracksuit",
+    "garmentLabel": "Tracksuit",
+    "price": 1399,
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "defaultFabric": "polyester"
+  },
+  {
+    "id": "khokho-tshirt",
+    "backendProductId": 13,
+    "name": "Sprint Performance Kho-Kho T-Shirt",
+    "sport": "Kho-Kho",
+    "sportSlug": "kho-kho",
+    "garmentType": "jersey",
+    "garmentLabel": "Kho-Kho T-Shirt",
+    "price": 699,
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "defaultFabric": "microfiber"
+  },
+  {
+    "id": "badminton-match-tee",
+    "backendProductId": 10,
+    "name": "AeroSmash Badminton T-Shirt",
+    "sport": "Badminton",
+    "sportSlug": "badminton",
+    "garmentType": "jersey",
+    "garmentLabel": "Match T-Shirt",
+    "price": 849,
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "defaultFabric": "lightweight"
+  },
+  {
+    "id": "badminton-polo-jersey",
+    "backendProductId": 10,
+    "name": "Shuttle Grand Court Polo",
+    "sport": "Badminton",
+    "sportSlug": "badminton",
+    "garmentType": "polo",
+    "garmentLabel": "Court Polo Jersey",
+    "price": 949,
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "defaultFabric": "lightweight"
+  },
+  {
+    "id": "badminton-court-shorts",
+    "backendProductId": 11,
+    "name": "FeatherLite Court Shorts",
+    "sport": "Badminton",
+    "sportSlug": "badminton",
+    "garmentType": "shorts",
+    "garmentLabel": "Badminton Shorts",
+    "price": 699,
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "defaultFabric": "stretch"
+  },
+  {
+    "id": "badminton-sports-skirt",
+    "backendProductId": 11,
+    "name": "Pro Court Pleated Skirt",
+    "sport": "Badminton",
+    "sportSlug": "badminton",
+    "garmentType": "skirt",
+    "garmentLabel": "Women's Sports Skirt",
+    "price": 899,
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "defaultFabric": "stretch"
+  },
+  {
+    "id": "badminton-tracksuit",
+    "backendProductId": 12,
+    "name": "Premier League Warm-Up Tracksuit",
+    "sport": "Badminton",
+    "sportSlug": "badminton",
+    "garmentType": "tracksuit",
+    "garmentLabel": "Tracksuit",
+    "price": 1599,
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "defaultFabric": "polyester"
+  },
+  {
+    "id": "badminton-round-jersey",
+    "backendProductId": 10,
+    "name": "Rally Pro Round-Neck Jersey",
+    "sport": "Badminton",
+    "sportSlug": "badminton",
+    "garmentType": "jersey",
+    "garmentLabel": "Round-Neck Jersey",
+    "price": 879,
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "defaultFabric": "microfiber"
+  },
+  {
+    "id": "football-home-jersey",
+    "backendProductId": 1,
+    "name": "Striker Pro Home Jersey",
+    "sport": "Football",
+    "sportSlug": "football",
+    "garmentType": "jersey",
+    "garmentLabel": "Match Jersey",
+    "price": 899,
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL",
+      "3XL"
+    ],
+    "defaultFabric": "mesh"
+  },
+  {
+    "id": "football-long-sleeve-jersey",
+    "backendProductId": 1,
+    "name": "Striker Pro Long-Sleeve Jersey",
+    "sport": "Football",
+    "sportSlug": "football",
+    "garmentType": "jersey",
+    "garmentLabel": "Long-Sleeve Jersey",
+    "price": 1049,
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "defaultFabric": "mesh"
+  },
+  {
+    "id": "football-training-jersey",
+    "backendProductId": 1,
+    "name": "Academy Drill Training Jersey",
+    "sport": "Football",
+    "sportSlug": "football",
+    "garmentType": "jersey",
+    "garmentLabel": "Training Jersey",
+    "price": 749,
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "defaultFabric": "dryFit"
+  },
+  {
+    "id": "football-gk-jersey",
+    "backendProductId": 2,
+    "name": "Elite Goalkeeper Jersey",
+    "sport": "Football",
+    "sportSlug": "football",
+    "garmentType": "jersey",
+    "garmentLabel": "Goalkeeper Kit",
+    "price": 1099,
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "defaultFabric": "polyester"
+  },
+  {
+    "id": "football-shorts",
+    "backendProductId": 3,
+    "name": "Thunder FC Match Shorts",
+    "sport": "Football",
+    "sportSlug": "football",
+    "garmentType": "shorts",
+    "garmentLabel": "Football Shorts",
+    "price": 1299,
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "defaultFabric": "lightweight"
+  },
+  {
+    "id": "football-tracksuit",
+    "backendProductId": 3,
+    "name": "Club Anthem Tracksuit Jacket",
+    "sport": "Football",
+    "sportSlug": "football",
+    "garmentType": "tracksuit",
+    "garmentLabel": "Tracksuit",
+    "price": 1299,
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "defaultFabric": "polyester"
+  },
+  {
+    "id": "football-away-jersey",
+    "backendProductId": 1,
+    "name": "Striker Pro Away Jersey",
+    "sport": "Football",
+    "sportSlug": "football",
+    "garmentType": "jersey",
+    "garmentLabel": "Away Jersey",
+    "price": 899,
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL",
+      "3XL"
+    ],
+    "defaultFabric": "microfiber"
+  },
+  {
+    "id": "football-third-jersey",
+    "backendProductId": 1,
+    "name": "Striker Pro Third Kit Jersey",
+    "sport": "Football",
+    "sportSlug": "football",
+    "garmentType": "jersey",
+    "garmentLabel": "Third Jersey",
+    "price": 949,
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "defaultFabric": "microfiber"
+  },
+  {
+    "id": "archery-comp-polo",
+    "backendProductId": 16,
+    "name": "Bullseye Pro Competition Polo",
+    "sport": "Archery",
+    "sportSlug": "archery",
+    "garmentType": "polo",
+    "garmentLabel": "Archery Polo",
+    "price": 949,
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "defaultFabric": "lightweight"
+  },
+  {
+    "id": "archery-comp-tee",
+    "backendProductId": 17,
+    "name": "Range Focus Competition Tee",
+    "sport": "Archery",
+    "sportSlug": "archery",
+    "garmentType": "jersey",
+    "garmentLabel": "Competition T-Shirt",
+    "price": 799,
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "defaultFabric": "mesh"
+  },
+  {
+    "id": "archery-training-trousers",
+    "backendProductId": 18,
+    "name": "Outdoor Range Trousers",
+    "sport": "Archery",
+    "sportSlug": "archery",
+    "garmentType": "trousers",
+    "garmentLabel": "Training Trousers",
+    "price": 1099,
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "defaultFabric": "polyester"
+  },
+  {
+    "id": "archery-tracksuit",
+    "backendProductId": 18,
+    "name": "Federation Archery Tracksuit",
+    "sport": "Archery",
+    "sportSlug": "archery",
+    "garmentType": "tracksuit",
+    "garmentLabel": "Tracksuit",
+    "price": 1599,
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "defaultFabric": "polyester"
+  },
+  {
+    "id": "archery-performance-shirt",
+    "backendProductId": 17,
+    "name": "Bowline Performance Shirt",
+    "sport": "Archery",
+    "sportSlug": "archery",
+    "garmentType": "jersey",
+    "garmentLabel": "Performance Shirt",
+    "price": 849,
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "defaultFabric": "microfiber"
+  },
+  {
+    "id": "boxing-comp-singlet",
+    "backendProductId": 7,
+    "name": "Amateur Corner Boxing Singlet",
+    "sport": "Boxing",
+    "sportSlug": "boxing",
+    "garmentType": "singlet",
+    "garmentLabel": "Competition Singlet",
+    "price": 799,
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "defaultFabric": "mesh"
+  },
+  {
+    "id": "boxing-ring-shorts",
+    "backendProductId": 8,
+    "name": "Wide-Waist Pro Boxing Shorts",
+    "sport": "Boxing",
+    "sportSlug": "boxing",
+    "garmentType": "shorts",
+    "garmentLabel": "Boxing Shorts",
+    "price": 899,
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "defaultFabric": "lightweight"
+  },
+  {
+    "id": "boxing-gym-tee",
+    "backendProductId": 8,
+    "name": "Sparring Camp Training Tee",
+    "sport": "Boxing",
+    "sportSlug": "boxing",
+    "garmentType": "jersey",
+    "garmentLabel": "Training T-Shirt",
+    "price": 699,
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "defaultFabric": "cotton"
+  },
+  {
+    "id": "boxing-tracksuit",
+    "backendProductId": 9,
+    "name": "Walkout Corner Tracksuit",
+    "sport": "Boxing",
+    "sportSlug": "boxing",
+    "garmentType": "tracksuit",
+    "garmentLabel": "Tracksuit",
+    "price": 1599,
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "defaultFabric": "polyester"
+  },
+  {
+    "id": "boxing-comp-vest",
+    "backendProductId": 7,
+    "name": "Elite Corner Competition Vest",
+    "sport": "Boxing",
+    "sportSlug": "boxing",
+    "garmentType": "singlet",
+    "garmentLabel": "Competition Vest",
+    "price": 849,
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "defaultFabric": "microfiber"
+  },
+  {
+    "id": "athletics-running-singlet",
+    "backendProductId": 13,
+    "name": "Velocity Aero Running Singlet",
+    "sport": "Athletics",
+    "sportSlug": "athletics",
+    "garmentType": "singlet",
+    "garmentLabel": "Running Singlet",
+    "price": 749,
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "defaultFabric": "lightweight"
+  },
+  {
+    "id": "athletics-competition-vest",
+    "backendProductId": 13,
+    "name": "Federation National Competition Vest",
+    "sport": "Athletics",
+    "sportSlug": "athletics",
+    "garmentType": "singlet",
+    "garmentLabel": "Competition Vest",
+    "price": 799,
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "defaultFabric": "lightweight"
+  },
+  {
+    "id": "athletics-running-tee",
+    "backendProductId": 14,
+    "name": "Endurance Marathon T-Shirt",
+    "sport": "Athletics",
+    "sportSlug": "athletics",
+    "garmentType": "jersey",
+    "garmentLabel": "Running T-Shirt",
+    "price": 799,
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "defaultFabric": "mesh"
+  },
+  {
+    "id": "athletics-split-shorts",
+    "backendProductId": 14,
+    "name": "Sprint Split Running Shorts",
+    "sport": "Athletics",
+    "sportSlug": "athletics",
+    "garmentType": "shorts",
+    "garmentLabel": "Running Shorts",
+    "price": 649,
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "defaultFabric": "lightweight"
+  },
+  {
+    "id": "athletics-track-pants",
+    "backendProductId": 15,
+    "name": "Warm-Up Tapered Track Pants",
+    "sport": "Athletics",
+    "sportSlug": "athletics",
+    "garmentType": "trousers",
+    "garmentLabel": "Track Pants",
+    "price": 1099,
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "defaultFabric": "stretch"
+  },
+  {
+    "id": "athletics-tracksuit",
+    "backendProductId": 15,
+    "name": "Podium National Tracksuit",
+    "sport": "Athletics",
+    "sportSlug": "athletics",
+    "garmentType": "tracksuit",
+    "garmentLabel": "Tracksuit",
+    "price": 1699,
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "defaultFabric": "polyester"
+  },
+  {
+    "id": "hockey-match-jersey",
+    "backendProductId": 1,
+    "name": "Astroturf Pro Hockey Jersey",
+    "sport": "Hockey",
+    "sportSlug": "hockey",
+    "garmentType": "jersey",
+    "garmentLabel": "Hockey Jersey",
+    "price": 899,
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "defaultFabric": "mesh"
+  },
+  {
+    "id": "hockey-turf-shorts",
+    "backendProductId": 2,
+    "name": "Turf Strike Hockey Shorts",
+    "sport": "Hockey",
+    "sportSlug": "hockey",
+    "garmentType": "shorts",
+    "garmentLabel": "Hockey Shorts",
+    "price": 699,
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "defaultFabric": "polyester"
+  },
+  {
+    "id": "hockey-training-tee",
+    "backendProductId": 1,
+    "name": "Turf Drill Training T-Shirt",
+    "sport": "Hockey",
+    "sportSlug": "hockey",
+    "garmentType": "jersey",
+    "garmentLabel": "Training T-Shirt",
+    "price": 749,
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "defaultFabric": "dryFit"
+  },
+  {
+    "id": "hockey-gk-jersey",
+    "backendProductId": 2,
+    "name": "Wall Guard Goalkeeper Jersey",
+    "sport": "Hockey",
+    "sportSlug": "hockey",
+    "garmentType": "jersey",
+    "garmentLabel": "Goalkeeper Jersey",
+    "price": 1099,
+    "sizes": [
+      "M",
+      "L",
+      "XL",
+      "XXL",
+      "3XL"
+    ],
+    "defaultFabric": "polyester"
+  },
+  {
+    "id": "hockey-tracksuit",
+    "backendProductId": 3,
+    "name": "National Turf Squad Tracksuit",
+    "sport": "Hockey",
+    "sportSlug": "hockey",
+    "garmentType": "tracksuit",
+    "garmentLabel": "Tracksuit",
+    "price": 1599,
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "defaultFabric": "polyester"
+  },
+  {
+    "id": "hockey-polo",
+    "backendProductId": 1,
+    "name": "National Club Hockey Polo",
+    "sport": "Hockey",
+    "sportSlug": "hockey",
+    "garmentType": "polo",
+    "garmentLabel": "Hockey Polo",
+    "price": 949,
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "defaultFabric": "microfiber"
+  },
+  {
+    "id": "volleyball-match-jersey",
+    "backendProductId": 10,
+    "name": "Spike Pro Volleyball Jersey",
+    "sport": "Volleyball",
+    "sportSlug": "volleyball",
+    "garmentType": "jersey",
+    "garmentLabel": "Match Jersey",
+    "price": 849,
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "defaultFabric": "stretch"
+  },
+  {
+    "id": "volleyball-sleeveless-jersey",
+    "backendProductId": 11,
+    "name": "AeroJump Sleeveless Jersey",
+    "sport": "Volleyball",
+    "sportSlug": "volleyball",
+    "garmentType": "singlet",
+    "garmentLabel": "Sleeveless Jersey",
+    "price": 799,
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "defaultFabric": "lightweight"
+  },
+  {
+    "id": "volleyball-shorts",
+    "backendProductId": 11,
+    "name": "Court Flex Volleyball Shorts",
+    "sport": "Volleyball",
+    "sportSlug": "volleyball",
+    "garmentType": "shorts",
+    "garmentLabel": "Volleyball Shorts",
+    "price": 649,
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "defaultFabric": "stretch"
+  },
+  {
+    "id": "volleyball-libero-jersey",
+    "backendProductId": 10,
+    "name": "FIVB Libero Contrast Jersey",
+    "sport": "Volleyball",
+    "sportSlug": "volleyball",
+    "garmentType": "jersey",
+    "garmentLabel": "Libero Jersey",
+    "price": 899,
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "defaultFabric": "stretch"
+  },
+  {
+    "id": "volleyball-tracksuit",
+    "backendProductId": 12,
+    "name": "Prime League Warm-Up Tracksuit",
+    "sport": "Volleyball",
+    "sportSlug": "volleyball",
+    "garmentType": "tracksuit",
+    "garmentLabel": "Tracksuit",
+    "price": 1549,
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "defaultFabric": "polyester"
+  },
+  {
+    "id": "volleyball-training-tee",
+    "backendProductId": 11,
+    "name": "Court Drill Training T-Shirt",
+    "sport": "Volleyball",
+    "sportSlug": "volleyball",
+    "garmentType": "jersey",
+    "garmentLabel": "Training T-Shirt",
+    "price": 699,
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "defaultFabric": "dryFit"
+  },
+  {
+    "id": "chess-club-polo",
+    "backendProductId": 16,
+    "name": "Grandmaster Club Polo",
+    "sport": "Chess",
+    "sportSlug": "chess",
+    "garmentType": "polo",
+    "garmentLabel": "Chess Club Polo",
+    "price": 899,
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL",
+      "3XL"
+    ],
+    "defaultFabric": "cotton"
+  },
+  {
+    "id": "chess-club-tee",
+    "backendProductId": 17,
+    "name": "Academy Opening T-Shirt",
+    "sport": "Chess",
+    "sportSlug": "chess",
+    "garmentType": "jersey",
+    "garmentLabel": "Club T-Shirt",
+    "price": 699,
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "defaultFabric": "cotton"
+  },
+  {
+    "id": "chess-tournament-jersey",
+    "backendProductId": 17,
+    "name": "Olympiad Squad Jersey",
+    "sport": "Chess",
+    "sportSlug": "chess",
+    "garmentType": "jersey",
+    "garmentLabel": "Tournament Jersey",
+    "price": 849,
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "defaultFabric": "lightweight"
+  },
+  {
+    "id": "chess-club-jacket",
+    "backendProductId": 18,
+    "name": "Federation Chess Club Jacket",
+    "sport": "Chess",
+    "sportSlug": "chess",
+    "garmentType": "tracksuit",
+    "garmentLabel": "Club Jacket",
+    "price": 1599,
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "defaultFabric": "polyester"
+  },
+  {
+    "id": "chess-sweatshirt",
+    "backendProductId": 18,
+    "name": "Grandmaster Club Sweatshirt",
+    "sport": "Chess",
+    "sportSlug": "chess",
+    "garmentType": "tracksuit",
+    "garmentLabel": "Club Sweatshirt",
+    "price": 1399,
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "defaultFabric": "cotton"
+  },
+  {
+    "id": "swimming-womens-swimsuit",
+    "backendProductId": 13,
+    "name": "HydroStream One-Piece Swimsuit + Cap",
+    "sport": "Swimming",
+    "sportSlug": "swimming",
+    "garmentType": "swimsuit",
+    "garmentLabel": "One-Piece Swimsuit",
+    "price": 1199,
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "defaultFabric": "waterResistant"
+  },
+  {
+    "id": "swimming-mens-jammers",
+    "backendProductId": 14,
+    "name": "Apex Compression Swim Jammers",
+    "sport": "Swimming",
+    "sportSlug": "swimming",
+    "garmentType": "jammers",
+    "garmentLabel": "Competition Jammers",
+    "price": 949,
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "defaultFabric": "compression"
+  },
+  {
+    "id": "swimming-training-tee",
+    "backendProductId": 14,
+    "name": "Poolside Dry-Fit Training T-Shirt",
+    "sport": "Swimming",
+    "sportSlug": "swimming",
+    "garmentType": "jersey",
+    "garmentLabel": "Training T-Shirt",
+    "price": 849,
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "defaultFabric": "dryFit"
+  },
+  {
+    "id": "swimming-deck-tracksuit",
+    "backendProductId": 15,
+    "name": "Poolside Warm-Up Tracksuit",
+    "sport": "Swimming",
+    "sportSlug": "swimming",
+    "garmentType": "tracksuit",
+    "garmentLabel": "Swim Tracksuit",
+    "price": 1599,
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "defaultFabric": "polyester"
+  },
+  {
+    "id": "swimming-competitive-swimsuit",
+    "backendProductId": 13,
+    "name": "Velocity Competitive Race Swimsuit",
+    "sport": "Swimming",
+    "sportSlug": "swimming",
+    "garmentType": "swimsuit",
+    "garmentLabel": "Competitive Swimsuit",
+    "price": 1299,
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "defaultFabric": "waterResistant"
+  },
+  {
+    "id": "basketball-sleeveless-jersey",
+    "backendProductId": 7,
+    "name": "Hardwood Pro Sleeveless Jersey",
+    "sport": "Basketball",
+    "sportSlug": "basketball",
+    "garmentType": "singlet",
+    "garmentLabel": "Basketball Jersey",
+    "price": 899,
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL",
+      "3XL"
+    ],
+    "defaultFabric": "mesh"
+  },
+  {
+    "id": "basketball-reversible-jersey",
+    "backendProductId": 8,
+    "name": "Dual-Court Reversible Jersey",
+    "sport": "Basketball",
+    "sportSlug": "basketball",
+    "garmentType": "singlet",
+    "garmentLabel": "Reversible Jersey",
+    "price": 1099,
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL",
+      "3XL"
+    ],
+    "defaultFabric": "mesh"
+  },
+  {
+    "id": "basketball-court-shorts",
+    "backendProductId": 8,
+    "name": "Slam Pro Basketball Shorts",
+    "sport": "Basketball",
+    "sportSlug": "basketball",
+    "garmentType": "shorts",
+    "garmentLabel": "Basketball Shorts",
+    "price": 799,
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL",
+      "3XL"
+    ],
+    "defaultFabric": "mesh"
+  },
+  {
+    "id": "basketball-warmup-tee",
+    "backendProductId": 9,
+    "name": "Shooter Warm-Up Tee",
+    "sport": "Basketball",
+    "sportSlug": "basketball",
+    "garmentType": "jersey",
+    "garmentLabel": "Warm-Up T-Shirt",
+    "price": 749,
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "defaultFabric": "lightweight"
+  },
+  {
+    "id": "handball-match-jersey",
+    "backendProductId": 1,
+    "name": "FastBreak Pro Handball Jersey",
+    "sport": "Handball",
+    "sportSlug": "handball",
+    "garmentType": "jersey",
+    "garmentLabel": "Handball Jersey",
+    "price": 899,
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "defaultFabric": "stretch"
+  },
+  {
+    "id": "handball-shorts",
+    "backendProductId": 2,
+    "name": "Court Grip Handball Shorts",
+    "sport": "Handball",
+    "sportSlug": "handball",
+    "garmentType": "shorts",
+    "garmentLabel": "Handball Shorts",
+    "price": 699,
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "defaultFabric": "polyester"
+  },
+  {
+    "id": "handball-gk-jersey",
+    "backendProductId": 2,
+    "name": "Reflex Long-Sleeve Goalkeeper Top",
+    "sport": "Handball",
+    "sportSlug": "handball",
+    "garmentType": "jersey",
+    "garmentLabel": "Goalkeeper Jersey",
+    "price": 1099,
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "defaultFabric": "polyester"
+  },
+  {
+    "id": "handball-training-tee",
+    "backendProductId": 1,
+    "name": "Arena Practice Training T-Shirt",
+    "sport": "Handball",
+    "sportSlug": "handball",
+    "garmentType": "jersey",
+    "garmentLabel": "Training T-Shirt",
+    "price": 749,
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "defaultFabric": "dryFit"
+  },
+  {
+    "id": "handball-tracksuit",
+    "backendProductId": 3,
+    "name": "Premier Handball Squad Tracksuit",
+    "sport": "Handball",
+    "sportSlug": "handball",
+    "garmentType": "tracksuit",
+    "garmentLabel": "Tracksuit",
+    "price": 1599,
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "defaultFabric": "polyester"
+  },
+  {
+    "id": "tennis-club-polo",
+    "backendProductId": 16,
+    "name": "Grand Slam Club Tennis Polo",
+    "sport": "Tennis",
+    "sportSlug": "tennis",
+    "garmentType": "polo",
+    "garmentLabel": "Tennis Polo",
+    "price": 999,
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "defaultFabric": "lightweight"
+  },
+  {
+    "id": "tennis-match-tee",
+    "backendProductId": 17,
+    "name": "Baseline Ace Match T-Shirt",
+    "sport": "Tennis",
+    "sportSlug": "tennis",
+    "garmentType": "jersey",
+    "garmentLabel": "Match T-Shirt",
+    "price": 849,
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "defaultFabric": "lightweight"
+  },
+  {
+    "id": "tennis-pleated-skirt",
+    "backendProductId": 17,
+    "name": "Center Court Pleated Tennis Skirt",
+    "sport": "Tennis",
+    "sportSlug": "tennis",
+    "garmentType": "skirt",
+    "garmentLabel": "Tennis Skirt",
+    "price": 949,
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "defaultFabric": "stretch"
+  },
+  {
+    "id": "tennis-court-shorts",
+    "backendProductId": 18,
+    "name": "Deep-Pocket Match Tennis Shorts",
+    "sport": "Tennis",
+    "sportSlug": "tennis",
+    "garmentType": "shorts",
+    "garmentLabel": "Tennis Shorts",
+    "price": 799,
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "defaultFabric": "stretch"
+  },
+  {
+    "id": "tennis-tracksuit",
+    "backendProductId": 18,
+    "name": "Davis Club Warm-Up Tracksuit",
+    "sport": "Tennis",
+    "sportSlug": "tennis",
+    "garmentType": "tracksuit",
+    "garmentLabel": "Tracksuit",
+    "price": 1699,
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "defaultFabric": "polyester"
+  },
+  {
+    "id": "tennis-court-dress",
+    "backendProductId": 17,
+    "name": "Center Court Pleated Tennis Dress",
+    "sport": "Tennis",
+    "sportSlug": "tennis",
+    "garmentType": "dress",
+    "garmentLabel": "Tennis Dress",
+    "price": 1199,
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "defaultFabric": "microfiber"
+  }
+]

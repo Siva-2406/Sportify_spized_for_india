@@ -37,7 +37,7 @@ export default function AdminDashboard({ onBack }) {
 
     try {
       const response = await fetch(
-        "http://localhost:5000/api/admin/dashboard",
+        "/api/admin/dashboard",
         {
           credentials: "include"
         }
@@ -70,7 +70,7 @@ export default function AdminDashboard({ onBack }) {
 
     try {
       const response = await fetch(
-        `http://localhost:5000/api/admin/orders/${orderId}/status`,
+        `/api/admin/orders/${orderId}/status`,
         {
           method: "PATCH",
           headers: {
