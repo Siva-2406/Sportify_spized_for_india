@@ -4,7 +4,7 @@
   display: flex;
   align-items: center;
   overflow: hidden;
-  background: var(--brand-navy);
+  background: #111111;
   color: #FFFFFF;
 }
 
@@ -14,17 +14,17 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  opacity: 0.44;
+  opacity: 1;
 }
 
 .si-hero-scrim {
   position: absolute;
   inset: 0;
   background: linear-gradient(
-    105deg,
-    rgba(13, 27, 42, 0.94) 0%,
-    rgba(6, 3, 141, 0.72) 55%,
-    rgba(4, 106, 56, 0.56) 100%
+    95deg,
+    rgba(0, 0, 0, 0.58) 0%,
+    rgba(0, 0, 0, 0.24) 52%,
+    rgba(0, 0, 0, 0.04) 100%
   );
 }
 
@@ -408,9 +408,249 @@
 }
 
 @media (max-width: 560px) {
+  .si-hero-content {
+    padding-block: 44px 84px;
+  }
   .si-home-sports-grid,
   .si-featured-grid,
   .si-steps-grid {
     grid-template-columns: 1fr;
   }
 }
+
+/* 5-Slide Hero Carousel Enhancements */
+.si-hero-slide-img {
+  opacity: 0;
+  transition: opacity 550ms ease;
+}
+
+.si-hero-slide-img.active {
+  opacity: 1;
+}
+
+.si-hero-slider-controls {
+  margin-top: 24px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.si-hero-arrows {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.si-hero-nav-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.38);
+  background: rgba(0, 0, 0, 0.48);
+  color: #FFFFFF;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.si-hero-nav-btn:hover {
+  background: var(--tricolour-saffron);
+  border-color: var(--tricolour-saffron);
+}
+
+.si-hero-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.si-hero-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  border: none;
+  padding: 0;
+  background: rgba(255, 255, 255, 0.36);
+  cursor: pointer;
+  transition: width 220ms ease, background-color 220ms ease;
+}
+
+.si-hero-dot.active {
+  width: 28px;
+  background: var(--tricolour-saffron);
+}
+
+/* Men / Women / Kids Category Showcase */
+.si-category-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.si-category-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast), border-color var(--transition-fast);
+}
+
+.si-category-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lift);
+  border-color: var(--tricolour-saffron);
+}
+
+.si-category-card-media {
+  height: 230px;
+  overflow: hidden;
+  background: var(--bg-subtle);
+}
+
+.si-category-card-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+  transition: transform 280ms ease;
+}
+
+.si-category-card:hover .si-category-card-media img {
+  transform: scale(1.04);
+}
+
+.si-category-card-body {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+}
+
+.si-category-card-meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--tricolour-green);
+}
+
+.si-category-card-body h3 {
+  margin: 0;
+  font-size: 24px;
+  color: var(--ink-primary);
+}
+
+.si-category-card-body p {
+  margin: 0 0 10px;
+  font-size: 13px;
+  color: var(--ink-secondary);
+  flex: 1;
+}
+
+.si-category-card-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* Home Customer Reviews Section */
+.si-home-reviews-empty {
+  padding: 26px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+.si-home-reviews-empty svg {
+  color: var(--tricolour-saffron);
+  flex-shrink: 0;
+}
+
+.si-home-reviews-empty h3 {
+  margin: 0 0 4px;
+  font-size: 20px;
+}
+
+.si-home-reviews-empty p {
+  margin: 0;
+  font-size: 13px;
+  color: var(--ink-secondary);
+}
+
+.si-home-reviews-empty > div {
+  flex: 1;
+  min-width: 240px;
+}
+
+.si-home-reviews-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.si-home-review-card {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.si-home-review-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.si-home-review-stars {
+  display: inline-flex;
+  gap: 2px;
+  color: var(--tricolour-saffron);
+}
+
+.si-verified-text {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--tricolour-green);
+}
+
+.si-home-review-card h3 {
+  margin: 0;
+  font-size: 19px;
+}
+
+.si-home-review-card p {
+  margin: 0;
+  font-size: 13px;
+  color: var(--ink-secondary);
+  flex: 1;
+}
+
+.si-home-review-meta {
+  display: flex;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--ink-muted);
+}
+
+@media (max-width: 960px) {
+  .si-category-cards-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 720px) {
+  .si-home-reviews-grid {
+    grid-template-columns: 1fr;
+  }
+}
+

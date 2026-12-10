@@ -5,12 +5,12 @@ import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 
 const LIGHTING_PRESETS = {
   studio: {
-    keyIntensity: 1.85,
+    keyIntensity: 1.32,
     keyColor: "#fff8ee",
     hemiSky: "#e6eef8",
     hemiGround: "#334155",
-    hemiIntensity: 0.78,
-    rimIntensity: 0.92,
+    hemiIntensity: 0.56,
+    rimIntensity: 0.88,
     rimColor: "#c7dbff"
   },
   stadium: {

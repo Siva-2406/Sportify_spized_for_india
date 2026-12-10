@@ -8,7 +8,7 @@ export function ChatInput({
   disabled = false,
   error = "",
   onRetry,
-  placeholder = "Ask Disek about jerseys, 3D Studio, sizing, or orders..."
+  placeholder = "Ask Disek about jerseys, 3D Studio, sizing..."
 }) {
   const textareaRef = useRef(null);
 

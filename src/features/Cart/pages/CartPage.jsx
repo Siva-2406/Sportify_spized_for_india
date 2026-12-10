@@ -3,6 +3,7 @@ import { useTranslation } from "react-i18next";
 import { ArrowRight, Box, ShoppingBag, Trash2 } from "lucide-react";
 import { Breadcrumbs } from "../../Navigation";
 import { GarmentIllustration2D } from "../../Customizer";
+import { getCustomerCategoryMeta } from "../../../constants/customerCategories";
 import { useAuth, useCart } from "../../../hooks";
 import { BRAND } from "../../../constants/brand";
 import { formatINR } from "../../../utils/formatters";
@@ -54,7 +55,9 @@ export function CartPage() {
         ) : (
           <div className="si-cart-layout">
             <div className="si-cart-items">
-              {items.map((item) => (
+              {items.map((item) => {
+                const catMeta = getCustomerCategoryMeta(item.customerCategory || "men");
+                return (
                 <article key={item.cartId} className="si-card si-cart-item">
                   <div className="si-cart-thumb">
                     {item.previewDataUrl ? (
@@ -62,6 +65,7 @@ export function CartPage() {
                     ) : (
                       <GarmentIllustration2D
                         garmentType={item.garmentType || "jersey"}
+                        customerCategory={item.customerCategory || "men"}
                         colour={item.colour || "#06038D"}
                         secondary={item.secondary || "#FF671F"}
                         accent={item.accent || "#046A38"}
@@ -78,7 +82,9 @@ export function CartPage() {
                   <div className="si-cart-item-body">
                     <div className="si-cart-item-top">
                       <div>
-                        <span className="si-cart-sport">{item.sport || "Custom Sportswear"}</span>
+                        <span className="si-cart-sport">
+                          {item.sport || "Custom Sportswear"} · {catMeta.label}
+                        </span>
                         <h2>{item.productName}</h2>
                       </div>
                       <button
@@ -92,7 +98,11 @@ export function CartPage() {
                     </div>
 
                     <div className="si-cart-specs">
+                      <span>{t("categories.categoryLabel", { defaultValue: "Category" })}: <strong>{catMeta.shortLabel}</strong></span>
                       <span>{t("cart.size")}: <strong>{item.size}</strong></span>
+                      {item.fit && (
+                        <span>{t("pdp.fitProfile")}: <strong>{item.fit}</strong></span>
+                      )}
                       {item.pattern && (
                         <span>{t("cart.pattern")}: <strong style={{ textTransform: "capitalize" }}>{item.pattern}</strong></span>
                       )}
@@ -164,7 +174,8 @@ export function CartPage() {
                     </div>
                   </div>
                 </article>
-              ))}
+                );
+              })}
             </div>
 
             <aside className="si-card si-cart-summary">

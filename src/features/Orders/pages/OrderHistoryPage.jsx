@@ -11,6 +11,7 @@ import {
   ShoppingBag
 } from "lucide-react";
 import { Breadcrumbs } from "../../Navigation";
+import { ReviewModalForm } from "../../Reviews";
 import { useAuth } from "../../../hooks";
 import { CancelOrderModal } from "../components/CancelOrderModal";
 import { OrderCard } from "../components/OrderCard";
@@ -58,6 +59,7 @@ export function OrderHistoryPage() {
   const [sortBy, setSortBy] = useState("newest");
   const [pageSize, setPageSize] = useState(5);
   const [page, setPage] = useState(1);
+  const [reviewDraftTarget, setReviewDraftTarget] = useState(null);
 
   const stats = useMemo(() => computeCustomerOrderStats(orders), [orders]);
 
@@ -290,6 +292,7 @@ export function OrderHistoryPage() {
                   onDownloadPdf={handleDownloadPdf}
                   onReorder={handleReorder}
                   onRequestCancel={setCancelTargetOrder}
+                  onWriteReview={(target) => setReviewDraftTarget(target)}
                 />
               ))}
             </div>
@@ -335,6 +338,14 @@ export function OrderHistoryPage() {
         isSubmitting={isCancelling}
         onClose={() => setCancelTargetOrder(null)}
         onConfirm={handleConfirmCancel}
+      />
+
+      <ReviewModalForm
+        open={Boolean(reviewDraftTarget)}
+        onClose={() => setReviewDraftTarget(null)}
+        lockProduct
+        initialProductId={reviewDraftTarget?.productId || ""}
+        initialSportSlug={reviewDraftTarget?.sportSlug || "cricket"}
       />
     </div>
   );

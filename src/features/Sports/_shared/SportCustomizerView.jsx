@@ -10,6 +10,8 @@ export function SportCustomizerView({ sportConfig }) {
 
   const templateId = searchParams.get("template");
   const savedDesignId = searchParams.get("design") || searchParams.get("saved");
+  const initialCategory = searchParams.get("category") || undefined;
+  const initialSize = searchParams.get("size") || undefined;
 
   const initialProduct = useMemo(() => {
     if (!productId) return sportConfig.products[0];
@@ -24,16 +26,32 @@ export function SportCustomizerView({ sportConfig }) {
       const found = savedDesigns.find((d) => d.designId === savedDesignId);
       if (found) return found;
     }
-    if (templateId) {
-      const tpl = sportConfig.templates.find((t) => t.id === templateId);
-      if (tpl) return createInitialDesign(sportConfig, initialProduct, tpl);
+    if (templateId || initialCategory || initialSize) {
+      const tpl = templateId
+        ? sportConfig.templates.find((t) => t.id === templateId) || sportConfig.templates[0]
+        : sportConfig.templates[0];
+      return createInitialDesign(
+        sportConfig,
+        initialProduct,
+        tpl,
+        initialCategory,
+        initialSize
+      );
     }
     return null;
-  }, [savedDesignId, savedDesigns, templateId, sportConfig, initialProduct]);
+  }, [
+    savedDesignId,
+    savedDesigns,
+    templateId,
+    initialCategory,
+    initialSize,
+    sportConfig,
+    initialProduct
+  ]);
 
   return (
     <CustomizerStudioShell
-      key={`${sportConfig.slug}-${initialProduct.id}-${templateId || savedDesignId || "default"}`}
+      key={`${sportConfig.slug}-${initialProduct.id}-${templateId || savedDesignId || initialCategory || "default"}`}
       sportConfig={sportConfig}
       initialProduct={initialProduct}
       initialSavedDesign={initialSavedDesign}

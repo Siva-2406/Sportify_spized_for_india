@@ -23,6 +23,48 @@
   color: var(--ink-muted);
 }
 
+.si-products-head-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.si-cat-filter-pills {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 4px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-md);
+}
+
+.si-cat-tab {
+  border: none;
+  background: transparent;
+  padding: 7px 12px;
+  border-radius: var(--radius-sm);
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink-secondary);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.si-cat-tab.active {
+  background: var(--tricolour-saffron);
+  color: #FFFFFF;
+}
+
+.si-card-rating {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  color: var(--tricolour-saffron);
+  font-weight: 700;
+}
+
 .si-products-sort {
   display: inline-flex;
   align-items: center;

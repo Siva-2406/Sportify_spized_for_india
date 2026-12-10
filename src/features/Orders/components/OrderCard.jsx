@@ -9,9 +9,11 @@ import {
   MapPin,
   RotateCcw,
   Share2,
+  Star,
   XCircle
 } from "lucide-react";
 import { GarmentIllustration2D } from "../../Customizer";
+import { getCustomerCategoryMeta } from "../../../constants/customerCategories";
 import { formatDateIN, formatINR } from "../../../utils/formatters";
 import { orderApi } from "../../../services";
 import {
@@ -43,6 +45,7 @@ export function OrderCard({
   onDownloadPdf,
   onReorder,
   onRequestCancel,
+  onWriteReview,
   busyActionId
 }) {
   const [previewSide, setPreviewSide] = useState("front");
@@ -139,6 +142,7 @@ export function OrderCard({
             ) : (
               <GarmentIllustration2D
                 garmentType={primaryItem.garmentType || "jersey"}
+                customerCategory={primaryItem.customerCategory || "men"}
                 colour={primaryItem.colour || "#06038D"}
                 secondary={primaryItem.secondary || "#FF671F"}
                 accent={primaryItem.accent || "#046A38"}
@@ -209,8 +213,9 @@ export function OrderCard({
 
           <div className="si-order-spec-grid">
             <div>
-              <span>Size &amp; Qty</span>
+              <span>Category, Size &amp; Qty</span>
               <strong className="tabular-nums">
+                {getCustomerCategoryMeta(primaryItem.customerCategory || "men").shortLabel} ·{" "}
                 {primaryItem.size || "M"} × {primaryItem.quantity || 1}
               </strong>
             </div>
@@ -344,6 +349,22 @@ export function OrderCard({
           <HelpCircle size={14} />
           Contact Support
         </Link>
+
+        {onWriteReview && statusKey !== "cancelled" && primaryItem.catalogProductId && (
+          <button
+            type="button"
+            className="si-btn si-btn-outline si-btn-sm"
+            onClick={() =>
+              onWriteReview({
+                productId: primaryItem.catalogProductId,
+                sportSlug: primaryItem.sportSlug || "cricket"
+              })
+            }
+          >
+            <Star size={14} />
+            Write Review
+          </button>
+        )}
 
         {isCancellable && (
           <button

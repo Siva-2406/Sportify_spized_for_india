@@ -15,6 +15,7 @@ import {
 } from "lucide-react";
 import { Breadcrumbs } from "../../Navigation";
 import { GarmentIllustration2D } from "../../Customizer";
+import { getCustomerCategoryMeta } from "../../../constants/customerCategories";
 import { useAuth, useToast, useUserLibrary } from "../../../hooks";
 import { formatDateIN, formatINR } from "../../../utils/formatters";
 import { isAdminRole } from "../../AdminDashboard/utils/adminLogic";
@@ -219,6 +220,7 @@ export function CustomerDashboardPage({ defaultTab = "profile" }) {
                           ) : (
                             <GarmentIllustration2D
                               garmentType={d.garmentType || "jersey"}
+                              customerCategory={d.customerCategory || "men"}
                               colour={d.colours?.body || "#06038D"}
                               secondary={d.colours?.secondary || "#FF671F"}
                               accent={d.colours?.trim || "#046A38"}
@@ -232,11 +234,11 @@ export function CustomerDashboardPage({ defaultTab = "profile" }) {
                         <div className="si-saved-design-info">
                           <strong>{d.title || d.productName}</strong>
                           <span>
-                            {d.sportName} · {d.patternId} · Saved {formatDateIN(d.savedAt)}
+                            {d.sportName} · {getCustomerCategoryMeta(d.customerCategory || "men").shortLabel} · {d.patternId} · Saved {formatDateIN(d.savedAt)}
                           </span>
                           <div className="si-saved-design-actions">
                             <Link
-                              to={`/customize/${d.sportSlug || "cricket"}/${d.productId || ""}?saved=${d.designId}`}
+                              to={`/customize/${d.sportSlug || "cricket"}/${d.productId || ""}?saved=${d.designId}&category=${d.customerCategory || "men"}`}
                               className="si-btn si-btn-primary si-btn-sm"
                             >
                               Edit 3D

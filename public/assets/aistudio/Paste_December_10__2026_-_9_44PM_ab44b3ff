@@ -1,0 +1,1237 @@
+# SPORTIFY INDIA – COMPLETE 3D SPORTSWEAR CUSTOMIZATION PLATFORM
+
+## ROLE
+
+Act as a senior full-stack-aware frontend engineer, Three.js developer, UI/UX designer and software architect.
+
+You are working on my existing project, **Sportify India**, an Indian sportswear customization and e-commerce platform inspired by the product customization experience of Spized.
+
+Build a professional, responsive, production-oriented sportswear customization experience with a realistic interactive 3D viewer.
+
+Do not create an unrelated demo application. Integrate the features into my existing Sportify India project.
+
+---
+
+# 1. FIRST: INSPECT THE EXISTING PROJECT
+
+Before editing any code:
+
+1. Inspect the entire existing repository structure.
+2. Identify the existing frontend framework, version, routing, styling system and installed packages.
+3. Identify existing homepage, navigation, product pages, authentication, cart, checkout, dashboard and order pages.
+4. Identify the existing backend integration and available API endpoints.
+5. Inspect the uploaded GLB model and HTML viewer reference.
+6. Identify existing components that can be reused.
+7. Identify existing functionality that must not be broken.
+
+Create a short implementation report before making changes.
+
+### Critical project rules
+
+- Preserve all existing working features.
+- Do not delete existing pages or components.
+- Do not replace the existing framework without approval.
+- Do not overwrite backend code.
+- Do not change the MySQL database schema without approval.
+- Do not invent backend endpoints.
+- Do not expose API secrets, passwords or private keys.
+- Do not duplicate existing components unnecessarily.
+- Use the existing project conventions.
+- Make changes in small, testable stages.
+
+If the project is already connected to GitHub, preserve the current repository and branch workflow.
+
+---
+
+# 2. ACTUAL 3D MODEL FILES PROVIDED
+
+I have uploaded two files:
+
+1. `t-shirt_polo_lengan_pendek.glb`
+2. `Polo T-Shirt 3D Viewer.html`
+
+These are real project assets, not example filenames.
+
+### Actual GLB information
+
+The supplied GLB has:
+
+- glTF 2.0 format.
+- Approximately 1.52 MB file size.
+- 17 mesh objects.
+- 11 named materials.
+- UV coordinates.
+- No embedded image textures.
+- No Draco compression requirement.
+
+The material names found in the model include:
+
+- `Back_FRONT_2239`
+- `Button_FRONT_2249`
+- `Collar_FRONT_2229`
+- `Front_FRONT_2234`
+- `Lower_Left_FRONT_2224`
+- `Lower_Right_FRONT_2214`
+- `Material115145`
+- `PT_FABRIC_FRONT_2281`
+- `Pocket_FRONT_2244`
+- `Upper_Left_FRONT_2219`
+- `Upper_Right_FRONT_2209`
+
+The mesh names are generic, such as `Object_0` through `Object_16`.
+
+### Model implementation requirements
+
+Use this actual file as the initial 3D garment:
+
+`/models/t-shirt_polo_lengan_pendek.glb`
+
+Use the HTML file as the reference for the existing working model loader.
+
+The reference uses Three.js r128, GLTFLoader, OrbitControls, lighting, automatic camera fitting, rotation and zoom.
+
+Adapt its working functionality into the existing application using modern module imports.
+
+Do not simply create a new primitive box, mannequin, cube or generic placeholder.
+
+The actual uploaded garment must appear in the 3D viewer.
+
+### Inspect the model before customization
+
+On initial load:
+
+1. Log all mesh names.
+2. Log all material names.
+3. Inspect each mesh's assigned material.
+4. Inspect the UV attributes.
+5. Calculate the bounding box.
+6. Identify front, back, collar, buttons, pockets and panel regions wherever the geometry/material information supports it.
+7. Build a reusable region-mapping configuration.
+
+Example:
+
+```ts
+interface GarmentRegions {
+  body?: string[];
+  front?: string[];
+  back?: string[];
+  leftSleeve?: string[];
+  rightSleeve?: string[];
+  collar?: string[];
+  buttons?: string[];
+  pocket?: string[];
+  upperPanels?: string[];
+  lowerPanels?: string[];
+}
+```
+
+Do not assume generic mesh names represent specific body parts.
+
+Identify regions through actual material assignments, geometry inspection and visual verification.
+
+If two regions share one material but need different colours, determine whether their geometry can be separated safely. Do not pretend they are independently customizable if they are not.
+
+Create a diagnostic mode that can highlight each material region in a different colour so I can verify the mapping.
+
+### Model configuration
+
+Build the architecture so additional GLB models can be added later.
+
+Example:
+
+```ts
+export const garmentModels = {
+  polo: "/models/t-shirt_polo_lengan_pendek.glb",
+  cricket: "/models/t-shirt_polo_lengan_pendek.glb",
+  football: "/models/t-shirt_polo_lengan_pendek.glb",
+  basketball: "/models/t-shirt_polo_lengan_pendek.glb",
+};
+```
+
+These are initial fallbacks, not claims that all sports have suitable individual models.
+
+Every sport must have a configurable model path so a real sport-specific GLB can replace the fallback later.
+
+### Important asset attribution
+
+The supplied model metadata identifies its author as Ikal.Ichwan and its licence as Creative Commons Attribution 4.0 (CC BY 4.0).
+
+Preserve appropriate author, source and licence attribution in the project README and asset credits.
+
+---
+
+# 3. TECHNOLOGY STACK
+
+Use the existing stack if it is already compatible.
+
+Preferred implementation:
+
+- Vite
+- React
+- TypeScript
+- Tailwind CSS
+- Three.js
+- GLTFLoader
+- OrbitControls
+- Zustand for customization state
+- Lucide React for icons
+- PapaParse for CSV imports
+
+Use modern Three.js module imports:
+
+```ts
+import * as THREE from "three";
+
+import { GLTFLoader } from
+  "three/addons/loaders/GLTFLoader.js";
+
+import { OrbitControls } from
+  "three/addons/controls/OrbitControls.js";
+```
+
+For current Three.js versions, use:
+
+```ts
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+```
+
+For colour textures:
+
+```ts
+texture.colorSpace = THREE.SRGBColorSpace;
+```
+
+Do not copy deprecated r128 properties blindly into a newer Three.js implementation.
+
+Do not install React Three Fiber unless there is a strong reason. Prefer integrating the existing working Three.js loader directly into a React component.
+
+---
+
+# 4. MAIN SPORTIFY INDIA CUSTOMER WORKFLOW
+
+Implement this customer journey:
+
+1. Customer opens Sportify India.
+2. Customer chooses a sport.
+3. Customer chooses Men, Women or Kids.
+4. Customer selects a product/garment.
+5. Customer opens the 3D customization studio.
+6. Customer changes colours, patterns, text and logos.
+7. Customer uses the AI design assistant.
+8. Customer views the garment from all sides.
+9. Customer selects sizes and team-member details.
+10. Customer receives a price estimate.
+11. Customer saves or shares the design.
+12. Customer adds the customized product to the cart.
+13. Customer submits an order or quotation request.
+14. Customer can view the saved design and order details in their account.
+
+All pages must use the existing Sportify India navigation and design system.
+
+---
+
+# 5. SPORTS – 15 CATEGORIES
+
+Create configurable presets for all 15 sports:
+
+1. Archery
+2. Athletics
+3. Badminton
+4. Basketball
+5. Boxing
+6. Chess
+7. Cricket
+8. Football
+9. Handball
+10. Hockey
+11. Tennis
+12. Kabaddi
+13. Kho Kho
+14. Swimming
+15. Volleyball
+
+Each sport must have its own:
+
+- Display name.
+- Sport icon.
+- Default colour palette.
+- Default pattern.
+- Garment type.
+- Number placement rules.
+- Name placement rules.
+- Logo placement rules.
+- Default font.
+- Size configuration.
+- Base price configuration.
+- 3D model path.
+- Sport-specific customization options.
+
+### Sport-specific design presets
+
+**Archery**
+- Clean polo style.
+- Small chest logo.
+- Player name on back.
+
+**Athletics**
+- Lightweight appearance.
+- Bib-style number on front and back.
+
+**Badminton**
+- Bright colour combinations.
+- Short-sleeve design.
+- Player name on back.
+
+**Basketball**
+- Basketball jersey and shorts.
+- Large back number.
+- Arched player name above number.
+
+**Boxing**
+- Boxing singlet and shorts.
+- Simple team colours.
+- Small chest logo.
+
+**Chess**
+- Smart polo appearance.
+- Club logo on chest.
+- No large player number.
+
+**Cricket**
+- Cricket jersey and suitable bottom-wear option.
+- Player name and number on back.
+- Sponsor logo position on chest.
+
+**Football**
+- Football jersey and shorts.
+- Large back number.
+- Player name above the number.
+- Team badge on chest.
+
+**Handball**
+- Stripe pattern by default.
+- Number on front and back.
+
+**Hockey**
+- Bold stripe patterns.
+- Number on back.
+
+**Tennis**
+- Classic polo.
+- Collar colour customization.
+- Small logo.
+- Suitable shorts or skirt options.
+
+**Kabaddi**
+- Bold contrast colours.
+- Large back number.
+
+**Kho Kho**
+- Bright colour combinations.
+- Number on front and back.
+
+**Swimming**
+- Swimming teamwear.
+- Logo and name customization.
+- Clearly indicate that the supplied polo model is only a temporary fallback.
+- Support a dedicated swimwear model when provided.
+
+**Volleyball**
+- Contrast sleeve colours.
+- Number on front and back.
+
+### Important
+
+Do not represent a polo shirt as a genuine basketball jersey, boxing singlet or swimming suit.
+
+If a suitable model does not exist, display the polo as a clearly identified temporary preview. Keep the model configuration ready for the correct garment.
+
+Do not create 15 completely separate customization engines. Use one reusable customization engine driven by sport configuration.
+
+---
+
+# 6. CUSTOMER CATEGORY – MEN, WOMEN AND KIDS
+
+Add a customer category selection:
+
+- Men / Gents
+- Women / Ladies
+- Kids / Junior
+
+Display this selection in:
+
+- Homepage.
+- Sports category page.
+- Product listing.
+- Product detail page.
+- 3D customization studio.
+- Size guide.
+- Cart and order details.
+
+### Each category needs
+
+- Appropriate garment fit.
+- Category-specific size chart.
+- Suitable garment proportions.
+- Suitable product images.
+- Appropriate product defaults.
+
+### 3D model architecture
+
+Create a configurable model structure:
+
+```ts
+type CustomerCategory = "men" | "women" | "kids";
+
+interface CategoryModelConfig {
+  model: string;
+  fallbackModel?: string;
+  sizeChart: string;
+  fit: string;
+}
+```
+
+Prepare the architecture for separate GLB models:
+
+```text
+public/models/
+  polo-men.glb
+  polo-women.glb
+  polo-kids.glb
+
+  football-men.glb
+  football-women.glb
+  football-kids.glb
+
+  basketball-men.glb
+  basketball-women.glb
+  basketball-kids.glb
+```
+
+These are future asset locations. Do not invent files or claim they exist.
+
+For the initial version, use the supplied polo GLB as the fallback where appropriate.
+
+Show an explicit indication when a category is using a shared fallback model.
+
+Do not simply recolour the men's model and claim it is a different women's or kids' fit.
+
+Do not apply arbitrary scaling that damages garment proportions.
+
+Make it possible to add the actual category-specific GLB files later without rewriting the customization engine.
+
+---
+
+# 7. 3D CUSTOMIZATION STUDIO
+
+Build a professional customization workspace.
+
+### Desktop layout
+
+- 3D viewer: approximately 60% width.
+- Customization panel: approximately 40% width.
+- Clear top navigation and product information.
+- Modern, clean sportswear design.
+
+### Mobile layout
+
+- 3D viewer at the top.
+- Scrollable controls or bottom-sheet controls underneath.
+- Touch-friendly buttons.
+- Responsive size and spacing.
+
+### 3D viewer controls
+
+Implement:
+
+- Front view.
+- Back view.
+- Left view.
+- Right view.
+- 360-degree rotation.
+- Zoom in.
+- Zoom out.
+- Reset camera.
+- Auto-rotate toggle.
+- Fullscreen mode.
+- Smooth camera transitions.
+
+Use OrbitControls with damping and sensible distance limits.
+
+### Lighting and rendering
+
+Use:
+
+- HemisphereLight.
+- Directional key light.
+- Secondary fill light.
+- Appropriate garment material roughness.
+- Neutral studio background.
+- Soft shadows where performance permits.
+
+Use the real supplied model and preserve its original geometry.
+
+---
+
+# 8. COLOUR CUSTOMIZATION
+
+Create separate controls for:
+
+- Primary colour.
+- Secondary colour.
+- Accent colour.
+- Collar colour.
+- Sleeve colour.
+- Panel colour.
+- Trim colour.
+
+Include:
+
+- Native colour picker.
+- HEX input.
+- Quick team-colour palettes.
+- Recently used colours.
+- Reset colours.
+
+Use material cloning before modifying colours.
+
+Never mutate shared materials directly.
+
+Apply colours only to verified regions.
+
+If the model cannot support a separate colour region, explain that limitation instead of silently applying the wrong colour.
+
+---
+
+# 9. PATTERN CUSTOMIZATION
+
+Support:
+
+1. Solid.
+2. Vertical stripes.
+3. Horizontal stripes.
+4. Hoops.
+5. Chevron.
+6. Gradient.
+7. Sash.
+8. Camouflage.
+9. Geometric.
+10. Custom team pattern.
+
+Generate patterns using HTML Canvas and THREE.CanvasTexture.
+
+Use the model's UV coordinates.
+
+Example:
+
+```ts
+const texture = new THREE.CanvasTexture(canvas);
+
+texture.flipY = false;
+
+texture.colorSpace = THREE.SRGBColorSpace;
+
+texture.needsUpdate = true;
+```
+
+Verify orientation and UV alignment using the supplied model before finalizing the texture system.
+
+Important: The presence of UV coordinates does not guarantee that a single full-canvas pattern will appear in the intended positions.
+
+Create a UV diagnostic preview and test front/back alignment.
+
+Avoid stretched, mirrored, misplaced or repeated text and patterns.
+
+Dispose of replaced textures when they are no longer used.
+
+---
+
+# 10. TEAM NAME, PLAYER NAME AND NUMBER
+
+Add editable text controls:
+
+- Team name.
+- Player name.
+- Player number.
+- Front number.
+- Back number.
+- Font style.
+- Font size.
+- Text colour.
+- Outline colour.
+- Text rotation.
+- Straight or curved text.
+
+Provide 4–6 suitable sports-style fonts.
+
+Use fonts that are available and properly loaded.
+
+### Text placement
+
+Support:
+
+- Chest team name.
+- Front number.
+- Back player name.
+- Back number.
+- Sponsor text where appropriate.
+
+Use a UV-based canvas texture when the UV layout supports it.
+
+Use decals or another suitable surface-placement method if the UV layout does not support accurate text positioning.
+
+Text must follow the garment surface without floating visibly away from it.
+
+Do not promise accurate front/back positioning until it has been visually tested on the actual model.
+
+---
+
+# 11. LOGO AND SPONSOR UPLOAD
+
+Allow uploads of:
+
+- PNG.
+- JPG/JPEG.
+- SVG, with safe validation.
+
+Maximum upload size: 2 MB.
+
+Provide:
+
+- Upload button.
+- Remove button.
+- Scale control.
+- Rotation control.
+- Position controls.
+- Front chest placement.
+- Back placement.
+- Left sleeve placement.
+- Right sleeve placement.
+
+Validate uploaded files.
+
+Do not execute uploaded SVG scripts or unsafe embedded content.
+
+Preserve image aspect ratio.
+
+Ensure logos appear on the correct side of the garment and are not mirrored.
+
+---
+
+# 12. AI DESIGN ASSISTANT INSIDE THE 3D STUDIO
+
+Add a small AI customization assistant inside the 3D studio.
+
+Position it in a convenient corner of the customization interface.
+
+The customer should be able to type instructions such as:
+
+- "Create a red and black cricket jersey."
+- "Make the sleeves white and body blue."
+- "Add yellow stripes on both sides."
+- "Put number 18 on the back."
+- "Add my team name Salem Kings."
+- "Make a professional football jersey."
+- "Use a blue and gold basketball theme."
+
+### Expected behaviour
+
+1. Read the user's natural-language request.
+2. Identify the requested sport, colours, pattern, name, number and logo instructions.
+3. Convert the request into structured customization settings.
+4. Update the actual 3D garment.
+5. Show the user a short explanation of the changes.
+6. Allow the customer to undo the changes.
+
+Example internal output:
+
+```ts
+interface AIDesignResult {
+  sport?: string;
+  primaryColor?: string;
+  secondaryColor?: string;
+  accentColor?: string;
+  pattern?: string;
+  teamName?: string;
+  playerName?: string;
+  number?: string;
+}
+```
+
+The AI assistant must update the same customization state used by the manual controls.
+
+Do not create a separate static preview that does not affect the actual 3D model.
+
+If a real AI API is available, integrate it through a secure backend service.
+
+Never expose an API key in frontend code.
+
+If an AI service is not configured, implement a local rule-based prototype and clearly identify it as a prototype.
+
+---
+
+# 13. SIZE, TEAM ORDER AND QUANTITY
+
+Support sizes:
+
+- XS
+- S
+- M
+- L
+- XL
+- XXL
+- 3XL
+
+Use category-specific size charts in centimetres.
+
+Support multiple players in a team order.
+
+Example:
+
+| Player | Name | Number | Size | Quantity |
+|---|---|---|---|---|
+| Player 1 | Arun | 10 | M | 1 |
+| Player 2 | Kumar | 07 | L | 1 |
+| Player 3 | Ravi | 23 | XL | 1 |
+
+Allow customers to:
+
+- Add players.
+- Remove players.
+- Edit player information.
+- Import CSV.
+- Validate missing information.
+- See total quantity.
+
+Use PapaParse for CSV processing.
+
+Do not lose existing customizations when the player list changes.
+
+---
+
+# 14. PRICE ESTIMATION
+
+Create a centralized pricing configuration.
+
+Price estimate should consider:
+
+- Base product price.
+- Sport.
+- Customer category.
+- Size or special garment options where applicable.
+- Logo charges.
+- Extra colour charges.
+- Name charges.
+- Number charges.
+- Quantity.
+
+Formula:
+
+Total = (Base Price + Customization Extras) × Quantity
+
+Use INR (₹).
+
+Do not invent actual commercial prices.
+
+Keep sample/demo prices configurable and clearly marked until the business provides final pricing.
+
+The final order total must be confirmed by the backend, not trusted from frontend calculations.
+
+---
+
+# 15. SAVE, SHARE AND EXPORT DESIGN
+
+Implement:
+
+- Save design.
+- Load saved design.
+- Reset to sport default.
+- Undo.
+- Redo.
+- At least 20 history steps.
+- Export PNG.
+- Copy share link.
+
+Store the customization in a structured JSON format.
+
+Example:
+
+```ts
+interface SportifyDesign {
+  sport: string;
+  category: "men" | "women" | "kids";
+  garmentModel: string;
+  colors: Record<string, string>;
+  pattern: string;
+  teamName: string;
+  playerName: string;
+  number: string;
+  logo?: string;
+  size?: string;
+  quantity: number;
+}
+```
+
+For the first version, use localStorage for temporary local saving.
+
+Design the storage service so authenticated customer designs can later be saved through the existing backend.
+
+Share links must encode the design safely and handle URL length limits.
+
+For large designs, prefer saving the design to the backend and sharing a design ID.
+
+### PNG export
+
+Export the actual current 3D viewer canvas.
+
+The exported image must match the visible garment orientation and current customization.
+
+Handle WebGL export errors and preserve the original viewer state.
+
+---
+
+# 16. HOMEPAGE IMPROVEMENT
+
+Replace the existing fixed hero image with a professional dynamic carousel or video hero.
+
+Requirements:
+
+- 3–5 promotional slides.
+- Automatic slide transitions.
+- Previous and next controls.
+- Navigation dots.
+- Swipe gestures on mobile.
+- Pause on hover.
+- Responsive images.
+- Optimized video support.
+- Muted autoplay if a video is used.
+- Poster/fallback image.
+- Reduced-motion accessibility support.
+
+Use original or properly licensed sportswear imagery.
+
+Include relevant content for:
+
+- Cricket.
+- Football.
+- Basketball.
+- Kabaddi.
+- Badminton.
+- Team uniforms.
+- Custom jersey design.
+
+Add clear calls to action:
+
+- Customize Your Jersey.
+- Explore Sports.
+- Create Your Team Kit.
+
+Preserve existing homepage sections and branding.
+
+---
+
+# 17. PRODUCT IMAGES AND CATALOGUE
+
+Improve product listings and detail pages.
+
+Show:
+
+- Front image.
+- Back image.
+- Side image.
+- Close-up material/detail image.
+- Lifestyle/team image where available.
+
+Use relevant imagery for each actual product and sport.
+
+Do not use random images that misrepresent the product.
+
+Do not scrape or copy copyrighted competitor images.
+
+Use authorized product images, original assets or properly licensed images.
+
+Provide an image fallback when an asset is missing.
+
+Product detail pages must connect to the correct sport, category, model configuration and customization studio.
+
+---
+
+# 18. CUSTOMER REVIEWS
+
+Add a customer review section to product pages.
+
+Support:
+
+- 1–5 star rating.
+- Review title.
+- Review description.
+- Optional uploaded images.
+- Review date.
+- Helpful action.
+- Rating breakdown.
+- Review filters.
+
+### Verified purchase rules
+
+A verified-purchase review must be backed by the backend.
+
+Only customers with an eligible purchased order should receive the verified-purchase status.
+
+Never display a fake verified badge.
+
+Do not generate fake reviews, fake customer names or fabricated statistics.
+
+If the backend does not yet support reviews, build the frontend with a clearly marked mock service and document the APIs required.
+
+---
+
+# 19. CART, ORDER AND CUSTOMER ACCOUNT INTEGRATION
+
+Integrate the 3D customization with the existing Sportify India shopping workflow.
+
+### Cart
+
+Show:
+
+- Product image.
+- Sport.
+- Customer category.
+- Size.
+- Quantity.
+- Customization summary.
+- Price estimate.
+- Edit design option.
+- Remove option.
+
+### Order submission
+
+Send the selected product, customization JSON, sizes, quantities and customer information to the actual backend endpoint.
+
+Do not assume the backend API path.
+
+Inspect existing API documentation or implementation first.
+
+### Customer account
+
+Connect with existing authentication and account pages.
+
+Support:
+
+- My profile.
+- My orders.
+- Order details.
+- Saved designs.
+- Reorder where supported.
+- Design preview.
+- Download order proof.
+- Share order proof as an image where supported.
+
+Do not break existing login, Google sign-in or authentication functionality.
+
+---
+
+# 20. BACKEND INTEGRATION RULES
+
+The existing project has a separate backend and MySQL database maintained with my teammate.
+
+The frontend must communicate with the backend through its actual APIs.
+
+Architecture:
+
+Frontend → Backend API → MySQL
+
+Never connect directly to MySQL from browser code.
+
+Before integration:
+
+1. Inspect actual API endpoints.
+2. Inspect authentication requirements.
+3. Inspect request and response formats.
+4. Inspect existing database-related backend services.
+5. Reuse available APIs.
+6. Document any missing APIs.
+
+Never invent endpoints and pretend they work.
+
+If an endpoint is missing, create a frontend service interface and a clearly identified mock implementation.
+
+Keep the application functional in development without damaging the real backend.
+
+Use environment variables for API base URLs.
+
+Never put credentials, database passwords, JWT secrets or private API keys into frontend code.
+
+Do not modify backend code or database schema without explicit approval.
+
+---
+
+# 21. UI DESIGN REQUIREMENTS
+
+Create a premium, modern sportswear e-commerce experience.
+
+Design direction:
+
+- Professional sports brand appearance.
+- Clean typography.
+- High-quality product presentation.
+- Strong visual hierarchy.
+- Smooth transitions.
+- Modern cards.
+- Consistent spacing.
+- Accessible contrast.
+- Responsive navigation.
+- Light and dark mode if compatible with the existing design.
+
+Avoid:
+
+- Minecraft-like 3D models.
+- Box-shaped garments.
+- Cartoonish clothing.
+- Excessive gradients.
+- Cluttered controls.
+- Fake loading animations.
+- Nonfunctional buttons.
+- Unnecessary placeholder pages.
+
+The actual 3D model must remain the central element of the customization experience.
+
+---
+
+# 22. PERFORMANCE AND ERROR HANDLING
+
+Requirements:
+
+- Target smooth 60 FPS where hardware allows.
+- Cap renderer pixel ratio at 2.
+- Resize the viewer correctly.
+- Dispose unused textures, geometries and materials.
+- Avoid duplicate animation loops.
+- Clean up event listeners.
+- Show loading progress or a loading state.
+- Show a meaningful error if the GLB fails to load.
+- Handle unsupported WebGL.
+- Avoid unnecessary React re-renders.
+- Optimize image loading.
+- Test on mobile devices.
+
+Use proper cleanup when switching between models.
+
+Do not destroy shared geometry or materials that are still in use.
+
+---
+
+# 23. RECOMMENDED PROJECT ORGANIZATION
+
+Adapt this to the actual repository. Do not force a new structure if an equivalent structure already exists.
+
+```text
+public/
+  models/
+    t-shirt_polo_lengan_pendek.glb
+  images/
+  fonts/
+
+src/
+  components/
+    3d/
+      Viewer.tsx
+      CameraControls.tsx
+      ModelLoader.ts
+      RegionHighlighter.tsx
+
+    customizer/
+      SportPicker.tsx
+      CategoryPicker.tsx
+      ColorPanel.tsx
+      PatternPanel.tsx
+      TextPanel.tsx
+      LogoPanel.tsx
+      AIDesignAssistant.tsx
+      SizePanel.tsx
+      OrderPanel.tsx
+
+    home/
+      HeroCarousel.tsx
+
+    products/
+      ProductGallery.tsx
+      ProductReviews.tsx
+
+  config/
+    sports.ts
+    categories.ts
+    garmentModels.ts
+    pricing.ts
+
+  lib/
+    three/
+      model.ts
+      regions.ts
+      texture.ts
+      camera.ts
+      export.ts
+
+  services/
+    designService.ts
+    productService.ts
+    orderService.ts
+    reviewService.ts
+
+  store/
+    customizationStore.ts
+
+  pages/
+```
+
+---
+
+# 24. REQUIRED DEVELOPMENT PHASES
+
+Implement in the following order.
+
+## Phase 1 – Project and model inspection
+
+- Inspect the existing application.
+- Verify the actual GLB path.
+- Load the actual uploaded GLB.
+- Adapt the HTML viewer's working loader logic.
+- Inspect all mesh and material names.
+- Create the material-region diagnostic view.
+- Verify front and back camera views.
+
+Do not move to advanced customization until the model loads reliably.
+
+## Phase 2 – Core 3D customization
+
+Implement:
+
+- Colour controls.
+- Material region mapping.
+- Pattern generation.
+- Text placement.
+- Logo upload.
+- Camera views.
+- Reset functionality.
+
+Test each control against the actual model.
+
+## Phase 3 – Sports and category configuration
+
+Implement:
+
+- All 15 sport presets.
+- Men, Women and Kids selectors.
+- Category-specific size charts.
+- Model configuration and fallback handling.
+- Sport-specific garment rules.
+
+## Phase 4 – AI design assistant
+
+Implement natural-language design input and connect its output to the real customization state.
+
+## Phase 5 – Shopping and team orders
+
+Implement:
+
+- Price estimate.
+- Multiple player entries.
+- CSV import.
+- Save and share.
+- PNG export.
+- Cart integration.
+- Order/quote submission.
+
+## Phase 6 – Website improvements
+
+Implement:
+
+- Homepage carousel/video.
+- Product image galleries.
+- Customer reviews.
+- Customer account integration.
+- Order history and proof sharing.
+
+## Phase 7 – Testing and final integration
+
+Test:
+
+- All 15 sport presets.
+- All three customer categories.
+- All colour controls.
+- Patterns.
+- Front/back names and numbers.
+- Logo upload and positioning.
+- Camera controls.
+- Save/load.
+- Undo/redo.
+- PNG export.
+- Mobile responsiveness.
+- Existing authentication.
+- Existing backend integration.
+- Existing homepage and shopping workflow.
+
+Fix regressions before completion.
+
+---
+
+# 25. FINAL DELIVERABLES
+
+When development is complete, provide:
+
+1. Updated working frontend source code.
+2. Actual GLB model integrated into the application.
+3. Reusable 3D customization engine.
+4. All 15 sport configurations.
+5. Men, Women and Kids category architecture.
+6. AI design assistant.
+7. Homepage carousel/video.
+8. Product image gallery.
+9. Customer reviews with verified-purchase backend rules.
+10. Cart and order integration.
+11. README with installation and run instructions.
+12. List of installed packages.
+13. List of created and modified files.
+14. API endpoints used, based only on actual backend evidence.
+15. Missing backend API requirements.
+16. Model limitations and future GLB asset requirements.
+17. Testing results.
+
+### Acceptance criteria
+
+The work is not complete merely because the homepage looks attractive.
+
+It must demonstrate:
+
+- The supplied polo GLB actually loads.
+- Real-time colour customization works on verified model regions.
+- Patterns render on the garment using its UV mapping.
+- Text and numbers appear in their intended locations.
+- Logo upload works.
+- Camera controls work.
+- Sport presets produce distinct configurations.
+- Customer categories are selectable.
+- Missing sport-specific models are clearly identified.
+- AI-generated customization updates the real 3D model state.
+- Saved designs can be restored.
+- PNG export works.
+- The existing website and backend functionality remain intact.
+
+Do not claim any acceptance criterion has passed unless it has actually been tested.
+
+---
+
+# FINAL INSTRUCTION
+
+Start by inspecting the existing Sportify India repository and the two uploaded model-reference files.
+
+Then implement the application in the specified phases.
+
+Prioritize a working, realistic 3D customization engine over adding many decorative UI elements.
+
+Use the supplied real polo GLB and working HTML loader as the starting point.
+
+Preserve existing backend work.
+
+If a feature requires a missing 3D asset, backend API, API key or service, implement the correct integration point and clearly report what is still required.
+
+**The final result must be an actual working Sportify India application, not just a UI mockup or a static 3D viewer.**

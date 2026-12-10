@@ -1,6 +1,9 @@
 import { Fragment, useMemo, useState } from "react";
-import { X, CheckCircle2, Box, ChevronDown, ChevronUp } from "lucide-react";
-import { generateSportAssetValidationReport } from "../engine/ModelValidator";
+import { X, CheckCircle2, Box, ChevronDown, ChevronUp, Download } from "lucide-react";
+import {
+  BLENDER_EXPORT_REQUIREMENTS,
+  generateSportAssetValidationReport
+} from "../engine/ModelValidator";
 import { GARMENT_ASSET_MANIFEST } from "../assets/manifest";
 import { ALL_SPORTS } from "../../Sports/registry";
 
@@ -19,24 +22,54 @@ export function ValidationReportModal({ open, onClose }: ValidationReportModalPr
 
   if (!open || !report) return null;
 
+  function handleDownloadGlbBlueprint() {
+    const payload = {
+      generatedAt: new Date().toISOString(),
+      blenderRequirements: BLENDER_EXPORT_REQUIREMENTS,
+      sports: Object.values(GARMENT_ASSET_MANIFEST)
+    };
+    const blob = new Blob([JSON.stringify(payload, null, 2)], {
+      type: "application/json;charset=utf-8"
+    });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = "sportify-india-glb-asset-blueprint.json";
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    URL.revokeObjectURL(url);
+  }
+
   return (
     <div className="cust-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="audit-title">
       <div className="cust-modal-card">
         <div className="cust-modal-header">
           <div>
-            <h2 id="audit-title">15-Sport 3D Garment Asset & Validation Report</h2>
+            <h2 id="audit-title">15-Sport 3D Garment Asset & Blender GLB Report</h2>
             <p className="cust-hint">
-              Honest asset status across all {report.totalSports} sports ({report.totalGarments} garment configurations).
+              Honest asset status across all {report.totalSports} sports ({report.totalGarments} garment configurations · Men, Women & Kids fits).
             </p>
           </div>
-          <button
-            type="button"
-            className="cust-icon-btn"
-            aria-label="Close audit report"
-            onClick={onClose}
-          >
-            <X size={18} />
-          </button>
+          <div style={{ display: "flex", gap: 8, alignItems: "center" }}>
+            <button
+              type="button"
+              className="cust-mini-btn"
+              onClick={handleDownloadGlbBlueprint}
+              title="Download Blender GLB export path specification"
+            >
+              <Download size={13} />
+              GLB Blueprint JSON
+            </button>
+            <button
+              type="button"
+              className="cust-icon-btn"
+              aria-label="Close audit report"
+              onClick={onClose}
+            >
+              <X size={18} />
+            </button>
+          </div>
         </div>
 
         <div className="cust-audit-summary tabular-nums">
@@ -54,9 +87,21 @@ export function ValidationReportModal({ open, onClose }: ValidationReportModalPr
           </div>
         </div>
 
-        <p className="cust-hint" style={{ marginBottom: 10 }}>
-          Note: External studio <code>.glb</code> binaries are not yet mounted inside <code>/public/models/sports/</code>, so every garment renders our contoured anatomical parametric 3D mesh via <code>GlbGarmentAdapter</code>. Expand any sport row below to inspect exact <code>.glb</code> drop-in file paths & mesh node blueprints.
-        </p>
+        <div
+          className="cust-hint"
+          style={{
+            marginBottom: 10,
+            padding: "8px 10px",
+            borderRadius: 6,
+            border: "1px solid var(--border-hairline)",
+            background: "var(--bg-canvas)"
+          }}
+        >
+          <strong>Blender Asset Pipeline:</strong> External <code>.glb</code> binaries are not yet placed under{" "}
+          <code>/public/models/sports/</code>, so every Men, Women, and Kids garment renders our contoured anatomical
+          parametric 3D mesh via <code>GlbGarmentAdapter</code>. Spec: {BLENDER_EXPORT_REQUIREMENTS.format} ·{" "}
+          {BLENDER_EXPORT_REQUIREMENTS.coordinateSystem} · {BLENDER_EXPORT_REQUIREMENTS.uvRule}.
+        </div>
 
         <div className="cust-audit-table-wrap">
           <table className="cust-size-table">
@@ -109,12 +154,20 @@ export function ValidationReportModal({ open, onClose }: ValidationReportModalPr
                     </tr>
                     {isExpanded && manifest && (
                       <tr>
-                        <td colSpan={6} style={{ background: "rgba(15, 23, 42, 0.03)", padding: 10 }}>
-                          <div style={{ display: "grid", gap: 6, fontSize: 12 }}>
+                        <td colSpan={6} style={{ background: "var(--bg-canvas)", padding: 10 }}>
+                          <div style={{ display: "grid", gap: 8, fontSize: 12 }}>
                             {manifest.garments.map((g) => (
                               <div key={g.garmentId}>
-                                <strong>{g.garmentLabel}</strong> (<code>{g.archetype}</code>) →{" "}
-                                <code>{g.expectedGlbPath}</code> · Nodes: {g.meshNodes.join(", ")}
+                                <strong>{g.garmentLabel}</strong> (<code>{g.archetype}</code> ·{" "}
+                                {g.availableCategories.join("/")})
+                                <div style={{ marginTop: 2, opacity: 0.85 }}>
+                                  Men: <code>{g.categoryGlbPaths.men}</code> · Women:{" "}
+                                  <code>{g.categoryGlbPaths.women}</code> · Kids:{" "}
+                                  <code>{g.categoryGlbPaths.kids}</code>
+                                </div>
+                                <div style={{ marginTop: 2, opacity: 0.75 }}>
+                                  Nodes: {g.meshNodes.join(", ")}
+                                </div>
                               </div>
                             ))}
                           </div>

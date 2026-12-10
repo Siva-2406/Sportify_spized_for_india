@@ -144,6 +144,42 @@
   color: var(--ink-secondary);
 }
 
+.si-sizeguide-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 24px;
+}
+
+.si-sizeguide-tab {
+  padding: 14px 16px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-strong);
+  background: var(--bg-surface);
+  color: var(--ink-primary);
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.si-sizeguide-tab span {
+  font-size: 12px;
+  color: var(--ink-muted);
+}
+
+.si-sizeguide-tab.active {
+  border-color: var(--tricolour-saffron);
+  background: var(--tricolour-saffron-soft);
+}
+
+@media (max-width: 640px) {
+  .si-sizeguide-tabs {
+    grid-template-columns: 1fr;
+  }
+}
+
 .si-charts-stack {
   display: flex;
   flex-direction: column;

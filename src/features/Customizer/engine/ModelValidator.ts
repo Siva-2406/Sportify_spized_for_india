@@ -80,12 +80,34 @@ export const PanelColoursSchema = z.object({
   rightSleeve: z.string().regex(HEX_OR_COLOR_REGEX),
   collar: z.string().regex(HEX_OR_COLOR_REGEX),
   cuffs: z.string().regex(HEX_OR_COLOR_REGEX),
+  placket: z.string().regex(HEX_OR_COLOR_REGEX).optional(),
+  buttons: z.string().regex(HEX_OR_COLOR_REGEX).optional(),
+  pocket: z.string().regex(HEX_OR_COLOR_REGEX).optional(),
   sidePanels: z.string().regex(HEX_OR_COLOR_REGEX),
   shoulders: z.string().regex(HEX_OR_COLOR_REGEX),
   waistband: z.string().regex(HEX_OR_COLOR_REGEX),
   secondary: z.string().regex(HEX_OR_COLOR_REGEX),
   trim: z.string().regex(HEX_OR_COLOR_REGEX)
 });
+
+export const BLENDER_EXPORT_REQUIREMENTS = {
+  format: "glTF 2.0 Binary (.glb)",
+  coordinateSystem: "Right-handed Y-up, 1 unit = 1 meter, origin centered at torso pelvis",
+  scaleRule: "Normalize garment height ~1.55m (Men), ~1.45m (Women), ~1.22m (Kids)",
+  uvRule: "Non-overlapping [0..1] UV0 islands for Front, Back, LeftSleeve, RightSleeve",
+  requiredMeshNames: [
+    "Torso_Front",
+    "Torso_Back",
+    "Sleeve_Left",
+    "Sleeve_Right",
+    "Collar_Main",
+    "Side_Panels",
+    "Waist_Hem",
+    "Waistband"
+  ],
+  maxTriangles: 45000,
+  compressionNote: "Draco / Meshopt optional; keep smooth split normals cleanly baked"
+};
 
 export const SportAssetEntrySchema = z.object({
   sportId: z.string().min(1),
@@ -97,7 +119,13 @@ export const SportAssetEntrySchema = z.object({
         garmentId: z.string().min(1),
         garmentLabel: z.string().min(1),
         archetype: GarmentArchetypeSchema,
-        expectedGlbPath: z.string().startsWith("/models/sports/"),
+        availableCategories: z.array(z.enum(["men", "women", "kids"])).min(1),
+        expectedGlbPath: z.string().startsWith("/models/"),
+        categoryGlbPaths: z.object({
+          men: z.string().startsWith("/models/"),
+          women: z.string().startsWith("/models/"),
+          kids: z.string().startsWith("/models/")
+        }),
         status: z.enum(["glb-verified", "parametric-prototype", "missing"]),
         meshNodes: z.array(z.string().min(1)).min(3),
         materialRegions: z.array(z.string().min(1)).min(3),

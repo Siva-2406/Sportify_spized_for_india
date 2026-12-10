@@ -34,6 +34,9 @@ export type MaterialRegionId =
   | "rightSleeve"
   | "collar"
   | "cuffs"
+  | "placket"
+  | "buttons"
+  | "pocket"
   | "sidePanels"
   | "shoulders"
   | "waistband"
@@ -127,13 +130,17 @@ export interface TextConfig {
   backNumberPlacement: TextPlacementOffset;
 }
 
+export type CustomerCategoryId = "men" | "women" | "kids";
+
 export type GlbAssetStatus = "glb-verified" | "parametric-prototype" | "missing";
 
 export interface GarmentAssetDescriptor {
   garmentId: string;
   garmentLabel: string;
   archetype: GarmentArchetype;
+  availableCategories: CustomerCategoryId[];
   expectedGlbPath: string;
+  categoryGlbPaths: Record<CustomerCategoryId, string>;
   status: GlbAssetStatus;
   meshNodes: string[];
   materialRegions: MaterialRegionId[];

@@ -1,14 +1,27 @@
 import { useMemo, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { ArrowRight, Box, Heart, Search, SlidersHorizontal } from "lucide-react";
 import { GarmentIllustration2D } from "../../Customizer";
+import {
+  CATEGORY_LIST,
+  isGarmentPrimaryForCategory,
+  normalizeCustomerCategory
+} from "../../../constants/customerCategories";
+import { SPORT_EDITORIAL_GALLERY } from "../../../constants/mediaAssets";
 import { useUserLibrary } from "../../../hooks";
 import { formatINR } from "../../../utils/formatters";
 import "../styles/sports.css";
 
 export function SportCategoryView({ sportConfig }) {
   const { t } = useTranslation();
+  const [searchParams, setSearchParams] = useSearchParams();
+  const rawCat = searchParams.get("category");
+  const [selectedCategory, setSelectedCategory] = useState(
+    rawCat && ["men", "women", "kids"].includes(rawCat.toLowerCase())
+      ? normalizeCustomerCategory(rawCat)
+      : "all"
+  );
   const [garmentFilter, setGarmentFilter] = useState("All");
   const [search, setSearch] = useState("");
   const [sort, setSort] = useState("featured");
@@ -17,6 +30,17 @@ export function SportCategoryView({ sportConfig }) {
     defaultValue: sportConfig.name
   });
 
+  const handleCategoryChange = (catId) => {
+    setSelectedCategory(catId);
+    const next = new URLSearchParams(searchParams);
+    if (catId === "all") {
+      next.delete("category");
+    } else {
+      next.set("category", catId);
+    }
+    setSearchParams(next, { replace: true });
+  };
+
   const garmentCategories = useMemo(() => {
     const labels = Array.from(new Set(sportConfig.products.map((p) => p.garmentLabel)));
     return ["All", ...labels];
@@ -24,6 +48,11 @@ export function SportCategoryView({ sportConfig }) {
 
   const filteredProducts = useMemo(() => {
     return sportConfig.products
+      .filter((p) =>
+        selectedCategory === "all"
+          ? true
+          : isGarmentPrimaryForCategory(p.garmentType, selectedCategory)
+      )
       .filter((p) => garmentFilter === "All" || p.garmentLabel === garmentFilter)
       .filter((p) =>
         `${p.name} ${p.garmentLabel} ${p.description}`
@@ -35,7 +64,11 @@ export function SportCategoryView({ sportConfig }) {
         if (sort === "high") return b.price - a.price;
         return 0;
       });
-  }, [sportConfig.products, garmentFilter, search, sort]);
+  }, [sportConfig.products, selectedCategory, garmentFilter, search, sort]);
+
+  const activeCategoryParam = selectedCategory === "all" ? "" : `?category=${selectedCategory}`;
+  const visualCategory = selectedCategory === "all" ? "men" : selectedCategory;
+  const heroActionImg = SPORT_EDITORIAL_GALLERY[sportConfig.slug]?.[0] || "";
 
   return (
     <div className={`sport-page sport-theme-${sportConfig.slug}`}>
@@ -55,7 +88,7 @@ export function SportCategoryView({ sportConfig }) {
             <p>{sportConfig.heroDescription}</p>
             <div className="sport-hero-actions">
               <Link
-                to={`/customize/${sportConfig.slug}/${sportConfig.products[0].id}`}
+                to={`/customize/${sportConfig.slug}/${sportConfig.products[0].id}${activeCategoryParam}`}
                 className="si-btn si-btn-primary"
               >
                 <Box size={16} />
@@ -68,8 +101,16 @@ export function SportCategoryView({ sportConfig }) {
           </div>
 
           <div className="sport-hero-visual">
+            {heroActionImg && (
+              <img
+                src={heroActionImg}
+                alt={`${sportDisplayName} Indian team sportswear showcase`}
+                className="sport-hero-photo"
+              />
+            )}
             <GarmentIllustration2D
               garmentType={sportConfig.products[0].garmentType}
+              customerCategory={visualCategory}
               colour={sportConfig.templates[0].colours.body}
               secondary={sportConfig.templates[0].colours.secondary}
               accent={sportConfig.templates[0].colours.trim || "#FFFFFF"}
@@ -78,7 +119,7 @@ export function SportCategoryView({ sportConfig }) {
               pattern={sportConfig.templates[0].patternId}
               name={sportConfig.templates[0].sampleTeam}
               number="10"
-              size={250}
+              size={220}
             />
           </div>
         </div>
@@ -94,7 +135,7 @@ export function SportCategoryView({ sportConfig }) {
             </h2>
           </div>
           <Link
-            to={`/customize/${sportConfig.slug}/${sportConfig.products[0].id}`}
+            to={`/customize/${sportConfig.slug}/${sportConfig.products[0].id}${activeCategoryParam}`}
             className="si-btn si-btn-outline si-btn-sm"
           >
             {t("sports.startBlank")}
@@ -105,12 +146,13 @@ export function SportCategoryView({ sportConfig }) {
           {sportConfig.templates.map((tpl) => (
             <Link
               key={tpl.id}
-              to={`/customize/${sportConfig.slug}/${sportConfig.products[0].id}?template=${tpl.id}`}
+              to={`/customize/${sportConfig.slug}/${sportConfig.products[0].id}?template=${tpl.id}${selectedCategory !== "all" ? `&category=${selectedCategory}` : ""}`}
               className="sport-template-card si-card"
             >
               <div className="sport-template-preview">
                 <GarmentIllustration2D
                   garmentType={sportConfig.products[0].garmentType}
+                  customerCategory={visualCategory}
                   colour={tpl.colours.body}
                   secondary={tpl.colours.secondary}
                   accent={tpl.colours.trim || "#FFFFFF"}
@@ -137,6 +179,30 @@ export function SportCategoryView({ sportConfig }) {
           <div>
             <span className="si-kicker">{t("sports.apparelLineup")}</span>
             <h2 className="si-section-title">{t("sports.gearAndKits", { name: sportDisplayName })}</h2>
+          </div>
+
+          <div className="sport-tabs" role="tablist" aria-label="Customer Category">
+            <button
+              type="button"
+              role="tab"
+              aria-selected={selectedCategory === "all"}
+              className={`sport-tab-btn ${selectedCategory === "all" ? "active" : ""}`}
+              onClick={() => handleCategoryChange("all")}
+            >
+              {t("categories.allLabel", { defaultValue: "All Categories" })}
+            </button>
+            {CATEGORY_LIST.map((cat) => (
+              <button
+                key={cat.id}
+                type="button"
+                role="tab"
+                aria-selected={selectedCategory === cat.id}
+                className={`sport-tab-btn ${selectedCategory === cat.id ? "active" : ""}`}
+                onClick={() => handleCategoryChange(cat.id)}
+              >
+                {t(`categories.${cat.id}.shortLabel`, { defaultValue: cat.label })}
+              </button>
+            ))}
           </div>
         </div>
 
@@ -179,6 +245,12 @@ export function SportCategoryView({ sportConfig }) {
         <div className="sport-product-grid">
           {filteredProducts.map((product) => {
             const isWished = wishlist.includes(product.id);
+            const effCat =
+              selectedCategory === "all" &&
+              ["skirt", "dress", "swimsuit"].includes(product.garmentType)
+                ? "women"
+                : visualCategory;
+
             return (
               <article key={product.id} className="sport-product-card si-card">
                 <div className="sport-product-media">
@@ -192,6 +264,7 @@ export function SportCategoryView({ sportConfig }) {
                   </button>
                   <GarmentIllustration2D
                     garmentType={product.garmentType}
+                    customerCategory={effCat}
                     colour={product.colour}
                     secondary={product.secondary || sportConfig.modelConfig.defaultColours.secondary}
                     accent={sportConfig.modelConfig.defaultColours.trim || "#FFFFFF"}
@@ -211,20 +284,20 @@ export function SportCategoryView({ sportConfig }) {
                     <span>{t("common.sizesCount", { count: product.sizes.length })}</span>
                   </div>
                   <h3>
-                    <Link to={`/products/${product.id}`}>{product.name}</Link>
+                    <Link to={`/products/${product.id}${activeCategoryParam}`}>{product.name}</Link>
                   </h3>
                   <p className="sport-product-desc">{product.description}</p>
                   <div className="sport-product-foot">
                     <strong className="tabular-nums">{formatINR(product.price)}</strong>
                     <div className="sport-card-actions">
                       <Link
-                        to={`/products/${product.id}`}
+                        to={`/products/${product.id}${activeCategoryParam}`}
                         className="si-btn si-btn-outline si-btn-sm"
                       >
                         {t("common.details")}
                       </Link>
                       <Link
-                        to={`/customize/${sportConfig.slug}/${product.id}`}
+                        to={`/customize/${sportConfig.slug}/${product.id}${activeCategoryParam}`}
                         className="si-btn si-btn-primary si-btn-sm"
                       >
                         {t("common.studio3d")}

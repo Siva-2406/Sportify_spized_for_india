@@ -1,12 +1,21 @@
-import { useState } from "react";
-import { Link, useNavigate, useParams } from "react-router-dom";
+import { useEffect, useMemo, useState } from "react";
+import { Link, useNavigate, useParams, useSearchParams } from "react-router-dom";
 import { ArrowRight, Box, Check, Heart, ShoppingBag } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { Breadcrumbs } from "../../Navigation";
 import { getProductById, getSportBySlug } from "../../Sports";
 import { GarmentIllustration2D, FABRIC_PROFILES } from "../../Customizer";
 import { ProductReviewsSection } from "../../Reviews";
+import { ProductImageGallery } from "../components/ProductImageGallery";
 import { getSizeChartForGarment } from "../../../constants/sizeCharts";
+import {
+  CATEGORY_LIST,
+  getCustomerCategoryMeta,
+  getFitsForProductAndCategory,
+  getSizesForProductAndCategory,
+  mapCompatibleSize,
+  normalizeCustomerCategory
+} from "../../../constants/customerCategories";
 import { useCart, useToast, useUserLibrary } from "../../../hooks";
 import { formatINR } from "../../../utils/formatters";
 import "../styles/product-details.css";
@@ -14,14 +23,47 @@ import "../styles/product-details.css";
 export function ProductDetailsPage() {
   const { t } = useTranslation();
   const { productId } = useParams();
+  const [searchParams, setSearchParams] = useSearchParams();
   const navigate = useNavigate();
   const product = getProductById(productId);
   const { addItem } = useCart();
   const { wishlist, toggleWishlist } = useUserLibrary();
   const { showToast } = useToast();
 
-  const [selectedSize, setSelectedSize] = useState(product?.sizes?.[2] || product?.sizes?.[0] || "M");
+  const defaultCategoryForProduct = useMemo(() => {
+    const paramCat = searchParams.get("category");
+    if (paramCat) return normalizeCustomerCategory(paramCat);
+    if (product && ["skirt", "dress", "swimsuit"].includes(product.garmentType)) {
+      return "women";
+    }
+    return "men";
+  }, [searchParams, product]);
+
+  const [selectedCategory, setSelectedCategory] = useState(defaultCategoryForProduct);
+
+  useEffect(() => {
+    setSelectedCategory(defaultCategoryForProduct);
+  }, [defaultCategoryForProduct]);
+
+  const categorySizes = useMemo(
+    () => (product ? getSizesForProductAndCategory(product, selectedCategory) : ["M"]),
+    [product, selectedCategory]
+  );
+  const categoryFits = useMemo(
+    () => (product ? getFitsForProductAndCategory(product, selectedCategory) : ["Athletic Fit"]),
+    [product, selectedCategory]
+  );
+
+  const [selectedSize, setSelectedSize] = useState(() =>
+    mapCompatibleSize(searchParams.get("size") || "M", categorySizes, defaultCategoryForProduct)
+  );
+  const [selectedFit, setSelectedFit] = useState(() => categoryFits[0] || "Athletic Fit");
   const [quantity, setQuantity] = useState(1);
+
+  useEffect(() => {
+    setSelectedSize((prev) => mapCompatibleSize(prev, categorySizes, selectedCategory));
+    setSelectedFit((prev) => (categoryFits.includes(prev) ? prev : categoryFits[0] || "Athletic Fit"));
+  }, [categorySizes, categoryFits, selectedCategory]);
 
   if (!product) {
     return (
@@ -36,10 +78,19 @@ export function ProductDetailsPage() {
   }
 
   const sport = getSportBySlug(product.sportSlug);
-  const sizeChart = getSizeChartForGarment(product.garmentType);
+  const sizeChart = getSizeChartForGarment(product.garmentType, selectedCategory);
   const fabricInfo = FABRIC_PROFILES[product.defaultFabric] || FABRIC_PROFILES.mesh;
+  const categoryMeta = getCustomerCategoryMeta(selectedCategory);
   const isWished = wishlist.includes(product.id);
   const related = (sport?.products || []).filter((p) => p.id !== product.id).slice(0, 3);
+
+  const handleCategoryChange = (nextCat) => {
+    const clean = normalizeCustomerCategory(nextCat);
+    setSelectedCategory(clean);
+    const nextParams = new URLSearchParams(searchParams);
+    nextParams.set("category", clean);
+    setSearchParams(nextParams, { replace: true });
+  };
 
   const handleQuickAdd = () => {
     addItem({
@@ -49,6 +100,8 @@ export function ProductDetailsPage() {
       sport: product.sportName,
       sportSlug: product.sportSlug,
       garmentType: product.garmentType,
+      customerCategory: selectedCategory,
+      fit: selectedFit,
       sleeveStyle: product.sleeveOptions?.[0] || "half",
       collarStyle: product.collarOptions?.[0] || "round",
       fabric: product.defaultFabric,
@@ -68,7 +121,7 @@ export function ProductDetailsPage() {
       unitPrice: product.price,
       totalPrice: product.price * quantity
     });
-    showToast(`Added ${product.name} (${selectedSize}) to cart`, "success");
+    showToast(`Added ${product.name} (${categoryMeta.shortLabel} · ${selectedSize}) to cart`, "success");
     navigate("/cart");
   };
 
@@ -84,23 +137,11 @@ export function ProductDetailsPage() {
         />
 
         <div className="si-pdp-grid">
-          <div className="si-card si-pdp-gallery">
-            <GarmentIllustration2D
-              garmentType={product.garmentType}
-              colour={product.colour}
-              secondary={product.secondary || "#FFFFFF"}
-              accent="#FF671F"
-              sleeveStyle={product.sleeveOptions?.[0] || "half"}
-              collarStyle={product.collarOptions?.[0] || "round"}
-              pattern={product.pattern}
-              name={product.sportName}
-              number="10"
-              size={310}
-            />
-            <div className="si-pdp-gallery-caption">
-              <span>{t("pdp.previewCaption")}</span>
-            </div>
-          </div>
+          <ProductImageGallery
+            product={product}
+            customerCategory={selectedCategory}
+            selectedSize={selectedSize}
+          />
 
           <div className="si-pdp-info">
             <span className="si-kicker">
@@ -117,7 +158,7 @@ export function ProductDetailsPage() {
               </div>
               <div>
                 <span>{t("pdp.fitProfile")}</span>
-                <strong>{(product.fits || ["Athletic Fit"]).join(" / ")}</strong>
+                <strong>{selectedFit}</strong>
               </div>
               <div>
                 <span>{t("pdp.pattern")}</span>
@@ -127,11 +168,31 @@ export function ProductDetailsPage() {
 
             <div className="si-pdp-option-block">
               <div className="si-pdp-option-head">
+                <label>{t("pdp.categoryFitLabel", { defaultValue: "Customer Category & Silhouette" })}</label>
+                <span className="si-pdp-cat-note">{categoryMeta.chestRangeCm}</span>
+              </div>
+              <div className="si-pdp-category-row" role="group" aria-label="Customer Category">
+                {CATEGORY_LIST.map((cat) => (
+                  <button
+                    key={cat.id}
+                    type="button"
+                    className={`si-size-btn ${selectedCategory === cat.id ? "active" : ""}`}
+                    onClick={() => handleCategoryChange(cat.id)}
+                  >
+                    {t(`categories.${cat.id}.shortLabel`, { defaultValue: cat.label })}
+                  </button>
+                ))}
+              </div>
+              <p className="si-pdp-cat-desc">{categoryMeta.description}</p>
+            </div>
+
+            <div className="si-pdp-option-block">
+              <div className="si-pdp-option-head">
                 <label>{t("pdp.selectSize")}</label>
                 <a href="#pdp-size-chart">{t("pdp.viewSizeChart")}</a>
               </div>
               <div className="si-pdp-sizes">
-                {product.sizes.map((sz) => (
+                {categorySizes.map((sz) => (
                   <button
                     key={sz}
                     type="button"
@@ -142,6 +203,22 @@ export function ProductDetailsPage() {
                   </button>
                 ))}
               </div>
+            </div>
+
+            <div className="si-pdp-option-block">
+              <label htmlFor="pdp-fit">{t("pdp.fitProfile")}</label>
+              <select
+                id="pdp-fit"
+                className="si-pdp-fit-select"
+                value={selectedFit}
+                onChange={(e) => setSelectedFit(e.target.value)}
+              >
+                {categoryFits.map((fit) => (
+                  <option key={fit} value={fit}>
+                    {fit}
+                  </option>
+                ))}
+              </select>
             </div>
 
             <div className="si-pdp-option-block">
@@ -167,7 +244,7 @@ export function ProductDetailsPage() {
 
             <div className="si-pdp-actions">
               <Link
-                to={`/customize/${product.sportSlug}/${product.id}`}
+                to={`/customize/${product.sportSlug}/${product.id}?category=${selectedCategory}&size=${encodeURIComponent(selectedSize)}`}
                 className="si-btn si-btn-primary"
               >
                 <Box size={16} />
@@ -196,7 +273,23 @@ export function ProductDetailsPage() {
         </div>
 
         <section id="pdp-size-chart" className="si-card si-pdp-chart">
-          <h2>{sizeChart.label}</h2>
+          <div className="si-pdp-chart-head">
+            <h2>{sizeChart.label}</h2>
+            <div className="si-pdp-chart-tabs" role="tablist" aria-label="Size chart category">
+              {CATEGORY_LIST.map((cat) => (
+                <button
+                  key={cat.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={selectedCategory === cat.id}
+                  className={`si-size-btn ${selectedCategory === cat.id ? "active" : ""}`}
+                  onClick={() => handleCategoryChange(cat.id)}
+                >
+                  {cat.shortLabel}
+                </button>
+              ))}
+            </div>
+          </div>
           <div className="si-table-wrap">
             <table className="si-size-table tabular-nums">
               <thead>
@@ -241,6 +334,7 @@ export function ProductDetailsPage() {
                   <div className="sport-product-media">
                     <GarmentIllustration2D
                       garmentType={item.garmentType}
+                      customerCategory={selectedCategory}
                       colour={item.colour}
                       secondary={item.secondary || "#FFFFFF"}
                       accent="#FF671F"
@@ -255,12 +349,12 @@ export function ProductDetailsPage() {
                       <span>{item.garmentLabel}</span>
                     </div>
                     <h3>
-                      <Link to={`/products/${item.id}`}>{item.name}</Link>
+                      <Link to={`/products/${item.id}?category=${selectedCategory}`}>{item.name}</Link>
                     </h3>
                     <div className="sport-product-foot">
                       <strong className="tabular-nums">{formatINR(item.price)}</strong>
                       <Link
-                        to={`/customize/${product.sportSlug}/${item.id}`}
+                        to={`/customize/${product.sportSlug}/${item.id}?category=${selectedCategory}`}
                         className="si-btn si-btn-primary si-btn-sm"
                       >
                         {t("common.studio3d")}

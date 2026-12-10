@@ -4,6 +4,14 @@ import fs from "node:fs";
 import path from "node:path";
 
 import { inspectGarmentGeometrySignature } from "../engine/ModelLoader/parametricGarments";
+import {
+  POLO_GLB_ATTRIBUTION,
+  POLO_GLB_PATH,
+  POLO_MATERIAL_MAP,
+  normalizeMaterialGroupUVs,
+  resolvePoloMaterialRegion,
+  shouldUsePoloGlbModel
+} from "../engine/ModelLoader/poloGlbMaterials";
 import { FABRIC_PROFILES } from "../engine/MaterialManager/MaterialManager";
 import { PATTERN_LIBRARY } from "../engine/UVTextureManager/UVTextureManager";
 import { GARMENT_ASSET_MANIFEST } from "../assets/manifest";
@@ -19,6 +27,7 @@ import {
   createInitialDesign,
   findDuplicateRosterNumber,
   reorderLogoLayer,
+  switchDesignCategory,
   useCustomizerStore
 } from "../store/customizerStore";
 import { applyAIDesignPatch, hasAIDesignChanges } from "../utils/aiDesignMerge";
@@ -114,8 +123,8 @@ test("15-Sport Zod asset manifest matches all 15 sport catalogs 1-to-1 and repor
 
   assert.equal(report.totalSports, 15);
   assert.equal(report.passedSports, 15, `Expected 15/15 sports passing; failures: ${JSON.stringify(report.entries.filter((e) => !e.passed))}`);
-  assert.equal(report.verifiedGlbAssets, 0, "No .glb binaries are bundled yet; count must be reported honestly as 0");
-  assert.ok(report.parametricPrototypes >= 45, "All sport garments should be documented parametric prototypes");
+  assert.equal(report.verifiedGlbAssets, 6, "All 6 polo garments across sports should be wired to the verified Polo GLB binary");
+  assert.ok(report.parametricPrototypes >= 45, "Remaining sport garments should be documented parametric prototypes");
 
   for (const entry of report.entries) {
     assert.equal(entry.passed, true, `${entry.sportName} failed validation: ${entry.issues.join("; ")}`);
@@ -202,7 +211,7 @@ test("Logo layer reordering, pricing breakdown, and JSON export spec work determ
 
   baseDesign.logos = reorderedUp;
   const spec = buildDesignExportSpec(baseDesign);
-  assert.equal(spec.schemaVersion, "2.0.0");
+  assert.equal(spec.schemaVersion, "2.1.0");
   assert.equal(spec.logos.length, 2);
   assert.equal(spec.logos[0].hasEmbeddedArtwork, true);
   assert.equal("dataUrl" in spec.logos[0], false, "Raw dataUrl blobs must be stripped from JSON spec export");
@@ -339,6 +348,129 @@ test("AI Design patch merge updates only requested properties and repositions ex
   assert.equal(merged.logos[0].y, 36);
   assert.equal(merged.logos[0].scale, 0.9);
   assert.equal(merged.logos[0].dataUrl, "data:image/png;base64,AAA");
+});
+
+test("Men, Women, and Kids parametric 3D garments produce distinct anatomical silhouettes (never reused unscaled)", () => {
+  const menJersey = inspectGarmentGeometrySignature("jersey", "half", "round", "men");
+  const womenJersey = inspectGarmentGeometrySignature("jersey", "half", "round", "women");
+  const kidsJersey = inspectGarmentGeometrySignature("jersey", "half", "round", "kids");
+
+  assert.equal(menJersey.customerCategory, "men");
+  assert.equal(womenJersey.customerCategory, "women");
+  assert.equal(kidsJersey.customerCategory, "kids");
+
+  assert.ok(
+    menJersey.boundingBoxSize[0] > womenJersey.boundingBoxSize[0] &&
+      womenJersey.boundingBoxSize[0] > kidsJersey.boundingBoxSize[0],
+    `Expected Men > Women > Kids jersey width (${menJersey.boundingBoxSize[0]} vs ${womenJersey.boundingBoxSize[0]} vs ${kidsJersey.boundingBoxSize[0]})`
+  );
+  assert.ok(
+    menJersey.boundingBoxSize[1] > womenJersey.boundingBoxSize[1] &&
+      womenJersey.boundingBoxSize[1] > kidsJersey.boundingBoxSize[1],
+    `Expected Men > Women > Kids jersey height (${menJersey.boundingBoxSize[1]} vs ${womenJersey.boundingBoxSize[1]} vs ${kidsJersey.boundingBoxSize[1]})`
+  );
+
+  const menShorts = inspectGarmentGeometrySignature("shorts", "none", "none", "men");
+  const womenShorts = inspectGarmentGeometrySignature("shorts", "none", "none", "women");
+  const kidsShorts = inspectGarmentGeometrySignature("shorts", "none", "none", "kids");
+  assert.ok(menShorts.boundingBoxSize[1] > kidsShorts.boundingBoxSize[1]);
+  assert.ok(womenShorts.boundingBoxSize[0] > kidsShorts.boundingBoxSize[0]);
+
+  const womenSwimsuit = inspectGarmentGeometrySignature("swimsuit", "sleeveless", "round", "women");
+  const kidsSwimsuit = inspectGarmentGeometrySignature("swimsuit", "sleeveless", "round", "kids");
+  assert.ok(womenSwimsuit.boundingBoxSize[1] > kidsSwimsuit.boundingBoxSize[1]);
+});
+
+test("switchDesignCategory preserves colours/text/logos while cleanly mapping adult sizes to Indian Kids age sizes", () => {
+  const base = createInitialDesign(cricketConfig, cricketConfig.products[0], undefined, "men", "M");
+  base.colours.body = "#FF671F";
+  base.text.teamName = "MUMBAI TIGERS";
+  base.text.playerNumber = "18";
+  base.teamRoster = [
+    { id: "r1", name: "AARAV", number: "7", size: "M", isCaptain: true }
+  ];
+
+  const toKids = switchDesignCategory(base, "kids", cricketConfig.products[0]);
+  assert.equal(toKids.design.customerCategory, "kids");
+  assert.equal(toKids.design.size, "10–11Y");
+  assert.equal(toKids.sizeAdjusted, true);
+  assert.equal(toKids.design.colours.body, "#FF671F");
+  assert.equal(toKids.design.text.teamName, "MUMBAI TIGERS");
+  assert.equal(toKids.design.teamRoster?.[0].size, "10–11Y");
+
+  const backToWomen = switchDesignCategory(toKids.design, "women", cricketConfig.products[0]);
+  assert.equal(backToWomen.design.customerCategory, "women");
+  assert.equal(backToWomen.design.size, "M");
+  assert.equal(backToWomen.design.fit.toLowerCase().includes("women"), true);
+});
+
+test("GARMENT_ASSET_MANIFEST exposes Men, Women, and Kids GLB paths for every sport garment", () => {
+  const garments = Object.values(GARMENT_ASSET_MANIFEST).flatMap((entry) => entry.garments);
+  assert.equal(garments.length, 86);
+
+  for (const spec of garments) {
+    assert.ok(Array.isArray(spec.availableCategories) && spec.availableCategories.length >= 2);
+    assert.ok(spec.categoryGlbPaths.men?.startsWith("/models/"));
+    assert.ok(spec.categoryGlbPaths.women?.startsWith("/models/"));
+    assert.ok(spec.categoryGlbPaths.kids?.startsWith("/models/"));
+  }
+});
+
+test("Verified 3D Polo GLB exists, has valid glTF 2.0 binary header, and maps all 11 materials cleanly", () => {
+  const glbFullPath = path.resolve(process.cwd(), "public", POLO_GLB_PATH.replace(/^\/+/, ""));
+  assert.equal(fs.existsSync(glbFullPath), true, `Expected GLB file at ${glbFullPath}`);
+
+  const headerBuf = Buffer.alloc(12);
+  const fd = fs.openSync(glbFullPath, "r");
+  fs.readSync(fd, headerBuf, 0, 12, 0);
+  fs.closeSync(fd);
+
+  assert.equal(headerBuf.toString("ascii", 0, 4), "glTF", "GLB magic header must be 'glTF'");
+  assert.equal(headerBuf.readUInt32LE(4), 2, "GLB version must be glTF 2.0");
+  assert.ok(headerBuf.readUInt32LE(8) > 1_000_000, "GLB size should be > 1 MB");
+
+  const expectedMaterials = [
+    "Front_FRONT_2234",
+    "Back_FRONT_2239",
+    "Collar_FRONT_2229",
+    "Upper_Left_FRONT_2219",
+    "Upper_Right_FRONT_2209",
+    "Lower_Left_FRONT_2224",
+    "Lower_Right_FRONT_2214",
+    "Button_FRONT_2249",
+    "PT_FABRIC_FRONT_2281",
+    "Material115145",
+    "Pocket_FRONT_2244"
+  ];
+  assert.equal(Object.keys(POLO_MATERIAL_MAP).length, 11);
+  for (const name of expectedMaterials) {
+    const resolved = resolvePoloMaterialRegion(name);
+    assert.equal(resolved.mappedReliably, true, `Material ${name} must resolve reliably`);
+  }
+
+  assert.equal(resolvePoloMaterialRegion("Front_FRONT_2234").regionId, "body");
+  assert.equal(resolvePoloMaterialRegion("Back_FRONT_2239").regionId, "back");
+  assert.equal(resolvePoloMaterialRegion("Collar_FRONT_2229").regionId, "collar");
+  assert.equal(resolvePoloMaterialRegion("Material115145").regionId, "buttons");
+  assert.equal(resolvePoloMaterialRegion("Pocket_FRONT_2244").regionId, "pocket");
+  assert.equal(POLO_GLB_ATTRIBUTION.author, "Ikal.Ichwan");
+  assert.equal(POLO_GLB_ATTRIBUTION.license, "CC BY 4.0");
+
+  // UV normalization keeps source immutable and maps millimeter coords into [0..1]
+  const rawUvs = new Float32Array([-585, -17, -22, 677]);
+  const { normalized } = normalizeMaterialGroupUVs([rawUvs]);
+  assert.equal(rawUvs[0], -585, "Original UV array must not be mutated");
+  assert.ok(Math.abs(normalized[0][0] - 0) < 1e-5);
+  assert.ok(Math.abs(normalized[0][1] - 0) < 1e-5);
+  assert.ok(Math.abs(normalized[0][2] - 1) < 1e-5);
+  assert.ok(Math.abs(normalized[0][3] - 1) < 1e-5);
+
+  // Model activation rules preserve dedicated non-shirt silhouettes
+  assert.equal(shouldUsePoloGlbModel("polo", false), true);
+  assert.equal(shouldUsePoloGlbModel("jersey", true), true);
+  assert.equal(shouldUsePoloGlbModel("jersey", false), false);
+  assert.equal(shouldUsePoloGlbModel("shorts", true), false);
+  assert.equal(shouldUsePoloGlbModel("swimsuit", true), false);
 });
 
 

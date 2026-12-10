@@ -30,6 +30,11 @@ import {
 } from "lucide-react";
 import { ModelViewer } from "../engine/ModelViewer/ModelViewer";
 import { FABRIC_PROFILES } from "../engine/MaterialManager/MaterialManager";
+import {
+  POLO_GLB_ATTRIBUTION,
+  shouldUsePoloGlbModel
+} from "../engine/ModelLoader/poloGlbMaterials";
+import type { GlbInspectionReport } from "../engine/ModelLoader/poloGlbMaterials";
 import { ColourPicker } from "./ColourPicker/ColourPicker";
 import { PatternPicker } from "./PatternPicker/PatternPicker";
 import { TextEditor } from "./TextEditor/TextEditor";
@@ -53,7 +58,13 @@ import { ALL_SPORTS } from "../../Sports/registry";
 import { useCart, useToast, useUserLibrary } from "../../../hooks";
 import { formatINR } from "../../../utils/formatters";
 import { getSizeChartForGarment } from "../../../constants/sizeCharts";
-import type { MaterialRegionId } from "../types/garment.types";
+import {
+  CATEGORY_LIST,
+  getCustomerCategoryMeta,
+  getFitsForProductAndCategory,
+  getSizesForProductAndCategory
+} from "../../../constants/customerCategories.js";
+import type { CustomerCategoryId, MaterialRegionId } from "../types/garment.types";
 import type { TeamRosterEntry } from "../types/customization.types";
 import "../styles/customizer.css";
 
@@ -102,9 +113,13 @@ export function CustomizerStudioShell({
   const lightingPreset = useCustomizerStore((s) => s.lightingPreset);
   const autoRotate = useCustomizerStore((s) => s.autoRotate);
   const validationDrawerOpen = useCustomizerStore((s) => s.validationDrawerOpen);
+  const preferPoloGlb = useCustomizerStore((s) => s.preferPoloGlb);
+  const glbDiagnosticMode = useCustomizerStore((s) => s.glbDiagnosticMode);
+  const inspectedMaterialName = useCustomizerStore((s) => s.inspectedMaterialName);
 
   const initDesign = useCustomizerStore((s) => s.initDesign);
   const updateDesign = useCustomizerStore((s) => s.updateDesign);
+  const setCustomerCategory = useCustomizerStore((s) => s.setCustomerCategory);
   const setColourZone = useCustomizerStore((s) => s.setColourZone);
   const updateText = useCustomizerStore((s) => s.updateText);
   const addLogo = useCustomizerStore((s) => s.addLogo);
@@ -127,6 +142,9 @@ export function CustomizerStudioShell({
   const setLightingPreset = useCustomizerStore((s) => s.setLightingPreset);
   const toggleAutoRotate = useCustomizerStore((s) => s.toggleAutoRotate);
   const setValidationDrawerOpen = useCustomizerStore((s) => s.setValidationDrawerOpen);
+  const setPreferPoloGlb = useCustomizerStore((s) => s.setPreferPoloGlb);
+  const setGlbDiagnosticMode = useCustomizerStore((s) => s.setGlbDiagnosticMode);
+  const setInspectedMaterialName = useCustomizerStore((s) => s.setInspectedMaterialName);
 
   useEffect(() => {
     initDesign(startDesign);
@@ -146,6 +164,7 @@ export function CustomizerStudioShell({
   const [editingRosterId, setEditingRosterId] = useState<string | null>(null);
   const [editDraft, setEditDraft] = useState({ name: "", number: "", size: "M" });
   const [zoomStepTrigger, setZoomStepTrigger] = useState({ dir: 0, seq: 0 });
+  const [glbInspection, setGlbInspection] = useState<GlbInspectionReport | null>(null);
 
   useEffect(() => {
     setDesignTitle(startDesign.title || `${sportConfig.name} Custom Kit`);
@@ -172,8 +191,24 @@ export function CustomizerStudioShell({
     design.garmentType === "singlet" ||
     design.garmentType === "dress" ||
     design.sleeveStyle === "sleeveless";
+  const isPoloGlbActive = shouldUsePoloGlbModel(design.garmentType, preferPoloGlb);
+  const canTogglePoloGlb = design.garmentType === "jersey";
 
   const colourZones = useMemo(() => {
+    if (isPoloGlbActive) {
+      return [
+        { id: "body", label: "Front Body" },
+        { id: "back", label: "Back Body" },
+        { id: "leftSleeve", label: "Left Sleeve" },
+        { id: "rightSleeve", label: "Right Sleeve" },
+        { id: "cuffs", label: "Lower Sleeve Panels" },
+        { id: "collar", label: "Collar" },
+        { id: "placket", label: "Front Placket" },
+        { id: "buttons", label: "Buttons" },
+        { id: "pocket", label: "Chest Pocket" },
+        { id: "secondary", label: "Pattern Accent" }
+      ];
+    }
     if (isBottomGarment) {
       return [
         { id: "body", label: "Main Body" },
@@ -223,12 +258,49 @@ export function CustomizerStudioShell({
       );
     }
     return zones;
-  }, [isBottomGarment, design.garmentType, isSleeveless]);
+  }, [isPoloGlbActive, isBottomGarment, design.garmentType, isSleeveless]);
 
   const pricing = useMemo(() => calculateDesignPricing(design), [design]);
-  const sizeChart = getSizeChartForGarment(design.garmentType);
+  const activeCategory = (design.customerCategory || "men") as CustomerCategoryId;
+  const activeCategoryMeta = getCustomerCategoryMeta(activeCategory);
+  const categorySizes = useMemo(
+    () => getSizesForProductAndCategory(activeProduct, activeCategory),
+    [activeProduct, activeCategory]
+  );
+  const categoryFits = useMemo(
+    () => getFitsForProductAndCategory(activeProduct, activeCategory),
+    [activeProduct, activeCategory]
+  );
+  const sizeChart = useMemo(
+    () => getSizeChartForGarment(design.garmentType, activeCategory),
+    [design.garmentType, activeCategory]
+  );
+
+  useEffect(() => {
+    setRosterDraft((prev) =>
+      categorySizes.includes(prev.size)
+        ? prev
+        : { ...prev, size: categorySizes[Math.min(2, categorySizes.length - 1)] || "M" }
+    );
+  }, [categorySizes]);
+
+  function handleSelectCategory(catId: CustomerCategoryId) {
+    if (catId === activeCategory) return;
+    const result = setCustomerCategory(catId, activeProduct);
+    const meta = getCustomerCategoryMeta(catId);
+    if (result?.sizeAdjusted) {
+      showToast(
+        `Switched silhouette to ${meta.label} · Size mapped ${result.previousSize} → ${result.nextSize} (customization kept)`,
+        "info"
+      );
+    } else {
+      showToast(`Switched 3D silhouette to ${meta.label}`, "info");
+    }
+  }
 
   function handleSelectGarment(prod: any) {
+    const nextSizes = getSizesForProductAndCategory(prod, activeCategory);
+    const nextFits = getFitsForProductAndCategory(prod, activeCategory);
     updateDesign((curr) => ({
       ...curr,
       productId: prod.id,
@@ -236,10 +308,11 @@ export function CustomizerStudioShell({
       productName: prod.name,
       basePrice: prod.price,
       garmentType: prod.garmentType,
+      fit: nextFits.includes(curr.fit) ? curr.fit : nextFits[0] || curr.fit,
       sleeveStyle: prod.sleeveOptions?.[0] || "half",
       collarStyle: prod.collarOptions?.[0] || "round",
       fabric: prod.defaultFabric || curr.fabric,
-      size: prod.sizes?.includes(curr.size) ? curr.size : prod.sizes?.[0] || "M"
+      size: nextSizes.includes(curr.size) ? curr.size : nextSizes[0] || "M"
     }));
     setActiveZone("body");
   }
@@ -416,6 +489,8 @@ export function CustomizerStudioShell({
         <div className="cust-topbar-meta">
           <span>{sportConfig.name} 3D Studio</span>
           <span>·</span>
+          <span>{activeCategoryMeta.shortLabel}</span>
+          <span>·</span>
           <span>{activeProduct.name}</span>
           <span>·</span>
           <span className="tabular-nums">{formatINR(pricing.unitPrice)} / unit</span>
@@ -438,10 +513,100 @@ export function CustomizerStudioShell({
         </div>
       </div>
 
+      {/* 7-Step Guided Workflow Strip */}
+      <div className="cust-stepper-strip" aria-label="7-step customization workflow">
+        <button
+          type="button"
+          className="cust-step-item done"
+          onClick={() => navigate("/sports")}
+        >
+          <span className="cust-step-num">1</span>
+          <span>Sport: {sportConfig.name}</span>
+        </button>
+        <button
+          type="button"
+          className={`cust-step-item ${activeTab === "garment" ? "active" : "done"}`}
+          onClick={() => setActiveTab("garment")}
+        >
+          <span className="cust-step-num">2</span>
+          <span>Category: {activeCategoryMeta.shortLabel}</span>
+        </button>
+        <button
+          type="button"
+          className={`cust-step-item ${activeTab === "garment" ? "active" : "done"}`}
+          onClick={() => setActiveTab("garment")}
+        >
+          <span className="cust-step-num">3</span>
+          <span>Garment</span>
+        </button>
+        <button
+          type="button"
+          className={`cust-step-item ${activeTab === "garment" ? "active" : "done"}`}
+          onClick={() => {
+            setActiveTab("garment");
+            setShowSizeGuide(true);
+          }}
+        >
+          <span className="cust-step-num">4</span>
+          <span>Size: {design.size}</span>
+        </button>
+        <button
+          type="button"
+          className={`cust-step-item ${
+            ["ai", "colours", "patterns", "text", "logos", "fabric", "team"].includes(activeTab)
+              ? "active"
+              : ""
+          }`}
+          onClick={() => setActiveTab("colours")}
+        >
+          <span className="cust-step-num">5</span>
+          <span>Customize</span>
+        </button>
+        <button
+          type="button"
+          className="cust-step-item"
+          onClick={() => focusView("threeQuarter")}
+        >
+          <span className="cust-step-num">6</span>
+          <span>3D Preview</span>
+        </button>
+        <button
+          type="button"
+          className="cust-step-item"
+          onClick={handleAddToCart}
+        >
+          <span className="cust-step-num">7</span>
+          <span>Save / Cart</span>
+        </button>
+      </div>
+
       {/* 3-Panel Main Workspace */}
       <div className="cust-workspace">
-        {/* LEFT PANEL: Garments, 5 Editable Templates & Category Navigation */}
+        {/* LEFT PANEL: Category Selector, Garments, 5 Editable Templates & Customization Rail */}
         <aside className="cust-left-rail">
+          <div className="cust-rail-block">
+            <h2 className="cust-rail-heading">
+              {t("categories.customerCategory", { defaultValue: "Customer Category" })}
+            </h2>
+            <div className="cust-cat-segmented" role="group" aria-label="Select Men, Women, or Kids fit">
+              {CATEGORY_LIST.map((cat) => (
+                <button
+                  key={cat.id}
+                  type="button"
+                  className={`cust-cat-seg-btn ${activeCategory === cat.id ? "active" : ""}`}
+                  aria-pressed={activeCategory === cat.id}
+                  onClick={() => handleSelectCategory(cat.id as CustomerCategoryId)}
+                >
+                  <strong>{cat.shortLabel}</strong>
+                  <small>{cat.id === "kids" ? "4–15Y" : "XS–XXL"}</small>
+                </button>
+              ))}
+            </div>
+            <p className="cust-hint" style={{ marginTop: 6 }}>
+              {activeCategoryMeta.badgeNote}
+            </p>
+          </div>
+
           <div className="cust-rail-block">
             <h2 className="cust-rail-heading">{sportConfig.name} Garments</h2>
             <div className="cust-garment-list">
@@ -524,6 +689,15 @@ export function CustomizerStudioShell({
             onToggleAutoRotate={toggleAutoRotate}
             isFullscreen={isFullscreen}
             onToggleFullscreen={handleToggleFullscreen}
+            canTogglePoloGlb={canTogglePoloGlb}
+            isPoloGlbActive={isPoloGlbActive}
+            onTogglePoloGlb={() => {
+              const next = !preferPoloGlb;
+              setPreferPoloGlb(next);
+              if (!next) setGlbDiagnosticMode(false);
+            }}
+            diagnosticMode={glbDiagnosticMode}
+            onToggleDiagnosticMode={() => setGlbDiagnosticMode(!glbDiagnosticMode)}
           />
 
           <div className="cust-viewport-body">
@@ -535,10 +709,94 @@ export function CustomizerStudioShell({
               lightingPreset={lightingPreset}
               autoRotate={autoRotate}
               mode={viewMode}
+              preferPoloGlb={preferPoloGlb}
+              diagnosticMode={glbDiagnosticMode}
+              inspectedMaterialName={inspectedMaterialName}
+              onInspectionReady={setGlbInspection}
+              onSwitchTo2D={() => setViewMode("2d")}
               onSnapshotReady={(fn) => {
                 snapshotFnRef.current = fn;
               }}
             />
+
+            {glbDiagnosticMode && isPoloGlbActive && glbInspection && (
+              <aside
+                className="cust-glb-diagnostic-panel"
+                aria-label="GLB Material Diagnostic Inspector"
+                data-testid="glb-diagnostic-panel"
+              >
+                <div className="cust-glb-diag-head">
+                  <div>
+                    <strong>GLB Material Inspector</strong>
+                    <small>
+                      {glbInspection.totalMeshes} meshes · {glbInspection.totalMaterials} materials ·{" "}
+                      {glbInspection.totalTriangles.toLocaleString()} tris
+                    </small>
+                  </div>
+                  <button
+                    type="button"
+                    className="cust-icon-btn"
+                    aria-label="Close material inspector"
+                    onClick={() => setGlbDiagnosticMode(false)}
+                  >
+                    <X size={14} />
+                  </button>
+                </div>
+
+                <div className="cust-glb-diag-actions">
+                  <button
+                    type="button"
+                    className={`cust-vbtn ${inspectedMaterialName === null ? "active" : ""}`}
+                    onClick={() => setInspectedMaterialName(null)}
+                  >
+                    Show All Regions
+                  </button>
+                  <button
+                    type="button"
+                    className="cust-vbtn"
+                    onClick={() => {
+                      setGlbDiagnosticMode(false);
+                      setActiveTab("colours");
+                    }}
+                  >
+                    Back to Colours
+                  </button>
+                </div>
+
+                <div className="cust-glb-diag-list">
+                  {glbInspection.materials.map((item) => {
+                    const isSelected = inspectedMaterialName === item.materialName;
+                    return (
+                      <button
+                        key={item.materialName}
+                        type="button"
+                        className={`cust-glb-diag-row ${isSelected ? "active" : ""}`}
+                        onClick={() => {
+                          setInspectedMaterialName(isSelected ? null : item.materialName);
+                          if (item.regionId === "back") focusView("back");
+                          else if (item.regionId === "leftSleeve") focusView("left");
+                          else if (item.regionId === "rightSleeve") focusView("right");
+                          else focusView("front");
+                        }}
+                      >
+                        <span
+                          className="cust-swatch-dot"
+                          style={{ backgroundColor: item.diagnosticColor }}
+                        />
+                        <div className="cust-glb-diag-info">
+                          <strong>{item.label}</strong>
+                          <code>{item.materialName}</code>
+                          <small>
+                            {item.meshNames.join(", ")} · {item.vertexCount.toLocaleString()} verts ·{" "}
+                            {item.hasUV ? "UV ✓" : "No UV"}
+                          </small>
+                        </div>
+                      </button>
+                    );
+                  })}
+                </div>
+              </aside>
+            )}
 
             {sportConfig.slug === "basketball" && activeProduct.reversible && (
               <button
@@ -557,7 +815,40 @@ export function CustomizerStudioShell({
             )}
 
             <div className="cust-stage-caption">
-              Drag to rotate 360° · Scroll to zoom · Anatomically sculpted 3D garment prototype
+              {isPoloGlbActive ? (
+                <>
+                  Drag to rotate 360° · Scroll to zoom · 3D Model:{" "}
+                  <a
+                    href={POLO_GLB_ATTRIBUTION.sourceUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="cust-attribution-link"
+                  >
+                    {POLO_GLB_ATTRIBUTION.title}
+                  </a>{" "}
+                  by{" "}
+                  <a
+                    href={POLO_GLB_ATTRIBUTION.authorUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="cust-attribution-link"
+                  >
+                    {POLO_GLB_ATTRIBUTION.author}
+                  </a>{" "}
+                  (
+                  <a
+                    href={POLO_GLB_ATTRIBUTION.licenseUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="cust-attribution-link"
+                  >
+                    {POLO_GLB_ATTRIBUTION.license}
+                  </a>
+                  )
+                </>
+              ) : (
+                "Drag to rotate 360° · Scroll to zoom · Anatomically sculpted 3D garment prototype"
+              )}
             </div>
           </div>
         </section>
@@ -584,6 +875,25 @@ export function CustomizerStudioShell({
             {activeTab === "garment" && (
               <div className="cust-panel-stack">
                 <span className="cust-field-label">Garment Configuration</span>
+
+                <div className="cust-field">
+                  <label className="cust-field-label">
+                    Fit Category ({activeCategoryMeta.label})
+                  </label>
+                  <div className="cust-cat-segmented" role="group" aria-label="Fit silhouette category">
+                    {CATEGORY_LIST.map((cat) => (
+                      <button
+                        key={cat.id}
+                        type="button"
+                        className={`cust-cat-seg-btn ${activeCategory === cat.id ? "active" : ""}`}
+                        onClick={() => handleSelectCategory(cat.id as CustomerCategoryId)}
+                      >
+                        <strong>{cat.shortLabel}</strong>
+                        <small>{cat.chestRangeCm}</small>
+                      </button>
+                    ))}
+                  </div>
+                </div>
 
                 {activeProduct.collarOptions?.length > 0 && !isSwimwear && !isBottomGarment && (
                   <div className="cust-field">
@@ -635,11 +945,11 @@ export function CustomizerStudioShell({
                   </div>
                 )}
 
-                {activeProduct.fits?.length > 0 && (
+                {categoryFits.length > 0 && (
                   <div className="cust-field">
                     <label className="cust-field-label">Fit Cut</label>
                     <div className="cust-option-grid">
-                      {activeProduct.fits.map((fit: string) => (
+                      {categoryFits.map((fit: string) => (
                         <button
                           key={fit}
                           type="button"
@@ -672,7 +982,9 @@ export function CustomizerStudioShell({
 
                 <div className="cust-field">
                   <div className="cust-row-between">
-                    <label className="cust-field-label">Indian Size (cm)</label>
+                    <label className="cust-field-label">
+                      Indian {activeCategoryMeta.shortLabel} Size ({activeCategory === "kids" ? "Age" : "cm"})
+                    </label>
                     <button
                       type="button"
                       className="cust-link-btn"
@@ -682,7 +994,7 @@ export function CustomizerStudioShell({
                     </button>
                   </div>
                   <div className="cust-size-grid">
-                    {(activeProduct.sizes || ["XS", "S", "M", "L", "XL", "XXL"]).map((sz: string) => (
+                    {categorySizes.map((sz: string) => (
                       <button
                         key={sz}
                         type="button"
@@ -756,7 +1068,15 @@ export function CustomizerStudioShell({
                   if (z === "back") focusView("back");
                   else if (z === "sidePanels" || z === "leftSleeve") focusView("left");
                   else if (z === "rightSleeve") focusView("right");
-                  else if (z === "body") focusView("front");
+                  else if (
+                    z === "body" ||
+                    z === "collar" ||
+                    z === "placket" ||
+                    z === "buttons" ||
+                    z === "pocket"
+                  ) {
+                    focusView("front");
+                  }
                 }}
                 onChangeColour={(z, hex) => setColourZone(z as MaterialRegionId, hex)}
                 onSyncFrontBack={() => setColourZone("back", design.colours.body)}
@@ -891,7 +1211,7 @@ export function CustomizerStudioShell({
                         setRosterDraft((r) => ({ ...r, size: e.target.value }))
                       }
                     >
-                      {(activeProduct.sizes || ["S", "M", "L", "XL", "XXL"]).map((sz: string) => (
+                      {(categorySizes || ["S", "M", "L", "XL", "XXL"]).map((sz: string) => (
                         <option key={sz} value={sz}>
                           Size {sz}
                         </option>
@@ -964,7 +1284,7 @@ export function CustomizerStudioShell({
                                   setEditDraft((d) => ({ ...d, size: e.target.value }))
                                 }
                               >
-                                {(activeProduct.sizes || ["S", "M", "L", "XL", "XXL"]).map(
+                                {(categorySizes || ["S", "M", "L", "XL", "XXL"]).map(
                                   (sz: string) => (
                                     <option key={sz} value={sz}>
                                       {sz}

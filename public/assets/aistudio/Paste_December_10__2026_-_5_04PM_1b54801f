@@ -1,0 +1,1008 @@
+# SPORTIFY INDIA – ADVANCED FRONTEND AND 3D SPORTSWEAR CUSTOMIZATION UPGRADE
+
+You are an expert full-stack developer, professional 3D garment visualization engineer, Blender 3D artist, UI/UX designer and e-commerce architect.
+
+I am developing SPORTIFY INDIA, an Indian custom sportswear e-commerce platform inspired by Spized.
+
+I want to upgrade my EXISTING website with realistic sportswear product images, Blender-created 3D garment models, advanced customization for MEN, WOMEN and KIDS, a dynamic homepage hero slider/video, and a customer review system.
+
+IMPORTANT: This is an existing project connected to GitHub. Do not rebuild the project from scratch.
+
+First inspect the existing source code, frontend framework, backend integration, existing pages, product data, 3D customizer and assets.
+
+Preserve all existing working features.
+
+Do not delete existing functionality or modify the MySQL schema and backend APIs without approval.
+
+==================================================
+1. MAIN UPGRADE OBJECTIVES
+==================================================
+
+Implement these major upgrades:
+
+FEATURE 1: Real sportswear product images from legitimate online sources.
+
+FEATURE 2: Realistic Blender-created 3D sportswear garments with front, back and side views.
+
+FEATURE 3: Separate sportswear customization for:
+- Men / Gents.
+- Women / Ladies.
+- Kids / Junior.
+
+FEATURE 4: Update the 3D model system to support different gender, age group, fit, garment shape and size.
+
+FEATURE 5: Replace the fixed homepage hero image with a professional automatic image slider or background video.
+
+FEATURE 6: Add verified customer reviews and ratings for purchased products.
+
+FEATURE 7: Improve the overall frontend design to look like a premium international sportswear customization platform while being suitable for Indian customers.
+
+Implement these features consistently across the homepage, sports categories, product pages, 3D studio, cart and customer dashboard.
+
+==================================================
+2. REAL SPORTSWEAR PRODUCT IMAGES
+==================================================
+
+Replace generic, cartoon-style, low-quality and unrelated product pictures with realistic sportswear product photography.
+
+IMAGE REQUIREMENTS:
+
+Use high-quality, authentic sportswear product images.
+
+For each product, provide images where available:
+
+1. Front view.
+2. Back view.
+3. Side view.
+4. Close-up fabric or design view.
+5. Model wearing the garment.
+6. Detail view of collar, sleeves and stitching.
+
+Images must show the correct garment for the selected sport.
+
+Examples:
+
+- Cricket: realistic cricket jerseys and trousers.
+- Kabaddi: athletic kabaddi uniforms.
+- Kho-Kho: appropriate running and team uniforms.
+- Badminton: badminton performance shirts and shorts.
+- Football: football jerseys and shorts.
+- Archery: performance sportswear.
+- Boxing: boxing singlets and shorts.
+- Athletics: running singlets and shorts.
+- Hockey: hockey uniforms.
+- Volleyball: volleyball jerseys and shorts.
+- Chess: chess club polo shirts and T-shirts.
+- Swimming: competitive swimwear and swim caps.
+- Basketball: basketball jerseys and shorts.
+- Handball: handball uniforms.
+- Tennis: tennis polos, skirts and shorts.
+
+IMAGE SOURCING RULES:
+
+- Use genuine product photography or properly licensed stock/product images.
+- Prefer manufacturer-approved product images, licensed image libraries and original product photographs.
+- Use images with permission for website display.
+- Do not hotlink random images without checking their usage rights.
+- Do not download or copy copyrighted competitor product images without permission.
+- Do not use watermarked images.
+- Do not use low-resolution or distorted images.
+- Do not use unrelated sport images.
+- Do not use a generic T-shirt image for every sport.
+
+For each product, store image references in a reusable product gallery.
+
+Use separate image assets for:
+- Front.
+- Back.
+- Side.
+- Detail.
+- Lifestyle.
+
+Use optimized WebP or AVIF where supported.
+
+Add:
+- Lazy loading.
+- Responsive image sizing.
+- Image fallback.
+- Alt text.
+- Image loading indicators.
+
+If a legitimate image is not available, use a clearly identified placeholder and report the missing image. Never invent an image URL.
+
+==================================================
+3. BLENDER 3D REALISTIC SPORTSWEAR SYSTEM
+==================================================
+
+This is one of the most important upgrades.
+
+Replace boxy, Minecraft-like, primitive and cartoon-style 3D models with realistic sportswear garment models.
+
+Use Blender-created garment models.
+
+TECHNOLOGY:
+
+- Blender for garment modeling, UV mapping, material creation and animation preparation.
+- Export models in optimized GLB/GLTF format.
+- Use Three.js or React Three Fiber to display models in the browser, depending on the existing frontend framework.
+- Use suitable texture maps and PBR materials.
+- Use React Three Drei when compatible with the current React project.
+
+Do not treat Blender as a browser renderer. Blender is used to create and prepare the 3D assets; the website displays the exported models using its existing web 3D engine.
+
+A. REALISTIC GARMENT SHAPES
+
+Create realistic sportswear silhouettes.
+
+Requirements:
+- Correct human garment proportions.
+- Natural fabric shape.
+- Realistic sleeves.
+- Proper collar geometry.
+- Accurate neck opening.
+- Correct armholes.
+- Realistic garment length.
+- Natural side seams.
+- Proper shorts and trousers.
+- Sport-specific garment proportions.
+
+The model must look like actual manufactured sportswear, not a rectangular box, low-poly block or floating flat plane.
+
+B. GARMENT MATERIALS
+
+Create realistic fabric materials.
+
+Support:
+- Polyester sportswear fabric.
+- Breathable mesh.
+- Performance knit.
+- Stretch fabric.
+- Swimwear fabric.
+- Training wear material.
+
+Use appropriate:
+- Base colour maps.
+- Normal maps.
+- Roughness maps.
+- Ambient occlusion maps where useful.
+- Fabric texture maps.
+
+Avoid excessive reflections and plastic-like surfaces.
+
+C. MODEL VIEWS
+
+Provide:
+- Front view.
+- Back view.
+- Left side view.
+- Right side view.
+- Rotatable 360-degree view.
+- Zoom in.
+- Zoom out.
+- Reset camera.
+- Fullscreen.
+
+The garment must rotate smoothly while preserving customization.
+
+D. MODEL ANIMATION
+
+Where suitable, provide subtle garment presentation animations:
+- Smooth initial reveal.
+- Slow 360-degree rotation.
+- Natural cloth movement only if a suitable simulation or animation has been created.
+- Smooth camera transitions.
+- Interactive rotation controlled by the user.
+
+Do not use fake animation that deforms the garment incorrectly.
+
+Do not make the garment wobble unnaturally.
+
+E. BLENDER ASSET PIPELINE
+
+Prepare Blender assets with:
+- Clean topology.
+- Correct UV mapping.
+- Named objects.
+- Named material regions.
+- Consistent model scale.
+- Proper origin and orientation.
+- Optimized polygon counts.
+- Suitable texture resolution.
+- GLB/GLTF export.
+
+Each model should have separate editable regions wherever possible:
+- Main body.
+- Left sleeve.
+- Right sleeve.
+- Collar.
+- Shoulder.
+- Side panels.
+- Trim.
+- Shorts.
+- Waistband.
+
+Create a reusable model-loading system.
+
+The customizer must be able to replace a garment GLB without rewriting the entire frontend.
+
+Do not claim that Blender models have been created if the actual assets have not been supplied or generated.
+
+If Blender assets are unavailable:
+1. Build the 3D viewer and loading architecture.
+2. Create an asset requirements report.
+3. Prepare temporary development models with clear labels.
+4. Provide a Blender modeling specification for each garment.
+5. Make replacing temporary models with final GLB models straightforward.
+
+==================================================
+4. NEW CUSTOMER CATEGORY – MEN / WOMEN / KIDS
+==================================================
+
+Add a new customer selection feature throughout Sportify India.
+
+The customer must be able to choose:
+
+- MEN / GENTS.
+- WOMEN / LADIES.
+- KIDS / JUNIOR.
+
+This selection should appear in:
+
+1. Homepage.
+2. Sports category page.
+3. Product listing page.
+4. Product details page.
+5. 3D customization studio.
+
+A. CATEGORY SELECTION UI
+
+Create three attractive selection cards:
+
+MEN
+Description: Sportswear designed for men's fit and sizing.
+
+WOMEN
+Description: Sportswear designed for women's fit and sizing.
+
+KIDS
+Description: Sportswear designed for junior athletes and children.
+
+Use suitable sportswear photography.
+
+Do not make all three selections look identical.
+
+B. MEN / GENTS CUSTOMIZATION
+
+Support available products such as:
+- Men's cricket jersey.
+- Men's football jersey.
+- Men's kabaddi jersey.
+- Men's basketball jersey.
+- Men's sports T-shirt.
+- Men's polo.
+- Men's shorts.
+- Men's tracksuit.
+- Men's training wear.
+
+Customization options:
+- Regular fit.
+- Athletic fit.
+- Available sleeve types.
+- Available collar types.
+- Body colours.
+- Sleeve colours.
+- Patterns.
+- Player name.
+- Player number.
+- Team name.
+- Team logo.
+- Sponsor logo.
+
+C. WOMEN / LADIES CUSTOMIZATION
+
+Support available products such as:
+- Women's cricket jersey.
+- Women's football jersey.
+- Women's badminton T-shirt.
+- Women's volleyball jersey.
+- Women's basketball jersey.
+- Women's sports T-shirt.
+- Women's polo.
+- Women's shorts.
+- Women's sports skirt.
+- Women's tracksuit.
+- Women's training wear.
+
+Customization options:
+- Women's garment fit.
+- Available neckline and collar options.
+- Sleeve styles.
+- Body colours.
+- Side panels.
+- Patterns.
+- Player name.
+- Player number.
+- Team name.
+- Club logo.
+- Sponsor logo.
+
+Use realistic women's garment proportions and suitable sportswear silhouettes.
+
+Do not simply reuse a men's garment model and change its colour to represent women's clothing.
+
+D. KIDS / JUNIOR CUSTOMIZATION
+
+Support age-appropriate sportswear products such as:
+- Kids cricket jersey.
+- Kids football jersey.
+- Kids kabaddi uniform.
+- Kids badminton T-shirt.
+- Kids basketball jersey.
+- Kids sports shorts.
+- Kids tracksuit.
+- Kids training T-shirt.
+
+Provide age/size selections based on actual available product specifications.
+
+Suggested size labels:
+- 4–5 Years.
+- 6–7 Years.
+- 8–9 Years.
+- 10–11 Years.
+- 12–13 Years.
+- 14–15 Years.
+
+Treat these as configurable size labels, not guaranteed standard measurements.
+
+Display a measurement-based size chart.
+
+Allow:
+- Team name.
+- Player name.
+- Jersey number.
+- Team logo.
+- Available colours.
+- Available patterns.
+
+Use age-appropriate proportions and safe, suitable product presentation.
+
+Do not collect unnecessary personal information about children.
+
+E. CATEGORY SWITCHING
+
+When a customer changes between Men, Women and Kids:
+
+- Update the available product list.
+- Update the garment model.
+- Update the size options.
+- Update the size chart.
+- Update available fits.
+- Update available customization options.
+- Preserve compatible customization information.
+- Reset incompatible options with a clear notification.
+
+Never display an incorrect model after switching categories.
+
+==================================================
+5. UPDATE THE 3D CUSTOMIZER FOR MEN / WOMEN / KIDS
+==================================================
+
+Modify the existing 3D customization engine.
+
+Add a clear selection flow:
+
+STEP 1: SELECT SPORT.
+
+STEP 2: SELECT CUSTOMER CATEGORY.
+- Men.
+- Women.
+- Kids.
+
+STEP 3: SELECT GARMENT.
+- Jersey.
+- T-shirt.
+- Polo.
+- Shorts.
+- Tracksuit.
+- Skirt.
+- Singlet.
+- Other available products.
+
+STEP 4: SELECT SIZE.
+
+STEP 5: CUSTOMIZE DESIGN.
+
+STEP 6: PREVIEW 3D MODEL.
+
+STEP 7: SAVE DESIGN OR ADD TO CART.
+
+3D MODEL SELECTION LOGIC:
+
+The selected combination of sport + customer category + garment type must determine the correct model.
+
+Example:
+
+Cricket + Men + Jersey = Men's cricket jersey model.
+
+Cricket + Women + Jersey = Women's cricket jersey model.
+
+Cricket + Kids + Jersey = Kids cricket jersey model.
+
+Football + Men + Jersey = Men's football jersey model.
+
+Football + Women + Jersey = Women's football jersey model.
+
+Football + Kids + Jersey = Kids football jersey model.
+
+Apply the same logic to all 15 sports.
+
+Use a centralized garment configuration system.
+
+Do not create 45 completely separate customizer implementations.
+
+Create reusable customization logic with separate appropriate garment assets and configurations.
+
+3D CONTROLS:
+
+- Main body colour.
+- Secondary colour.
+- Sleeve colour.
+- Collar colour.
+- Side panel colour.
+- Shoulder colour.
+- Trim colour.
+- Pattern.
+- Team name.
+- Player name.
+- Player number.
+- Logo upload.
+- Logo placement.
+- Front preview.
+- Back preview.
+- Side preview.
+- 360-degree rotation.
+
+All customization updates must appear immediately on the correct 3D garment surfaces.
+
+==================================================
+6. UPDATE THE HOMEPAGE HERO – MOVABLE SLIDER / VIDEO
+==================================================
+
+Replace the current static fixed homepage hero image.
+
+Create a professional dynamic hero experience inspired by premium sportswear websites.
+
+Option A: Automatic image slider.
+
+Option B: Background video hero.
+
+Option C: Combination of image carousel and short background videos.
+
+Choose the most suitable option for performance and reliability.
+
+A. HERO SLIDER
+
+Create 3–5 promotional slides.
+
+Slide 1:
+Heading: DESIGN YOUR TEAM. WEAR YOUR IDENTITY.
+Description: Create custom sportswear for your team.
+CTA: Customize Now.
+
+Slide 2:
+Heading: BUILT FOR EVERY SPORT.
+Description: Discover sportswear across 15 different sports.
+CTA: Explore Sports.
+
+Slide 3:
+Heading: YOUR DESIGN. YOUR COLOURS.
+Description: Personalize jerseys with names, numbers and logos.
+CTA: Start Designing.
+
+Slide 4:
+Heading: ONE TEAM. ONE IDENTITY.
+Description: Create personalized uniforms for your college, club or academy.
+CTA: Create Team Kit.
+
+Slide 5:
+Heading: DESIGNED FOR EVERY GENERATION.
+Description: Sportswear for Men, Women and Kids.
+CTA: Shop Now.
+
+B. SLIDER INTERACTIONS
+
+Include:
+- Automatic slide movement.
+- Previous arrow.
+- Next arrow.
+- Pagination dots.
+- Smooth transitions.
+- Pause on hover where appropriate.
+- Touch swipe on mobile.
+- Responsive image cropping.
+- Proper text visibility.
+
+Use a reasonable slide interval, approximately 4–6 seconds.
+
+Do not change slides too quickly.
+
+C. VIDEO HERO
+
+If video is used:
+- Use licensed or original sportswear videos.
+- Use optimized MP4 or WebM.
+- Mute background autoplay.
+- Provide poster image.
+- Provide fallback image.
+- Support reduced-motion preferences.
+- Avoid large videos that delay the homepage.
+- Ensure mobile performance.
+
+Do not use copyrighted competitor promotional videos.
+
+D. HERO VISUAL STYLE
+
+Use cinematic sportswear photography:
+- Athletes wearing sports uniforms.
+- Indian sports team environments.
+- College and academy sports teams.
+- Close-up fabric and jersey detail.
+- Different sports and customer categories.
+
+Avoid random stock images that do not match the displayed heading.
+
+==================================================
+7. CUSTOMER REVIEWS AND RATINGS
+==================================================
+
+Add a complete customer review system.
+
+Reviews should help customers understand the real product experience.
+
+A. PRODUCT REVIEW SECTION
+
+Every product details page should contain:
+- Overall rating.
+- Total number of reviews.
+- Star rating breakdown.
+- Written customer reviews.
+- Customer images, if supported.
+- Review date.
+- Verified purchase indicator.
+- Helpful review action.
+
+Example display:
+
+4.8 / 5
+Based on 126 reviews
+
+5-star: 85%
+4-star: 10%
+3-star: 3%
+2-star: 1%
+1-star: 1%
+
+Use actual backend data. These figures are illustrative only and must never be displayed as real statistics.
+
+B. VERIFIED PURCHASE REVIEWS
+
+Only customers with eligible completed or delivered purchases should be able to submit verified-purchase reviews.
+
+Verification must happen on the backend.
+
+Do not rely on a frontend checkbox or user-selected verified badge.
+
+Review submission fields:
+- Product.
+- Rating from 1 to 5 stars.
+- Review title.
+- Review description.
+- Optional product image upload.
+- Optional fit feedback.
+- Optional sport category feedback.
+
+C. CUSTOMER REVIEW CARD
+
+Each review should display:
+- Customer display name or privacy-safe name.
+- Star rating.
+- Review title.
+- Review text.
+- Date.
+- Verified purchase badge when confirmed by backend.
+- Helpful count.
+- Customer image if approved.
+
+D. REVIEW FILTERS
+
+Allow:
+- All reviews.
+- 5-star.
+- 4-star.
+- 3-star.
+- 2-star.
+- 1-star.
+- With images.
+- Most recent.
+- Most helpful.
+
+E. REVIEW SUBMISSION
+
+After a verified customer receives their product, allow them to submit a review.
+
+Show the review option in:
+- My Orders.
+- Order Details.
+- Product Details.
+
+Prevent duplicate reviews for the same eligible purchase unless the backend supports editing.
+
+F. REVIEW MODERATION
+
+If admin moderation is supported:
+- Pending reviews.
+- Approved reviews.
+- Rejected reviews.
+- Report inappropriate content.
+
+Never display fabricated testimonials or invented customer names as real purchases.
+
+==================================================
+8. SPORT-SPECIFIC IMAGE AND MODEL SYSTEM
+==================================================
+
+Apply the upgraded image and 3D system to all 15 sports.
+
+Sports:
+
+1. Cricket.
+2. Kabaddi.
+3. Kho-Kho.
+4. Badminton.
+5. Football.
+6. Archery.
+7. Boxing.
+8. Athletics.
+9. Hockey.
+10. Volleyball.
+11. Chess.
+12. Swimming.
+13. Basketball.
+14. Handball.
+15. Tennis.
+
+For each sport, maintain a configuration containing:
+
+- Sport name.
+- Category image.
+- Product images.
+- Available garment types.
+- Men model assets.
+- Women model assets.
+- Kids model assets.
+- Available colours.
+- Available patterns.
+- Customization regions.
+- Supported size charts.
+- Product information.
+- Available logo placement areas.
+
+Only display products and options that actually exist.
+
+For missing models, show a clear temporary asset status rather than loading an unrelated model.
+
+==================================================
+9. PRODUCT IMAGE GALLERY
+==================================================
+
+Improve every product details page.
+
+Create an image gallery with:
+- Main front image.
+- Back image.
+- Side image.
+- Detail images.
+- Lifestyle image.
+- 3D preview option.
+
+Allow:
+- Image thumbnail selection.
+- Main image switching.
+- Zoom.
+- Responsive display.
+- 3D preview opening.
+
+The product gallery should match the selected sport, garment and Men/Women/Kids category.
+
+==================================================
+10. INDIAN CUSTOMER EXPERIENCE
+==================================================
+
+Ensure all upgraded features work for Indian customers.
+
+Use:
+- Indian Rupee currency (₹).
+- Indian mobile number validation.
+- Indian PIN code validation.
+- Indian states and union territories.
+- Indian delivery address format.
+- Centimetre-based garment measurements.
+- Indian college and academy team use cases.
+- Mobile-friendly checkout.
+
+Provide size charts separately for:
+- Men's apparel.
+- Women's apparel.
+- Kids' apparel.
+
+Use real manufacturer or product-specific measurements.
+
+Do not invent garment measurements.
+
+Support English initially, with a structure that can later support Tamil and other Indian languages.
+
+==================================================
+11. BACKEND AND DATABASE INTEGRATION
+==================================================
+
+Preserve the existing backend.
+
+First inspect the actual API endpoints and existing database structure.
+
+Reuse available APIs for:
+
+- Authentication.
+- Products.
+- Categories.
+- Product images.
+- Garment variants.
+- Sizes.
+- Saved designs.
+- Cart.
+- Orders.
+- Reviews.
+- Review verification.
+- Image uploads.
+- Admin moderation.
+
+The following are suggested frontend capabilities, not confirmed API endpoints.
+
+If an endpoint does not exist:
+1. Report the missing endpoint.
+2. Describe the required request and response.
+3. Ask for backend team approval.
+4. Do not invent a production API.
+5. Do not alter the database schema without permission.
+
+Do not connect directly from the browser to MySQL.
+
+Do not expose database credentials, API secrets or private environment variables.
+
+CUSTOMIZATION DATA:
+
+Persist:
+- Product ID.
+- Sport ID.
+- Customer category.
+- Garment type.
+- Model ID.
+- Size.
+- Colour configuration.
+- Pattern.
+- Team name.
+- Player name.
+- Player number.
+- Logo references.
+- Design preview reference.
+
+Ensure saved designs can be restored.
+
+REVIEWS:
+
+Persist:
+- Customer ID.
+- Product ID.
+- Order item reference.
+- Rating.
+- Review title.
+- Review content.
+- Image references.
+- Verification status.
+- Moderation status.
+- Review date.
+
+Verification and permissions must be handled by the backend.
+
+==================================================
+12. PERFORMANCE AND OPTIMIZATION
+==================================================
+
+Ensure the upgraded website loads quickly.
+
+3D:
+- Lazy-load models.
+- Optimize GLB files.
+- Compress textures.
+- Avoid loading all 45+ sport/category combinations together.
+- Load only the selected garment.
+- Dispose of unused model resources.
+- Provide loading indicators.
+- Handle WebGL failure gracefully.
+
+Images:
+- Use responsive images.
+- Compress images.
+- Use WebP or AVIF where appropriate.
+- Lazy-load below-the-fold content.
+
+Video:
+- Use compressed assets.
+- Use poster images.
+- Avoid blocking page rendering.
+- Provide image fallback.
+
+Mobile:
+- Optimize 3D quality according to device capability.
+- Reduce expensive shadows when necessary.
+- Provide a 2D fallback if WebGL is unavailable.
+
+==================================================
+13. FRONTEND DESIGN REQUIREMENTS
+==================================================
+
+Update all relevant pages to include the new features.
+
+HOME:
+- Dynamic slider/video hero.
+- Men, Women and Kids shopping entry points.
+- 15 sport categories.
+- Featured products.
+- 3D customizer promotion.
+- Customer review highlights.
+- How it works.
+- Footer.
+
+SPORTS PAGE:
+- Sport-specific imagery.
+- Product categories.
+- Men/Women/Kids filters.
+
+PRODUCT LISTING:
+- Category filters.
+- Customer category filters.
+- Product images.
+- Price.
+- Sizes.
+- Ratings.
+- Customize button.
+
+PRODUCT DETAILS:
+- Front/back product gallery.
+- Men/Women/Kids variants.
+- Size chart.
+- Reviews.
+- 3D preview.
+- Customize button.
+
+3D STUDIO:
+- Sport selection.
+- Men/Women/Kids selection.
+- Garment selection.
+- Realistic Blender model.
+- Colour controls.
+- Pattern controls.
+- Text controls.
+- Logo upload.
+- Front/back/side views.
+- Save design.
+- Add to cart.
+
+CUSTOMER DASHBOARD:
+- Profile.
+- Orders.
+- Saved designs.
+- Eligible review submission.
+- Order details.
+
+ADMIN:
+- Product image management.
+- Model asset management where supported.
+- Review moderation.
+- Product and category management.
+- Order management.
+
+==================================================
+14. IMPLEMENTATION WORKFLOW
+==================================================
+
+Follow this development sequence.
+
+PHASE 1 – INSPECTION
+Inspect the repository, existing homepage, product pages, current 3D viewer, APIs, models and image assets.
+
+PHASE 2 – HOMEPAGE
+Replace the static hero with the dynamic slider or video system.
+
+PHASE 3 – PRODUCT IMAGES
+Create realistic product galleries with front, back, side and detail views.
+
+PHASE 4 – MEN / WOMEN / KIDS
+Implement customer category selection throughout the website.
+
+PHASE 5 – BLENDER 3D ENGINE
+Upgrade the existing 3D model loader and material system.
+
+PHASE 6 – SPORT-SPECIFIC MODELS
+Implement correct garment assets and configurations for the 15 sports and three customer categories.
+
+PHASE 7 – CUSTOMIZATION
+Connect live colour, pattern, text and logo customization to the new models.
+
+PHASE 8 – CUSTOMER REVIEWS
+Implement product reviews and verified purchase display using backend verification.
+
+PHASE 9 – INTEGRATION
+Connect product variants, saved designs, cart and customer information to existing APIs.
+
+PHASE 10 – TESTING
+Test the entire customer journey on desktop and mobile.
+
+After each phase, report:
+- Features completed.
+- Files created.
+- Files modified.
+- Assets used.
+- Missing Blender models.
+- Missing image assets.
+- Missing backend APIs.
+- Known issues.
+- Testing results.
+
+==================================================
+15. FINAL ACCEPTANCE CRITERIA
+==================================================
+
+The updated Sportify India website must include:
+
+[ ] Realistic sportswear product photography.
+[ ] Front, back and side product images.
+[ ] Dynamic homepage slider or video.
+[ ] Separate Men/Gents category.
+[ ] Separate Women/Ladies category.
+[ ] Separate Kids/Junior category.
+[ ] Sport-specific garment selection.
+[ ] Realistic Blender-created 3D garment assets.
+[ ] GLB/GLTF browser model loading.
+[ ] Front/back/side 3D views.
+[ ] 360-degree rotation.
+[ ] Realistic fabric materials.
+[ ] Separate customizable garment regions.
+[ ] Live colour customization.
+[ ] Pattern customization.
+[ ] Player name and number.
+[ ] Team logo and sponsor logo upload.
+[ ] Correct 3D model switching by sport and customer category.
+[ ] Product image gallery.
+[ ] Verified purchase customer reviews.
+[ ] Product review filters.
+[ ] Customer dashboard review submission.
+[ ] Indian size charts and measurements.
+[ ] Responsive desktop and mobile UI.
+[ ] Existing backend integration preserved.
+[ ] Existing MySQL structure preserved.
+
+FINAL INSTRUCTION:
+
+First inspect the existing project.
+
+Then implement the upgrades in phases.
+
+Prioritize realistic garment geometry, actual sport-specific models, correct Men/Women/Kids model selection and live customization.
+
+Do not use boxy, Minecraft-style, primitive or unrelated 3D objects.
+
+Do not display fake customer reviews or invented product statistics.
+
+Do not claim Blender assets, online images, API connections or working features exist until they have actually been implemented and tested.
+
+The final result must feel like a premium, professional Indian sportswear customization platform.

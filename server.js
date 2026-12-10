@@ -8,6 +8,7 @@ import bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken";
 import { OAuth2Client } from "google-auth-library";
 import { resolveCatalogProduct } from "./src/data/serverCatalog.js";
+import { normalizeCustomerCategory } from "./src/constants/customerCategories.js";
 import { registerChatRoutes } from "./server/chat/chatRoutes.js";
 
 const __filename = fileURLToPath(import.meta.url);
@@ -766,6 +767,8 @@ async function startServer() {
           sportSlug: product.sportSlug || sanitizeOptionalText(item.sportSlug, 40),
           garmentType:
             product.garmentType || sanitizeOptionalText(item.garmentType, 30) || "jersey",
+          customerCategory: normalizeCustomerCategory(item.customerCategory),
+          fit: sanitizeOptionalText(item.fit, 40) || "Athletic Fit",
           sleeveStyle: sanitizeOptionalText(item.sleeveStyle, 30) || "half",
           collarStyle: sanitizeOptionalText(item.collarStyle, 30) || "round",
           fabric: sanitizeOptionalText(item.fabric, 40) || product.defaultFabric || "mesh",
@@ -1029,6 +1032,8 @@ async function startServer() {
         sport: currentProduct.sport || item.sport,
         sportSlug: currentProduct.sportSlug || item.sportSlug,
         garmentType: currentProduct.garmentType || item.garmentType || "jersey",
+        customerCategory: normalizeCustomerCategory(item.customerCategory),
+        fit: sanitizeOptionalText(item.fit, 40) || "Athletic Fit",
         sleeveStyle: item.sleeveStyle || "half",
         collarStyle: item.collarStyle || "round",
         fabric: item.fabric || currentProduct.defaultFabric || "mesh",

@@ -88,10 +88,18 @@ export async function registerChatRoutes(
   }
 ) {
   const indexer = new SportifyKnowledgeIndexer({
-    embedFn: isGeminiConfigured() ? generateEmbeddings : null
+    embedFn: null
   });
 
   await indexer.syncKnowledgeIndex({ reason: "server-startup" });
+  if (isGeminiConfigured()) {
+    indexer.setEmbedFn(generateEmbeddings);
+    setTimeout(() => {
+      indexer.syncKnowledgeIndex({ reason: "background-embeddings" }).catch((err) => {
+        console.warn("Background embedding warm-up skipped:", err?.message || err);
+      });
+    }, 500);
+  }
   indexer.startScheduledSync(30 * 60 * 1000);
 
   // Server-side in-memory conversation, analytics, feedback & rate-limit stores

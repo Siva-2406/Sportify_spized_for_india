@@ -47,6 +47,8 @@ export function buildCartPayloadFromDesign(
     sport: design.sportName,
     sportSlug: design.sportSlug,
     garmentType: design.garmentType,
+    customerCategory: design.customerCategory || "men",
+    fit: design.fit || "Athletic Fit",
     sleeveStyle: design.sleeveStyle,
     collarStyle: design.collarStyle,
     fabric: design.fabric,

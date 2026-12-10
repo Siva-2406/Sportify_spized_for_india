@@ -29,6 +29,39 @@ export function isGeminiConfigured() {
   return Boolean((process.env.GEMINI_API_KEY || "").trim());
 }
 
+export function formatGeminiError(err) {
+  const raw = String(err?.message || "");
+  if (/API_KEY_INVALID|API key not valid/i.test(raw)) {
+    const out = new Error(
+      "AI service key is invalid on the server. Please ask the site administrator to update GEMINI_API_KEY or use Contact Support (/contact)."
+    );
+    out.statusCode = 503;
+    out.code = "GEMINI_INVALID_KEY";
+    return out;
+  }
+  if (/429|RESOURCE_EXHAUSTED|quota/i.test(raw)) {
+    const out = new Error(
+      "Disek is experiencing high traffic right now. Please wait a moment and retry."
+    );
+    out.statusCode = 429;
+    out.code = "GEMINI_RATE_LIMIT";
+    return out;
+  }
+  if (err?.name === "AbortError") {
+    const out = new Error("Disek took too long to respond. Please retry your message.");
+    out.statusCode = 504;
+    out.code = "GEMINI_TIMEOUT";
+    return out;
+  }
+  if (raw.trim().startsWith("{")) {
+    const out = new Error("Unable to reach Disek AI service right now. Please retry.");
+    out.statusCode = 502;
+    out.code = "GEMINI_UPSTREAM_ERROR";
+    return out;
+  }
+  return err;
+}
+
 export async function generateEmbeddings(texts = []) {
   const ai = getGeminiClient();
   if (!ai || !Array.isArray(texts) || texts.length === 0) {
@@ -38,16 +71,17 @@ export async function generateEmbeddings(texts = []) {
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), 18000);
   try {
-    const vectors = [];
-    for (const text of texts) {
-      const result = await ai.models.embedContent({
-        model: EMBEDDING_MODEL,
-        contents: String(text || "").slice(0, 2048),
-        config: { abortSignal: controller.signal }
-      });
-      const values = result?.embeddings?.[0]?.values || result?.embedding?.values || null;
-      vectors.push(Array.isArray(values) ? values : null);
-    }
+    const vectors = await Promise.all(
+      texts.map(async (text) => {
+        const result = await ai.models.embedContent({
+          model: EMBEDDING_MODEL,
+          contents: String(text || "").slice(0, 2048),
+          config: { abortSignal: controller.signal }
+        });
+        const values = result?.embeddings?.[0]?.values || result?.embedding?.values || null;
+        return Array.isArray(values) ? values : null;
+      })
+    );
     return vectors;
   } finally {
     clearTimeout(timeout);
@@ -201,12 +235,7 @@ ${userMessage}`;
 
     return fullText;
   } catch (err) {
-    if (err?.name === "AbortError") {
-      const timeoutErr = new Error("Disek took too long to respond. Please retry your message.");
-      timeoutErr.statusCode = 504;
-      throw timeoutErr;
-    }
-    throw err;
+    throw formatGeminiError(err);
   } finally {
     clearTimeout(timeout);
   }

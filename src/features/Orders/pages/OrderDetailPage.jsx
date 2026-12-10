@@ -9,12 +9,15 @@ import {
   Package,
   RotateCcw,
   Share2,
+  Star,
   Truck,
   User as UserIcon,
   XCircle
 } from "lucide-react";
 import { Breadcrumbs } from "../../Navigation";
 import { GarmentIllustration2D } from "../../Customizer";
+import { ReviewModalForm } from "../../Reviews";
+import { getCustomerCategoryMeta } from "../../../constants/customerCategories";
 import { useAuth } from "../../../hooks";
 import { orderApi } from "../../../services";
 import { formatDateIN, formatINR } from "../../../utils/formatters";
@@ -53,6 +56,7 @@ export function OrderDetailPage() {
   const [loading, setLoading] = useState(true);
   const [errorMsg, setErrorMsg] = useState("");
   const [itemSideMap, setItemSideMap] = useState({});
+  const [reviewTarget, setReviewTarget] = useState(null);
 
   const {
     busyActionId,
@@ -451,6 +455,7 @@ export function OrderDetailPage() {
                       ) : (
                         <GarmentIllustration2D
                           garmentType={item.garmentType || "jersey"}
+                          customerCategory={item.customerCategory || "men"}
                           colour={item.colour || "#06038D"}
                           secondary={item.secondary || "#FF671F"}
                           accent={item.accent || "#046A38"}
@@ -504,8 +509,9 @@ export function OrderDetailPage() {
 
                     <div className="si-order-spec-grid">
                       <div>
-                        <span>Size &amp; Quantity</span>
+                        <span>Category, Size &amp; Quantity</span>
                         <strong className="tabular-nums">
+                          {getCustomerCategoryMeta(item.customerCategory || "men").label} ·{" "}
                           {item.size || "M"} × {qty}
                         </strong>
                       </div>
@@ -541,6 +547,24 @@ export function OrderDetailPage() {
                         </strong>
                       </div>
                     </div>
+
+                    {statusKey !== "cancelled" && item.catalogProductId && (
+                      <div className="si-order-item-review-bar">
+                        <button
+                          type="button"
+                          className="si-btn si-btn-outline si-btn-sm"
+                          onClick={() =>
+                            setReviewTarget({
+                              productId: item.catalogProductId,
+                              sportSlug: item.sportSlug || "cricket"
+                            })
+                          }
+                        >
+                          <Star size={14} />
+                          Write Verified Review
+                        </button>
+                      </div>
+                    )}
                   </div>
                 </div>
               );
@@ -554,6 +578,14 @@ export function OrderDetailPage() {
         isSubmitting={isCancelling}
         onClose={() => setCancelTargetOrder(null)}
         onConfirm={handleConfirmCancel}
+      />
+
+      <ReviewModalForm
+        open={Boolean(reviewTarget)}
+        onClose={() => setReviewTarget(null)}
+        lockProduct
+        initialProductId={reviewTarget?.productId || ""}
+        initialSportSlug={reviewTarget?.sportSlug || "cricket"}
       />
     </div>
   );

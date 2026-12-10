@@ -4,6 +4,7 @@ import { useTranslation } from "react-i18next";
 import { CreditCard, MapPin, ShieldCheck } from "lucide-react";
 import { Breadcrumbs } from "../../Navigation";
 import { INDIAN_STATES_AND_UTS } from "../../../constants/indianStates";
+import { getCustomerCategoryMeta } from "../../../constants/customerCategories";
 import { useAuth, useCart, useToast, useUserLibrary } from "../../../hooks";
 import { orderApi } from "../../../services";
 import { formatINR } from "../../../utils/formatters";
@@ -98,6 +99,8 @@ export function CheckoutPage() {
         sport: item.sport,
         sportSlug: item.sportSlug,
         garmentType: item.garmentType || "jersey",
+        customerCategory: item.customerCategory || "men",
+        fit: item.fit || "Athletic Fit",
         sleeveStyle: item.sleeveStyle || "half",
         collarStyle: item.collarStyle || "round",
         size: item.size,
@@ -337,6 +340,7 @@ export function CheckoutPage() {
                   <div>
                     <strong>{item.productName}</strong>
                     <span>
+                      {getCustomerCategoryMeta(item.customerCategory || "men").shortLabel} ·{" "}
                       {t("cart.size")} {item.size} · Qty {item.quantity}
                       {item.name ? ` · ${item.name}` : ""}
                     </span>

@@ -1,17 +1,21 @@
 import * as THREE from "three";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
-import type { CollarStyle, GarmentArchetype, SleeveStyle } from "../../types/garment.types";
+import type {
+  CollarStyle,
+  CustomerCategoryId,
+  GarmentArchetype,
+  SleeveStyle
+} from "../../types/garment.types";
 
 /**
- * High-resolution, anatomically contoured parametric 3D garment builders.
+ * High-resolution, anatomically contoured parametric 3D garment builders
+ * tailored for Men / Gents, Women / Ladies, and Kids / Junior silhouettes.
  * Zero boxy primitives, zero flat floating billboard planes.
- *
- * Every mesh computes smooth analytical/surface normals first and wraps crisp planar/cylindrical
- * UVs directly onto sculpted athletic curvature so sublimated textures, numbers, and crests curve naturally.
  */
 
 export interface GeometrySignature {
   archetype: GarmentArchetype;
+  customerCategory: CustomerCategoryId;
   partCount: number;
   vertexCount: number;
   boundingBoxSize: [number, number, number];
@@ -38,7 +42,7 @@ export interface LowerBodyGeometrySet {
   waistbandTrim: THREE.BufferGeometry;
   hemLeft: THREE.BufferGeometry;
   hemRight: THREE.BufferGeometry;
-  thighCrestPatch: THREE.BufferGeometry | null; // Curved surface-conformal right thigh UV mesh
+  thighCrestPatch: THREE.BufferGeometry | null;
 }
 
 export interface SkirtGeometrySet {
@@ -67,6 +71,68 @@ export interface DressGeometrySet {
   hemBand: THREE.BufferGeometry;
 }
 
+interface CategoryProportionProfile {
+  category: CustomerCategoryId;
+  heightScale: number;
+  widthScale: number;
+  depthScale: number;
+  shoulderWidthScale: number;
+  waistNip: number;
+  hipEase: number;
+  chestCurve: number;
+  sleeveRadiusScale: number;
+  sleeveLengthScale: number;
+  trimScale: number;
+}
+
+export function getCategoryProportionProfile(
+  customerCategory: CustomerCategoryId = "men"
+): CategoryProportionProfile {
+  if (customerCategory === "women") {
+    return {
+      category: "women",
+      heightScale: 0.92,
+      widthScale: 0.89,
+      depthScale: 0.92,
+      shoulderWidthScale: 0.84,
+      waistNip: 0.092,
+      hipEase: 0.048,
+      chestCurve: 0.058,
+      sleeveRadiusScale: 0.84,
+      sleeveLengthScale: 0.9,
+      trimScale: 0.92
+    };
+  }
+  if (customerCategory === "kids") {
+    return {
+      category: "kids",
+      heightScale: 0.78,
+      widthScale: 0.76,
+      depthScale: 0.78,
+      shoulderWidthScale: 0.76,
+      waistNip: 0.018,
+      hipEase: 0.008,
+      chestCurve: 0.018,
+      sleeveRadiusScale: 0.78,
+      sleeveLengthScale: 0.78,
+      trimScale: 0.82
+    };
+  }
+  return {
+    category: "men",
+    heightScale: 1.0,
+    widthScale: 1.0,
+    depthScale: 1.0,
+    shoulderWidthScale: 1.0,
+    waistNip: 0.048,
+    hipEase: 0.0,
+    chestCurve: 0.042,
+    sleeveRadiusScale: 1.0,
+    sleeveLengthScale: 1.0,
+    trimScale: 1.0
+  };
+}
+
 function clamp(v: number, min: number, max: number): number {
   return Math.max(min, Math.min(max, v));
 }
@@ -78,33 +144,53 @@ function smoothstep(edge0: number, edge1: number, x: number): number {
 
 /**
  * Evaluates a point on the athletic upper-body anatomical torso shell.
- * tV in [0, 1]: 0 = bottom hip hem (-0.78), 1 = top neckline/shoulder crest.
- * theta in [-PI, PI]: 0 = center front chest (+Z), PI/-PI = center back (-Z), +PI/2 = right side (+X), -PI/2 = left side (-X).
  */
 function evalTorsoPoint(
   tV: number,
   theta: number,
-  options: { isSleeveless: boolean; isVNeck: boolean; isPolo: boolean; isTracksuit: boolean }
+  options: {
+    isSleeveless: boolean;
+    isVNeck: boolean;
+    isPolo: boolean;
+    isTracksuit: boolean;
+    customerCategory: CustomerCategoryId;
+  }
 ): THREE.Vector3 {
-  const yHem = -0.78;
-  const neckCrest = 0.74;
+  const prof = getCategoryProportionProfile(options.customerCategory);
+  const yHem = -0.78 * prof.heightScale;
+  const neckCrest = 0.74 * prof.heightScale;
 
-  // Determine oval width & depth from hip -> tapered athletic waist -> chest -> shoulder cap
-  const waistDip = Math.exp(-Math.pow((tV - 0.38) / 0.24, 2));
+  const waistDip = Math.exp(-Math.pow((tV - 0.38) / 0.22, 2));
+  const hipFlare = Math.exp(-Math.pow((tV - 0.08) / 0.16, 2)) * prof.hipEase;
   const chestBuild = smoothstep(0.32, 0.84, tV);
-  const upperTaper = 1 - smoothstep(0.86, 1.0, tV) * (options.isSleeveless ? 0.56 : 0.44);
+  const shoulderBlend = smoothstep(0.62, 0.92, tV);
+  const upperTaper =
+    1 -
+    smoothstep(0.86, 1.0, tV) *
+      (options.isSleeveless ? 0.56 : options.customerCategory === "women" ? 0.48 : 0.44);
 
-  const baseHalfW = 0.48 - 0.048 * waistDip + 0.095 * chestBuild;
+  const shoulderMod = THREE.MathUtils.lerp(prof.widthScale, prof.shoulderWidthScale, shoulderBlend);
+  const chestBuildAmp =
+    options.customerCategory === "kids"
+      ? 0.045
+      : options.customerCategory === "women"
+        ? 0.068
+        : 0.095;
+
+  const baseHalfW =
+    (0.48 * shoulderMod - prof.waistNip * waistDip + chestBuildAmp * chestBuild + hipFlare);
   const halfW = baseHalfW * upperTaper;
 
-  // Front-to-back anatomical depth
-  const baseHalfD = 0.22 - 0.025 * waistDip + 0.068 * chestBuild;
+  const baseHalfD =
+    (0.22 - (options.customerCategory === "women" ? 0.032 : 0.025) * waistDip +
+      (options.customerCategory === "kids" ? 0.032 : 0.068) * chestBuild +
+      hipFlare * 0.55) *
+    prof.depthScale;
   const halfD = baseHalfD * (1 - smoothstep(0.88, 1.0, tV) * 0.28);
 
   const sinT = Math.sin(theta);
   const cosT = Math.cos(theta);
 
-  // Squircle blending gives natural ribcage/shoulder silhouette rather than stiff oval
   const absSin = Math.abs(sinT);
   const absCos = Math.abs(cosT);
   const radialMod = 1 + 0.045 * Math.pow(absSin * absCos, 0.8);
@@ -112,62 +198,61 @@ function evalTorsoPoint(
   let x = sinT * halfW * radialMod;
   let z = cosT * halfD * radialMod;
 
-  // Subtle pectoral lift on front upper chest & subtle scapular curve in back
   if (cosT > 0) {
-    const chestHump = Math.exp(-Math.pow((tV - 0.73) / 0.16, 2)) * Math.pow(cosT, 1.4);
-    z += 0.042 * chestHump;
+    const chestCenterV = options.customerCategory === "women" ? 0.7 : 0.73;
+    const chestHump =
+      Math.exp(-Math.pow((tV - chestCenterV) / 0.15, 2)) * Math.pow(cosT, 1.4);
+    z += prof.chestCurve * chestHump;
   } else {
-    // Subtle center spine depression in back
     const spineHollow = Math.exp(-Math.pow(sinT / 0.24, 2)) * smoothstep(0.25, 0.85, tV);
-    z += 0.024 * spineHollow;
+    z += 0.024 * prof.depthScale * spineHollow;
   }
 
-  // Subtle vertical cloth drape folds along lower torso
-  const foldAmp = 0.009 * (1 - smoothstep(0.0, 0.45, tV));
+  const foldAmp = 0.009 * prof.depthScale * (1 - smoothstep(0.0, 0.45, tV));
   z += Math.sin(theta * 5 + 0.4) * foldAmp;
   x += Math.cos(theta * 5) * foldAmp * 0.45;
 
-  // Shoulder slope & curved anatomical neck opening at top
   const frontness = clamp(cosT, 0, 1);
-  const neckDipFront = options.isVNeck
-    ? 0.24 * Math.pow(frontness, 2.2)
-    : options.isPolo
-      ? 0.16 * Math.pow(frontness, 1.8)
-      : options.isTracksuit
-        ? 0.08 * Math.pow(frontness, 1.6)
-        : 0.15 * Math.pow(frontness, 1.7);
+  const womenNeckBonus = options.customerCategory === "women" ? 0.045 : 0;
+  const neckDipFront =
+    (options.isVNeck
+      ? 0.24 * Math.pow(frontness, 2.2)
+      : options.isPolo
+        ? 0.16 * Math.pow(frontness, 1.8)
+        : options.isTracksuit
+          ? 0.08 * Math.pow(frontness, 1.6)
+          : (0.15 + womenNeckBonus) * Math.pow(frontness, 1.7)) * prof.heightScale;
 
-  const neckDipBack = 0.04 * Math.pow(clamp(-cosT, 0, 1), 1.6);
+  const neckDipBack = 0.04 * prof.heightScale * Math.pow(clamp(-cosT, 0, 1), 1.6);
 
-  // Outer shoulder droops slightly at ±X relative to high trapezius near neck
-  const shoulderArch = neckCrest - 0.11 * Math.pow(absSin, 1.6) - neckDipFront - neckDipBack;
+  const shoulderArch =
+    neckCrest - 0.11 * prof.heightScale * Math.pow(absSin, 1.6) - neckDipFront - neckDipBack;
   let y = THREE.MathUtils.lerp(yHem, shoulderArch, tV);
 
-  // Sleeveless cut carves curved armhole scoop at upper side flanks
   if (options.isSleeveless && tV > 0.56) {
     const sideMask = Math.pow(absSin, 2.4);
     const scoop = smoothstep(0.56, 1.0, tV) * sideMask;
-    x *= 1 - 0.24 * scoop;
-    y -= 0.06 * scoop;
+    x *= 1 - (options.customerCategory === "women" ? 0.27 : 0.24) * scoop;
+    y -= 0.06 * prof.heightScale * scoop;
   }
 
   return new THREE.Vector3(x, y, z);
 }
 
-/**
- * Builds a single continuous smooth torso geometry split into clean material groups
- * with shared analytical smooth vertex normals across every seam.
- */
 export function buildSculptedTorsoShell(options: {
   isSleeveless: boolean;
   isVNeck: boolean;
   isPolo: boolean;
   isTracksuit: boolean;
+  customerCategory?: CustomerCategoryId;
 }): THREE.BufferGeometry {
+  const category = options.customerCategory || "men";
+  const evalOpts = { ...options, customerCategory: category };
+  const prof = getCategoryProportionProfile(category);
+
   const uSegs = 64;
   const vSegs = 40;
 
-  // 1. Evaluate regular grid of positions & continuous smooth normals
   const positions: THREE.Vector3[][] = [];
   const normals: THREE.Vector3[][] = [];
 
@@ -180,17 +265,16 @@ export function buildSculptedTorsoShell(options: {
     const rowN: THREE.Vector3[] = [];
     for (let iu = 0; iu <= uSegs; iu++) {
       const u = iu / uSegs;
-      const theta = (u - 0.5) * Math.PI * 2; // [-PI..PI], center front at u=0.5 (theta=0)
-      const p = evalTorsoPoint(v, theta, options);
+      const theta = (u - 0.5) * Math.PI * 2;
+      const p = evalTorsoPoint(v, theta, evalOpts);
 
-      const pU1 = evalTorsoPoint(v, theta + epsU, options);
-      const pU0 = evalTorsoPoint(v, theta - epsU, options);
-      const pV1 = evalTorsoPoint(clamp(v + epsV, 0, 1), theta, options);
-      const pV0 = evalTorsoPoint(clamp(v - epsV, 0, 1), theta, options);
+      const pU1 = evalTorsoPoint(v, theta + epsU, evalOpts);
+      const pU0 = evalTorsoPoint(v, theta - epsU, evalOpts);
+      const pV1 = evalTorsoPoint(clamp(v + epsV, 0, 1), theta, evalOpts);
+      const pV0 = evalTorsoPoint(clamp(v - epsV, 0, 1), theta, evalOpts);
 
       const tU = new THREE.Vector3().subVectors(pU1, pU0);
       const tV = new THREE.Vector3().subVectors(pV1, pV0);
-      // Outward normal: dP/dTheta cross dP/dV
       const n = new THREE.Vector3().crossVectors(tU, tV).normalize();
       if (n.lengthSq() < 0.001) n.set(Math.sin(theta), 0, Math.cos(theta)).normalize();
 
@@ -201,11 +285,6 @@ export function buildSculptedTorsoShell(options: {
     normals.push(rowN);
   }
 
-  // Classify each quad into material regions:
-  // 0 = frontBody (UV mapped to frontTexture [0..1])
-  // 1 = backBody (UV mapped to backTexture [0..1])
-  // 2 = sidePanels (sculpted ergonomic side mesh gusset)
-  // 3 = shoulderYoke (contoured upper trapezius/shoulder band)
   const regionBuckets: Array<{
     pos: number[];
     norm: number[];
@@ -220,31 +299,32 @@ export function buildSculptedTorsoShell(options: {
   function classifyQuad(uMid: number, vMid: number): number {
     const thetaMid = (uMid - 0.5) * Math.PI * 2;
     const absT = Math.abs(thetaMid);
-    // Ergonomic side gussets narrow cleanly near underarm and flare softly along ribs
     const sideWidth = 0.22 - 0.06 * smoothstep(0.0, 0.72, vMid);
     if (vMid > 0.87 && absT > 0.44 && absT < Math.PI - 0.44) {
-      return 3; // Shoulder yoke
+      return 3;
     }
     if (Math.abs(absT - Math.PI * 0.5) < sideWidth && vMid < 0.87) {
-      return 2; // Side panel
+      return 2;
     }
     if (absT <= Math.PI * 0.5) {
-      return 0; // Front
+      return 0;
     }
-    return 1; // Back
+    return 1;
   }
+
+  const uvSpanX = 1.04 * prof.widthScale;
+  const uvSpanY = 1.52 * prof.heightScale;
+  const uvBaseY = 0.78 * prof.heightScale;
 
   function mapVertexUV(p: THREE.Vector3, v: number, region: number): [number, number] {
     if (region === 0) {
-      // Crisp non-warping planar chest projection mapped onto front curve
-      const uvX = clamp(0.5 + p.x / 1.04, 0.02, 0.98);
-      const uvY = clamp((p.y + 0.78) / 1.52, 0.02, 0.98);
+      const uvX = clamp(0.5 + p.x / uvSpanX, 0.02, 0.98);
+      const uvY = clamp((p.y + uvBaseY) / uvSpanY, 0.02, 0.98);
       return [uvX, uvY];
     }
     if (region === 1) {
-      // Mirrored horizontally for back text readability
-      const uvX = clamp(0.5 - p.x / 1.04, 0.02, 0.98);
-      const uvY = clamp((p.y + 0.78) / 1.52, 0.02, 0.98);
+      const uvX = clamp(0.5 - p.x / uvSpanX, 0.02, 0.98);
+      const uvY = clamp((p.y + uvBaseY) / uvSpanY, 0.02, 0.98);
       return [uvX, uvY];
     }
     return [0.5, clamp(v, 0, 1)];
@@ -280,13 +360,11 @@ export function buildSculptedTorsoShell(options: {
     for (let iu = 0; iu < uSegs; iu++) {
       const uMid = (iu + 0.5) / uSegs;
       const region = classifyQuad(uMid, vMid);
-      // CCW winding outward: (iv, iu) -> (iv, iu+1) -> (iv+1, iu+1) & (iv, iu) -> (iv+1, iu+1) -> (iv+1, iu)
       pushTri(region, iv, iu, iv, iu + 1, iv + 1, iu + 1);
       pushTri(region, iv, iu, iv + 1, iu + 1, iv + 1, iu);
     }
   }
 
-  // Merge buckets into single BufferGeometry with clean material groups
   const mergedPos: number[] = [];
   const mergedNorm: number[] = [];
   const mergedUv: number[] = [];
@@ -299,7 +377,7 @@ export function buildSculptedTorsoShell(options: {
       for (let i = 0; i < b.pos.length; i++) mergedPos.push(b.pos[i]);
       for (let i = 0; i < b.norm.length; i++) mergedNorm.push(b.norm[i]);
       for (let i = 0; i < b.uv.length; i++) mergedUv.push(b.uv[i]);
-      geo.addGroup(vertexOffset, vertCount, matIdx);
+      geo.addGroup(vertexOffset, countOrZero(vertCount), matIdx);
       vertexOffset += vertCount;
     }
   });
@@ -313,9 +391,10 @@ export function buildSculptedTorsoShell(options: {
   return geo;
 }
 
-/**
- * Builds an anatomical lofted ring strip (used for waist hems, cuffs, neck bands, waistbands).
- */
+function countOrZero(n: number): number {
+  return n > 0 ? n : 0;
+}
+
 function buildContourRingFromLoop(
   points: THREE.Vector3[],
   radius: number,
@@ -328,12 +407,16 @@ function buildContourRingFromLoop(
   return geo;
 }
 
-function buildNeckCurvePoints(options: {
-  isSleeveless: boolean;
-  isVNeck: boolean;
-  isPolo: boolean;
-  isTracksuit: boolean;
-}, sampleCount = 48): THREE.Vector3[] {
+function buildNeckCurvePoints(
+  options: {
+    isSleeveless: boolean;
+    isVNeck: boolean;
+    isPolo: boolean;
+    isTracksuit: boolean;
+    customerCategory: CustomerCategoryId;
+  },
+  sampleCount = 48
+): THREE.Vector3[] {
   const pts: THREE.Vector3[] = [];
   for (let i = 0; i < sampleCount; i++) {
     const theta = (i / sampleCount) * Math.PI * 2;
@@ -342,28 +425,31 @@ function buildNeckCurvePoints(options: {
   return pts;
 }
 
-/**
- * Builds sculpted anatomical arm sleeves emerging smoothly from the torso shoulder socket.
- */
 function buildSculptedSleevePair(
   side: "left" | "right",
-  isLongSleeve: boolean
+  isLongSleeve: boolean,
+  customerCategory: CustomerCategoryId = "men"
 ): { sleeve: THREE.BufferGeometry; cuff: THREE.BufferGeometry } {
+  const prof = getCategoryProportionProfile(customerCategory);
   const sign = side === "left" ? -1 : 1;
+  const xS = prof.shoulderWidthScale;
+  const yS = prof.heightScale;
+  const lS = prof.sleeveLengthScale;
+  const rS = prof.sleeveRadiusScale;
 
   const armCurve = isLongSleeve
     ? new THREE.CatmullRomCurve3([
-        new THREE.Vector3(sign * 0.31, 0.49, -0.01),
-        new THREE.Vector3(sign * 0.49, 0.47, -0.01),
-        new THREE.Vector3(sign * 0.71, 0.22, 0.02),
-        new THREE.Vector3(sign * 0.88, -0.14, 0.08),
-        new THREE.Vector3(sign * 0.99, -0.49, 0.14)
+        new THREE.Vector3(sign * 0.31 * xS, 0.49 * yS, -0.01),
+        new THREE.Vector3(sign * 0.49 * xS, 0.47 * yS, -0.01),
+        new THREE.Vector3(sign * 0.71 * lS, 0.22 * yS, 0.02),
+        new THREE.Vector3(sign * 0.88 * lS, -0.14 * yS, 0.08),
+        new THREE.Vector3(sign * 0.99 * lS, -0.49 * yS, 0.14 * lS)
       ])
     : new THREE.CatmullRomCurve3([
-        new THREE.Vector3(sign * 0.31, 0.49, -0.01),
-        new THREE.Vector3(sign * 0.49, 0.46, -0.01),
-        new THREE.Vector3(sign * 0.69, 0.31, 0.01),
-        new THREE.Vector3(sign * 0.84, 0.14, 0.03)
+        new THREE.Vector3(sign * 0.31 * xS, 0.49 * yS, -0.01),
+        new THREE.Vector3(sign * 0.49 * xS, 0.46 * yS, -0.01),
+        new THREE.Vector3(sign * (0.49 * xS + 0.2 * lS), 0.31 * yS, 0.01),
+        new THREE.Vector3(sign * (0.49 * xS + 0.35 * lS), 0.14 * yS, 0.03)
       ]);
 
   const lengthSegs = isLongSleeve ? 32 : 22;
@@ -380,19 +466,16 @@ function buildSculptedSleevePair(
     const N = frames.normals[i];
     const B = frames.binormals[i];
 
-    // Radius tapers naturally from deltoid socket -> bicep -> forearm -> cuff
-    let r = isLongSleeve
+    let r = (isLongSleeve
       ? 0.205 * (1 - t * 0.4) + Math.sin(t * Math.PI) * 0.012
-      : 0.205 * (1 - t * 0.17) + Math.sin(t * Math.PI) * 0.014;
+      : 0.205 * (1 - t * 0.17) + Math.sin(t * Math.PI) * 0.014) * rS;
 
     if (t < 0.18) {
-      // Shoulder cap rounds smoothly into the torso armhole
       r *= 0.84 + 0.16 * (t / 0.18);
     }
 
     for (let j = 0; j <= radialSegs; j++) {
       const a = (j / radialSegs) * Math.PI * 2;
-      // Slight elliptical shoulder height vs front-back depth
       const cosA = Math.cos(a);
       const sinA = Math.sin(a);
       const rEllip = r * (1 + 0.08 * Math.abs(cosA));
@@ -402,7 +485,6 @@ function buildSculptedSleevePair(
       const pz = center.z + (N.z * cosA + B.z * sinA) * rEllip * 0.92;
 
       pos.push(px, py, pz);
-      // Map outer arm crest cleanly to center UV (0.5, 0.5)
       const outerU = ((j / radialSegs + (side === "left" ? 0.25 : 0.75)) % 1);
       uvs.push(outerU, 1 - t);
     }
@@ -425,10 +507,9 @@ function buildSculptedSleevePair(
   sleeve.setIndex(indices);
   sleeve.computeVertexNormals();
 
-  // Contoured Cuff Rib Band at end of sleeve
   const endCenter = armCurve.getPointAt(1);
   const endTan = armCurve.getTangentAt(1);
-  const endRadius = isLongSleeve ? 0.128 : 0.178;
+  const endRadius = (isLongSleeve ? 0.128 : 0.178) * rS;
   const cuffPts: THREE.Vector3[] = [];
   const perp1 = new THREE.Vector3(0, 0, 1).cross(endTan).normalize();
   const perp2 = new THREE.Vector3().crossVectors(endTan, perp1).normalize();
@@ -441,26 +522,31 @@ function buildSculptedSleevePair(
         .addScaledVector(perp2, Math.sin(th) * endRadius * 0.92)
     );
   }
-  const cuff = buildContourRingFromLoop(cuffPts, 0.022, 10);
+  const cuff = buildContourRingFromLoop(cuffPts, 0.022 * prof.trimScale, 10);
 
   return { sleeve, cuff };
 }
 
-function buildCollarExtras(collarStyle: CollarStyle, isTracksuit: boolean): THREE.BufferGeometry | null {
+function buildCollarExtras(
+  collarStyle: CollarStyle,
+  isTracksuit: boolean,
+  customerCategory: CustomerCategoryId = "men"
+): THREE.BufferGeometry | null {
+  const prof = getCategoryProportionProfile(customerCategory);
+
   if (isTracksuit || collarStyle === "zip") {
-    // Sculpted stand-up tracksuit mandarin collar + sleek chest zip line
+    const rFactor = customerCategory === "men" ? 1 : customerCategory === "women" ? 0.88 : 0.78;
     const standPts: THREE.Vector2[] = [
-      new THREE.Vector2(0.185, 0.0),
-      new THREE.Vector2(0.205, 0.02),
-      new THREE.Vector2(0.195, 0.15),
-      new THREE.Vector2(0.175, 0.16),
-      new THREE.Vector2(0.168, 0.04)
+      new THREE.Vector2(0.185 * rFactor, 0.0),
+      new THREE.Vector2(0.205 * rFactor, 0.02 * prof.heightScale),
+      new THREE.Vector2(0.195 * rFactor, 0.15 * prof.heightScale),
+      new THREE.Vector2(0.175 * rFactor, 0.16 * prof.heightScale),
+      new THREE.Vector2(0.168 * rFactor, 0.04 * prof.heightScale)
     ];
     const stand = new THREE.LatheGeometry(standPts, 40, 0.25, Math.PI * 2 - 0.5).toNonIndexed();
     stand.rotateY(Math.PI);
-    stand.translate(0, 0.65, -0.01);
+    stand.translate(0, 0.65 * prof.heightScale, -0.01 * prof.depthScale);
 
-    // Center zipper track curved along front chest contour
     const zipPts: THREE.Vector3[] = [];
     for (let i = 0; i <= 20; i++) {
       const t = i / 20;
@@ -468,36 +554,40 @@ function buildCollarExtras(collarStyle: CollarStyle, isTracksuit: boolean): THRE
         isSleeveless: false,
         isVNeck: false,
         isPolo: false,
-        isTracksuit: true
+        isTracksuit: true,
+        customerCategory
       });
       zipPts.push(new THREE.Vector3(0, p.y, p.z + 0.012));
     }
     const zipCurve = new THREE.CatmullRomCurve3(zipPts);
-    const zipGeo = new THREE.TubeGeometry(zipCurve, 24, 0.014, 8, false).toNonIndexed();
+    const zipGeo = new THREE.TubeGeometry(zipCurve, 24, 0.014 * prof.trimScale, 8, false).toNonIndexed();
     return mergeGeometries([stand, zipGeo], false);
   }
 
   if (collarStyle === "polo") {
-    // Sculpted bevelled left & right polo collar flaps draping gracefully outward along collarbone
+    const wScale = prof.shoulderWidthScale;
     const wingShape = new THREE.Shape();
     wingShape.moveTo(0, 0);
-    wingShape.quadraticCurveTo(0.11, 0.01, 0.19, -0.075);
-    wingShape.quadraticCurveTo(0.14, -0.145, 0.025, -0.115);
+    wingShape.quadraticCurveTo(0.08 * wScale, -0.012 * prof.heightScale, 0.145 * wScale, -0.082 * prof.heightScale);
+    wingShape.quadraticCurveTo(0.105 * wScale, -0.128 * prof.heightScale, 0.018 * wScale, -0.095 * prof.heightScale);
     wingShape.closePath();
 
     const wingGeoBase = new THREE.ExtrudeGeometry(wingShape, {
-      depth: 0.014,
+      depth: 0.011 * prof.trimScale,
       bevelEnabled: true,
-      bevelThickness: 0.006,
-      bevelSize: 0.006,
+      bevelThickness: 0.004 * prof.trimScale,
+      bevelSize: 0.004 * prof.trimScale,
       bevelSegments: 2
     });
 
+    const anchorZ = 0.172 * prof.depthScale;
+    const anchorY = 0.614 * prof.heightScale;
+
     const leftWing = wingGeoBase.clone();
-    leftWing.rotateY(-0.68);
-    leftWing.rotateX(0.55);
-    leftWing.rotateZ(-0.24);
-    leftWing.translate(0.035, 0.625, 0.188);
+    leftWing.rotateY(-0.56);
+    leftWing.rotateX(0.32);
+    leftWing.rotateZ(-0.34);
+    leftWing.translate(0.032 * wScale, anchorY, anchorZ);
 
     const rightWing = wingGeoBase.clone();
     rightWing.scale(-1, 1, 1);
@@ -508,13 +598,12 @@ function buildCollarExtras(collarStyle: CollarStyle, isTracksuit: boolean): THRE
       posAttr.setXYZ(i + 1, x2, y2, z2);
       posAttr.setXYZ(i + 2, x1, y1, z1);
     }
-    rightWing.rotateY(0.68);
-    rightWing.rotateX(0.55);
-    rightWing.rotateZ(0.24);
-    rightWing.translate(-0.035, 0.625, 0.188);
+    rightWing.rotateY(0.56);
+    rightWing.rotateX(0.32);
+    rightWing.rotateZ(0.34);
+    rightWing.translate(-0.032 * wScale, anchorY, anchorZ);
     rightWing.computeVertexNormals();
 
-    // Contoured front button placket hugging chest curve
     const placketPts: THREE.Vector3[] = [];
     for (let i = 0; i <= 10; i++) {
       const tV = 0.69 + (i / 10) * 0.28;
@@ -522,12 +611,13 @@ function buildCollarExtras(collarStyle: CollarStyle, isTracksuit: boolean): THRE
         isSleeveless: false,
         isVNeck: false,
         isPolo: true,
-        isTracksuit: false
+        isTracksuit: false,
+        customerCategory
       });
       placketPts.push(new THREE.Vector3(0, p.y, p.z + 0.008));
     }
     const placketCurve = new THREE.CatmullRomCurve3(placketPts);
-    const placketGeo = new THREE.TubeGeometry(placketCurve, 12, 0.026, 8, false).toNonIndexed();
+    const placketGeo = new THREE.TubeGeometry(placketCurve, 12, 0.026 * prof.trimScale, 8, false).toNonIndexed();
     placketGeo.scale(1.4, 1, 0.45);
 
     const merged = mergeGeometries([leftWing, rightWing, placketGeo], false);
@@ -541,29 +631,33 @@ function buildCollarExtras(collarStyle: CollarStyle, isTracksuit: boolean): THRE
 export function buildUpperGarmentGeometrySet(
   garmentType: GarmentArchetype,
   sleeveStyle: SleeveStyle,
-  collarStyle: CollarStyle
+  collarStyle: CollarStyle,
+  customerCategory: CustomerCategoryId = "men"
 ): TorsoGeometrySet {
   const isSleeveless = garmentType === "singlet" || sleeveStyle === "sleeveless";
   const isLongSleeve = garmentType === "tracksuit" || sleeveStyle === "full";
   const isPolo = garmentType === "polo" || collarStyle === "polo";
   const isVNeck = collarStyle === "vneck";
   const isTracksuit = garmentType === "tracksuit" || collarStyle === "zip";
+  const prof = getCategoryProportionProfile(customerCategory);
 
-  const opts = { isSleeveless, isVNeck, isPolo, isTracksuit };
+  const opts = { isSleeveless, isVNeck, isPolo, isTracksuit, customerCategory };
 
   const torsoShell = buildSculptedTorsoShell(opts);
 
-  // Waist hem contour loop
   const hemPts: THREE.Vector3[] = [];
   for (let i = 0; i < 48; i++) {
     hemPts.push(evalTorsoPoint(0, (i / 48) * Math.PI * 2, opts));
   }
-  const waistHem = buildContourRingFromLoop(hemPts, 0.022, 10);
+  const waistHem = buildContourRingFromLoop(hemPts, 0.022 * prof.trimScale, 10);
 
-  // Collar neck contour loop
   const neckPts = buildNeckCurvePoints(opts, 48);
-  const collarRing = buildContourRingFromLoop(neckPts, isTracksuit ? 0.028 : 0.026, 12);
-  const collarExtras = buildCollarExtras(collarStyle, isTracksuit);
+  const collarRing = buildContourRingFromLoop(
+    neckPts,
+    (isTracksuit ? 0.028 : 0.026) * prof.trimScale,
+    12
+  );
+  const collarExtras = buildCollarExtras(collarStyle, isTracksuit, customerCategory);
 
   let leftSleeve: THREE.BufferGeometry | null = null;
   let rightSleeve: THREE.BufferGeometry | null = null;
@@ -581,13 +675,13 @@ export function buildUpperGarmentGeometrySet(
         const vBase = 0.77 + Math.sin(a) * 0.21;
         pts.push(evalTorsoPoint(clamp(vBase, 0.54, 0.99), thetaBase, opts));
       }
-      return buildContourRingFromLoop(pts, 0.02, 10);
+      return buildContourRingFromLoop(pts, 0.02 * prof.trimScale, 10);
     };
     armholeTrimLeft = buildArmhole(-1);
     armholeTrimRight = buildArmhole(1);
   } else {
-    const left = buildSculptedSleevePair("left", isLongSleeve);
-    const right = buildSculptedSleevePair("right", isLongSleeve);
+    const left = buildSculptedSleevePair("left", isLongSleeve, customerCategory);
+    const right = buildSculptedSleevePair("right", isLongSleeve, customerCategory);
     leftSleeve = left.sleeve;
     leftCuff = left.cuff;
     rightSleeve = right.sleeve;
@@ -608,46 +702,46 @@ export function buildUpperGarmentGeometrySet(
   };
 }
 
-/**
- * Builds anatomically sculpted Shorts, Swim Jammers, or Full Trousers.
- * Features sculpted pelvis saddle + bifurcated contoured legs + surface-conformal side contrast panels
- * + wide or athletic waistband + leg hems (zero box parts!).
- */
 export function buildLowerGarmentGeometrySet(
   garmentType: "shorts" | "jammers" | "trousers",
-  sportSlug?: string
+  sportSlug?: string,
+  customerCategory: CustomerCategoryId = "men"
 ): LowerBodyGeometrySet {
+  const prof = getCategoryProportionProfile(customerCategory);
   const isTrousers = garmentType === "trousers";
   const isJammers = garmentType === "jammers";
   const isBoxing = sportSlug === "boxing";
 
-  const legLength = isTrousers ? 1.48 : isJammers ? 0.84 : 0.62;
-  const topY = isTrousers ? 0.68 : 0.48;
-  const crotchY = topY - 0.36;
+  const baseLegLen = isTrousers ? 1.48 : isJammers ? 0.84 : customerCategory === "women" ? 0.52 : 0.62;
+  const legLength = baseLegLen * prof.heightScale;
+  const topY = (isTrousers ? 0.68 : 0.48) * prof.heightScale;
+  const crotchY = topY - 0.36 * prof.heightScale;
   const bottomY = crotchY - legLength;
 
-  // Build pelvis + leg lofted surface via clean cross-section interpolation
   const uSegs = 56;
   const vSegs = 32;
 
   const regionBuckets = [
-    { pos: [] as number[], norm: [] as number[], uv: [] as number[] }, // 0 = body
-    { pos: [] as number[], norm: [] as number[], uv: [] as number[] }  // 1 = sidePanels
+    { pos: [] as number[], norm: [] as number[], uv: [] as number[] },
+    { pos: [] as number[], norm: [] as number[], uv: [] as number[] }
   ];
 
-  // Pelvis upper hip block
+  // Pelvis with anatomical category hip-to-waist taper
+  const waistFactor = customerCategory === "women" ? 0.85 : customerCategory === "kids" ? 0.75 : 1.0;
+  const hipFactor = customerCategory === "women" ? 1.04 : customerCategory === "kids" ? 0.76 : 1.0;
+
   const pelvisPos: THREE.Vector3[][] = [];
   for (let iv = 0; iv <= 12; iv++) {
     const t = iv / 12;
     const y = THREE.MathUtils.lerp(crotchY, topY, t);
-    const halfW = isJammers ? 0.43 : 0.47 - 0.02 * smoothstep(0.6, 1.0, t);
-    const halfD = isJammers ? 0.24 : 0.27;
+    const baseW = (isJammers ? 0.43 : 0.47) * THREE.MathUtils.lerp(hipFactor, waistFactor, smoothstep(0.15, 1.0, t));
+    const baseD = (isJammers ? 0.24 : 0.27) * THREE.MathUtils.lerp(hipFactor, waistFactor * 0.96, smoothstep(0.2, 1.0, t));
     const row: THREE.Vector3[] = [];
     for (let iu = 0; iu <= uSegs; iu++) {
       const th = (iu / uSegs - 0.5) * Math.PI * 2;
       const fold = isTrousers || garmentType === "shorts" ? Math.sin(th * 6) * 0.006 * (1 - t) : 0;
-      const x = Math.sin(th) * halfW + fold;
-      const z = Math.cos(th) * halfD + fold;
+      const x = Math.sin(th) * baseW + fold;
+      const z = Math.cos(th) * baseD + fold;
       row.push(new THREE.Vector3(x, y, z));
     }
     pelvisPos.push(row);
@@ -656,7 +750,6 @@ export function buildLowerGarmentGeometrySet(
   function addMeshGridToBuckets(grid: THREE.Vector3[][], sideTest: (u: number, p: THREE.Vector3) => boolean) {
     const rows = grid.length - 1;
     const cols = grid[0].length - 1;
-    // Compute smooth shared vertex normals
     const nGrid: THREE.Vector3[][] = [];
     for (let r = 0; r <= rows; r++) {
       const nRow: THREE.Vector3[] = [];
@@ -697,18 +790,22 @@ export function buildLowerGarmentGeometrySet(
     return Math.abs(absT - Math.PI * 0.5) < 0.24;
   });
 
-  // Left & Right contoured legs
+  const legRadScale = customerCategory === "kids" ? 0.76 : customerCategory === "women" ? 0.94 : 1.0;
+
   const buildLegGrid = (sign: -1 | 1) => {
     const legCols = 32;
     const grid: THREE.Vector3[][] = [];
     for (let r = 0; r <= vSegs; r++) {
-      const t = r / vSegs; // 0 = bottom cuff, 1 = crotch/hip junction
-      const y = THREE.MathUtils.lerp(bottomY, crotchY + 0.04, t);
-      const cx = sign * (isTrousers ? 0.215 - (1 - t) * 0.015 : 0.235 - (1 - t) * 0.025);
-      // Taper down for jammers & trousers; relaxed flare for boxing/basketball shorts
-      const topR = isJammers ? 0.22 : 0.245;
-      const botR = isTrousers ? 0.138 : isJammers ? 0.155 : isBoxing ? 0.275 : 0.235;
-      const kneeShape = isTrousers ? Math.sin(t * Math.PI) * 0.016 : 0;
+      const t = r / vSegs;
+      const y = THREE.MathUtils.lerp(bottomY, crotchY + 0.04 * prof.heightScale, t);
+      const cx =
+        sign *
+        (isTrousers ? 0.215 - (1 - t) * 0.015 : 0.235 - (1 - t) * 0.025) *
+        hipFactor;
+      const topR = (isJammers ? 0.22 : 0.245) * legRadScale;
+      const botR =
+        (isTrousers ? 0.138 : isJammers ? 0.155 : isBoxing ? 0.275 : 0.235) * legRadScale;
+      const kneeShape = isTrousers ? Math.sin(t * Math.PI) * 0.016 * legRadScale : 0;
       const rad = THREE.MathUtils.lerp(botR, topR, t) + kneeShape;
 
       const row: THREE.Vector3[] = [];
@@ -752,10 +849,9 @@ export function buildLowerGarmentGeometrySet(
   mainShell.setAttribute("uv2", mainShell.attributes.uv);
   mainShell.computeBoundingBox();
 
-  // Contoured Waistband
-  const wbHeight = isBoxing ? 0.17 : 0.12;
-  const wbHalfW = isJammers ? 0.435 : 0.46;
-  const wbHalfD = isJammers ? 0.245 : 0.265;
+  const wbHeight = (isBoxing ? 0.17 : 0.12) * prof.trimScale;
+  const wbHalfW = (isJammers ? 0.435 : 0.46) * waistFactor;
+  const wbHalfD = (isJammers ? 0.245 : 0.265) * waistFactor;
   const wbPts: THREE.Vector3[] = [];
   for (let i = 0; i < 40; i++) {
     const th = (i / 40) * Math.PI * 2;
@@ -764,20 +860,20 @@ export function buildLowerGarmentGeometrySet(
   const waistband = buildContourRingFromLoop(wbPts, wbHeight * 0.5, 12);
 
   const wbTrimPts = wbPts.map((p) => new THREE.Vector3(p.x * 1.01, topY + 0.005, p.z * 1.01));
-  const waistbandTrim = buildContourRingFromLoop(wbTrimPts, 0.018, 8);
+  const waistbandTrim = buildContourRingFromLoop(wbTrimPts, 0.018 * prof.trimScale, 8);
 
   const buildLegHem = (sign: -1 | 1) => {
-    const botR = isTrousers ? 0.14 : isJammers ? 0.158 : isBoxing ? 0.278 : 0.238;
-    const cx = sign * (isTrousers ? 0.2 : 0.215);
+    const botR =
+      (isTrousers ? 0.14 : isJammers ? 0.158 : isBoxing ? 0.278 : 0.238) * legRadScale;
+    const cx = sign * (isTrousers ? 0.2 : 0.215) * hipFactor;
     const pts: THREE.Vector3[] = [];
     for (let i = 0; i < 28; i++) {
       const th = (i / 28) * Math.PI * 2;
       pts.push(new THREE.Vector3(cx + Math.sin(th) * botR, bottomY, Math.cos(th) * botR * 0.93));
     }
-    return buildContourRingFromLoop(pts, 0.02, 10);
+    return buildContourRingFromLoop(pts, 0.02 * prof.trimScale, 10);
   };
 
-  // Surface-conformal curved thigh UV crest patch (curves along right front leg surface — zero flat floating plane!)
   let thighCrestPatch: THREE.BufferGeometry | null = null;
   if (!isTrousers) {
     const patchCols = 14;
@@ -785,8 +881,8 @@ export function buildLowerGarmentGeometrySet(
     const pPos: number[] = [];
     const pUv: number[] = [];
     const pIdx: number[] = [];
-    const cx = 0.225;
-    const rPatch = isJammers ? 0.185 : 0.244;
+    const cx = 0.225 * hipFactor;
+    const rPatch = (isJammers ? 0.185 : 0.244) * legRadScale;
     const yStart = bottomY + legLength * 0.14;
     const yEnd = bottomY + legLength * 0.72;
 
@@ -795,7 +891,7 @@ export function buildLowerGarmentGeometrySet(
       const y = THREE.MathUtils.lerp(yStart, yEnd, v);
       for (let c = 0; c <= patchCols; c++) {
         const u = c / patchCols;
-        const th = (u - 0.5) * 1.05; // Curving smoothly across front thigh
+        const th = (u - 0.5) * 1.05;
         pPos.push(cx + Math.sin(th) * rPatch, y, Math.cos(th) * rPatch * 0.94);
         pUv.push(u, v);
       }
@@ -826,28 +922,30 @@ export function buildLowerGarmentGeometrySet(
   };
 }
 
-/**
- * Builds dynamically pleated athletic tennis / badminton skirt + inner shorts liner.
- */
-export function buildPleatedSkirtGeometrySet(): SkirtGeometrySet {
+export function buildPleatedSkirtGeometrySet(
+  customerCategory: CustomerCategoryId = "women"
+): SkirtGeometrySet {
+  const isKids = customerCategory === "kids";
+  const wS = isKids ? 0.76 : 1.0;
+  const hS = isKids ? 0.78 : 1.0;
+
   const uSegs = 108;
   const vSegs = 24;
-  const topY = 0.42;
-  const botY = -0.46;
+  const topY = 0.42 * hS;
+  const botY = -0.46 * hS;
 
   const posGrid: THREE.Vector3[][] = [];
   for (let iv = 0; iv <= vSegs; iv++) {
-    const t = iv / vSegs; // 0 = hem, 1 = waist
+    const t = iv / vSegs;
     const y = THREE.MathUtils.lerp(botY, topY, t);
     const flare = 1 - t;
-    const baseRx = THREE.MathUtils.lerp(0.68, 0.41, t);
-    const baseRz = THREE.MathUtils.lerp(0.52, 0.28, t);
+    const baseRx = THREE.MathUtils.lerp(0.68, 0.41, t) * wS;
+    const baseRz = THREE.MathUtils.lerp(0.52, 0.28, t) * wS;
 
     const row: THREE.Vector3[] = [];
     for (let iu = 0; iu <= uSegs; iu++) {
       const th = (iu / uSegs - 0.5) * Math.PI * 2;
-      // 18 athletic knife pleats deepening smoothly toward hem
-      const pleat = Math.sin(th * 18) * 0.032 * Math.pow(flare, 0.85);
+      const pleat = Math.sin(th * 18) * 0.032 * wS * Math.pow(flare, 0.85);
       const x = Math.sin(th) * (baseRx + pleat);
       const z = Math.cos(th) * (baseRz + pleat * 0.85);
       row.push(new THREE.Vector3(x, y, z));
@@ -859,7 +957,6 @@ export function buildPleatedSkirtGeometrySet(): SkirtGeometrySet {
   const uvs: number[] = [];
   const skirtShell = new THREE.BufferGeometry();
 
-  // Compute vertex array with crisp pleats
   for (let iv = 0; iv <= vSegs; iv++) {
     for (let iu = 0; iu <= uSegs; iu++) {
       const p = posGrid[iv][iu];
@@ -894,18 +991,17 @@ export function buildPleatedSkirtGeometrySet(): SkirtGeometrySet {
   skirtShell.addGroup(bodyIndices.length, sideIndices.length, 1);
   skirtShell.computeVertexNormals();
 
-  // Sleek tailored flat athletic waistband cuff (no puffy torus bulge)
   const wbPos: number[] = [];
   const wbUv: number[] = [];
   const wbIdx: number[] = [];
   const wbSegs = 64;
   for (let row = 0; row <= 4; row++) {
     const rt = row / 4;
-    const wy = THREE.MathUtils.lerp(topY - 0.006, topY + 0.088, rt);
+    const wy = THREE.MathUtils.lerp(topY - 0.006, topY + 0.088 * hS, rt);
     const bulge = Math.sin(rt * Math.PI) * 0.008;
     for (let col = 0; col <= wbSegs; col++) {
       const th = (col / wbSegs - 0.5) * Math.PI * 2;
-      wbPos.push(Math.sin(th) * (0.418 + bulge), wy, Math.cos(th) * (0.288 + bulge));
+      wbPos.push(Math.sin(th) * (0.418 * wS + bulge), wy, Math.cos(th) * (0.288 * wS + bulge));
       wbUv.push(col / wbSegs, rt);
     }
   }
@@ -925,15 +1021,13 @@ export function buildPleatedSkirtGeometrySet(): SkirtGeometrySet {
   waistband.setIndex(wbIdx);
   waistband.computeVertexNormals();
 
-  // Hem stripe band hugging skirt flare
   const hemPts = posGrid[0].slice(0, uSegs);
-  const hemBand = buildContourRingFromLoop(hemPts, 0.011, 10);
+  const hemBand = buildContourRingFromLoop(hemPts, 0.011 * (isKids ? 0.85 : 1), 10);
 
-  // Inner compression shorts hint underneath skirt hem
-  const linerLeft = new THREE.CylinderGeometry(0.18, 0.165, 0.34, 24);
-  linerLeft.translate(-0.18, -0.34, 0);
-  const linerRight = new THREE.CylinderGeometry(0.18, 0.165, 0.34, 24);
-  linerRight.translate(0.18, -0.34, 0);
+  const linerLeft = new THREE.CylinderGeometry(0.18 * wS, 0.165 * wS, 0.34 * hS, 24);
+  linerLeft.translate(-0.18 * wS, -0.34 * hS, 0);
+  const linerRight = new THREE.CylinderGeometry(0.18 * wS, 0.165 * wS, 0.34 * hS, 24);
+  linerRight.translate(0.18 * wS, -0.34 * hS, 0);
   const innerLiner = mergeGeometries([linerLeft, linerRight], false);
 
   return {
@@ -944,11 +1038,16 @@ export function buildPleatedSkirtGeometrySet(): SkirtGeometrySet {
   };
 }
 
-/**
- * Builds Sport 12 Competitive One-Piece Swimsuit (anatomical female athletic silhouette,
- * high-cut leg openings, curved racerback straps, NEVER a boxy T-shirt) + Hydrodynamic Swim Cap.
- */
-export function buildSwimsuitGeometrySet(): SwimsuitGeometrySet {
+export function buildSwimsuitGeometrySet(
+  customerCategory: CustomerCategoryId = "women"
+): SwimsuitGeometrySet {
+  const isKids = customerCategory === "kids";
+  const isMen = customerCategory === "men";
+  const wS = isKids ? 0.76 : isMen ? 1.06 : 1.0;
+  const hS = isKids ? 0.78 : isMen ? 1.04 : 1.0;
+  const dS = isKids ? 0.78 : isMen ? 1.02 : 1.0;
+  const trimS = isKids ? 0.82 : 1.0;
+
   const uSegs = 64;
   const vSegs = 40;
 
@@ -959,22 +1058,20 @@ export function buildSwimsuitGeometrySet(): SwimsuitGeometrySet {
     const frontness = clamp(cosT, 0, 1);
     const backness = clamp(-cosT, 0, 1);
 
-    // Sculpted athletic bust -> narrow waist -> hip curve -> high-cut leg arch
-    const waistPinch = Math.exp(-Math.pow((v - 0.5) / 0.2, 2));
-    const bustFull = Math.exp(-Math.pow((v - 0.78) / 0.14, 2)) * frontness;
-    const hipCurve = Math.exp(-Math.pow((v - 0.24) / 0.2, 2));
+    const waistPinch = Math.exp(-Math.pow((v - 0.5) / 0.2, 2)) * (isKids ? 0.03 : isMen ? 0.04 : 0.075);
+    const bustFull =
+      Math.exp(-Math.pow((v - 0.78) / 0.14, 2)) *
+      frontness *
+      (isKids ? 0.014 : isMen ? 0.028 : 0.045);
+    const hipCurve =
+      Math.exp(-Math.pow((v - 0.24) / 0.2, 2)) * (isKids ? 0.02 : isMen ? 0.022 : 0.055);
 
-    const rx = 0.38 - 0.075 * waistPinch + 0.055 * hipCurve + 0.03 * smoothstep(0.6, 0.9, v);
-    const rz = 0.21 - 0.032 * waistPinch + 0.028 * hipCurve + 0.045 * bustFull;
+    const rx = (0.38 - waistPinch + hipCurve + 0.03 * smoothstep(0.6, 0.9, v)) * wS;
+    const rz = (0.21 - waistPinch * 0.45 + hipCurve * 0.5 + bustFull) * dS;
 
-    // High-cut athletic leg arch on sides (-0.72 center crotch arching up to -0.36 at outer hips!)
-    const yBottom = -0.74 + 0.34 * Math.pow(absSin, 1.55);
-
-    // Scoop neckline in front (0.44), keyhole athletic racerback cutout in back (0.28 center back)
+    const yBottom = (-0.74 + 0.34 * Math.pow(absSin, 1.55)) * hS;
     const yTop =
-      0.56 -
-      0.13 * Math.pow(frontness, 1.6) -
-      0.26 * Math.pow(backness, 1.8);
+      (0.56 - 0.13 * Math.pow(frontness, 1.6) - 0.26 * Math.pow(backness, 1.8)) * hS;
 
     const y = THREE.MathUtils.lerp(yBottom, yTop, v);
     const x = sinT * rx;
@@ -1012,9 +1109,9 @@ export function buildSwimsuitGeometrySet(): SwimsuitGeometrySet {
   }
 
   const buckets = [
-    { pos: [] as number[], norm: [] as number[], uv: [] as number[] }, // 0 = front
-    { pos: [] as number[], norm: [] as number[], uv: [] as number[] }, // 1 = back
-    { pos: [] as number[], norm: [] as number[], uv: [] as number[] }  // 2 = side streamline
+    { pos: [] as number[], norm: [] as number[], uv: [] as number[] },
+    { pos: [] as number[], norm: [] as number[], uv: [] as number[] },
+    { pos: [] as number[], norm: [] as number[], uv: [] as number[] }
   ];
 
   for (let iv = 0; iv < vSegs; iv++) {
@@ -1038,9 +1135,15 @@ export function buildSwimsuitGeometrySet(): SwimsuitGeometrySet {
         b.pos.push(p.x, p.y, p.z);
         b.norm.push(n.x, n.y, n.z);
         if (region === 0) {
-          b.uv.push(clamp(0.5 + p.x / 0.78, 0.04, 0.96), clamp((p.y + 0.74) / 1.32, 0.04, 0.96));
+          b.uv.push(
+            clamp(0.5 + p.x / (0.78 * wS), 0.04, 0.96),
+            clamp((p.y + 0.74 * hS) / (1.32 * hS), 0.04, 0.96)
+          );
         } else if (region === 1) {
-          b.uv.push(clamp(0.5 - p.x / 0.78, 0.04, 0.96), clamp((p.y + 0.74) / 1.32, 0.04, 0.96));
+          b.uv.push(
+            clamp(0.5 - p.x / (0.78 * wS), 0.04, 0.96),
+            clamp((p.y + 0.74 * hS) / (1.32 * hS), 0.04, 0.96)
+          );
         } else {
           b.uv.push(0.5, r / vSegs);
         }
@@ -1068,22 +1171,20 @@ export function buildSwimsuitGeometrySet(): SwimsuitGeometrySet {
   bodyShell.setAttribute("uv", new THREE.Float32BufferAttribute(mUv, 2));
   bodyShell.setAttribute("uv2", bodyShell.attributes.uv);
 
-  // Sculpted Anatomical Y-Racerback Shoulder Straps (continuous 3D curved ribbons, zero boxes!)
   const makeStrap = (sign: -1 | 1) => {
     const curve = new THREE.CatmullRomCurve3([
-      new THREE.Vector3(sign * 0.25, 0.48, 0.14),
-      new THREE.Vector3(sign * 0.29, 0.68, 0.06),
-      new THREE.Vector3(sign * 0.26, 0.72, -0.05),
-      new THREE.Vector3(sign * 0.12, 0.51, -0.17),
-      new THREE.Vector3(sign * 0.03, 0.31, -0.2)
+      new THREE.Vector3(sign * 0.25 * wS, 0.48 * hS, 0.14 * dS),
+      new THREE.Vector3(sign * 0.29 * wS, 0.68 * hS, 0.06 * dS),
+      new THREE.Vector3(sign * 0.26 * wS, 0.72 * hS, -0.05 * dS),
+      new THREE.Vector3(sign * 0.12 * wS, 0.51 * hS, -0.17 * dS),
+      new THREE.Vector3(sign * 0.03 * wS, 0.31 * hS, -0.2 * dS)
     ]);
-    const g = new THREE.TubeGeometry(curve, 28, 0.036, 12, false);
+    const g = new THREE.TubeGeometry(curve, 28, 0.036 * trimS, 12, false);
     g.scale(1.15, 1, 0.52);
     return g;
   };
   const straps = mergeGeometries([makeStrap(-1), makeStrap(1)], false);
 
-  // Curved leg opening trim bindings
   const makeLegTrim = (sign: -1 | 1) => {
     const pts: THREE.Vector3[] = [];
     for (let i = 0; i <= 16; i++) {
@@ -1092,34 +1193,35 @@ export function buildSwimsuitGeometrySet(): SwimsuitGeometrySet {
       pts.push(evalSwimPoint(0, th));
     }
     const c = new THREE.CatmullRomCurve3(pts);
-    return new THREE.TubeGeometry(c, 22, 0.015, 8, false);
+    return new THREE.TubeGeometry(c, 22, 0.015 * trimS, 8, false);
   };
 
-  // Neck scoop trim
   const neckPts: THREE.Vector3[] = [];
   for (let i = 0; i < 40; i++) {
     neckPts.push(evalSwimPoint(1, (i / 40) * Math.PI * 2));
   }
-  const neckTrim = buildContourRingFromLoop(neckPts, 0.015, 8);
+  const neckTrim = buildContourRingFromLoop(neckPts, 0.015 * trimS, 8);
 
-  // Hydrodynamic Swim Cap via LatheGeometry
+  const capScale = isKids ? 0.84 : 1.0;
   const capProfile: THREE.Vector2[] = [];
   for (let i = 0; i <= 14; i++) {
     const a = (i / 14) * Math.PI * 0.56;
-    const r = Math.sin(a) * 0.255;
-    const y = Math.cos(a) * 0.235;
+    const r = Math.sin(a) * 0.255 * capScale;
+    const y = Math.cos(a) * 0.235 * capScale;
     capProfile.push(new THREE.Vector2(r, y));
   }
   const swimCap = new THREE.LatheGeometry(capProfile, 36);
-  swimCap.translate(0, 0.88, 0);
+  swimCap.translate(0, 0.88 * hS, 0);
   swimCap.computeVertexNormals();
 
   const swimCapBandPts: THREE.Vector3[] = [];
   for (let i = 0; i < 36; i++) {
     const th = (i / 36) * Math.PI * 2;
-    swimCapBandPts.push(new THREE.Vector3(Math.sin(th) * 0.252, 0.84, Math.cos(th) * 0.252));
+    swimCapBandPts.push(
+      new THREE.Vector3(Math.sin(th) * 0.252 * capScale, 0.84 * hS, Math.cos(th) * 0.252 * capScale)
+    );
   }
-  const swimCapBand = buildContourRingFromLoop(swimCapBandPts, 0.014, 10);
+  const swimCapBand = buildContourRingFromLoop(swimCapBandPts, 0.014 * trimS, 10);
 
   return {
     bodyShell,
@@ -1132,16 +1234,19 @@ export function buildSwimsuitGeometrySet(): SwimsuitGeometrySet {
   };
 }
 
-/**
- * Builds Sport 15 Tennis Court Dress silhouette:
- * Fitted sculpted sleeveless athletic bodice tapering into an anatomical waist,
- * flaring smoothly below the waist into an A-line pleated court skirt with contrast hem.
- */
-export function buildDressGeometrySet(): DressGeometrySet {
+export function buildDressGeometrySet(
+  customerCategory: CustomerCategoryId = "women"
+): DressGeometrySet {
+  const isKids = customerCategory === "kids";
+  const wS = isKids ? 0.77 : 1.0;
+  const hS = isKids ? 0.78 : 1.0;
+  const dS = isKids ? 0.8 : 1.0;
+  const trimS = isKids ? 0.84 : 1.0;
+
   const uSegs = 84;
   const vSegs = 44;
-  const yBot = -0.92;
-  const yTop = 0.72;
+  const yBot = -0.92 * hS;
+  const yTop = 0.72 * hS;
 
   function evalDressPoint(v: number, theta: number): THREE.Vector3 {
     const sinT = Math.sin(theta);
@@ -1150,32 +1255,33 @@ export function buildDressGeometrySet(): DressGeometrySet {
     const frontness = clamp(cosT, 0, 1);
     const backness = clamp(-cosT, 0, 1);
 
-    // Waist sits at v = 0.44; below 0.44 flares with athletic court pleats; above fits chest/shoulders
-    const waistMask = Math.exp(-Math.pow((v - 0.44) / 0.14, 2));
+    const waistMask = Math.exp(-Math.pow((v - 0.44) / 0.14, 2)) * (isKids ? 0.025 : 0.055);
     const skirtFlare = smoothstep(0.44, 0.0, v);
-    const bustLift = Math.exp(-Math.pow((v - 0.75) / 0.14, 2)) * frontness;
+    const bustLift =
+      Math.exp(-Math.pow((v - 0.75) / 0.14, 2)) * frontness * (isKids ? 0.014 : 0.042);
     const upperShoulderTaper = 1 - smoothstep(0.84, 1.0, v) * 0.48;
 
     const baseRx =
-      (0.39 - 0.055 * waistMask + 0.055 * smoothstep(0.48, 0.82, v) + 0.29 * skirtFlare) *
-      upperShoulderTaper;
+      (0.39 - waistMask + 0.055 * smoothstep(0.48, 0.82, v) + 0.29 * skirtFlare) *
+      upperShoulderTaper *
+      wS;
     const baseRz =
-      (0.215 - 0.028 * waistMask + 0.042 * bustLift + 0.21 * skirtFlare) *
-      (1 - smoothstep(0.88, 1.0, v) * 0.25);
+      (0.215 - waistMask * 0.5 + bustLift + 0.21 * skirtFlare) *
+      (1 - smoothstep(0.88, 1.0, v) * 0.25) *
+      dS;
 
-    const pleat = Math.sin(theta * 14) * 0.022 * Math.pow(skirtFlare, 0.9);
+    const pleat = Math.sin(theta * 14) * 0.022 * wS * Math.pow(skirtFlare, 0.9);
     let x = sinT * (baseRx + pleat);
     let z = cosT * (baseRz + pleat * 0.85);
 
-    // Sleeveless athletic armhole carve
     if (v > 0.6) {
       const scoop = smoothstep(0.6, 1.0, v) * Math.pow(absSin, 2.2);
       x *= 1 - 0.24 * scoop;
     }
 
-    const neckDipFront = 0.18 * Math.pow(frontness, 1.8);
-    const neckDipBack = 0.12 * Math.pow(backness, 1.8);
-    const yArchTop = yTop - 0.09 * Math.pow(absSin, 1.5) - neckDipFront - neckDipBack;
+    const neckDipFront = 0.18 * hS * Math.pow(frontness, 1.8);
+    const neckDipBack = 0.12 * hS * Math.pow(backness, 1.8);
+    const yArchTop = yTop - 0.09 * hS * Math.pow(absSin, 1.5) - neckDipFront - neckDipBack;
     const y = THREE.MathUtils.lerp(yBot, yArchTop, v);
 
     return new THREE.Vector3(x, y, z);
@@ -1210,9 +1316,9 @@ export function buildDressGeometrySet(): DressGeometrySet {
   }
 
   const buckets = [
-    { pos: [] as number[], norm: [] as number[], uv: [] as number[] }, // 0 = front
-    { pos: [] as number[], norm: [] as number[], uv: [] as number[] }, // 1 = back
-    { pos: [] as number[], norm: [] as number[], uv: [] as number[] }  // 2 = side panels
+    { pos: [] as number[], norm: [] as number[], uv: [] as number[] },
+    { pos: [] as number[], norm: [] as number[], uv: [] as number[] },
+    { pos: [] as number[], norm: [] as number[], uv: [] as number[] }
   ];
 
   for (let iv = 0; iv < vSegs; iv++) {
@@ -1236,9 +1342,15 @@ export function buildDressGeometrySet(): DressGeometrySet {
         b.pos.push(p.x, p.y, p.z);
         b.norm.push(n.x, n.y, n.z);
         if (region === 0) {
-          b.uv.push(clamp(0.5 + p.x / 0.92, 0.04, 0.96), clamp((p.y + 0.92) / 1.64, 0.04, 0.96));
+          b.uv.push(
+            clamp(0.5 + p.x / (0.92 * wS), 0.04, 0.96),
+            clamp((p.y + 0.92 * hS) / (1.64 * hS), 0.04, 0.96)
+          );
         } else if (region === 1) {
-          b.uv.push(clamp(0.5 - p.x / 0.92, 0.04, 0.96), clamp((p.y + 0.92) / 1.64, 0.04, 0.96));
+          b.uv.push(
+            clamp(0.5 - p.x / (0.92 * wS), 0.04, 0.96),
+            clamp((p.y + 0.92 * hS) / (1.64 * hS), 0.04, 0.96)
+          );
         } else {
           b.uv.push(0.5, r / vSegs);
         }
@@ -1273,9 +1385,9 @@ export function buildDressGeometrySet(): DressGeometrySet {
     waistPts.push(evalDressPoint(0.44, th));
     neckPts.push(evalDressPoint(1.0, th));
   }
-  const waistBelt = buildContourRingFromLoop(waistPts, 0.022, 10);
-  const neckTrim = buildContourRingFromLoop(neckPts, 0.018, 10);
-  const hemBand = buildContourRingFromLoop(posGrid[0].slice(0, uSegs), 0.014, 10);
+  const waistBelt = buildContourRingFromLoop(waistPts, 0.022 * trimS, 10);
+  const neckTrim = buildContourRingFromLoop(neckPts, 0.018 * trimS, 10);
+  const hemBand = buildContourRingFromLoop(posGrid[0].slice(0, uSegs), 0.014 * trimS, 10);
 
   const makeArmhole = (sign: number) => {
     const pts: THREE.Vector3[] = [];
@@ -1285,7 +1397,7 @@ export function buildDressGeometrySet(): DressGeometrySet {
       const vBase = clamp(0.79 + Math.sin(a) * 0.17, 0.62, 0.99);
       pts.push(evalDressPoint(vBase, thBase));
     }
-    return buildContourRingFromLoop(pts, 0.016, 8);
+    return buildContourRingFromLoop(pts, 0.016 * trimS, 8);
   };
 
   return {
@@ -1299,29 +1411,30 @@ export function buildDressGeometrySet(): DressGeometrySet {
 }
 
 /**
- * Pure inspection helper used in automated Node tests to validate silhouette distinctiveness & mesh health.
+ * Pure inspection helper used in automated Node tests to validate silhouette & Men/Women/Kids distinction.
  */
 export function inspectGarmentGeometrySignature(
   archetype: GarmentArchetype,
   sleeveStyle: SleeveStyle = "half",
-  collarStyle: CollarStyle = "round"
+  collarStyle: CollarStyle = "round",
+  customerCategory: CustomerCategoryId = "men"
 ): GeometrySignature {
   let parts: THREE.BufferGeometry[] = [];
   if (archetype === "swimsuit") {
-    const s = buildSwimsuitGeometrySet();
+    const s = buildSwimsuitGeometrySet(customerCategory);
     parts = [s.bodyShell, s.straps, s.legTrimLeft, s.legTrimRight, s.neckTrim, s.swimCap, s.swimCapBand];
   } else if (archetype === "dress") {
-    const s = buildDressGeometrySet();
+    const s = buildDressGeometrySet(customerCategory);
     parts = [s.dressShell, s.waistBelt, s.neckTrim, s.armholeLeft, s.armholeRight, s.hemBand];
   } else if (archetype === "skirt") {
-    const s = buildPleatedSkirtGeometrySet();
+    const s = buildPleatedSkirtGeometrySet(customerCategory);
     parts = [s.skirtShell, s.waistband, s.hemBand, s.innerLiner];
   } else if (archetype === "shorts" || archetype === "jammers" || archetype === "trousers") {
-    const s = buildLowerGarmentGeometrySet(archetype);
+    const s = buildLowerGarmentGeometrySet(archetype, undefined, customerCategory);
     parts = [s.mainShell, s.waistband, s.waistbandTrim, s.hemLeft, s.hemRight];
     if (s.thighCrestPatch) parts.push(s.thighCrestPatch);
   } else {
-    const s = buildUpperGarmentGeometrySet(archetype, sleeveStyle, collarStyle);
+    const s = buildUpperGarmentGeometrySet(archetype, sleeveStyle, collarStyle, customerCategory);
     parts = [s.torsoShell, s.waistHem, s.collarRing];
     if (s.collarExtras) parts.push(s.collarExtras);
     if (s.leftSleeve) parts.push(s.leftSleeve);
@@ -1352,6 +1465,7 @@ export function inspectGarmentGeometrySignature(
 
   return {
     archetype,
+    customerCategory,
     partCount: parts.length,
     vertexCount: totalVertices,
     boundingBoxSize: [

@@ -14,8 +14,13 @@
 }
 
 .dk-launcher-wrap.in-studio {
-  bottom: 72px;
-  left: 16px;
+  bottom: 74px;
+  left: 14px;
+}
+
+.dk-launcher-wrap.in-studio .dk-launcher-btn {
+  width: 44px;
+  height: 44px;
 }
 
 .dk-launcher-btn {
@@ -860,7 +865,7 @@
 
 .dk-error-bar {
   margin-bottom: 8px;
-  padding: 6px 10px;
+  padding: 7px 10px;
   border-radius: 7px;
   background: var(--status-error-soft);
   color: var(--status-error);
@@ -871,11 +876,17 @@
   gap: 8px;
 }
 
+.dk-error-bar span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  line-height: 1.35;
+}
+
 .dk-retry-btn {
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  padding: 4px 8px;
+  padding: 4px 9px;
   border-radius: 5px;
   border: 1px solid currentColor;
   background: transparent;
@@ -883,6 +894,8 @@
   font-size: 11px;
   font-weight: 600;
   cursor: pointer;
+  flex-shrink: 0;
+  white-space: nowrap;
 }
 
 .dk-input-form {
@@ -894,15 +907,15 @@
 .dk-textarea {
   flex: 1;
   resize: none;
-  min-height: 40px;
+  min-height: 42px;
   max-height: 110px;
-  padding: 9px 11px;
+  padding: 10px 11px;
   border-radius: 10px;
   border: 1px solid var(--border-strong);
   background: var(--bg-canvas);
   color: var(--ink-primary);
   font-family: inherit;
-  font-size: 13.5px;
+  font-size: 13px;
   line-height: 1.4;
 }
 

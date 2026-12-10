@@ -3,7 +3,8 @@ import path from "path";
 import { registerHooks } from "node:module";
 import { fileURLToPath, pathToFileURL } from "url";
 import { BRAND } from "../../src/constants/brand.js";
-import { SIZE_CHARTS } from "../../src/constants/sizeCharts.js";
+import { CATEGORY_SIZE_CHARTS, SIZE_CHARTS } from "../../src/constants/sizeCharts.js";
+import { CUSTOMER_CATEGORIES } from "../../src/constants/customerCategories.js";
 import {
   chunkText,
   computeHash,
@@ -277,14 +278,20 @@ export class SportifyKnowledgeIndexer {
     }
 
     if (this.sources.policies.enabled) {
-      const sizeText = Object.values(SIZE_CHARTS)
-        .map(
-          (chart) =>
-            `${chart.label}: Columns [${chart.columns.join(" | ")}]. Rows: ${chart.rows
-              .map((r) => r.join(" "))
-              .join("; ")}.`
-        )
-        .join("\n");
+      const sizeText = Object.entries(CATEGORY_SIZE_CHARTS)
+        .map(([catId, group]) => {
+          const catMeta = CUSTOMER_CATEGORIES[catId];
+          const groupCharts = Object.values(group)
+            .map(
+              (chart) =>
+                `${chart.label}: Columns [${chart.columns.join(" | ")}]. Rows: ${chart.rows
+                  .map((r) => r.join(" "))
+                  .join("; ")}.`
+            )
+            .join("\n");
+          return `${catMeta.label} (${catMeta.badgeNote}): ${catMeta.description}\n${groupCharts}`;
+        })
+        .join("\n\n");
 
       docs.push({
         docId: "shipping-returns-pricing",
@@ -307,10 +314,10 @@ export class SportifyKnowledgeIndexer {
         docId: "indian-size-guide",
         sourceType: "policies",
         sourceUrl: "/size-guide",
-        title: "Indian Centimetre Size Guide",
+        title: "Indian Centimetre Size Guide (Men, Women & Kids)",
         sportSlug: null,
         sportName: null,
-        content: sizeText
+        content: sizeText || Object.values(SIZE_CHARTS).map((c) => c.label).join(", ")
       });
 
       docs.push({

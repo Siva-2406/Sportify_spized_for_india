@@ -6,7 +6,19 @@ import type {
   PanelColourMap,
   TeamRosterEntry
 } from "../types/customization.types";
-import type { LogoLayer, MaterialRegionId, TextConfig } from "../types/garment.types";
+import type {
+  CustomerCategoryId,
+  LogoLayer,
+  MaterialRegionId,
+  TextConfig
+} from "../types/garment.types";
+import {
+  CUSTOMER_CATEGORIES,
+  getFitsForProductAndCategory,
+  getSizesForProductAndCategory,
+  mapCompatibleSize,
+  normalizeCustomerCategory
+} from "../../../constants/customerCategories.js";
 
 const MAX_HISTORY = 40;
 
@@ -28,6 +40,9 @@ export function normalizeDesignColours(colours: Partial<PanelColourMap> = {}, fa
     rightSleeve: colours.rightSleeve || sleeveDefault,
     collar: colours.collar || secondary,
     cuffs: colours.cuffs || trimDefault,
+    placket: colours.placket || colours.collar || secondary,
+    buttons: colours.buttons || trimDefault,
+    pocket: colours.pocket || body,
     sidePanels: colours.sidePanels || secondary,
     shoulders: colours.shoulders || secondary,
     waistband: colours.waistband || secondary,
@@ -142,12 +157,13 @@ export function calculateDesignPricing(design: CustomizationDesign): DesignPrici
 
 export function buildDesignExportSpec(design: CustomizationDesign): DesignExportSpec {
   return {
-    schemaVersion: "2.0.0",
+    schemaVersion: "2.1.0",
     exportedAt: new Date().toISOString(),
     sportSlug: String(design.sportSlug),
     sportName: design.sportName,
     productId: design.productId,
     garmentType: design.garmentType,
+    customerCategory: design.customerCategory || "men",
     sleeveStyle: design.sleeveStyle,
     collarStyle: design.collarStyle,
     fabric: design.fabric,
@@ -163,10 +179,71 @@ export function buildDesignExportSpec(design: CustomizationDesign): DesignExport
   };
 }
 
-export function createInitialDesign(sportConfig: any, product?: any, template?: any): CustomizationDesign {
+export function switchDesignCategory(
+  curr: CustomizationDesign,
+  targetCategory: CustomerCategoryId | string,
+  product?: any
+): { design: CustomizationDesign; sizeAdjusted: boolean; previousSize: string; nextSize: string } {
+  const nextCategory = normalizeCustomerCategory(targetCategory) as CustomerCategoryId;
+  const availableSizes = getSizesForProductAndCategory(product || curr, nextCategory);
+  const previousSize = curr.size || "M";
+  const nextSize = mapCompatibleSize(previousSize, availableSizes, nextCategory);
+  const availableFits = getFitsForProductAndCategory(product || curr, nextCategory);
+  const categoryPrimaryFits = CUSTOMER_CATEGORIES[nextCategory].fits;
+  const nextFit = categoryPrimaryFits.includes(curr.fit)
+    ? curr.fit
+    : categoryPrimaryFits[0] || availableFits[0] || curr.fit;
+
+  const updatedRoster = (curr.teamRoster || []).map((entry) => ({
+    ...entry,
+    size: availableSizes.includes(entry.size)
+      ? entry.size
+      : mapCompatibleSize(entry.size, availableSizes, nextCategory)
+  }));
+
+  return {
+    design: {
+      ...curr,
+      customerCategory: nextCategory,
+      size: nextSize,
+      fit: nextFit,
+      teamRoster: updatedRoster
+    },
+    sizeAdjusted: nextSize !== previousSize,
+    previousSize,
+    nextSize
+  };
+}
+
+export function createInitialDesign(
+  sportConfig: any,
+  product?: any,
+  template?: any,
+  initialCategory?: string,
+  initialSize?: string
+): CustomizationDesign {
   const baseGarment = product || sportConfig.products[0];
   const tpl = template || sportConfig.templates[0];
   const defaults = sportConfig.modelConfig.defaultColours || {};
+  const defaultCatFromGarment =
+    baseGarment.garmentType === "skirt" ||
+    baseGarment.garmentType === "dress" ||
+    baseGarment.garmentType === "swimsuit"
+      ? "women"
+      : "men";
+  const customerCategory = normalizeCustomerCategory(
+    initialCategory || defaultCatFromGarment
+  ) as CustomerCategoryId;
+  const categorySizes = getSizesForProductAndCategory(baseGarment, customerCategory);
+  const preferredSize =
+    initialSize && categorySizes.includes(initialSize)
+      ? initialSize
+      : mapCompatibleSize(
+          baseGarment.sizes?.includes("M") ? "M" : baseGarment.sizes?.[0] || "M",
+          categorySizes,
+          customerCategory
+        );
+  const categoryFits = getFitsForProductAndCategory(baseGarment, customerCategory);
 
   const mergedColours = normalizeDesignColours(
     {
@@ -200,11 +277,12 @@ export function createInitialDesign(sportConfig: any, product?: any, template?: 
     productName: baseGarment.name,
     basePrice: baseGarment.price,
     garmentType: baseGarment.garmentType || sportConfig.modelConfig.defaultGarmentType,
-    fit: baseGarment.fits?.[0] || "Athletic Fit",
+    customerCategory,
+    fit: categoryFits[0] || baseGarment.fits?.[0] || "Athletic Fit",
     sleeveStyle: baseGarment.sleeveOptions?.[0] || sportConfig.modelConfig.defaultSleeveStyle || "half",
     collarStyle: baseGarment.collarOptions?.[0] || sportConfig.modelConfig.defaultCollarStyle || "round",
     fabric: baseGarment.defaultFabric || sportConfig.modelConfig.defaultFabric || "polyester",
-    size: baseGarment.sizes?.includes("M") ? "M" : baseGarment.sizes?.[0] || "M",
+    size: preferredSize,
     quantity: 1,
     colours: mergedColours,
     patternId: tpl?.patternId || baseGarment.pattern || "diagonal",
@@ -234,6 +312,9 @@ interface CustomizerStoreState {
   lightingPreset: "studio" | "stadium" | "daylight";
   autoRotate: boolean;
   validationDrawerOpen: boolean;
+  preferPoloGlb: boolean;
+  glbDiagnosticMode: boolean;
+  inspectedMaterialName: string | null;
 
   initDesign: (initial: CustomizationDesign) => void;
   updateDesign: (
@@ -241,6 +322,10 @@ interface CustomizerStoreState {
       | Partial<CustomizationDesign>
       | ((curr: CustomizationDesign) => CustomizationDesign)
   ) => void;
+  setCustomerCategory: (
+    category: CustomerCategoryId | string,
+    product?: any
+  ) => { sizeAdjusted: boolean; previousSize: string; nextSize: string } | null;
   setColourZone: (zone: MaterialRegionId | "sleeves", hex: string) => void;
   updateText: (patch: Partial<TextConfig>) => void;
   addLogo: (logo: LogoLayer) => void;
@@ -263,6 +348,9 @@ interface CustomizerStoreState {
   setLightingPreset: (preset: "studio" | "stadium" | "daylight") => void;
   toggleAutoRotate: () => void;
   setValidationDrawerOpen: (open: boolean) => void;
+  setPreferPoloGlb: (prefer: boolean) => void;
+  setGlbDiagnosticMode: (enabled: boolean) => void;
+  setInspectedMaterialName: (name: string | null) => void;
 }
 
 export const useCustomizerStore = create<CustomizerStoreState>((set, get) => ({
@@ -278,6 +366,9 @@ export const useCustomizerStore = create<CustomizerStoreState>((set, get) => ({
   lightingPreset: "studio",
   autoRotate: false,
   validationDrawerOpen: false,
+  preferPoloGlb: true,
+  glbDiagnosticMode: false,
+  inspectedMaterialName: null,
 
   initDesign: (initial) => {
     const normalized: CustomizationDesign = {
@@ -310,6 +401,18 @@ export const useCustomizerStore = create<CustomizerStoreState>((set, get) => ({
       history: merged,
       historyIndex: merged.length - 1
     });
+  },
+
+  setCustomerCategory: (category, product) => {
+    const { design, updateDesign } = get();
+    if (!design) return null;
+    const result = switchDesignCategory(design, category, product);
+    updateDesign(() => result.design);
+    return {
+      sizeAdjusted: result.sizeAdjusted,
+      previousSize: result.previousSize,
+      nextSize: result.nextSize
+    };
   },
 
   setColourZone: (zone, hex) => {
@@ -489,5 +592,12 @@ export const useCustomizerStore = create<CustomizerStoreState>((set, get) => ({
   setViewMode: (viewMode) => set({ viewMode }),
   setLightingPreset: (lightingPreset) => set({ lightingPreset }),
   toggleAutoRotate: () => set((s) => ({ autoRotate: !s.autoRotate })),
-  setValidationDrawerOpen: (validationDrawerOpen) => set({ validationDrawerOpen })
+  setValidationDrawerOpen: (validationDrawerOpen) => set({ validationDrawerOpen }),
+  setPreferPoloGlb: (preferPoloGlb) => set({ preferPoloGlb }),
+  setGlbDiagnosticMode: (glbDiagnosticMode) =>
+    set((s) => ({
+      glbDiagnosticMode,
+      inspectedMaterialName: glbDiagnosticMode ? s.inspectedMaterialName : null
+    })),
+  setInspectedMaterialName: (inspectedMaterialName) => set({ inspectedMaterialName })
 }));

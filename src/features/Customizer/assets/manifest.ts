@@ -1,4 +1,5 @@
 import type {
+  CustomerCategoryId,
   GarmentArchetype,
   LogoPlacementSlot,
   MaterialRegionId,
@@ -56,6 +57,22 @@ const TOP_UV_SLOTS: LogoPlacementSlot[] = [
 const SLEEVELESS_UV_SLOTS: LogoPlacementSlot[] = ["front", "back"];
 const BOTTOMS_UV_SLOTS: LogoPlacementSlot[] = ["thighRight", "thighLeft", "front"];
 
+const POLO_REGIONS: MaterialRegionId[] = [
+  "body",
+  "back",
+  "leftSleeve",
+  "rightSleeve",
+  "collar",
+  "cuffs",
+  "placket",
+  "buttons",
+  "pocket",
+  "secondary",
+  "trim"
+];
+
+const VERIFIED_POLO_GLB_PATH = "/models/t-shirt_polo_lengan_pendek.glb";
+
 function buildGarmentEntry(
   sportId: SportId,
   garmentId: string,
@@ -66,6 +83,7 @@ function buildGarmentEntry(
   const isSleeveless = archetype === "singlet";
   const isSwim = archetype === "swimsuit";
   const isDress = archetype === "dress";
+  const isPolo = archetype === "polo";
 
   const materialRegions = isBottoms
     ? BOTTOMS_REGIONS
@@ -73,7 +91,9 @@ function buildGarmentEntry(
       ? [...SWIM_REGIONS, "waistband" as MaterialRegionId]
       : isSleeveless
         ? SLEEVELESS_REGIONS
-        : TOP_REGIONS;
+        : isPolo
+          ? POLO_REGIONS
+          : TOP_REGIONS;
 
   const uvPlacements = isBottoms
     ? BOTTOMS_UV_SLOTS
@@ -89,14 +109,45 @@ function buildGarmentEntry(
         ? ["Dress_Bodice_Front", "Dress_Bodice_Back", "Pleated_Skirt", "Waist_Belt", "Armhole_Binding", "Hem_Band"]
         : isSleeveless
           ? ["Torso_Front", "Torso_Back", "Armhole_Binding", "Collar_Rib", "Side_Panels", "Waist_Hem"]
-          : ["Torso_Front", "Torso_Back", "Sleeve_Left", "Sleeve_Right", "Collar_Main", "Cuffs", "Side_Panels", "Waist_Hem"];
+          : isPolo
+            ? [
+                "Front_FRONT_2234",
+                "Back_FRONT_2239",
+                "Collar_FRONT_2229",
+                "Upper_Left_FRONT_2219",
+                "Upper_Right_FRONT_2209",
+                "Lower_Left_FRONT_2224",
+                "Lower_Right_FRONT_2214",
+                "Button_FRONT_2249",
+                "PT_FABRIC_FRONT_2281",
+                "Material115145",
+                "Pocket_FRONT_2244"
+              ]
+            : ["Torso_Front", "Torso_Back", "Sleeve_Left", "Sleeve_Right", "Collar_Main", "Cuffs", "Side_Panels", "Waist_Hem"];
+
+  const availableCategories: CustomerCategoryId[] =
+    archetype === "skirt" || archetype === "dress"
+      ? ["women", "kids"]
+      : ["men", "women", "kids"];
 
   return {
     garmentId,
     garmentLabel,
     archetype,
-    expectedGlbPath: `/models/sports/${sportId}/${garmentId}.glb`,
-    status: "parametric-prototype" as const,
+    availableCategories,
+    expectedGlbPath: isPolo ? VERIFIED_POLO_GLB_PATH : `/models/sports/${sportId}/${garmentId}.glb`,
+    categoryGlbPaths: isPolo
+      ? {
+          men: VERIFIED_POLO_GLB_PATH,
+          women: VERIFIED_POLO_GLB_PATH,
+          kids: VERIFIED_POLO_GLB_PATH
+        }
+      : {
+          men: `/models/sports/${sportId}/men/${garmentId}.glb`,
+          women: `/models/sports/${sportId}/women/${garmentId}.glb`,
+          kids: `/models/sports/${sportId}/kids/${garmentId}.glb`
+        },
+    status: isPolo ? ("glb-verified" as const) : ("parametric-prototype" as const),
     meshNodes,
     materialRegions,
     uvPlacements
@@ -373,4 +424,14 @@ export function getGarmentManifestDescriptor(sportSlug?: string, productId?: str
   if (!sport) return null;
   if (!productId) return sport.garments[0] || null;
   return sport.garments.find((g) => g.garmentId === productId) || sport.garments[0] || null;
+}
+
+export function getGarmentGlbPath(
+  sportSlug?: string,
+  productId?: string,
+  customerCategory: CustomerCategoryId = "men"
+): string | null {
+  const descriptor = getGarmentManifestDescriptor(sportSlug, productId);
+  if (!descriptor) return null;
+  return descriptor.categoryGlbPaths?.[customerCategory] || descriptor.expectedGlbPath;
 }

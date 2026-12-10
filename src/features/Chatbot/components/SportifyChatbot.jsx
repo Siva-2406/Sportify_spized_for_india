@@ -13,6 +13,10 @@ export function SportifyChatbot() {
   const [hasLoadedOnce, setHasLoadedOnce] = useState(false);
   const [hasUnread, setHasUnread] = useState(false);
 
+  if (pathname.startsWith("/admin")) {
+    return null;
+  }
+
   const inStudio = pathname.startsWith("/customize");
 
   const handleToggle = () => {

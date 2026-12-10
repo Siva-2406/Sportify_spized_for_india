@@ -1,5 +1,7 @@
+import { useState } from "react";
 import { Breadcrumbs } from "../../Navigation";
-import { SIZE_CHARTS } from "../../../constants/sizeCharts";
+import { CATEGORY_SIZE_CHARTS } from "../../../constants/sizeCharts";
+import { CATEGORY_LIST } from "../../../constants/customerCategories";
 import { BRAND } from "../../../constants/brand";
 import "../styles/pages.css";
 
@@ -50,6 +52,9 @@ export function FaqPage() {
 }
 
 export function SizeGuidePage() {
+  const [selectedCategory, setSelectedCategory] = useState("men");
+  const activeCharts = CATEGORY_SIZE_CHARTS[selectedCategory] || CATEGORY_SIZE_CHARTS.men;
+
   return (
     <div className="si-static-page">
       <div className="si-container">
@@ -58,13 +63,30 @@ export function SizeGuidePage() {
           <span className="si-kicker">Indian Centimetre Sizing</span>
           <h1>Sportswear Size Guide</h1>
           <p>
-            Measure chest, waist, and garment length flat in centimetres. For pro athletic compression
-            fits (Kabaddi, Swimming, Athletics), size up if you prefer extra room.
+            Measure chest, waist, and garment length flat in centimetres across Men, Women, and Kids
+            sizing. For pro athletic compression fits (Kabaddi, Swimming, Athletics), size up if you
+            prefer extra room.
           </p>
         </div>
 
+        <div className="si-sizeguide-tabs" role="tablist" aria-label="Sizing Category">
+          {CATEGORY_LIST.map((cat) => (
+            <button
+              key={cat.id}
+              type="button"
+              role="tab"
+              aria-selected={selectedCategory === cat.id}
+              className={`si-sizeguide-tab ${selectedCategory === cat.id ? "active" : ""}`}
+              onClick={() => setSelectedCategory(cat.id)}
+            >
+              <strong>{cat.label}</strong>
+              <span>{cat.chestRangeCm}</span>
+            </button>
+          ))}
+        </div>
+
         <div className="si-charts-stack">
-          {Object.entries(SIZE_CHARTS).map(([key, chart]) => (
+          {Object.entries(activeCharts).map(([key, chart]) => (
             <section key={key} className="si-card si-chart-card">
               <h2>{chart.label}</h2>
               <div className="si-table-wrap">

@@ -199,7 +199,8 @@
     "allSportKits": "All {{name}} Kits",
     "notFoundTitle": "Product Not Found",
     "notFoundDesc": "This custom sportswear item does not exist in the current catalog.",
-    "backCatalog": "Back to Catalog"
+    "backCatalog": "Back to Catalog",
+    "categoryFitLabel": "Customer Category & Silhouette"
   },
   "cart": {
     "kicker": "Your Kit Bag",
@@ -352,7 +353,13 @@
     "starsLabel": "{{stars}}★",
     "previousPage": "Previous",
     "nextPage": "Next",
-    "pageOf": "Page {{page}} of {{totalPages}}"
+    "pageOf": "Page {{page}} of {{totalPages}}",
+    "verifiedHighlightsKicker": "VERIFIED ATHLETE FEEDBACK",
+    "homeTitle": "Customer Kit Reviews",
+    "homeEmptySub": "Real feedback published directly by Sportify India customers and team captains.",
+    "noReviewsYetTitle": "No published customer reviews yet",
+    "noReviewsYetDesc": "Once squads receive their custom orders, verified ratings and kit photos appear here automatically.",
+    "reviewFromOrders": "Review a Delivered Order"
   },
   "admin": {
     "overview": "Overview",
@@ -383,6 +390,50 @@
     "deletePermanent": "Delete",
     "auditTrail": "Moderation Log",
     "reportsCount": "{{count}} Reports"
+  },
+  "heroSlider": {
+    "slide2Kicker": "INTERACTIVE 360° 3D GARMENT STUDIO",
+    "slide2Title": "Sculpted Panel-by-Panel. Ready in 3D.",
+    "slide2Subtitle": "Switch collars, sleeves, 17 patterns, 11 breathable fabrics, custom crest uploads, and Indian player lettering in real time.",
+    "slide2Primary": "Launch Football Studio",
+    "slide2Secondary": "Browse 86 Kits",
+    "slide3Kicker": "MEN · WOMEN · KIDS SILHOUETTES",
+    "slide3Title": "Dedicated Cuts for Men, Women & Kids.",
+    "slide3Subtitle": "Distinct anatomical 3D proportions and Indian cm size charts covering Gents XS–3XL, Ladies contoured XS–XXL, and Junior age sizing 4–15Y.",
+    "slide3Primary": "Shop Men & Women Kits",
+    "slide3Secondary": "Kids Junior Kits",
+    "slide4Kicker": "15 DEDICATED INDIAN SPORTS DIVISIONS",
+    "slide4Title": "Built for Every Court, Pitch & Track.",
+    "slide4Subtitle": "Dedicated sport apparel for Cricket, Kabaddi, Kho-Kho, Badminton, Football, Hockey, Volleyball, Swimming, Athletics, Archery, Boxing, Chess, Basketball, Handball & Tennis.",
+    "slide4Primary": "Explore All 15 Sports",
+    "slide4Secondary": "Indian Size Guide (cm)",
+    "slide5Kicker": "SCHOOLS · COLLEGES · CLUBS · ACADEMIES",
+    "slide5Title": "Complete Team Roster Ordering Across India.",
+    "slide5Subtitle": "Assign individual player names, unique jersey numbers, and Captain badges in one checkout with pan-India PIN code delivery.",
+    "slide5Primary": "Build Team Roster",
+    "slide5Secondary": "Request Bulk Quote"
+  },
+  "categories": {
+    "kicker": "CUSTOMIZED FOR EVERY ATHLETE",
+    "homeTitle": "Shop & Customize by Category",
+    "homeSubtitle": "Dedicated anatomical 3D silhouettes and Indian cm size charts across Men / Gents, Women / Ladies, and Kids / Junior.",
+    "browseKits": "Browse Kits",
+    "allLabel": "All Categories",
+    "filterLabel": "Customer Category",
+    "categoryLabel": "Category",
+    "men": { "shortLabel": "Men / Gents" },
+    "women": { "shortLabel": "Women / Ladies" },
+    "kids": { "shortLabel": "Kids / Junior" }
+  },
+  "gallery": {
+    "front": "Front",
+    "back": "Back",
+    "side": "Side & Cut",
+    "fabric": "Fabric Detail",
+    "teamAction": "Team Action",
+    "live3d": "Live 3D Preview",
+    "zoom": "Zoom",
+    "zoomPreview": "Zoom product view"
   },
   "footer": {
     "taglineNote": "Custom 3D athletic teamwear built for Indian clubs, schools, colleges, and tournament squads across 15 sports.",

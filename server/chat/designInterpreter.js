@@ -1,5 +1,5 @@
 import { Type } from "@google/genai";
-import { getGeminiClient } from "./geminiChatService.js";
+import { formatGeminiError, getGeminiClient } from "./geminiChatService.js";
 import { detectLanguageFromInput, detectPromptInjection } from "./ragUtils.js";
 
 export const ALLOWED_PATTERN_IDS = [
@@ -474,6 +474,8 @@ ${userPrompt}`;
         "Updated your 3D garment preview.",
       ...validated
     };
+  } catch (err) {
+    throw formatGeminiError(err);
   } finally {
     clearTimeout(timeout);
   }

@@ -450,8 +450,10 @@ export function createSurfaceCanvasTexture({
     const fScale = scale * (frontOffset.scale || 1);
 
     if (!isBottoms) {
+      const poloDrop = garmentType === "polo" ? h * 0.085 : 0;
+
       if (text.clubName) {
-        drawStyledText(ctx, text.clubName.toUpperCase(), fx, h * 0.24 + fyShift, {
+        drawStyledText(ctx, text.clubName.toUpperCase(), fx, h * 0.24 + poloDrop + fyShift, {
           fontSize: Math.round(34 * fScale),
           fontFamily,
           color: textColor,
@@ -465,7 +467,7 @@ export function createSurfaceCanvasTexture({
       }
 
       if (text.teamName) {
-        drawStyledText(ctx, text.teamName.toUpperCase(), fx, h * 0.34 + fyShift, {
+        drawStyledText(ctx, text.teamName.toUpperCase(), fx, h * 0.34 + poloDrop + fyShift, {
           fontSize: Math.round(68 * fScale),
           fontFamily,
           color: textColor,
@@ -479,7 +481,7 @@ export function createSurfaceCanvasTexture({
       }
 
       if (text.playerNumber && text.showFrontNumber !== false) {
-        drawStyledText(ctx, String(text.playerNumber), fx, h * 0.53 + fyShift, {
+        drawStyledText(ctx, String(text.playerNumber), fx, h * 0.53 + poloDrop * 0.75 + fyShift, {
           fontSize: Math.round(138 * fScale),
           fontFamily,
           color: textColor,
@@ -494,11 +496,11 @@ export function createSurfaceCanvasTexture({
 
       if (captainBar) {
         ctx.fillStyle = textColor;
-        ctx.fillRect(fx - w * 0.08, h * 0.64 + fyShift, w * 0.16, 12);
+        ctx.fillRect(fx - w * 0.08, h * 0.64 + poloDrop * 0.6 + fyShift, w * 0.16, 12);
       }
 
       if (text.sponsorText) {
-        drawStyledText(ctx, text.sponsorText.toUpperCase(), fx, h * 0.72 + fyShift, {
+        drawStyledText(ctx, text.sponsorText.toUpperCase(), fx, h * 0.72 + poloDrop * 0.5 + fyShift, {
           fontSize: Math.round(36 * fScale),
           fontFamily,
           color: textColor,

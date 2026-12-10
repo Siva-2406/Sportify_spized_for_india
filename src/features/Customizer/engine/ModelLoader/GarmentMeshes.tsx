@@ -27,6 +27,7 @@ export function GarmentMeshes({ design, loadedLogoImages }: GarmentMeshesProps) 
   }, [design, loadedLogoImages, invalidate]);
   const {
     garmentType = "jersey",
+    customerCategory = "men",
     sleeveStyle = "half",
     collarStyle = "round",
     fabric = "polyester",
@@ -220,36 +221,36 @@ export function GarmentMeshes({ design, loadedLogoImages }: GarmentMeshesProps) 
     [fabricProps.roughness, texBundle]
   );
 
-  // Build sculpted anatomical BufferGeometry sets per garment archetype
+  // Build sculpted anatomical BufferGeometry sets per garment archetype & customer category
   const swimsuitSet = useMemo(
-    () => (garmentType === "swimsuit" ? buildSwimsuitGeometrySet() : null),
-    [garmentType]
+    () => (garmentType === "swimsuit" ? buildSwimsuitGeometrySet(customerCategory) : null),
+    [garmentType, customerCategory]
   );
 
   const lowerSet = useMemo(
     () =>
       garmentType === "shorts" || garmentType === "jammers" || garmentType === "trousers"
-        ? buildLowerGarmentGeometrySet(garmentType, String(sportSlug))
+        ? buildLowerGarmentGeometrySet(garmentType, String(sportSlug), customerCategory)
         : null,
-    [garmentType, sportSlug]
+    [garmentType, sportSlug, customerCategory]
   );
 
   const skirtSet = useMemo(
-    () => (garmentType === "skirt" ? buildPleatedSkirtGeometrySet() : null),
-    [garmentType]
+    () => (garmentType === "skirt" ? buildPleatedSkirtGeometrySet(customerCategory) : null),
+    [garmentType, customerCategory]
   );
 
   const dressSet = useMemo(
-    () => (garmentType === "dress" ? buildDressGeometrySet() : null),
-    [garmentType]
+    () => (garmentType === "dress" ? buildDressGeometrySet(customerCategory) : null),
+    [garmentType, customerCategory]
   );
 
   const upperSet = useMemo(
     () =>
       !["swimsuit", "shorts", "jammers", "trousers", "skirt", "dress"].includes(garmentType)
-        ? buildUpperGarmentGeometrySet(garmentType, sleeveStyle, collarStyle)
+        ? buildUpperGarmentGeometrySet(garmentType, sleeveStyle, collarStyle, customerCategory)
         : null,
-    [garmentType, sleeveStyle, collarStyle]
+    [garmentType, sleeveStyle, collarStyle, customerCategory]
   );
 
   useEffect(() => {

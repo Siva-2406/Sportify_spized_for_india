@@ -6,7 +6,9 @@ import {
   Layers,
   RefreshCw,
   ZoomIn,
-  ZoomOut
+  ZoomOut,
+  ScanSearch,
+  Box
 } from "lucide-react";
 
 const VIEWS = [
@@ -31,6 +33,11 @@ interface PreviewControlsProps {
   onToggleAutoRotate: () => void;
   isFullscreen: boolean;
   onToggleFullscreen: () => void;
+  canTogglePoloGlb?: boolean;
+  isPoloGlbActive?: boolean;
+  onTogglePoloGlb?: () => void;
+  diagnosticMode?: boolean;
+  onToggleDiagnosticMode?: () => void;
 }
 
 export function PreviewControls({
@@ -46,7 +53,12 @@ export function PreviewControls({
   autoRotate,
   onToggleAutoRotate,
   isFullscreen,
-  onToggleFullscreen
+  onToggleFullscreen,
+  canTogglePoloGlb = false,
+  isPoloGlbActive = false,
+  onTogglePoloGlb,
+  diagnosticMode = false,
+  onToggleDiagnosticMode
 }: PreviewControlsProps) {
   return (
     <div className="cust-viewport-toolbar">
@@ -93,6 +105,31 @@ export function PreviewControls({
             onClick={onZoomOut}
           >
             <ZoomOut size={14} />
+          </button>
+        )}
+
+        {canTogglePoloGlb && onTogglePoloGlb && viewMode === "3d" && (
+          <button
+            type="button"
+            className={`cust-vbtn ${isPoloGlbActive ? "active" : ""}`}
+            title="Switch between the verified 3D Polo GLB model and sport prototype mesh"
+            onClick={onTogglePoloGlb}
+          >
+            <Box size={14} />
+            {isPoloGlbActive ? "Polo 3D GLB" : "Sport Mesh"}
+          </button>
+        )}
+
+        {isPoloGlbActive && onToggleDiagnosticMode && viewMode === "3d" && (
+          <button
+            type="button"
+            className={`cust-vbtn ${diagnosticMode ? "active" : ""}`}
+            title="Inspect all 17 meshes and 11 GLB materials"
+            aria-pressed={diagnosticMode}
+            onClick={onToggleDiagnosticMode}
+          >
+            <ScanSearch size={14} />
+            Inspect Materials
           </button>
         )}
 

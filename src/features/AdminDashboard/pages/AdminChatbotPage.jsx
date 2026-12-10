@@ -82,7 +82,7 @@ export function AdminChatbotPage() {
       const res = await adminApi.syncChatKnowledge(force);
       if (res?.state) setKnowledge(res.state);
       showToast(
-        `Knowledge re-indexed (${res?.summary?.chunkCount ?? 0} chunks, version v${res?.summary?.indexVersion ?? 1}).`,
+        `Knowledge re-indexed (${res?.summary?.totalChunks ?? 0} chunks, version v${res?.summary?.syncVersion ?? 1}).`,
         "success"
       );
       await loadAll();
@@ -236,7 +236,7 @@ export function AdminChatbotPage() {
           <strong>AI Engine Status:</strong>{" "}
           {analytics.aiConfigured ? (
             <span style={{ color: "var(--tricolour-green)", fontWeight: 700 }}>
-              Gemini Connected (gemini-4-hydrogen + gemini-embedding-2)
+              Gemini AI Connected
             </span>
           ) : (
             <span style={{ color: "var(--status-error)", fontWeight: 700 }}>
@@ -245,7 +245,7 @@ export function AdminChatbotPage() {
           )}
         </div>
         <div className="si-mono">
-          Index v{knowledge?.indexVersion || 1} · {knowledge?.chunkCount || 0} chunks · {knowledge?.embeddedCount || 0} vectors
+          Index v{knowledge?.syncVersion || 0} · {knowledge?.totalChunks || 0} chunks · {knowledge?.vectorIndexedChunks || 0} vectors
         </div>
       </div>
 
@@ -290,7 +290,7 @@ export function AdminChatbotPage() {
           { id: "conversations", label: `Conversations (${overview?.conversations?.length || 0})` },
           { id: "enquiries", label: `Enquiries (${overview?.supportEnquiries?.length || 0})` },
           { id: "feedback", label: `Feedback & Unanswered (${(overview?.feedback?.length || 0) + (overview?.unansweredQueries?.length || 0)})` },
-          { id: "logs", label: `Sync Logs (${knowledge?.logs?.length || 0})` }
+          { id: "logs", label: `Sync Logs (${knowledge?.indexingLogs?.length || 0})` }
         ].map((tab) => (
           <button
             key={tab.id}
@@ -315,18 +315,18 @@ export function AdminChatbotPage() {
                 </div>
               </div>
               <div className="si-admin-mini-list">
-                {Object.entries(knowledge?.sources || {}).map(([key, src]) => (
-                  <div key={key} className="si-admin-setting-row">
+                {(Array.isArray(knowledge?.sources) ? knowledge.sources : []).map((src) => (
+                  <div key={src.key} className="si-admin-setting-row">
                     <div>
                       <strong>{src.label}</strong>
                       <small>
-                        {src.enabled ? "Included in live RAG index" : "Excluded from RAG"}
+                        {src.docCount || 0} docs · {src.enabled ? "Included in live RAG index" : "Excluded from RAG"}
                       </small>
                     </div>
                     <button
                       type="button"
                       className={`si-btn si-btn-sm ${src.enabled ? "si-btn-green" : "si-btn-outline"}`}
-                      onClick={() => handleToggleSource(key, !src.enabled)}
+                      onClick={() => handleToggleSource(src.key, !src.enabled)}
                     >
                       {src.enabled ? "Enabled" : "Disabled"}
                     </button>
@@ -492,8 +492,9 @@ export function AdminChatbotPage() {
                     <div>
                       <strong>{doc.title}</strong>
                       <small>
-                        {doc.filename} · {doc.length} chars · Uploaded {formatDateIN(doc.uploadedAt)}
+                        {doc.filename} · Uploaded {formatDateIN(doc.uploadedAt)}
                       </small>
+                      {doc.preview && <small>{doc.preview}…</small>}
                     </div>
                     <CheckCircle2 size={16} style={{ color: "var(--tricolour-green)" }} />
                   </div>
@@ -664,14 +665,14 @@ export function AdminChatbotPage() {
                 </tr>
               </thead>
               <tbody>
-                {(knowledge?.logs || []).map((log) => (
-                  <tr key={`${log.version}-${log.at}`}>
-                    <td className="si-mono">v{log.version}</td>
-                    <td>{log.reason}</td>
-                    <td className="tabular-nums">{log.chunkCount}</td>
-                    <td className="tabular-nums">{log.embeddedCount}</td>
-                    <td className="tabular-nums">{log.skippedDuplicates}</td>
-                    <td>{formatDateIN(log.at)}</td>
+                {(knowledge?.indexingLogs || []).map((log) => (
+                  <tr key={log.id || `${log.version}-${log.timestamp}`}>
+                    <td className="si-mono">v{log.version ?? 0}</td>
+                    <td>{log.reason} ({log.status})</td>
+                    <td className="tabular-nums">{log.totalChunks ?? 0}</td>
+                    <td className="tabular-nums">{log.embeddingsGenerated ?? 0}</td>
+                    <td className="tabular-nums">{log.duplicatesSkipped ?? 0}</td>
+                    <td>{formatDateIN(log.timestamp)}</td>
                   </tr>
                 ))}
               </tbody>

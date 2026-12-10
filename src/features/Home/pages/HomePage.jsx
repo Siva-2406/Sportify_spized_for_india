@@ -1,18 +1,24 @@
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import {
   ArrowRight,
   Box,
   Layers,
+  MessageSquareHeart,
   Palette,
   ShieldCheck,
   Sparkles,
+  Star,
   Users
 } from "lucide-react";
-import { MEDIA_ASSETS } from "../../../constants/mediaAssets";
+import { MEDIA_ASSETS, getCategoryPreviewImage } from "../../../constants/mediaAssets";
+import { CATEGORY_LIST } from "../../../constants/customerCategories";
+import { reviewApi } from "../../../services";
 import { formatINR } from "../../../utils/formatters";
 import { ALL_CATALOG_PRODUCTS, ALL_SPORTS } from "../../Sports";
 import { GarmentIllustration2D } from "../../Customizer";
+import { HeroSlider } from "../components/HeroSlider";
 import "../styles/home.css";
 
 const FEATURED_PRODUCT_IDS = [
@@ -28,54 +34,93 @@ const FEATURED_PRODUCT_IDS = [
 
 export function HomePage() {
   const { t } = useTranslation();
+  const [recentReviews, setRecentReviews] = useState([]);
+  const [reviewSummary, setReviewSummary] = useState(null);
+  const [reviewsLoaded, setReviewsLoaded] = useState(false);
+
+  useEffect(() => {
+    const controller = new AbortController();
+    reviewApi
+      .getReviews({ limit: 4, sort: "highest" }, controller.signal)
+      .then((res) => {
+        setRecentReviews(Array.isArray(res?.reviews) ? res.reviews : []);
+        setReviewSummary(res?.summary || null);
+        setReviewsLoaded(true);
+      })
+      .catch(() => {
+        setReviewsLoaded(true);
+      });
+    return () => controller.abort();
+  }, []);
+
   const featuredProducts = FEATURED_PRODUCT_IDS.map((id) =>
     ALL_CATALOG_PRODUCTS.find((p) => p.id === id)
   ).filter(Boolean);
 
   return (
     <div className="si-home">
-      {/* 1. Full-Bleed Indian Tricolour Hero Banner */}
-      <section className="si-hero">
-        <img
-          src={MEDIA_ASSETS.heroCampaign}
-          alt="Indian athletes competing in custom Sportify India jerseys"
-          className="si-hero-bg"
-          referrerPolicy="no-referrer"
-        />
-        <div className="si-hero-scrim" aria-hidden="true" />
+      {/* 1. Dynamic 5-Slide Indian Tricolour Hero Carousel */}
+      <HeroSlider />
 
-        <div className="si-container si-hero-content">
-          <span className="si-hero-kicker">{t("hero.kicker")}</span>
-          <h1>{t("hero.title")}</h1>
-          <p>{t("hero.subtitle")}</p>
-          <div className="si-hero-actions">
-            <Link to="/customize/cricket" className="si-btn si-btn-primary">
-              <Box size={17} />
-              {t("hero.ctaStudio")}
-            </Link>
-            <Link to="/sports" className="si-btn si-btn-green">
-              {t("hero.ctaSports")}
-              <ArrowRight size={16} />
-            </Link>
+      {/* 1B. Men, Women & Kids Customer Categories Showcase */}
+      <section className="si-container si-section si-categories-section">
+        <div className="si-section-header">
+          <div>
+            <span className="si-kicker">
+              {t("categories.kicker", { defaultValue: "CUSTOMIZED FOR EVERY ATHLETE" })}
+            </span>
+            <h2 className="si-section-title">
+              {t("categories.homeTitle", { defaultValue: "Shop & Customize by Category" })}
+            </h2>
+            <p className="si-section-subtitle">
+              {t("categories.homeSubtitle", {
+                defaultValue:
+                  "Dedicated anatomical 3D silhouettes and Indian cm size charts across Men / Gents, Women / Ladies, and Kids / Junior."
+              })}
+            </p>
           </div>
-          <div className="si-hero-metrics">
-            <div>
-              <strong className="tabular-nums">15</strong>
-              <span>{t("hero.metricSportsLabel")}</span>
-            </div>
-            <div>
-              <strong className="tabular-nums">75</strong>
-              <span>{t("hero.metricTemplatesLabel")}</span>
-            </div>
-            <div>
-              <strong className="tabular-nums">360°</strong>
-              <span>{t("hero.metricPreviewLabel")}</span>
-            </div>
-            <div>
-              <strong className="tabular-nums">INR ₹</strong>
-              <span>{t("hero.metricCurrencyLabel")}</span>
-            </div>
-          </div>
+          <Link to="/size-guide" className="si-btn si-btn-outline">
+            {t("nav.sizeGuide")}
+            <ArrowRight size={15} />
+          </Link>
+        </div>
+
+        <div className="si-category-cards-grid">
+          {CATEGORY_LIST.map((cat) => (
+            <article key={cat.id} className="si-category-card si-card">
+              <div className="si-category-card-media">
+                <img
+                  src={getCategoryPreviewImage(cat.id)}
+                  alt={`${cat.label} custom Indian sportswear collection`}
+                  loading="lazy"
+                />
+              </div>
+              <div className="si-category-card-body">
+                <div className="si-category-card-meta">
+                  <span>{cat.badgeNote}</span>
+                  <span>·</span>
+                  <span className="tabular-nums">{cat.chestRangeCm}</span>
+                </div>
+                <h3>{cat.label}</h3>
+                <p>{cat.description}</p>
+                <div className="si-category-card-actions">
+                  <Link
+                    to={`/products?category=${cat.id}`}
+                    className="si-btn si-btn-outline si-btn-sm"
+                  >
+                    {t("categories.browseKits", { defaultValue: "Browse Kits" })}
+                  </Link>
+                  <Link
+                    to={`/customize/cricket?category=${cat.id}`}
+                    className="si-btn si-btn-primary si-btn-sm"
+                  >
+                    <Box size={14} />
+                    {t("common.studio3d")}
+                  </Link>
+                </div>
+              </div>
+            </article>
+          ))}
         </div>
       </section>
 
@@ -187,7 +232,7 @@ export function HomePage() {
             <img
               src={MEDIA_ASSETS.studioBanner}
               alt="Sportify India 3D jersey studio workbench"
-              referrerPolicy="no-referrer"
+              loading="lazy"
             />
           </div>
         </div>
@@ -212,6 +257,9 @@ export function HomePage() {
               <div className="si-featured-visual">
                 <GarmentIllustration2D
                   garmentType={product.garmentType}
+                  customerCategory={
+                    ["skirt", "dress", "swimsuit"].includes(product.garmentType) ? "women" : "men"
+                  }
                   colour={product.colour}
                   secondary={product.secondary || "#FFFFFF"}
                   accent="#FF671F"
@@ -254,7 +302,6 @@ export function HomePage() {
             <img
               src={MEDIA_ASSETS.cricketEditorial}
               alt="Custom Indian cricket team match jersey"
-              referrerPolicy="no-referrer"
             />
             <div className="si-editorial-body">
               <span className="si-kicker">{t("home.editorialCricketKicker")}</span>
@@ -271,7 +318,6 @@ export function HomePage() {
             <img
               src={MEDIA_ASSETS.teamKitsEditorial}
               alt="Multi-sport Indian team kits lineup"
-              referrerPolicy="no-referrer"
             />
             <div className="si-editorial-body">
               <span className="si-kicker">{t("home.editorialBulkKicker")}</span>
@@ -284,6 +330,79 @@ export function HomePage() {
             </div>
           </div>
         </div>
+      </section>
+
+      {/* 6B. Customer Reviews Highlights (Real Backend Reviews Only) */}
+      <section className="si-container si-section si-home-reviews-section">
+        <div className="si-section-header">
+          <div>
+            <span className="si-kicker">
+              {t("reviews.verifiedHighlightsKicker", { defaultValue: "VERIFIED ATHLETE FEEDBACK" })}
+            </span>
+            <h2 className="si-section-title">
+              {t("reviews.homeTitle", { defaultValue: "Customer Kit Reviews" })}
+            </h2>
+            <p className="si-section-subtitle">
+              {reviewSummary?.totalCount > 0
+                ? `${reviewSummary.averageRating.toFixed(1)} / 5 average across ${reviewSummary.totalCount} verified Sportify India reviews`
+                : t("reviews.homeEmptySub", {
+                    defaultValue: "Real feedback published directly by Sportify India customers and team captains."
+                  })}
+            </p>
+          </div>
+          <Link to="/reviews" className="si-btn si-btn-outline">
+            {t("reviews.viewAllReviews", { defaultValue: "All Customer Reviews" })}
+            <ArrowRight size={15} />
+          </Link>
+        </div>
+
+        {reviewsLoaded && recentReviews.length === 0 ? (
+          <div className="si-card si-home-reviews-empty">
+            <MessageSquareHeart size={28} />
+            <div>
+              <h3>{t("reviews.noReviewsYetTitle", { defaultValue: "No published customer reviews yet" })}</h3>
+              <p>
+                {t("reviews.noReviewsYetDesc", {
+                  defaultValue:
+                    "Once squads receive their custom orders, verified ratings and kit photos appear here automatically."
+                })}
+              </p>
+            </div>
+            <Link to="/orders" className="si-btn si-btn-primary si-btn-sm">
+              {t("reviews.reviewFromOrders", { defaultValue: "Review a Delivered Order" })}
+            </Link>
+          </div>
+        ) : (
+          <div className="si-home-reviews-grid">
+            {recentReviews.map((rev) => (
+              <article key={rev.id} className="si-home-review-card si-card">
+                <div className="si-home-review-top">
+                  <div className="si-home-review-stars" aria-label={`${rev.rating} out of 5 stars`}>
+                    {[1, 2, 3, 4, 5].map((n) => (
+                      <Star
+                        key={n}
+                        size={14}
+                        fill={n <= rev.rating ? "currentColor" : "none"}
+                      />
+                    ))}
+                  </div>
+                  {rev.verifiedPurchase && (
+                    <span className="si-verified-text">
+                      <ShieldCheck size={13} /> Verified Buyer
+                    </span>
+                  )}
+                </div>
+                <h3>{rev.title}</h3>
+                <p>{rev.comment}</p>
+                <div className="si-home-review-meta">
+                  <strong>{rev.customerName || "Indian Athlete"}</strong>
+                  <span>·</span>
+                  <span>{rev.productName || rev.sportName}</span>
+                </div>
+              </article>
+            ))}
+          </div>
+        )}
       </section>
 
       {/* 7. Why Sportify India */}
