@@ -12,8 +12,11 @@ export function MainLayout() {
 
   return (
     <>
+      <a href="#main-content" className="si-skip-link">
+        Skip to main content
+      </a>
       <Header />
-      <main style={{ flex: 1 }}>
+      <main id="main-content" style={{ flex: 1 }} tabIndex={-1}>
         <Outlet />
       </main>
       <Footer />

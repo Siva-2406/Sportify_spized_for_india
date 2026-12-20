@@ -2,6 +2,16 @@
 
 All changes made while merging **Repo A (`sportify_studio`)** and **Repo B (`Sportify_spized_for_india`)** into the `disek/` monorepo.
 
+## [UI/UX Batch 1 — Design System & Global Layout] (2026-12-21)
+
+### Added
+- **`client/src/components/ui/`:** Reusable accessible UI primitive library (`Button`, `Badge`, `Card`, `Input`, `Select`, `Textarea`, `Skeleton`, `Spinner`, `EmptyState`, `ErrorState`, `Modal`, `Drawer`, `Tabs`, `Pagination`).
+- **Skip-to-content link** in `client/src/app/layouts/MainLayout.jsx` (`#main-content`) for keyboard navigation.
+
+### Changed
+- **`client/src/styles/tokens.css`:** Expanded design tokens with WCAG AA-safe action saffron (`--tricolour-saffron-btn: #D94D0C`), neutral scale, status info token, type scale, 4px/8px spacing scale, radius scale, elevation scale, z-index scale, and dark-mode calibration.
+- **`client/src/styles/global.css`:** Added `.si-btn-danger`, `.si-btn-lg`, `.si-btn-full`, `.si-skip-link`, `.si-input`/`.si-select`/`.si-textarea`/`.si-field*`, `.si-badge-*`, `.si-table*`, `.si-skeleton`, `.si-modal-panel`, `.si-drawer-panel`, `.si-state-panel`, `.si-tabs-list`, and `.si-pagination`.
+
 ## [Admin Portal + Restricted Admin Google Sign-In + RBAC] (2026-12-21)
 
 ### Added

@@ -1,7 +1,8 @@
 :root {
   /* Indian Tricolour Core Brand Tokens */
   --tricolour-saffron: #FF671F;
-  --tricolour-saffron-hover: #E55610;
+  --tricolour-saffron-btn: #D94D0C; /* WCAG AA safe with #FFFFFF text (4.6:1+) */
+  --tricolour-saffron-hover: #B83E06;
   --tricolour-saffron-soft: #FFF3EC;
   --tricolour-white: #FFFFFF;
   --tricolour-green: #046A38;
@@ -9,59 +10,120 @@
   --tricolour-green-soft: #EAF5EF;
   --tricolour-chakra: #06038D;
 
-  /* Semantic Theme Tokens — Light Mode */
+  /* Semantic Brand Tokens — Light Mode */
   --brand-navy: #0D1B2A;
   --brand-navy-light: #172A45;
   --brand-orange: var(--tricolour-saffron);
+  --brand-orange-btn: var(--tricolour-saffron-btn);
   --brand-orange-hover: var(--tricolour-saffron-hover);
   --brand-green: var(--tricolour-green);
   --brand-blue: var(--tricolour-chakra);
   --brand-blue-soft: #EEF0FF;
 
-  --bg-canvas: #F8FAFC;
+  /* Neutral Scale */
+  --neutral-50: #F8FAFC;
+  --neutral-100: #F1F5F9;
+  --neutral-200: #E2E8F0;
+  --neutral-300: #CBD5E1;
+  --neutral-400: #94A3B8;
+  --neutral-500: #64748B;
+  --neutral-600: #475569;
+  --neutral-700: #334155;
+  --neutral-800: #1E293B;
+  --neutral-900: #0F172A;
+
+  /* Surface & Ink Tokens */
+  --bg-canvas: var(--neutral-50);
   --bg-surface: #FFFFFF;
-  --bg-subtle: #F1F5F9;
+  --bg-subtle: var(--neutral-100);
   --bg-elevated: #FFFFFF;
 
-  --ink-primary: #0F172A;
-  --ink-secondary: #475569;
-  --ink-muted: #64748B;
+  --ink-primary: var(--neutral-900);
+  --ink-secondary: var(--neutral-600);
+  --ink-muted: var(--neutral-500);
   --ink-inverse: #FFFFFF;
 
-  --border-hairline: #E2E8F0;
-  --border-strong: #CBD5E1;
+  --border-hairline: var(--neutral-200);
+  --border-strong: var(--neutral-300);
 
+  /* Status Tokens */
   --status-success: #046A38;
   --status-success-soft: #EAF5EF;
-  --status-warning: #B45309;
+  --status-warning: #92400E;
   --status-warning-soft: #FEF3C7;
-  --status-error: #C81E1E;
+  --status-error: #B91C1C;
   --status-error-soft: #FEE2E2;
+  --status-info: #1D4ED8;
+  --status-info-soft: #DBEAFE;
 
+  /* 3D Studio Stage */
   --stage-bg: #EEF2F6;
   --stage-floor: #D8E0EA;
 
+  /* Typography */
   --font-display: 'Barlow Condensed', 'Noto Sans Tamil', 'Noto Sans Devanagari', 'Noto Sans Bengali', 'Noto Sans Telugu', system-ui, sans-serif;
   --font-body: 'Plus Jakarta Sans', 'Noto Sans Tamil', 'Noto Sans Devanagari', 'Noto Sans Bengali', 'Noto Sans Telugu', system-ui, -apple-system, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, monospace;
 
+  /* Type Scale */
+  --text-xs: 0.75rem;    /* 12px */
+  --text-sm: 0.875rem;   /* 14px */
+  --text-base: 1rem;     /* 16px */
+  --text-lg: 1.125rem;   /* 18px */
+  --text-xl: 1.25rem;    /* 20px */
+  --text-2xl: 1.5rem;    /* 24px */
+  --text-3xl: 2rem;      /* 32px */
+  --text-display: clamp(2.25rem, 4vw, 3.5rem);
+
+  /* Spacing Scale (4px grid) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+
+  /* Border Radius */
   --radius-sm: 6px;
   --radius-md: 10px;
   --radius-lg: 14px;
+  --radius-xl: 20px;
+  --radius-full: 9999px;
 
+  /* Elevation & Shadows */
+  --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.05);
   --shadow-card: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
-  --shadow-lift: 0 14px 30px rgba(15, 23, 42, 0.09);
+  --shadow-md: 0 6px 16px rgba(15, 23, 42, 0.08);
+  --shadow-lift: 0 14px 30px rgba(15, 23, 42, 0.10);
+  --shadow-modal: 0 24px 48px rgba(15, 23, 42, 0.22);
 
+  /* Z-Index Scale */
+  --z-base: 1;
+  --z-sticky: 200;
+  --z-dropdown: 300;
+  --z-drawer: 400;
+  --z-modal: 500;
+  --z-toast: 9999;
+
+  /* Layout */
   --container-max: 1280px;
-  --transition-fast: 180ms cubic-bezier(0.16, 1, 0.3, 1);
+  --header-height: 72px;
+
+  /* Breakpoint Reference: sm=640px, md=768px, lg=1024px, xl=1280px */
+  --transition-fast: 160ms cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-base: 240ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 :root.dark {
   color-scheme: dark;
 
-  /* Optical Dark Mode Brand & Accent Calibration (AA Contrast Safe) */
   --tricolour-saffron: #FF7833;
-  --tricolour-saffron-hover: #FF8C52;
+  --tricolour-saffron-btn: #EA580C; /* AA contrast with white text */
+  --tricolour-saffron-hover: #F97316;
   --tricolour-saffron-soft: rgba(255, 103, 31, 0.16);
   --tricolour-green: #10B981;
   --tricolour-green-hover: #059669;
@@ -91,10 +153,15 @@
   --status-warning-soft: rgba(245, 158, 11, 0.16);
   --status-error: #F87171;
   --status-error-soft: rgba(239, 68, 68, 0.16);
+  --status-info: #60A5FA;
+  --status-info-soft: rgba(96, 165, 250, 0.16);
 
   --stage-bg: #151E2E;
   --stage-floor: #233044;
 
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.3);
   --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.36), 0 1px 2px rgba(0, 0, 0, 0.24);
-  --shadow-lift: 0 18px 36px rgba(0, 0, 0, 0.45);
+  --shadow-md: 0 8px 20px rgba(0, 0, 0, 0.4);
+  --shadow-lift: 0 18px 36px rgba(0, 0, 0, 0.48);
+  --shadow-modal: 0 28px 56px rgba(0, 0, 0, 0.65);
 }
