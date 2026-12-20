@@ -1,0 +1,84 @@
+# CHANGELOG — DISEK – Spized for India Integration
+
+All changes made while merging **Repo A (`sportify_studio`)** and **Repo B (`Sportify_spized_for_india`)** into the `disek/` monorepo.
+
+## [Phase C — Google Sign-In for Customer Portal] (2026-12-21)
+
+### Added
+- **`database/migrations/011_google_signin_linking.sql`:** Documents reuse of existing `google_sub`, `picture_url`, `email_verified`, `auth_provider`, and nullable `password_hash` columns (no duplicate columns, zero data loss), plus rollback note.
+- **`@react-oauth/google`:** Installed in `client/`.
+
+### Changed
+- **`server/googleAuth.js`:**
+  - Switched `POST /api/auth/google` from returning `409` on existing emails to **safe verified-email account linking** (`auth_provider = 'hybrid'` when linking a local password account).
+  - Strictly blocks Google Sign-In from logging into, linking, creating, or upgrading privileged roles (`role !== 'customer'` returns `403`).
+  - Reads `GOOGLE_CLIENT_ID` safely at request time (returns `503` if missing, never crashes), rejects unverified/invalid/expired tokens, ignores client-supplied email/name, never logs tokens, and issues the same `httpOnly` JWT session cookie via `createSession`.
+- **`server/server.js`:**
+  - Password login on Google-only accounts (`password_hash IS NULL`) now returns HTTP `401` with `"This account uses Google Sign-In."`.
+  - `GET /api/auth/me` now includes `pictureUrl`, `authProvider`, and `emailVerified` (additive).
+- **`client/src/app/providers/AppProviders.jsx`:** Wraps the app in `<GoogleOAuthProvider>` only when `VITE_GOOGLE_CLIENT_ID` is set.
+- **`client/src/features/Authentication/components/GoogleSignInButton.jsx`:** Upgraded to `<GoogleLogin />` from `@react-oauth/google`; hides cleanly when `VITE_GOOGLE_CLIENT_ID` is missing; displays clear loading, popup-closed, token-rejected, and network-error messages.
+- **`client/src/features/Authentication/pages/AuthPage.jsx`:** Hides the Google button and `"OR"` divider cleanly when `VITE_GOOGLE_CLIENT_ID` is unset.
+- **`client/src/context/AuthContext.jsx`:** Calls `googleLogout()` on sign-out before clearing the backend cookie session.
+- **`client/src/features/Authentication/styles/auth.css`:** Styled `@react-oauth/google` container and loading mask.
+- **`.env` files (gitignored):** Set public `VITE_GOOGLE_CLIENT_ID` in `client/.env` and `GOOGLE_CLIENT_ID` in `server/.env`. `.env.example` files remain placeholder-only.
+
+## [Step 3 — Integration & Deploy-Ready Base] (2026-12-21)
+
+### Added
+- **Monorepo layout:** `client/` (frontend), `server/` (Express 5 + MySQL backend), `database/` (schema, additive migrations, archive), `README.md`, `CHANGELOG.md`, `.gitignore`.
+- **`database/migrations/007_chat_knowledge_tables.sql`:** Reconstructed `CREATE TABLE IF NOT EXISTS` DDL for the 5 missing knowledge-base tables (`chat_knowledge_sources`, `chat_knowledge_faqs`, `chat_knowledge_documents`, `chat_knowledge_chunks`, `chat_knowledge_sync_logs`) matching exact columns queried by `knowledgeStorage.js`, `adminKnowledgeRoutes.js`, `knowledgeIndexer.js`, and `knowledgeRetrieval.js`.
+- **`database/migrations/010_order_tracking_and_language.sql`:** Additive migration ported from Repo B adding `users.preferred_language`, order tracking columns (`order_reference`, `discount`, `tax_amount`, `courier_partner`, `tracking_number`, `expected_delivery_date`, `cancellation_reason`, `updated_at`), `order_status_history`, and `payments`.
+- **`database/README.md`:** Documented exact import order for fresh databases and backup command.
+- **`server/orderTrackingRoutes.js`:** Real MySQL implementations of `PATCH /api/auth/language`, `GET /api/orders/:orderId`, `GET /api/orders/:orderId/tracking`, `POST /api/orders/:orderId/cancel`, and `POST /api/orders/:orderId/reorder` (gracefully handles databases before migration 010 is applied).
+- **`server/scripts/seedDevAdmin.js`:** Replaces manual MySQL admin update; strictly blocked when `NODE_ENV=production`.
+- **`server/scripts/createAdmin.js`:** Safe one-time admin creator reading credentials from env vars or CLI flags (never hardcoded).
+- **`client/.env.example` & `server/.env.example`:** Complete placeholder variable lists.
+- **Ported from Repo B into `client/`:**
+  - `index.html` (Noto fonts for Indian scripts + dark-mode pre-paint script)
+  - `src/constants/brand.js` (6 active languages: `en`, `ta`, `hi`, `bn`, `mr`, `te`)
+  - `src/i18n/locales/` + `src/i18n/__tests__/i18nAudit.test.ts`
+  - `src/features/Intro/` (intro animation components)
+  - `src/features/Orders/services/` (`orderPdfGenerator.ts`, `orderImageGenerator.ts`), `utils/orderLogic.ts`, `components/` (`CancelOrderModal.jsx`, `OrderTrackingTimeline.jsx`), `__tests__/orderLogic.test.ts`
+  - `src/features/AdminDashboard/__tests__/adminEngine.test.ts`
+  - `src/features/Sports/Cricket/models/cricketModelConfig.js` (adds `honeycomb` pattern & `microfiber` fabric)
+
+### Changed
+- **`server/catalogue.json`:** Merged the 15 extra products from Repo B's `serverCatalog.json` into Repo A's 71 products (**86 total** across 15 sports).
+- **`server/adminKnowledgeRoutes.js`:** Removed duplicate `POST /api/admin/chat/knowledge/upload` route handler (previously registered twice at lines 70 and 203).
+- **`server/server.js`:**
+  - Added `helmet` (with cross-origin resource policy for GLB assets) and `app.set("trust proxy", 1)`.
+  - Added fail-fast `JWT_SECRET` check (>= 32 chars in production).
+  - Updated CORS to allow comma-separated `CLIENT_ORIGIN` / `ALLOWED_CORS_ORIGINS` / `APP_ORIGIN` (plus `localhost` only when `NODE_ENV !== "production"`).
+  - Added `DB_SSL` env support for TiDB Cloud / managed MySQL SSL connections.
+  - Added `GET /health` alias alongside `GET /api/health` returning HTTP 503 when DB is unreachable.
+  - Updated session cookies to support `COOKIE_SAMESITE` (`none` + `secure` in cross-origin prod, `lax` in local dev).
+  - Added `registerLimiter` on `/api/auth/register` and `orderLimiter` on `POST /api/orders`.
+  - Added `"honeycomb"` to `allowedPatterns` (also updated in `server/aiDesignRoutes.js`).
+  - Wired `orderTrackingRoutes` and `recordOrderStatusHistory` into order creation and admin status updates.
+  - Added global Express 5 error handler that never leaks stack traces in production.
+  - Removed unused `require("./products")` import (`server/products.js` kept for reference).
+- **`server/seedCatalogue.js`:** Added `DB_SSL` support and safe `.env` loading when running in cloud dashboards.
+- **`server/package.json`:** Renamed to `disek-server`; added `start`, `dev`, `seed`, `seed:dev-admin`, `create-admin` scripts and `helmet` dependency.
+- **`client/package.json`:** Renamed to `disek-client`; removed unused server packages (`express`, `bcryptjs`, `cookie-parser`, `dotenv`, `jsonwebtoken`) and unused `axios`; added `jspdf`.
+- **`client/src/services/apiClient.js` & `chatApi.js`:** Standardized on `VITE_API_URL` (with backwards-compatible fallback to `VITE_API_BASE_URL`) and added `X-Requested-With: XMLHttpRequest`.
+- **`client/src/services/authApi.js`:** Added `updateLanguage(language)`.
+- **`client/src/services/orderApi.js`:** Added `getOrderById`, `getOrderTracking`, `cancelOrder`, `reorderItems`.
+- **`client/vercel.json`:** Cleaned up stale hardcoded Railway URL; configured SPA rewrite (`/(.*) -> /index.html`).
+- **`database/migrations/`:** Renamed `007_chat_knowledge.sql` → `008_chat_knowledge_seed.sql` (removed hardcoded `USE sportify_studio;`), renamed `008_admin_notifications.sql` → `009_admin_notifications.sql`, and moved superseded legacy SQL (`migration.sql`, `google_auth_migration.sql`, old `007`) to `database/archive/`.
+
+### Intentionally Excluded from Repo B
+- Root `server.js` (in-memory arrays wiping data on restart + hardcoded `admin@sportify.studio` / `admin1234`)
+- Legacy `backend/` folder (superseded 10-route MySQL copy)
+- Duplicate root `t-shirt_polo_lengan_pendek.glb`
+- `public/assets/aistudio/` scratch HTML/paste artifacts
+- `bun.lock` (standardized on `npm`)
+
+### Still Pending (Next Phases)
+- **Phase A:** Full DISEK rebrand (logo SVG, titles, header/footer text, favicon).
+- **Phase B:** Upgrade remaining garments from `parametric-prototype` to verified GLBs (21 GLBs already live in `client/public/models/`).
+- **Phase C:** Update `server/googleAuth.js` to link existing local accounts by verified Google email (currently returns `409 Conflict`).
+- **Phase D:** Razorpay test-mode provider layer + webhook signature verification.
+- **Phase E:** Production, Team/Club, and Customer Support portals + role-based access + non-prod demo staff seeder.
+- **Uploads:** Move base64 images (`review_photos.image_data`, `custom_designs.preview_data`, logos) from MySQL to Cloudinary.
+- **UI wiring:** Wire the staged Repo B Order Detail/Tracking/Cancel/PDF components and Intro component into `client/src/app/routes/AppRoutes.jsx`.

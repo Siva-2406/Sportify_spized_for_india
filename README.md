@@ -1,0 +1,130 @@
+# DISEK – Spized for India
+
+Custom sportswear e-commerce platform with an interactive **3D garment customization studio** across **15 sports**, built with React 19 + Vite + Three.js (`client/`), Node.js + Express 5 (`server/`), and MySQL (`database/`).
+
+> Merged safely from **Repo A (`sportify_studio`)** and **Repo B (`Sportify_spized_for_india`)**. See [`CHANGELOG.md`](./CHANGELOG.md) for every change made.
+
+---
+
+## Architecture
+
+```text
+[ Browser: React 19 + Vite + Three.js / R3F ]  (Vercel)
+                    |
+         HTTPS / fetch (httpOnly JWT cookie)
+                    v
+[ Node.js + Express 5 API (server/) ]          (Render or Railway)
+       |                    |
+       v                    v
+[ MySQL / TiDB Cloud ]   [ Optional: Google OAuth, Gemini AI, Razorpay (Phase D), Cloudinary (planned) ]
+```
+
+```text
+disek/
+├── client/     # React + Vite + Tailwind + Three.js/R3F frontend + 21 GLB models
+├── server/     # Express 5 + MySQL API + scripts + 86-product catalogue.json
+├── database/   # schema.sql, ordered additive migrations (001–010), archive/
+├── CHANGELOG.md
+└── README.md
+```
+
+---
+
+## Local Setup
+
+### 1. Database
+Create a MySQL database (`sportify_studio`) and run the SQL files listed in [`database/README.md`](./database/README.md) **in exact order**.
+
+### 2. Backend (`server/`)
+```powershell
+cd server
+copy .env.example .env
+# Edit server/.env with your DB password and a 32+ char JWT_SECRET
+npm install
+npm run seed            # Safely imports all 86 products (idempotent)
+npm run seed:dev-admin  # Creates dev admin (disabled in NODE_ENV=production)
+npm run dev             # Starts API at http://localhost:5000
+```
+
+### 3. Frontend (`client/`)
+```powershell
+cd client
+copy .env.example .env
+# Leave VITE_API_URL empty locally to use the Vite /api proxy
+npm install
+npm run dev             # Starts app at http://localhost:5173
+```
+
+---
+
+## Environment Variables (Names Only)
+
+### `server/` (Backend — never commit real values)
+| Variable | Purpose |
+| --- | --- |
+| `PORT` | Server port (default `5000`; set automatically by Render/Railway) |
+| `NODE_ENV` | `development` or `production` |
+| `DB_HOST`, `DB_PORT`, `DB_USER`, `DB_PASSWORD`, `DB_NAME` | MySQL / TiDB Cloud / Railway MySQL credentials |
+| `DB_SSL`, `DB_SSL_REJECT_UNAUTHORIZED` | Enable TLS (`DB_SSL=true`) for TiDB Cloud or SSL-required hosts |
+| `JWT_SECRET` | Random secret (32+ chars required in production) |
+| `COOKIE_SAMESITE` | `lax` locally; `none` when client & server are on different domains |
+| `CLIENT_ORIGIN` | Comma-separated allowed frontend origin(s) for CORS |
+| `GOOGLE_CLIENT_ID` | Optional Google OAuth Web Client ID for ID token verification |
+| `AI_PROVIDER`, `GEMINI_API_KEY`, `GEMINI_CHAT_MODEL`, `GEMINI_EMBEDDING_MODEL` | Optional AI chatbot & design assistant |
+| `RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET`, `RAZORPAY_WEBHOOK_SECRET` | Phase D (test mode only) |
+| `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET` | Planned cloud uploads |
+| `DEV_ADMIN_EMAIL`, `DEV_ADMIN_PASSWORD` | Used only by `npm run seed:dev-admin` (blocked in production) |
+
+### `client/` (Frontend — public values only)
+| Variable | Purpose |
+| --- | --- |
+| `VITE_API_URL` | Backend base URL (empty locally to use Vite proxy; rebuilt on change) |
+| `VITE_GOOGLE_CLIENT_ID` | Optional public Google OAuth Web Client ID |
+
+---
+
+## Feature Status
+
+| Feature | Status |
+| --- | --- |
+| Auth (register, login, logout, me, bcrypt, httpOnly JWT cookie) | **Working** |
+| 15 sports & 86-product DB-backed catalogue | **Working** |
+| 3D Customization Studio (21 GLBs in `client/public/models/`, 2D fallback, PNG export) | **Working** (Polo `glb-verified`; others expanding in Phase B) |
+| Custom Design save / load / duplicate / submit / admin review | **Working** |
+| Cart, server-side pricing, idempotent COD/demo checkout | **Working** |
+| Order history, tracking API, cancel, reorder, admin status updates | **Working** (UI wiring for Repo B PDF/timeline components next) |
+| Product reviews, ratings, helpful/report, moderation | **Working** |
+| Admin Dashboard (orders, customers, sports, products, designs, reviews, chat, notifications) | **Working** |
+| 6 Indian languages (`en`, `ta`, `hi`, `bn`, `mr`, `te`) | **Working** |
+| AI Design Assistant & Disek RAG Chatbot | **Working** (requires `GEMINI_API_KEY` or local Ollama) |
+| Google Sign-In (Customer portal, verified-email linking) | **Working** (requires `GOOGLE_CLIENT_ID` / `VITE_GOOGLE_CLIENT_ID` + Google Cloud Authorized JS origins) |
+| DISEK full rebrand (logo, favicon, copy) | **Planned** (Phase A) |
+| Razorpay test-mode payments & webhooks | **Planned** (Phase D) |
+| Cloudinary uploads (replace base64 in MySQL) | **Planned** |
+| Production, Team/Club, and Support portals | **Planned** (Phase E) |
+
+---
+
+## Google Sign-In Setup (Customer Portal)
+
+1. In **Google Cloud Console → APIs & Services → Credentials**, create an **OAuth 2.0 Client ID** (type: **Web application**).
+2. Add **Authorized JavaScript origins**:
+   - Local development: `http://localhost:5173`
+   - Production (Vercel): `https://disek-spized-india.vercel.app`
+3. Copy **only the Client ID** (ends in `.apps.googleusercontent.com`) — **no client secret is needed** for ID token verification:
+   - `client/.env`: `VITE_GOOGLE_CLIENT_ID=<your-client-id>`
+   - `server/.env`: `GOOGLE_CLIENT_ID=<your-client-id>`
+   - Vercel env var: `VITE_GOOGLE_CLIENT_ID` (redeploy after changing!)
+   - Railway env var: `GOOGLE_CLIENT_ID`
+4. Restart both servers locally. If `VITE_GOOGLE_CLIENT_ID` is unset, the button and `"OR"` divider hide cleanly. If `GOOGLE_CLIENT_ID` is unset, `POST /api/auth/google` returns `503` without crashing the server.
+5. Password login on a Google-only account returns `"This account uses Google Sign-In."`. Signing in with Google using an existing customer email links the account (`auth_provider = 'hybrid'`). Staff/admin accounts cannot sign in or be created/upgraded through Google Sign-In.
+
+---
+
+## Deployment Summary
+
+1. **Database (TiDB Cloud / Railway MySQL):** Import SQL files from [`database/README.md`](./database/README.md), set `DB_SSL=true` if required, run `npm run seed`, and run `npm run create-admin` once with env vars.
+2. **Backend (Render / Railway):** Root directory = `server`, build = `npm install`, start = `npm start`, health check = `/health`, set all env vars in the dashboard.
+3. **Frontend (Vercel):** Root directory = `client`, framework = `Vite`, build = `npm run build`, output = `dist`, set `VITE_API_URL` (and redeploy whenever changing `VITE_*`). `client/vercel.json` handles SPA refreshes.
+4. **Google OAuth:** Add your Vercel URL under *Authorized JavaScript origins*.
+5. **Free-tier note (Render):** Free web services sleep after ~15 minutes of inactivity; visit `/health` 1–2 minutes before a demo to warm it up.

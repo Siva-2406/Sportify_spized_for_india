@@ -1,0 +1,30 @@
+{
+  "name": "disek-server",
+  "version": "1.0.0",
+  "description": "DISEK - Spized for India backend API (Express 5 + MySQL)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "init-db": "node scripts/initDatabase.js",
+    "seed": "node seedCatalogue.js",
+    "seed:dev-admin": "node scripts/seedDevAdmin.js",
+    "create-admin": "node scripts/createAdmin.js",
+    "test": "echo \"No automated backend tests configured yet\" && exit 0"
+  },
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "@google/genai": "^3.9.0",
+    "bcryptjs": "^3.0.3",
+    "cookie-parser": "^1.4.7",
+    "cors": "^2.8.6",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.7.5",
+    "google-auth-library": "^11.4.0",
+    "helmet": "^8.1.0",
+    "jsonwebtoken": "^9.0.3",
+    "mysql2": "^3.24.6"
+  }
+}

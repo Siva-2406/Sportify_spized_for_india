@@ -1,0 +1,126 @@
+.si-breadcrumbs {
+  padding: 14px 0;
+  font-size: 13px;
+  color: var(--ink-muted);
+}
+
+.si-breadcrumbs ol {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.si-breadcrumbs li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.si-breadcrumbs a {
+  color: var(--ink-secondary);
+  text-decoration: none;
+}
+
+.si-breadcrumbs a:hover {
+  color: var(--tricolour-saffron);
+}
+
+.si-mobile-drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  background: rgba(13, 27, 42, 0.56);
+  display: flex;
+  justify-content: flex-end;
+}
+
+.si-mobile-drawer {
+  width: min(360px, 90vw);
+  height: 100%;
+  background: var(--bg-surface);
+  overflow-y: auto;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.si-mobile-drawer-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.si-mobile-drawer-head strong {
+  font-size: 22px;
+  color: var(--ink-primary);
+}
+
+.si-mobile-drawer-head button {
+  border: 1px solid var(--border-hairline);
+  background: var(--bg-subtle);
+  border-radius: var(--radius-sm);
+  padding: 6px;
+  cursor: pointer;
+}
+
+.si-mobile-links {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.si-mobile-links a {
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  text-decoration: none;
+  color: var(--ink-primary);
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.si-mobile-links a:hover {
+  background: var(--tricolour-saffron-soft);
+  color: var(--tricolour-saffron);
+}
+
+.si-mobile-links hr {
+  border: none;
+  border-top: 1px solid var(--border-hairline);
+  margin: 8px 0;
+}
+
+.si-mobile-sports span {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink-muted);
+  margin-bottom: 10px;
+}
+
+.si-mobile-sport-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.si-mobile-sport-grid a {
+  padding: 8px 10px;
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-sm);
+  text-decoration: none;
+  color: var(--ink-secondary);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.si-mobile-sport-grid a:hover {
+  border-color: var(--tricolour-green);
+  color: var(--tricolour-green);
+}

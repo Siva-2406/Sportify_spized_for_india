@@ -1,0 +1,2659 @@
+[
+  {
+    "id": "archery-performance-shirt",
+    "backendProductId": 17,
+    "name": "Bowline Performance Shirt",
+    "sport": "Archery",
+    "sportSlug": "archery",
+    "garmentType": "jersey",
+    "garmentLabel": "Performance Shirt",
+    "price": 849,
+    "colour": "#0D1B2A",
+    "secondary": "#FF671F",
+    "pattern": "target",
+    "defaultFabric": "microfiber",
+    "collarOptions": [
+      "polo",
+      "zip"
+    ],
+    "sleeveOptions": [
+      "half",
+      "full"
+    ],
+    "fits": [
+      "Slim Sleeve Fit",
+      "Regular Fit"
+    ],
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "description": "Customizable Bowline Performance Shirt engineered for Archery."
+  },
+  {
+    "id": "archery-comp-polo",
+    "backendProductId": 16,
+    "name": "Bullseye Pro Competition Polo",
+    "sport": "Archery",
+    "sportSlug": "archery",
+    "garmentType": "polo",
+    "garmentLabel": "Archery Polo",
+    "price": 949,
+    "colour": "#0D1B2A",
+    "secondary": "#FF671F",
+    "pattern": "target",
+    "defaultFabric": "lightweight",
+    "collarOptions": [
+      "polo",
+      "zip"
+    ],
+    "sleeveOptions": [
+      "half",
+      "full"
+    ],
+    "fits": [
+      "Slim Sleeve Fit",
+      "Regular Fit"
+    ],
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "description": "Close-cut sleeve competition polo with customizable chest emblem and back country name."
+  },
+  {
+    "id": "archery-tracksuit",
+    "backendProductId": 18,
+    "name": "Federation Archery Tracksuit",
+    "sport": "Archery",
+    "sportSlug": "archery",
+    "garmentType": "tracksuit",
+    "garmentLabel": "Tracksuit",
+    "price": 1599,
+    "colour": "#046A38",
+    "secondary": "#FFFFFF",
+    "pattern": "tricolour",
+    "defaultFabric": "polyester",
+    "fits": [
+      "Regular Fit"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "description": "Full-zip range jacket featuring crisp tricolour accents and space for state federation badges."
+  },
+  {
+    "id": "archery-training-trousers",
+    "backendProductId": 18,
+    "name": "Outdoor Range Trousers",
+    "sport": "Archery",
+    "sportSlug": "archery",
+    "garmentType": "trousers",
+    "garmentLabel": "Training Trousers",
+    "price": 1099,
+    "colour": "#111827",
+    "secondary": "#FF671F",
+    "pattern": "solid",
+    "defaultFabric": "polyester",
+    "fits": [
+      "Regular Fit"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "description": "Breathable outdoor range trousers designed for long tournament days and quiver belt stability."
+  },
+  {
+    "id": "archery-comp-tee",
+    "backendProductId": 17,
+    "name": "Range Focus Competition Tee",
+    "sport": "Archery",
+    "sportSlug": "archery",
+    "garmentType": "jersey",
+    "garmentLabel": "Competition T-Shirt",
+    "price": 799,
+    "colour": "#06038D",
+    "secondary": "#EAB308",
+    "pattern": "geometric",
+    "defaultFabric": "mesh",
+    "collarOptions": [
+      "round",
+      "vneck"
+    ],
+    "sleeveOptions": [
+      "half"
+    ],
+    "fits": [
+      "Athletic Fit"
+    ],
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "description": "UV-friendly lightweight shooting tee with smooth shoulder seams for chest guard comfort."
+  },
+  {
+    "id": "athletics-running-tee",
+    "backendProductId": 14,
+    "name": "Endurance Marathon T-Shirt",
+    "sport": "Athletics",
+    "sportSlug": "athletics",
+    "garmentType": "jersey",
+    "garmentLabel": "Running T-Shirt",
+    "price": 799,
+    "colour": "#FF671F",
+    "secondary": "#0D1B2A",
+    "pattern": "tricolour",
+    "defaultFabric": "mesh",
+    "collarOptions": [
+      "round",
+      "vneck"
+    ],
+    "sleeveOptions": [
+      "half"
+    ],
+    "fits": [
+      "Athletic Fit",
+      "Regular Fit"
+    ],
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "description": "Chafe-free running club T-shirt with front chest bib clearance and sponsor print area."
+  },
+  {
+    "id": "athletics-competition-vest",
+    "backendProductId": 13,
+    "name": "Federation National Competition Vest",
+    "sport": "Athletics",
+    "sportSlug": "athletics",
+    "garmentType": "singlet",
+    "garmentLabel": "Competition Vest",
+    "price": 799,
+    "colour": "#06038D",
+    "secondary": "#FF671F",
+    "pattern": "tricolour",
+    "defaultFabric": "lightweight",
+    "collarOptions": [
+      "vneck",
+      "round"
+    ],
+    "sleeveOptions": [
+      "sleeveless"
+    ],
+    "fits": [
+      "Race Fit"
+    ],
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "description": "Track & field national championship competition vest with front/back bib clearance."
+  },
+  {
+    "id": "athletics-tracksuit",
+    "backendProductId": 15,
+    "name": "Podium National Tracksuit",
+    "sport": "Athletics",
+    "sportSlug": "athletics",
+    "garmentType": "tracksuit",
+    "garmentLabel": "Tracksuit",
+    "price": 1699,
+    "colour": "#06038D",
+    "secondary": "#FF671F",
+    "pattern": "tricolour",
+    "defaultFabric": "polyester",
+    "fits": [
+      "Regular Fit"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "description": "Full-zip ceremony and warm-up jacket styled for state and national athletics squads."
+  },
+  {
+    "id": "athletics-split-shorts",
+    "backendProductId": 14,
+    "name": "Sprint Split Running Shorts",
+    "sport": "Athletics",
+    "sportSlug": "athletics",
+    "garmentType": "shorts",
+    "garmentLabel": "Running Shorts",
+    "price": 649,
+    "colour": "#0D1B2A",
+    "secondary": "#FF671F",
+    "pattern": "solid",
+    "defaultFabric": "lightweight",
+    "fits": [
+      "Race Fit"
+    ],
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "description": "High-stride split shorts with breathable mesh liner and contrast hem trim."
+  },
+  {
+    "id": "athletics-running-singlet",
+    "backendProductId": 13,
+    "name": "Velocity Aero Running Singlet",
+    "sport": "Athletics",
+    "sportSlug": "athletics",
+    "garmentType": "singlet",
+    "garmentLabel": "Running Singlet",
+    "price": 749,
+    "colour": "#046A38",
+    "secondary": "#FF671F",
+    "pattern": "speedlines",
+    "defaultFabric": "lightweight",
+    "collarOptions": [
+      "round"
+    ],
+    "sleeveOptions": [
+      "sleeveless"
+    ],
+    "fits": [
+      "Race Fit",
+      "Regular Fit"
+    ],
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "description": "Race-weight marathon and track singlet engineered for rapid heat dissipation."
+  },
+  {
+    "id": "athletics-track-pants",
+    "backendProductId": 15,
+    "name": "Warm-Up Tapered Track Pants",
+    "sport": "Athletics",
+    "sportSlug": "athletics",
+    "garmentType": "trousers",
+    "garmentLabel": "Track Pants",
+    "price": 1099,
+    "colour": "#0F172A",
+    "secondary": "#046A38",
+    "pattern": "stripes",
+    "defaultFabric": "stretch",
+    "fits": [
+      "Tapered Fit"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "description": "Tapered warm-up trousers with contrast outer stripe for track meets and travel."
+  },
+  {
+    "id": "badminton-match-tee",
+    "backendProductId": 10,
+    "name": "AeroSmash Badminton T-Shirt",
+    "sport": "Badminton",
+    "sportSlug": "badminton",
+    "garmentType": "jersey",
+    "garmentLabel": "Match T-Shirt",
+    "price": 849,
+    "colour": "#06038D",
+    "secondary": "#FF671F",
+    "pattern": "speedlines",
+    "defaultFabric": "lightweight",
+    "collarOptions": [
+      "vneck",
+      "round",
+      "polo"
+    ],
+    "sleeveOptions": [
+      "half",
+      "sleeveless"
+    ],
+    "fits": [
+      "Athletic Fit",
+      "Regular Fit"
+    ],
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "description": "Ultra-breathable indoor court tee designed for unrestricted overhead smashes."
+  },
+  {
+    "id": "badminton-court-shorts",
+    "backendProductId": 11,
+    "name": "FeatherLite Court Shorts",
+    "sport": "Badminton",
+    "sportSlug": "badminton",
+    "garmentType": "shorts",
+    "garmentLabel": "Badminton Shorts",
+    "price": 699,
+    "colour": "#0D1B2A",
+    "secondary": "#046A38",
+    "pattern": "solid",
+    "defaultFabric": "stretch",
+    "fits": [
+      "Athletic Fit"
+    ],
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "description": "Stretch-woven court shorts with deep shuttle pockets and contrast waistband."
+  },
+  {
+    "id": "badminton-tracksuit",
+    "backendProductId": 12,
+    "name": "Premier League Warm-Up Tracksuit",
+    "sport": "Badminton",
+    "sportSlug": "badminton",
+    "garmentType": "tracksuit",
+    "garmentLabel": "Tracksuit",
+    "price": 1599,
+    "colour": "#0D1B2A",
+    "secondary": "#FF671F",
+    "pattern": "diagonal",
+    "defaultFabric": "polyester",
+    "fits": [
+      "Regular Fit"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "description": "Tournament walk-on tracksuit jacket with customizable back country or academy lettering."
+  },
+  {
+    "id": "badminton-sports-skirt",
+    "backendProductId": 11,
+    "name": "Pro Court Pleated Skirt",
+    "sport": "Badminton",
+    "sportSlug": "badminton",
+    "garmentType": "skirt",
+    "garmentLabel": "Women's Sports Skirt",
+    "price": 899,
+    "colour": "#FFFFFF",
+    "secondary": "#046A38",
+    "pattern": "tricolour",
+    "defaultFabric": "stretch",
+    "fits": [
+      "Athletic Fit"
+    ],
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "description": "A-line performance badminton skirt with customizable waistband trim and hem striping."
+  },
+  {
+    "id": "badminton-round-jersey",
+    "backendProductId": 10,
+    "name": "Rally Pro Round-Neck Jersey",
+    "sport": "Badminton",
+    "sportSlug": "badminton",
+    "garmentType": "jersey",
+    "garmentLabel": "Round-Neck Jersey",
+    "price": 879,
+    "colour": "#06038D",
+    "secondary": "#FF671F",
+    "pattern": "speedlines",
+    "defaultFabric": "microfiber",
+    "collarOptions": [
+      "vneck",
+      "round",
+      "polo"
+    ],
+    "sleeveOptions": [
+      "half",
+      "sleeveless"
+    ],
+    "fits": [
+      "Athletic Fit",
+      "Regular Fit"
+    ],
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "description": "Customizable Rally Pro Round-Neck Jersey engineered for Badminton."
+  },
+  {
+    "id": "badminton-polo-jersey",
+    "backendProductId": 10,
+    "name": "Shuttle Grand Court Polo",
+    "sport": "Badminton",
+    "sportSlug": "badminton",
+    "garmentType": "polo",
+    "garmentLabel": "Court Polo Jersey",
+    "price": 949,
+    "colour": "#06038D",
+    "secondary": "#FF671F",
+    "pattern": "diagonal",
+    "defaultFabric": "lightweight",
+    "collarOptions": [
+      "polo",
+      "zip"
+    ],
+    "sleeveOptions": [
+      "half"
+    ],
+    "fits": [
+      "Athletic Fit",
+      "Regular Fit"
+    ],
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "description": "Club-level collared badminton polo with sculpted folded collar and moisture-wicking back."
+  },
+  {
+    "id": "basketball-reversible-jersey",
+    "backendProductId": 8,
+    "name": "Dual-Court Reversible Jersey",
+    "sport": "Basketball",
+    "sportSlug": "basketball",
+    "garmentType": "singlet",
+    "garmentLabel": "Reversible Jersey",
+    "reversible": true,
+    "price": 1099,
+    "colour": "#FF671F",
+    "secondary": "#0D1B2A",
+    "pattern": "stripes",
+    "defaultFabric": "mesh",
+    "collarOptions": [
+      "vneck",
+      "round"
+    ],
+    "sleeveOptions": [
+      "sleeveless"
+    ],
+    "fits": [
+      "Court Loose Fit"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL",
+      "3XL"
+    ],
+    "description": "Home & away double-layered reversible scrimmage jersey for academies and college teams."
+  },
+  {
+    "id": "basketball-sleeveless-jersey",
+    "backendProductId": 7,
+    "name": "Hardwood Pro Sleeveless Jersey",
+    "sport": "Basketball",
+    "sportSlug": "basketball",
+    "garmentType": "singlet",
+    "garmentLabel": "Basketball Jersey",
+    "price": 899,
+    "colour": "#0D1B2A",
+    "secondary": "#FF671F",
+    "pattern": "geometric",
+    "defaultFabric": "mesh",
+    "collarOptions": [
+      "vneck",
+      "round"
+    ],
+    "sleeveOptions": [
+      "sleeveless"
+    ],
+    "fits": [
+      "Court Loose Fit",
+      "Athletic Fit"
+    ],
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL",
+      "3XL"
+    ],
+    "description": "Wide-shoulder pinhole mesh basketball jersey with large front and back number zones."
+  },
+  {
+    "id": "basketball-warmup-tee",
+    "backendProductId": 9,
+    "name": "Shooter Warm-Up Tee",
+    "sport": "Basketball",
+    "sportSlug": "basketball",
+    "garmentType": "jersey",
+    "garmentLabel": "Warm-Up T-Shirt",
+    "price": 749,
+    "colour": "#FFFFFF",
+    "secondary": "#06038D",
+    "pattern": "tricolour",
+    "defaultFabric": "lightweight",
+    "collarOptions": [
+      "round"
+    ],
+    "sleeveOptions": [
+      "half",
+      "full"
+    ],
+    "fits": [
+      "Regular Fit"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "description": "Pre-tipoff shooting shirt featuring team name across the chest and clean sleeve crests."
+  },
+  {
+    "id": "basketball-court-shorts",
+    "backendProductId": 8,
+    "name": "Slam Pro Basketball Shorts",
+    "sport": "Basketball",
+    "sportSlug": "basketball",
+    "garmentType": "shorts",
+    "garmentLabel": "Basketball Shorts",
+    "price": 799,
+    "colour": "#0D1B2A",
+    "secondary": "#FF671F",
+    "pattern": "diagonal",
+    "defaultFabric": "mesh",
+    "fits": [
+      "Relaxed Knee Fit"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL",
+      "3XL"
+    ],
+    "description": "Relaxed-cut mesh basketball shorts with wide drawstring waistband and bold side panels."
+  },
+  {
+    "id": "boxing-comp-singlet",
+    "backendProductId": 7,
+    "name": "Amateur Corner Boxing Singlet",
+    "sport": "Boxing",
+    "sportSlug": "boxing",
+    "garmentType": "singlet",
+    "garmentLabel": "Competition Singlet",
+    "price": 799,
+    "colour": "#DC2626",
+    "secondary": "#FFFFFF",
+    "pattern": "lightning",
+    "defaultFabric": "mesh",
+    "collarOptions": [
+      "round",
+      "vneck"
+    ],
+    "sleeveOptions": [
+      "sleeveless"
+    ],
+    "fits": [
+      "Athletic Fit"
+    ],
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "description": "Sleeveless bout singlet in red or blue corner palettes with breathable side panels."
+  },
+  {
+    "id": "boxing-comp-vest",
+    "backendProductId": 7,
+    "name": "Elite Corner Competition Vest",
+    "sport": "Boxing",
+    "sportSlug": "boxing",
+    "garmentType": "singlet",
+    "garmentLabel": "Competition Vest",
+    "price": 849,
+    "colour": "#DC2626",
+    "secondary": "#FFFFFF",
+    "pattern": "lightning",
+    "defaultFabric": "microfiber",
+    "collarOptions": [
+      "round",
+      "vneck"
+    ],
+    "sleeveOptions": [
+      "sleeveless"
+    ],
+    "fits": [
+      "Athletic Fit"
+    ],
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "description": "Customizable Elite Corner Competition Vest engineered for Boxing."
+  },
+  {
+    "id": "boxing-gym-tee",
+    "backendProductId": 8,
+    "name": "Sparring Camp Training Tee",
+    "sport": "Boxing",
+    "sportSlug": "boxing",
+    "garmentType": "jersey",
+    "garmentLabel": "Training T-Shirt",
+    "price": 699,
+    "colour": "#0D1B2A",
+    "secondary": "#FF671F",
+    "pattern": "geometric",
+    "defaultFabric": "cotton",
+    "collarOptions": [
+      "round"
+    ],
+    "sleeveOptions": [
+      "half"
+    ],
+    "fits": [
+      "Regular Fit"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "description": "Durable academy training T-shirt built for heavy bag sessions and conditioning."
+  },
+  {
+    "id": "boxing-tracksuit",
+    "backendProductId": 9,
+    "name": "Walkout Corner Tracksuit",
+    "sport": "Boxing",
+    "sportSlug": "boxing",
+    "garmentType": "tracksuit",
+    "garmentLabel": "Tracksuit",
+    "price": 1599,
+    "colour": "#111827",
+    "secondary": "#DC2626",
+    "pattern": "tricolour",
+    "defaultFabric": "polyester",
+    "fits": [
+      "Regular Fit"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "description": "Ring-entry warm-up tracksuit top with bold back fighter name and academy crest."
+  },
+  {
+    "id": "boxing-ring-shorts",
+    "backendProductId": 8,
+    "name": "Wide-Waist Pro Boxing Shorts",
+    "sport": "Boxing",
+    "sportSlug": "boxing",
+    "garmentType": "shorts",
+    "garmentLabel": "Boxing Shorts",
+    "price": 899,
+    "colour": "#111827",
+    "secondary": "#EAB308",
+    "pattern": "stripes",
+    "defaultFabric": "lightweight",
+    "fits": [
+      "Ring Fit"
+    ],
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "description": "High-mobility boxing trunks featuring wide elastic waistband and custom side stripe zones."
+  },
+  {
+    "id": "chess-club-tee",
+    "backendProductId": 17,
+    "name": "Academy Opening T-Shirt",
+    "sport": "Chess",
+    "sportSlug": "chess",
+    "garmentType": "jersey",
+    "garmentLabel": "Club T-Shirt",
+    "price": 699,
+    "colour": "#FFFFFF",
+    "secondary": "#0F172A",
+    "pattern": "chessboard",
+    "defaultFabric": "cotton",
+    "collarOptions": [
+      "round",
+      "vneck"
+    ],
+    "sleeveOptions": [
+      "half"
+    ],
+    "fits": [
+      "Regular Fit"
+    ],
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "description": "Comfortable cotton-rich academy T-shirt for rapid, blitz, and classical events."
+  },
+  {
+    "id": "chess-club-jacket",
+    "backendProductId": 18,
+    "name": "Federation Chess Club Jacket",
+    "sport": "Chess",
+    "sportSlug": "chess",
+    "garmentType": "tracksuit",
+    "garmentLabel": "Club Jacket",
+    "price": 1599,
+    "colour": "#111827",
+    "secondary": "#FF671F",
+    "pattern": "grid",
+    "defaultFabric": "polyester",
+    "fits": [
+      "Regular Fit"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "description": "Clean-cut travel and air-conditioned tournament hall jacket with custom crest zone."
+  },
+  {
+    "id": "chess-club-polo",
+    "backendProductId": 16,
+    "name": "Grandmaster Club Polo",
+    "sport": "Chess",
+    "sportSlug": "chess",
+    "garmentType": "polo",
+    "garmentLabel": "Chess Club Polo",
+    "price": 899,
+    "colour": "#0F172A",
+    "secondary": "#EAB308",
+    "pattern": "chessboard",
+    "defaultFabric": "cotton",
+    "collarOptions": [
+      "polo",
+      "zip"
+    ],
+    "sleeveOptions": [
+      "half",
+      "full"
+    ],
+    "fits": [
+      "Regular Fit",
+      "Tailored Fit"
+    ],
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL",
+      "3XL"
+    ],
+    "description": "Smart tournament-hall polo with breathable cotton blend and subtle board motif."
+  },
+  {
+    "id": "chess-sweatshirt",
+    "backendProductId": 18,
+    "name": "Grandmaster Club Sweatshirt",
+    "sport": "Chess",
+    "sportSlug": "chess",
+    "garmentType": "tracksuit",
+    "garmentLabel": "Club Sweatshirt",
+    "price": 1399,
+    "colour": "#0F172A",
+    "secondary": "#EAB308",
+    "pattern": "chessboard",
+    "defaultFabric": "cotton",
+    "collarOptions": [
+      "polo",
+      "zip"
+    ],
+    "sleeveOptions": [
+      "half",
+      "full"
+    ],
+    "fits": [
+      "Regular Fit",
+      "Tailored Fit"
+    ],
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "description": "Customizable Grandmaster Club Sweatshirt engineered for Chess."
+  },
+  {
+    "id": "chess-tournament-jersey",
+    "backendProductId": 17,
+    "name": "Olympiad Squad Jersey",
+    "sport": "Chess",
+    "sportSlug": "chess",
+    "garmentType": "jersey",
+    "garmentLabel": "Tournament Jersey",
+    "price": 849,
+    "colour": "#06038D",
+    "secondary": "#FF671F",
+    "pattern": "tricolour",
+    "defaultFabric": "lightweight",
+    "collarOptions": [
+      "polo",
+      "vneck"
+    ],
+    "sleeveOptions": [
+      "half"
+    ],
+    "fits": [
+      "Regular Fit"
+    ],
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "description": "Lightweight team uniform engineered for long six-hour classical rounds."
+  },
+  {
+    "id": "cricket-trousers",
+    "backendProductId": 5,
+    "name": "Boundary King Match Trousers",
+    "sport": "Cricket",
+    "sportSlug": "cricket",
+    "garmentType": "trousers",
+    "garmentLabel": "Cricket Trousers",
+    "price": 1199,
+    "colour": "#0D1B2A",
+    "secondary": "#FF671F",
+    "pattern": "solid",
+    "defaultFabric": "polyester",
+    "fits": [
+      "Tapered Athletic",
+      "Regular Fit"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "description": "Full-length tapered cricket trousers with contrast waistband and athletic leg stripes."
+  },
+  {
+    "id": "cricket-shorts",
+    "backendProductId": 5,
+    "name": "Boundary Training & Match Shorts",
+    "sport": "Cricket",
+    "sportSlug": "cricket",
+    "garmentType": "shorts",
+    "garmentLabel": "Cricket Shorts",
+    "price": 799,
+    "colour": "#06038D",
+    "secondary": "#FF671F",
+    "pattern": "diagonal",
+    "defaultFabric": "stretch",
+    "collarOptions": [
+      "polo",
+      "round",
+      "vneck"
+    ],
+    "sleeveOptions": [
+      "half",
+      "full",
+      "sleeveless"
+    ],
+    "fits": [
+      "Athletic Fit",
+      "Regular Fit"
+    ],
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "description": "Customizable Boundary Training & Match Shorts engineered for Cricket."
+  },
+  {
+    "id": "cricket-tracksuit",
+    "backendProductId": 6,
+    "name": "Pavilion Pro Team Tracksuit",
+    "sport": "Cricket",
+    "sportSlug": "cricket",
+    "garmentType": "tracksuit",
+    "garmentLabel": "Team Tracksuit",
+    "price": 1399,
+    "colour": "#0F172A",
+    "secondary": "#FF671F",
+    "pattern": "tricolour",
+    "defaultFabric": "polyester",
+    "fits": [
+      "Regular Fit",
+      "Athletic Fit"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "description": "Full-zip cricket team travel and warm-up jacket with stand collar and club crest space."
+  },
+  {
+    "id": "cricket-training-vest",
+    "backendProductId": 6,
+    "name": "Pavilion Sleeveless Training Vest",
+    "sport": "Cricket",
+    "sportSlug": "cricket",
+    "garmentType": "singlet",
+    "garmentLabel": "Training Vest",
+    "price": 799,
+    "colour": "#06038D",
+    "secondary": "#FF671F",
+    "pattern": "diagonal",
+    "defaultFabric": "mesh",
+    "collarOptions": [
+      "polo",
+      "round",
+      "vneck"
+    ],
+    "sleeveOptions": [
+      "sleeveless"
+    ],
+    "fits": [
+      "Athletic Fit",
+      "Regular Fit"
+    ],
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "description": "Customizable Pavilion Sleeveless Training Vest engineered for Cricket."
+  },
+  {
+    "id": "cricket-training-tee",
+    "backendProductId": 6,
+    "name": "Pitch Master Training T-Shirt",
+    "sport": "Cricket",
+    "sportSlug": "cricket",
+    "garmentType": "jersey",
+    "garmentLabel": "Training T-Shirt",
+    "price": 1399,
+    "colour": "#046A38",
+    "secondary": "#FFFFFF",
+    "pattern": "speedlines",
+    "defaultFabric": "lightweight",
+    "collarOptions": [
+      "round",
+      "vneck"
+    ],
+    "sleeveOptions": [
+      "half",
+      "sleeveless"
+    ],
+    "fits": [
+      "Athletic Fit",
+      "Relaxed Fit"
+    ],
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "description": "Lightweight net-session training tee with raglan shoulder styling and moisture-ready feel."
+  },
+  {
+    "id": "cricket-match-jersey",
+    "backendProductId": 4,
+    "name": "Power Play Match Jersey",
+    "sport": "Cricket",
+    "sportSlug": "cricket",
+    "garmentType": "jersey",
+    "garmentLabel": "Cricket Jersey",
+    "price": 999,
+    "colour": "#06038D",
+    "secondary": "#FF671F",
+    "pattern": "diagonal",
+    "defaultFabric": "mesh",
+    "collarOptions": [
+      "polo",
+      "round",
+      "vneck"
+    ],
+    "sleeveOptions": [
+      "half",
+      "full",
+      "sleeveless"
+    ],
+    "fits": [
+      "Athletic Fit",
+      "Regular Fit"
+    ],
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL",
+      "3XL"
+    ],
+    "description": "Breathable match jersey with polo, V-neck or round collar and customizable side mesh panels."
+  },
+  {
+    "id": "cricket-polo-jersey",
+    "backendProductId": 4,
+    "name": "Premier League Cricket Polo Jersey",
+    "sport": "Cricket",
+    "sportSlug": "cricket",
+    "garmentType": "polo",
+    "garmentLabel": "Polo Jersey",
+    "price": 1049,
+    "colour": "#06038D",
+    "secondary": "#FF671F",
+    "pattern": "diagonal",
+    "defaultFabric": "microfiber",
+    "collarOptions": [
+      "polo"
+    ],
+    "sleeveOptions": [
+      "half",
+      "full",
+      "sleeveless"
+    ],
+    "fits": [
+      "Athletic Fit",
+      "Regular Fit"
+    ],
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL",
+      "3XL"
+    ],
+    "description": "Customizable Premier League Cricket Polo Jersey engineered for Cricket."
+  },
+  {
+    "id": "cricket-long-sleeve-jersey",
+    "backendProductId": 4,
+    "name": "Test Pro Long-Sleeve Jersey",
+    "sport": "Cricket",
+    "sportSlug": "cricket",
+    "garmentType": "jersey",
+    "garmentLabel": "Long-Sleeve Jersey",
+    "price": 1149,
+    "colour": "#FFFFFF",
+    "secondary": "#06038D",
+    "pattern": "solid",
+    "defaultFabric": "dryFit",
+    "collarOptions": [
+      "polo",
+      "round",
+      "vneck"
+    ],
+    "sleeveOptions": [
+      "full"
+    ],
+    "fits": [
+      "Athletic Fit",
+      "Regular Fit"
+    ],
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL",
+      "3XL"
+    ],
+    "description": "Full-sleeve UV-shielded cricket jersey with breathable underarm mesh and polo collar."
+  },
+  {
+    "id": "football-training-jersey",
+    "backendProductId": 1,
+    "name": "Academy Drill Training Jersey",
+    "sport": "Football",
+    "sportSlug": "football",
+    "garmentType": "jersey",
+    "garmentLabel": "Training Jersey",
+    "price": 749,
+    "colour": "#0D1B2A",
+    "secondary": "#FF671F",
+    "pattern": "speedlines",
+    "defaultFabric": "dryFit",
+    "collarOptions": [
+      "round",
+      "vneck"
+    ],
+    "sleeveOptions": [
+      "half"
+    ],
+    "fits": [
+      "Athletic Fit"
+    ],
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "description": "Daily pitch training jersey with sweat-venting back panel and club badge zone."
+  },
+  {
+    "id": "football-tracksuit",
+    "backendProductId": 3,
+    "name": "Club Anthem Tracksuit Jacket",
+    "sport": "Football",
+    "sportSlug": "football",
+    "garmentType": "tracksuit",
+    "garmentLabel": "Tracksuit",
+    "price": 1299,
+    "colour": "#0F172A",
+    "secondary": "#1D4ED8",
+    "pattern": "tricolour",
+    "defaultFabric": "polyester",
+    "fits": [
+      "Regular Fit"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "description": "Pre-match walkout tracksuit top with stand collar and team crest placement."
+  },
+  {
+    "id": "football-gk-jersey",
+    "backendProductId": 2,
+    "name": "Elite Goalkeeper Jersey",
+    "sport": "Football",
+    "sportSlug": "football",
+    "garmentType": "jersey",
+    "garmentLabel": "Goalkeeper Kit",
+    "price": 1099,
+    "colour": "#046A38",
+    "secondary": "#EAB308",
+    "pattern": "geometric",
+    "defaultFabric": "polyester",
+    "collarOptions": [
+      "round",
+      "vneck"
+    ],
+    "sleeveOptions": [
+      "full",
+      "half"
+    ],
+    "fits": [
+      "Regular Fit",
+      "Athletic Fit"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "description": "Long-sleeve high-visibility goalkeeper jersey with bold geometric sleeve styling."
+  },
+  {
+    "id": "football-away-jersey",
+    "backendProductId": 1,
+    "name": "Striker Pro Away Jersey",
+    "sport": "Football",
+    "sportSlug": "football",
+    "garmentType": "jersey",
+    "garmentLabel": "Away Jersey",
+    "price": 899,
+    "colour": "#1D4ED8",
+    "secondary": "#FFFFFF",
+    "pattern": "stripes",
+    "defaultFabric": "microfiber",
+    "collarOptions": [
+      "vneck",
+      "round",
+      "polo"
+    ],
+    "sleeveOptions": [
+      "half",
+      "full"
+    ],
+    "fits": [
+      "Pro Slim Fit",
+      "Regular Fit"
+    ],
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL",
+      "3XL"
+    ],
+    "description": "Customizable Striker Pro Away Jersey engineered for Football."
+  },
+  {
+    "id": "football-home-jersey",
+    "backendProductId": 1,
+    "name": "Striker Pro Home Jersey",
+    "sport": "Football",
+    "sportSlug": "football",
+    "garmentType": "jersey",
+    "garmentLabel": "Match Jersey",
+    "price": 899,
+    "colour": "#1D4ED8",
+    "secondary": "#FFFFFF",
+    "pattern": "stripes",
+    "defaultFabric": "mesh",
+    "collarOptions": [
+      "vneck",
+      "round",
+      "polo"
+    ],
+    "sleeveOptions": [
+      "half",
+      "full"
+    ],
+    "fits": [
+      "Pro Slim Fit",
+      "Regular Fit"
+    ],
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL",
+      "3XL"
+    ],
+    "description": "Club-grade match jersey with customizable raglan cuffs, crest zone, and back numbers."
+  },
+  {
+    "id": "football-long-sleeve-jersey",
+    "backendProductId": 1,
+    "name": "Striker Pro Long-Sleeve Jersey",
+    "sport": "Football",
+    "sportSlug": "football",
+    "garmentType": "jersey",
+    "garmentLabel": "Long-Sleeve Jersey",
+    "price": 1049,
+    "colour": "#1D4ED8",
+    "secondary": "#FFFFFF",
+    "pattern": "stripes",
+    "defaultFabric": "mesh",
+    "collarOptions": [
+      "vneck",
+      "round"
+    ],
+    "sleeveOptions": [
+      "full"
+    ],
+    "fits": [
+      "Pro Slim Fit",
+      "Regular Fit"
+    ],
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "description": "Full-sleeve winter & evening match jersey with ribbed cuffs and sleeve badge zones."
+  },
+  {
+    "id": "football-third-jersey",
+    "backendProductId": 1,
+    "name": "Striker Pro Third Kit Jersey",
+    "sport": "Football",
+    "sportSlug": "football",
+    "garmentType": "jersey",
+    "garmentLabel": "Third Jersey",
+    "price": 949,
+    "colour": "#1D4ED8",
+    "secondary": "#FFFFFF",
+    "pattern": "stripes",
+    "defaultFabric": "microfiber",
+    "collarOptions": [
+      "vneck",
+      "round",
+      "polo"
+    ],
+    "sleeveOptions": [
+      "half",
+      "full"
+    ],
+    "fits": [
+      "Pro Slim Fit",
+      "Regular Fit"
+    ],
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "description": "Customizable Striker Pro Third Kit Jersey engineered for Football."
+  },
+  {
+    "id": "football-shorts",
+    "backendProductId": 3,
+    "name": "Thunder FC Match Shorts",
+    "sport": "Football",
+    "sportSlug": "football",
+    "garmentType": "shorts",
+    "garmentLabel": "Football Shorts",
+    "price": 1299,
+    "colour": "#0D1B2A",
+    "secondary": "#FF671F",
+    "pattern": "solid",
+    "defaultFabric": "lightweight",
+    "fits": [
+      "Athletic Fit"
+    ],
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "description": "Lightweight match shorts with thigh number placement and contrast side stripes."
+  },
+  {
+    "id": "handball-training-tee",
+    "backendProductId": 1,
+    "name": "Arena Practice Training T-Shirt",
+    "sport": "Handball",
+    "sportSlug": "handball",
+    "garmentType": "jersey",
+    "garmentLabel": "Training T-Shirt",
+    "price": 749,
+    "colour": "#0D1B2A",
+    "secondary": "#FF671F",
+    "pattern": "speedlines",
+    "defaultFabric": "dryFit",
+    "collarOptions": [
+      "round"
+    ],
+    "sleeveOptions": [
+      "half"
+    ],
+    "fits": [
+      "Regular Fit"
+    ],
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "description": "Breathable team practice tee for indoor shooting and fast-break drills."
+  },
+  {
+    "id": "handball-shorts",
+    "backendProductId": 2,
+    "name": "Court Grip Handball Shorts",
+    "sport": "Handball",
+    "sportSlug": "handball",
+    "garmentType": "shorts",
+    "garmentLabel": "Handball Shorts",
+    "price": 699,
+    "colour": "#0D1B2A",
+    "secondary": "#DC2626",
+    "pattern": "solid",
+    "defaultFabric": "polyester",
+    "fits": [
+      "Athletic Fit"
+    ],
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "description": "Lightweight woven match shorts with resin-friendly fabric finish and contrast trim."
+  },
+  {
+    "id": "handball-match-jersey",
+    "backendProductId": 1,
+    "name": "FastBreak Pro Handball Jersey",
+    "sport": "Handball",
+    "sportSlug": "handball",
+    "garmentType": "jersey",
+    "garmentLabel": "Handball Jersey",
+    "price": 899,
+    "colour": "#DC2626",
+    "secondary": "#0D1B2A",
+    "pattern": "speedlines",
+    "defaultFabric": "stretch",
+    "collarOptions": [
+      "round",
+      "vneck"
+    ],
+    "sleeveOptions": [
+      "half"
+    ],
+    "fits": [
+      "Reinforced Athletic Fit"
+    ],
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "description": "Reinforced double-stitched handball jersey engineered to withstand high-contact defending."
+  },
+  {
+    "id": "handball-tracksuit",
+    "backendProductId": 3,
+    "name": "Premier Handball Squad Tracksuit",
+    "sport": "Handball",
+    "sportSlug": "handball",
+    "garmentType": "tracksuit",
+    "garmentLabel": "Tracksuit",
+    "price": 1599,
+    "colour": "#0D1B2A",
+    "secondary": "#FF671F",
+    "pattern": "tricolour",
+    "defaultFabric": "polyester",
+    "fits": [
+      "Regular Fit"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "description": "Full-zip warm-up tracksuit top with tricolour trim and team emblem customization."
+  },
+  {
+    "id": "handball-gk-jersey",
+    "backendProductId": 2,
+    "name": "Reflex Long-Sleeve Goalkeeper Top",
+    "sport": "Handball",
+    "sportSlug": "handball",
+    "garmentType": "jersey",
+    "garmentLabel": "Goalkeeper Jersey",
+    "price": 1099,
+    "colour": "#046A38",
+    "secondary": "#FFFFFF",
+    "pattern": "geometric",
+    "defaultFabric": "polyester",
+    "collarOptions": [
+      "round"
+    ],
+    "sleeveOptions": [
+      "full"
+    ],
+    "fits": [
+      "Regular Fit"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "description": "Full-sleeve contrast goalkeeper top built for wide-stance shot blocking."
+  },
+  {
+    "id": "hockey-match-jersey",
+    "backendProductId": 1,
+    "name": "Astroturf Pro Hockey Jersey",
+    "sport": "Hockey",
+    "sportSlug": "hockey",
+    "garmentType": "jersey",
+    "garmentLabel": "Hockey Jersey",
+    "price": 899,
+    "colour": "#06038D",
+    "secondary": "#FF671F",
+    "pattern": "tricolour",
+    "defaultFabric": "mesh",
+    "collarOptions": [
+      "vneck",
+      "round",
+      "polo"
+    ],
+    "sleeveOptions": [
+      "half",
+      "full"
+    ],
+    "fits": [
+      "Athletic Fit",
+      "Regular Fit"
+    ],
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "description": "High-ventilation astroturf jersey with tricolour piping and bold player number placement."
+  },
+  {
+    "id": "hockey-polo",
+    "backendProductId": 1,
+    "name": "National Club Hockey Polo",
+    "sport": "Hockey",
+    "sportSlug": "hockey",
+    "garmentType": "polo",
+    "garmentLabel": "Hockey Polo",
+    "price": 949,
+    "colour": "#06038D",
+    "secondary": "#FF671F",
+    "pattern": "tricolour",
+    "defaultFabric": "microfiber",
+    "collarOptions": [
+      "polo"
+    ],
+    "sleeveOptions": [
+      "half",
+      "full"
+    ],
+    "fits": [
+      "Athletic Fit",
+      "Regular Fit"
+    ],
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "description": "Customizable National Club Hockey Polo engineered for Hockey."
+  },
+  {
+    "id": "hockey-tracksuit",
+    "backendProductId": 3,
+    "name": "National Turf Squad Tracksuit",
+    "sport": "Hockey",
+    "sportSlug": "hockey",
+    "garmentType": "tracksuit",
+    "garmentLabel": "Tracksuit",
+    "price": 1599,
+    "colour": "#06038D",
+    "secondary": "#FFFFFF",
+    "pattern": "diagonal",
+    "defaultFabric": "polyester",
+    "fits": [
+      "Regular Fit"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "description": "Team anthem and travel tracksuit featuring stand collar and full crest customization."
+  },
+  {
+    "id": "hockey-training-tee",
+    "backendProductId": 1,
+    "name": "Turf Drill Training T-Shirt",
+    "sport": "Hockey",
+    "sportSlug": "hockey",
+    "garmentType": "jersey",
+    "garmentLabel": "Training T-Shirt",
+    "price": 749,
+    "colour": "#046A38",
+    "secondary": "#FFFFFF",
+    "pattern": "speedlines",
+    "defaultFabric": "dryFit",
+    "collarOptions": [
+      "round"
+    ],
+    "sleeveOptions": [
+      "half"
+    ],
+    "fits": [
+      "Regular Fit"
+    ],
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "description": "Lightweight practice T-shirt built for astroturf stick-work and agility drills."
+  },
+  {
+    "id": "hockey-turf-shorts",
+    "backendProductId": 2,
+    "name": "Turf Strike Hockey Shorts",
+    "sport": "Hockey",
+    "sportSlug": "hockey",
+    "garmentType": "shorts",
+    "garmentLabel": "Hockey Shorts",
+    "price": 699,
+    "colour": "#0D1B2A",
+    "secondary": "#FF671F",
+    "pattern": "solid",
+    "defaultFabric": "polyester",
+    "fits": [
+      "Athletic Fit"
+    ],
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "description": "Abrasion-resistant match shorts designed for dynamic lunges and low-stance defending."
+  },
+  {
+    "id": "hockey-gk-jersey",
+    "backendProductId": 2,
+    "name": "Wall Guard Goalkeeper Jersey",
+    "sport": "Hockey",
+    "sportSlug": "hockey",
+    "garmentType": "jersey",
+    "garmentLabel": "Goalkeeper Jersey",
+    "price": 1099,
+    "colour": "#FF671F",
+    "secondary": "#0D1B2A",
+    "pattern": "geometric",
+    "defaultFabric": "polyester",
+    "collarOptions": [
+      "round",
+      "vneck"
+    ],
+    "sleeveOptions": [
+      "full"
+    ],
+    "fits": [
+      "Oversized Pad Fit"
+    ],
+    "sizes": [
+      "M",
+      "L",
+      "XL",
+      "XXL",
+      "3XL"
+    ],
+    "description": "Generously cut long-sleeve goalkeeper smock built to layer cleanly over body armour."
+  },
+  {
+    "id": "kabaddi-training-tee",
+    "backendProductId": 9,
+    "name": "Arena Training T-Shirt",
+    "sport": "Kabaddi",
+    "sportSlug": "kabaddi",
+    "garmentType": "jersey",
+    "garmentLabel": "Training Wear",
+    "price": 1299,
+    "colour": "#046A38",
+    "secondary": "#FF671F",
+    "pattern": "geometric",
+    "defaultFabric": "polyester",
+    "collarOptions": [
+      "round",
+      "vneck"
+    ],
+    "sleeveOptions": [
+      "half",
+      "sleeveless"
+    ],
+    "fits": [
+      "Athletic Fit"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "description": "Durable mat training tee designed for squad drills and conditioning."
+  },
+  {
+    "id": "kabaddi-match-vest",
+    "backendProductId": 7,
+    "name": "Federation Mat Match Vest",
+    "sport": "Kabaddi",
+    "sportSlug": "kabaddi",
+    "garmentType": "singlet",
+    "garmentLabel": "Match Vest",
+    "price": 949,
+    "colour": "#DC2626",
+    "secondary": "#FF671F",
+    "pattern": "lightning",
+    "defaultFabric": "compression",
+    "collarOptions": [
+      "round",
+      "vneck"
+    ],
+    "sleeveOptions": [
+      "sleeveless"
+    ],
+    "fits": [
+      "Compression Fit",
+      "Athletic Fit"
+    ],
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "description": "Customizable Federation Mat Match Vest engineered for Kabaddi."
+  },
+  {
+    "id": "kabaddi-sleeveless-jersey",
+    "backendProductId": 7,
+    "name": "Mat Warrior Sleeveless Jersey",
+    "sport": "Kabaddi",
+    "sportSlug": "kabaddi",
+    "garmentType": "singlet",
+    "garmentLabel": "Kabaddi Jersey",
+    "price": 899,
+    "colour": "#DC2626",
+    "secondary": "#FF671F",
+    "pattern": "lightning",
+    "defaultFabric": "stretch",
+    "collarOptions": [
+      "round",
+      "vneck"
+    ],
+    "sleeveOptions": [
+      "sleeveless",
+      "half"
+    ],
+    "fits": [
+      "Compression Fit",
+      "Athletic Fit"
+    ],
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "description": "Reinforced sleeveless Kabaddi jersey with contrast neck and armhole trim."
+  },
+  {
+    "id": "kabaddi-comp-jersey",
+    "backendProductId": 7,
+    "name": "Pro League Competition Jersey",
+    "sport": "Kabaddi",
+    "sportSlug": "kabaddi",
+    "garmentType": "jersey",
+    "garmentLabel": "Competition Jersey",
+    "price": 949,
+    "colour": "#DC2626",
+    "secondary": "#FF671F",
+    "pattern": "lightning",
+    "defaultFabric": "stretch",
+    "collarOptions": [
+      "round",
+      "vneck"
+    ],
+    "sleeveOptions": [
+      "half"
+    ],
+    "fits": [
+      "Compression Fit",
+      "Athletic Fit"
+    ],
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "description": "High-tensile short-sleeve Kabaddi match jersey engineered for mat tackles."
+  },
+  {
+    "id": "kabaddi-tracksuit",
+    "backendProductId": 9,
+    "name": "Pro Mat Team Tracksuit",
+    "sport": "Kabaddi",
+    "sportSlug": "kabaddi",
+    "garmentType": "tracksuit",
+    "garmentLabel": "Tracksuit",
+    "price": 1299,
+    "colour": "#0D1B2A",
+    "secondary": "#DC2626",
+    "pattern": "speedlines",
+    "defaultFabric": "polyester",
+    "fits": [
+      "Regular Fit"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "description": "Full-sleeve arena walkout jacket with academy badge and sponsor placement."
+  },
+  {
+    "id": "kabaddi-shorts",
+    "backendProductId": 8,
+    "name": "Raider Pro Kabaddi Shorts",
+    "sport": "Kabaddi",
+    "sportSlug": "kabaddi",
+    "garmentType": "shorts",
+    "garmentLabel": "Kabaddi Shorts",
+    "price": 1099,
+    "colour": "#0F172A",
+    "secondary": "#FF671F",
+    "pattern": "diagonal",
+    "defaultFabric": "stretch",
+    "fits": [
+      "Athletic Fit",
+      "Mid-Thigh"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "description": "Flexible raid shorts with grip waistband and bold side panels."
+  },
+  {
+    "id": "khokho-training-tee",
+    "backendProductId": 14,
+    "name": "Academy Velocity Training Tee",
+    "sport": "Kho-Kho",
+    "sportSlug": "kho-kho",
+    "garmentType": "jersey",
+    "garmentLabel": "Training T-Shirt",
+    "price": 649,
+    "colour": "#046A38",
+    "secondary": "#FFFFFF",
+    "pattern": "tricolour",
+    "defaultFabric": "mesh",
+    "collarOptions": [
+      "round"
+    ],
+    "sleeveOptions": [
+      "half"
+    ],
+    "fits": [
+      "Regular Fit"
+    ],
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "description": "Ventilated practice tee suited for school, university, and state camps."
+  },
+  {
+    "id": "khokho-match-jersey",
+    "backendProductId": 13,
+    "name": "Chaser Pro Kho-Kho Jersey",
+    "sport": "Kho-Kho",
+    "sportSlug": "kho-kho",
+    "garmentType": "jersey",
+    "garmentLabel": "Kho-Kho Jersey",
+    "price": 749,
+    "colour": "#FF671F",
+    "secondary": "#0D1B2A",
+    "pattern": "speedlines",
+    "defaultFabric": "lightweight",
+    "collarOptions": [
+      "round",
+      "vneck"
+    ],
+    "sleeveOptions": [
+      "half",
+      "sleeveless"
+    ],
+    "fits": [
+      "Athletic Fit",
+      "Regular Fit"
+    ],
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "description": "Featherweight match jersey built for high-cadence sprinting and rapid direction changes."
+  },
+  {
+    "id": "khokho-sprint-shorts",
+    "backendProductId": 14,
+    "name": "Pole-Dive Agile Shorts",
+    "sport": "Kho-Kho",
+    "sportSlug": "kho-kho",
+    "garmentType": "shorts",
+    "garmentLabel": "Kho-Kho Shorts",
+    "price": 599,
+    "colour": "#0D1B2A",
+    "secondary": "#FF671F",
+    "pattern": "diagonal",
+    "defaultFabric": "stretch",
+    "fits": [
+      "Athletic Fit"
+    ],
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "description": "4-way stretch shorts with reinforced side seams and contrast hem piping."
+  },
+  {
+    "id": "khokho-tshirt",
+    "backendProductId": 13,
+    "name": "Sprint Performance Kho-Kho T-Shirt",
+    "sport": "Kho-Kho",
+    "sportSlug": "kho-kho",
+    "garmentType": "jersey",
+    "garmentLabel": "Kho-Kho T-Shirt",
+    "price": 699,
+    "colour": "#FF671F",
+    "secondary": "#0D1B2A",
+    "pattern": "speedlines",
+    "defaultFabric": "microfiber",
+    "collarOptions": [
+      "round",
+      "vneck"
+    ],
+    "sleeveOptions": [
+      "half",
+      "sleeveless"
+    ],
+    "fits": [
+      "Athletic Fit",
+      "Regular Fit"
+    ],
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "description": "Customizable Sprint Performance Kho-Kho T-Shirt engineered for Kho-Kho."
+  },
+  {
+    "id": "khokho-tracksuit",
+    "backendProductId": 15,
+    "name": "State Squad Kho-Kho Tracksuit",
+    "sport": "Kho-Kho",
+    "sportSlug": "kho-kho",
+    "garmentType": "tracksuit",
+    "garmentLabel": "Tracksuit",
+    "price": 1399,
+    "colour": "#0D1B2A",
+    "secondary": "#FF671F",
+    "pattern": "tricolour",
+    "defaultFabric": "polyester",
+    "fits": [
+      "Regular Fit"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "description": "Full-zip warm-up tracksuit top featuring team crest and tricolour shoulder stripe."
+  },
+  {
+    "id": "swimming-mens-jammers",
+    "backendProductId": 14,
+    "name": "Apex Compression Swim Jammers",
+    "sport": "Swimming",
+    "sportSlug": "swimming",
+    "garmentType": "jammers",
+    "garmentLabel": "Competition Jammers",
+    "price": 949,
+    "colour": "#0D1B2A",
+    "secondary": "#0284C7",
+    "pattern": "speedlines",
+    "defaultFabric": "compression",
+    "fits": [
+      "Hydrodynamic Compression"
+    ],
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "description": "Knee-length competition swim jammers with low-drag seam profiling and side graphic zones."
+  },
+  {
+    "id": "swimming-womens-swimsuit",
+    "backendProductId": 13,
+    "name": "HydroStream One-Piece Swimsuit + Cap",
+    "sport": "Swimming",
+    "sportSlug": "swimming",
+    "garmentType": "swimsuit",
+    "garmentLabel": "One-Piece Swimsuit",
+    "price": 1199,
+    "colour": "#0284C7",
+    "secondary": "#0D1B2A",
+    "pattern": "wave",
+    "defaultFabric": "waterResistant",
+    "fits": [
+      "Compression Race Fit"
+    ],
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "description": "Chlorine-resistant athletic one-piece swimsuit with matching customizable swim cap."
+  },
+  {
+    "id": "swimming-training-tee",
+    "backendProductId": 14,
+    "name": "Poolside Dry-Fit Training T-Shirt",
+    "sport": "Swimming",
+    "sportSlug": "swimming",
+    "garmentType": "jersey",
+    "garmentLabel": "Training T-Shirt",
+    "price": 849,
+    "colour": "#06038D",
+    "secondary": "#38BDF8",
+    "pattern": "wave",
+    "defaultFabric": "dryFit",
+    "collarOptions": [
+      "round",
+      "vneck"
+    ],
+    "sleeveOptions": [
+      "half"
+    ],
+    "fits": [
+      "Athletic Fit",
+      "Regular Fit"
+    ],
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "description": "Moisture-wicking pool-deck club T-shirt with aquatic wave print and team lettering."
+  },
+  {
+    "id": "swimming-deck-tracksuit",
+    "backendProductId": 15,
+    "name": "Poolside Warm-Up Tracksuit",
+    "sport": "Swimming",
+    "sportSlug": "swimming",
+    "garmentType": "tracksuit",
+    "garmentLabel": "Swim Tracksuit",
+    "price": 1599,
+    "colour": "#0D1B2A",
+    "secondary": "#0284C7",
+    "pattern": "wave",
+    "defaultFabric": "polyester",
+    "fits": [
+      "Regular Fit"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "description": "Fast-drying poolside jacket for pre-heat marshalling and medal ceremonies."
+  },
+  {
+    "id": "swimming-competitive-swimsuit",
+    "backendProductId": 13,
+    "name": "Velocity Competitive Race Swimsuit",
+    "sport": "Swimming",
+    "sportSlug": "swimming",
+    "garmentType": "swimsuit",
+    "garmentLabel": "Competitive Swimsuit",
+    "price": 1299,
+    "colour": "#0284C7",
+    "secondary": "#0D1B2A",
+    "pattern": "wave",
+    "defaultFabric": "waterResistant",
+    "collarOptions": [
+      "round",
+      "vneck"
+    ],
+    "sleeveOptions": [
+      "sleeveless"
+    ],
+    "fits": [
+      "Compression Race Fit"
+    ],
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "description": "Customizable Velocity Competitive Race Swimsuit engineered for Swimming."
+  },
+  {
+    "id": "tennis-match-tee",
+    "backendProductId": 17,
+    "name": "Baseline Ace Match T-Shirt",
+    "sport": "Tennis",
+    "sportSlug": "tennis",
+    "garmentType": "jersey",
+    "garmentLabel": "Match T-Shirt",
+    "price": 849,
+    "colour": "#06038D",
+    "secondary": "#FF671F",
+    "pattern": "diagonal",
+    "defaultFabric": "lightweight",
+    "collarOptions": [
+      "round",
+      "vneck"
+    ],
+    "sleeveOptions": [
+      "half"
+    ],
+    "fits": [
+      "Athletic Fit"
+    ],
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "description": "Lightweight sun-court crew neck engineered for long five-set matches."
+  },
+  {
+    "id": "tennis-court-dress",
+    "backendProductId": 17,
+    "name": "Center Court Pleated Tennis Dress",
+    "sport": "Tennis",
+    "sportSlug": "tennis",
+    "garmentType": "dress",
+    "garmentLabel": "Tennis Dress",
+    "price": 1199,
+    "colour": "#FFFFFF",
+    "secondary": "#046A38",
+    "pattern": "tricolour",
+    "defaultFabric": "microfiber",
+    "collarOptions": [
+      "polo",
+      "zip"
+    ],
+    "sleeveOptions": [
+      "sleeveless"
+    ],
+    "fits": [
+      "Tailored Athletic Fit",
+      "Regular Fit"
+    ],
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "description": "Customizable Center Court Pleated Tennis Dress engineered for Tennis."
+  },
+  {
+    "id": "tennis-pleated-skirt",
+    "backendProductId": 17,
+    "name": "Center Court Pleated Tennis Skirt",
+    "sport": "Tennis",
+    "sportSlug": "tennis",
+    "garmentType": "skirt",
+    "garmentLabel": "Tennis Skirt",
+    "price": 949,
+    "colour": "#FFFFFF",
+    "secondary": "#046A38",
+    "pattern": "stripes",
+    "defaultFabric": "stretch",
+    "fits": [
+      "Athletic Fit"
+    ],
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "description": "Classic pleated court skirt with contrast hem stripe and high-stretch waistband."
+  },
+  {
+    "id": "tennis-tracksuit",
+    "backendProductId": 18,
+    "name": "Davis Club Warm-Up Tracksuit",
+    "sport": "Tennis",
+    "sportSlug": "tennis",
+    "garmentType": "tracksuit",
+    "garmentLabel": "Tracksuit",
+    "price": 1699,
+    "colour": "#046A38",
+    "secondary": "#FFFFFF",
+    "pattern": "tricolour",
+    "defaultFabric": "polyester",
+    "fits": [
+      "Regular Fit"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "description": "Full-zip club jacket tailored for cool morning court sessions and inter-club ties."
+  },
+  {
+    "id": "tennis-court-shorts",
+    "backendProductId": 18,
+    "name": "Deep-Pocket Match Tennis Shorts",
+    "sport": "Tennis",
+    "sportSlug": "tennis",
+    "garmentType": "shorts",
+    "garmentLabel": "Tennis Shorts",
+    "price": 799,
+    "colour": "#0D1B2A",
+    "secondary": "#FFFFFF",
+    "pattern": "solid",
+    "defaultFabric": "stretch",
+    "fits": [
+      "Athletic Fit"
+    ],
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "description": "Stretch-woven tennis shorts with ball-friendly pockets and clean side contrast trim."
+  },
+  {
+    "id": "tennis-club-polo",
+    "backendProductId": 16,
+    "name": "Grand Slam Club Tennis Polo",
+    "sport": "Tennis",
+    "sportSlug": "tennis",
+    "garmentType": "polo",
+    "garmentLabel": "Tennis Polo",
+    "price": 999,
+    "colour": "#FFFFFF",
+    "secondary": "#046A38",
+    "pattern": "tricolour",
+    "defaultFabric": "lightweight",
+    "collarOptions": [
+      "polo",
+      "zip"
+    ],
+    "sleeveOptions": [
+      "half"
+    ],
+    "fits": [
+      "Tailored Athletic Fit",
+      "Regular Fit"
+    ],
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "description": "Crisp white and lawn-green tennis polo with breathable underarm gussets and collar piping."
+  },
+  {
+    "id": "volleyball-sleeveless-jersey",
+    "backendProductId": 11,
+    "name": "AeroJump Sleeveless Jersey",
+    "sport": "Volleyball",
+    "sportSlug": "volleyball",
+    "garmentType": "singlet",
+    "garmentLabel": "Sleeveless Jersey",
+    "price": 799,
+    "colour": "#06038D",
+    "secondary": "#FF671F",
+    "pattern": "diagonal",
+    "defaultFabric": "lightweight",
+    "collarOptions": [
+      "vneck",
+      "round"
+    ],
+    "sleeveOptions": [
+      "sleeveless"
+    ],
+    "fits": [
+      "Athletic Fit"
+    ],
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "description": "Unrestricted shoulder-cut sleeveless jersey built for explosive vertical reach."
+  },
+  {
+    "id": "volleyball-training-tee",
+    "backendProductId": 11,
+    "name": "Court Drill Training T-Shirt",
+    "sport": "Volleyball",
+    "sportSlug": "volleyball",
+    "garmentType": "jersey",
+    "garmentLabel": "Training T-Shirt",
+    "price": 699,
+    "colour": "#FF671F",
+    "secondary": "#06038D",
+    "pattern": "wave",
+    "defaultFabric": "dryFit",
+    "collarOptions": [
+      "vneck",
+      "round"
+    ],
+    "sleeveOptions": [
+      "half",
+      "full"
+    ],
+    "fits": [
+      "Athletic Fit",
+      "Regular Fit"
+    ],
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "description": "Customizable Court Drill Training T-Shirt engineered for Volleyball."
+  },
+  {
+    "id": "volleyball-shorts",
+    "backendProductId": 11,
+    "name": "Court Flex Volleyball Shorts",
+    "sport": "Volleyball",
+    "sportSlug": "volleyball",
+    "garmentType": "shorts",
+    "garmentLabel": "Volleyball Shorts",
+    "price": 649,
+    "colour": "#0D1B2A",
+    "secondary": "#FF671F",
+    "pattern": "solid",
+    "defaultFabric": "stretch",
+    "fits": [
+      "Athletic Fit"
+    ],
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "description": "Stretch-knit match shorts engineered for floor dives and rapid lateral recovery."
+  },
+  {
+    "id": "volleyball-libero-jersey",
+    "backendProductId": 10,
+    "name": "FIVB Libero Contrast Jersey",
+    "sport": "Volleyball",
+    "sportSlug": "volleyball",
+    "garmentType": "jersey",
+    "garmentLabel": "Libero Jersey",
+    "price": 899,
+    "colour": "#FFFFFF",
+    "secondary": "#046A38",
+    "pattern": "tricolour",
+    "defaultFabric": "stretch",
+    "collarOptions": [
+      "vneck",
+      "round"
+    ],
+    "sleeveOptions": [
+      "half",
+      "full"
+    ],
+    "fits": [
+      "Athletic Fit"
+    ],
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "description": "Dedicated high-contrast libero jersey engineered to stand apart from outfield kits."
+  },
+  {
+    "id": "volleyball-tracksuit",
+    "backendProductId": 12,
+    "name": "Prime League Warm-Up Tracksuit",
+    "sport": "Volleyball",
+    "sportSlug": "volleyball",
+    "garmentType": "tracksuit",
+    "garmentLabel": "Tracksuit",
+    "price": 1549,
+    "colour": "#046A38",
+    "secondary": "#FFFFFF",
+    "pattern": "tricolour",
+    "defaultFabric": "polyester",
+    "fits": [
+      "Regular Fit"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "description": "Full-zip court arrival tracksuit jacket with team emblem and back city printing."
+  },
+  {
+    "id": "volleyball-match-jersey",
+    "backendProductId": 10,
+    "name": "Spike Pro Volleyball Jersey",
+    "sport": "Volleyball",
+    "sportSlug": "volleyball",
+    "garmentType": "jersey",
+    "garmentLabel": "Match Jersey",
+    "price": 849,
+    "colour": "#FF671F",
+    "secondary": "#06038D",
+    "pattern": "wave",
+    "defaultFabric": "stretch",
+    "collarOptions": [
+      "vneck",
+      "round"
+    ],
+    "sleeveOptions": [
+      "half",
+      "full"
+    ],
+    "fits": [
+      "Athletic Fit",
+      "Regular Fit"
+    ],
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "description": "4-way stretch court jersey with contrast libero palette support and crisp chest/back numbering."
+  }
+]
