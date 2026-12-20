@@ -1,12 +1,15 @@
 import { useState } from "react";
 import { Link, NavLink, Outlet, useLocation, useNavigate } from "react-router-dom";
 import {
+  BarChart3,
   Bell,
   Bot,
   Box,
   ChevronLeft,
   ChevronRight,
+  CreditCard,
   ExternalLink,
+  History,
   LayoutDashboard,
   LogOut,
   Menu,
@@ -17,7 +20,9 @@ import {
   ShieldCheck,
   ShoppingBag,
   Trophy,
+  UserCog,
   Users,
+  Warehouse,
   X
 } from "lucide-react";
 import { useTranslation } from "react-i18next";
@@ -50,6 +55,36 @@ const NAV_ITEMS = [
     labelKey: "admin.products",
     label: "Products",
     icon: Package
+  },
+  {
+    to: "/admin/inventory",
+    labelKey: "admin.inventory",
+    label: "Inventory",
+    icon: Warehouse
+  },
+  {
+    to: "/admin/payments",
+    labelKey: "admin.payments",
+    label: "Payments",
+    icon: CreditCard
+  },
+  {
+    to: "/admin/staff",
+    labelKey: "admin.staff",
+    label: "Staff",
+    icon: UserCog
+  },
+  {
+    to: "/admin/reports",
+    labelKey: "admin.reports",
+    label: "Reports",
+    icon: BarChart3
+  },
+  {
+    to: "/admin/audit-logs",
+    labelKey: "admin.auditLogs",
+    label: "Audit Log",
+    icon: History
   },
   {
     to: "/admin/sports",
@@ -132,7 +167,7 @@ export function AdminLayout() {
             <ShieldCheck size={20} style={{ color: "var(--tricolour-saffron)", flexShrink: 0 }} />
             {!collapsed && (
               <div>
-                <strong>SPORTIFY INDIA</strong>
+                <strong>DISEK INDIA</strong>
                 <small>ADMIN PORTAL</small>
               </div>
             )}

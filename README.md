@@ -105,6 +105,22 @@ npm run dev             # Starts app at http://localhost:5173
 
 ---
 
+## Admin Portal & Restricted Admin Google Sign-In
+
+- **Login URL:** `/admin/login` (separate from customer `/login`).
+- **Allowlist env var (`server/.env` / Railway):** `ADMIN_GOOGLE_EMAILS=you@domain.com` (comma-separated, case-insensitive). If empty or missing, admin Google Sign-In is completely disabled.
+- **Security:** Customer Google Sign-In (`POST /api/auth/google`) can **never** create or upgrade privileged roles — even for allowlisted emails. Only `POST /api/auth/admin/google` allows verified allowlisted emails, and every promotion or rejected attempt is recorded in `audit_logs` / `security_events` (never logging tokens).
+- **Demo staff accounts (non-production only):**
+  ```powershell
+  cd server
+  $env:SEED_DEMO_PASSWORD="YourLocalPassword!"
+  npm run seed:demo
+  ```
+  Creates `admin@disek.demo`, `production@disek.demo`, `team@disek.demo`, and `support@disek.demo`. Both the seeder and login endpoint **block `@disek.demo` when `NODE_ENV=production`**.
+- **Roles & Portals:** `customer` (`/dashboard`), `admin` (`/admin/dashboard`), `production` (`/production`), `team` (`/team`), `support` (`/support`).
+
+---
+
 ## Google Sign-In Setup (Customer Portal)
 
 1. In **Google Cloud Console → APIs & Services → Credentials**, create an **OAuth 2.0 Client ID** (type: **Web application**).

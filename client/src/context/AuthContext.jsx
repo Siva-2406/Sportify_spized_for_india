@@ -69,6 +69,11 @@ export function AuthProvider({ children }) {
     setUser(data.user);
     return data.user;
   }, []);
+  const loginAdminWithGoogle = useCallback(async (credential) => {
+    const data = await authApi.adminGoogleSignIn({ credential });
+    setUser(data.user);
+    return data.user;
+  }, []);
 
   const register = useCallback(async (details) => {
     const data = await authApi.register(details);
@@ -100,6 +105,7 @@ export function AuthProvider({ children }) {
         ordersLoading,
         login,
         loginWithGoogle,
+        loginAdminWithGoogle,
         register,
         logout,
         refreshOrders,

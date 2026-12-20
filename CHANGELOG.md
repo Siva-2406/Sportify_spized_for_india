@@ -2,6 +2,27 @@
 
 All changes made while merging **Repo A (`sportify_studio`)** and **Repo B (`Sportify_spized_for_india`)** into the `disek/` monorepo.
 
+## [Admin Portal + Restricted Admin Google Sign-In + RBAC] (2026-12-21)
+
+### Added
+- **`database/migrations/012_admin_portal_rbac_and_audit.sql`:** Additive migration extending `users.role` ENUM (`customer`, `admin`, `production`, `team`, `support`), adding `users.is_active`, `audit_logs`, `security_events`, `product_variants`, `stock_adjustments`, and default `app_settings`. Zero data loss, includes rollback note.
+- **`server/authMiddleware.js`:** Reusable `authorize(...roles)` RBAC middleware, `logAudit()`, and `logSecurityEvent()` (never logs tokens).
+- **`server/adminPortalRoutes.js`:** Real-data, `authorize('admin')`-protected APIs for `/api/admin/audit-logs`, `/api/admin/staff` (self/last-admin guards), `/api/admin/customers/:id/status`, `/api/admin/payments` (read-only), `/api/admin/inventory` & transactional `/adjust`, `/api/admin/reports/sales` (with CSV formula escaping), and `/api/admin/settings`.
+- **`server/scripts/seedDemoStaff.js` (`npm run seed:demo`):** Idempotent bcrypt seeder for `admin/production/team/support@disek.demo` (refuses to run when `NODE_ENV=production`).
+- **`POST /api/auth/admin/google`:** Restricted Admin Google Sign-In verified against `ADMIN_GOOGLE_EMAILS` allowlist (empty = disabled; non-allowlisted = generic `403` + `security_events` log; allowlisted = create/promote to `admin` + `audit_logs`).
+- **`client/src/features/AdminDashboard/pages/AdminLoginPage.jsx`:** Dedicated `/admin/login` page with Google Sign-In + email/password form.
+- **`client/src/features/AdminDashboard/pages/AdminPortalPages.jsx`:** Staff Management, Payments, Inventory, Reports (CSV export), and Audit Log pages.
+- **`client/src/components/ProtectedRoute.jsx` & `client/src/features/Portals/PortalShellPage.jsx`:** Reusable role guard and clean "Under development" portal shells for `/production`, `/team`, `/support`.
+
+### Changed
+- **`server/googleAuth.js`:** Kept `POST /api/auth/google` strictly customer-only (blocks privileged roles, never promotes even allowlisted emails).
+- **`server/server.js`:** Wired `authorize('admin')`, blocked `@disek.demo` accounts when `NODE_ENV=production`, checked `users.is_active`, registered `adminPortalRoutes`.
+- **`server/scripts/initDatabase.js`:** Added idempotent schema creation/alter for RBAC, `audit_logs`, `security_events`, `product_variants`, `stock_adjustments`, and default settings.
+- **`client/src/features/AdminDashboard/components/AdminRouteGuard.jsx`:** Fixed duplicate return redirecting unauthenticated users to `/admin/login`.
+- **`client/src/features/AdminDashboard/components/AdminLayout.jsx` & `AppRoutes.jsx`:** Updated sidebar branding to `DISEK INDIA`, added Staff/Inventory/Payments/Reports/Audit Log links, and registered `/admin/login`, `/production`, `/team`, `/support`.
+- **`client/src/features/Authentication/pages/AuthPage.jsx`:** Role-based redirect after email/password login.
+- **`server/.env.example`:** Added placeholder `ADMIN_GOOGLE_EMAILS=`.
+
 ## [Phase C — Google Sign-In for Customer Portal] (2026-12-21)
 
 ### Added

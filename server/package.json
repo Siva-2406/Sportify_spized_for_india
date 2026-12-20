@@ -8,6 +8,7 @@
     "dev": "node --watch server.js",
     "init-db": "node scripts/initDatabase.js",
     "seed": "node seedCatalogue.js",
+    "seed:demo": "node scripts/seedDemoStaff.js",
     "seed:dev-admin": "node scripts/seedDevAdmin.js",
     "create-admin": "node scripts/createAdmin.js",
     "test": "echo \"No automated backend tests configured yet\" && exit 0"

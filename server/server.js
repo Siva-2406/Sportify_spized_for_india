@@ -21,6 +21,8 @@ const {
   registerOrderTrackingAndLanguageRoutes,
   recordOrderStatusHistory
 } = require("./orderTrackingRoutes");
+const { authorize } = require("./authMiddleware");
+const { registerAdminPortalRoutes } = require("./adminPortalRoutes");
 const {
   getAllowedSizes,
   getAllowedFits,
@@ -323,6 +325,17 @@ app.post("/api/auth/login", loginLimiter, async (req, res) => {
     }
 
     const user = users[0];
+    // Block demo accounts in production even if they exist in the database
+    if (IS_PRODUCTION && String(user.email || "").toLowerCase().endsWith("@disek.demo")) {
+      return res.status(403).json({
+        message: "Demo accounts are disabled in production."
+      });
+    }
+    if (user.is_active === 0) {
+      return res.status(403).json({
+        message: "This account has been deactivated."
+      });
+    }
     if (!user.password_hash) {
       return res.status(401).json({
         message: "This account uses Google Sign-In."
@@ -378,12 +391,7 @@ app.get("/api/auth/me", async (req, res) => {
     );
 
     const [users] = await db.execute(
-      `SELECT id, name, email, role,
-              picture_url AS pictureUrl,
-              auth_provider AS authProvider,
-              email_verified AS emailVerified
-       FROM users
-       WHERE id = ?`,
+      "SELECT * FROM users WHERE id = ?",
       [decoded.id]
     );
 
@@ -394,10 +402,21 @@ app.get("/api/auth/me", async (req, res) => {
     }
 
     const row = users[0];
+    if (row.is_active === 0) {
+      return res.status(403).json({
+        message: "This account has been deactivated."
+      });
+    }
     res.json({
       user: {
-        ...row,
-        emailVerified: Boolean(row.emailVerified)
+        id: row.id,
+        name: row.name,
+        email: row.email,
+        role: row.role,
+        pictureUrl: row.picture_url || null,
+        authProvider: row.auth_provider || "local",
+        emailVerified: Boolean(row.email_verified),
+        isActive: row.is_active === undefined ? true : Boolean(row.is_active)
       }
     });
 
@@ -438,7 +457,7 @@ async function requireAuth(req, res, next) {
     );
 
     const [users] = await db.execute(
-      "SELECT id, name, email, role FROM users WHERE id = ?",
+      "SELECT * FROM users WHERE id = ?",
       [decoded.id]
     );
 
@@ -448,7 +467,20 @@ async function requireAuth(req, res, next) {
       });
     }
 
-    req.user = users[0];
+    const row = users[0];
+    if (row.is_active === 0) {
+      return res.status(403).json({
+        message: "This account has been deactivated."
+      });
+    }
+
+    req.user = {
+      id: row.id,
+      name: row.name,
+      email: row.email,
+      role: row.role,
+      isActive: row.is_active === undefined ? true : Boolean(row.is_active)
+    };
 
     next();
 
@@ -1049,17 +1081,8 @@ app.get("/api/orders", requireAuth, async (req, res) => {
   }
 });
 
-// ADMIN ACCESS PROTECTION
-
-function requireAdmin(req, res, next) {
-  if (!req.user || req.user.role !== "admin") {
-    return res.status(403).json({
-      message: "Admin access required."
-    });
-  }
-
-  next();
-}
+// ADMIN ACCESS PROTECTION (reuses authorize('admin') RBAC middleware)
+const requireAdmin = authorize("admin");
 
 
 // ADMIN DASHBOARD API
@@ -1401,6 +1424,11 @@ registerDesignRoutes(
   requireAdmin
 );
 registerOrderTrackingAndLanguageRoutes(
+  app,
+  db,
+  requireAuth
+);
+registerAdminPortalRoutes(
   app,
   db,
   requireAuth

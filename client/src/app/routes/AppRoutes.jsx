@@ -28,6 +28,16 @@ import { AdminChatbotPage } from "../../features/AdminDashboard/pages/AdminChatb
 import { AdminNotificationsPage } from "../../features/AdminDashboard/pages/AdminNotificationsPage";
 import { AdminSettingsPage } from "../../features/AdminDashboard/pages/AdminSettingsPage";
 import { AdminReviewsPage } from "../../features/AdminDashboard/pages/AdminReviewsPage";
+import { AdminLoginPage } from "../../features/AdminDashboard/pages/AdminLoginPage";
+import {
+  AdminAuditLogsPage,
+  AdminInventoryPage,
+  AdminPaymentsPage,
+  AdminReportsPage,
+  AdminStaffPage
+} from "../../features/AdminDashboard/pages/AdminPortalPages";
+import { ProtectedRoute } from "../../components/ProtectedRoute";
+import { PortalShellPage } from "../../features/Portals/PortalShellPage";
 import { ContactPage } from "../../features/Contact";
 import {
   AboutPage,
@@ -42,6 +52,45 @@ import { ReviewsPage } from "../../features/Reviews";
 export function AppRoutes() {
   return (
     <Routes>
+      <Route path="/admin/login" element={<AdminLoginPage />} />
+
+      <Route
+        path="/production"
+        element={
+          <ProtectedRoute allowedRoles={["production", "admin"]}>
+            <PortalShellPage
+              portalName="Production Portal"
+              roleLabel="PRODUCTION"
+              description="Design review queues, manufacturing progress, and quality checks will appear here in Phase 8."
+            />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/team"
+        element={
+          <ProtectedRoute allowedRoles={["team", "admin"]}>
+            <PortalShellPage
+              portalName="Team & Club Portal"
+              roleLabel="TEAM / CLUB"
+              description="Team roster management, shared designs, bulk quotations, and team orders will appear here in Phase 10."
+            />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/support"
+        element={
+          <ProtectedRoute allowedRoles={["support", "admin"]}>
+            <PortalShellPage
+              portalName="Customer Support Portal"
+              roleLabel="SUPPORT"
+              description="Customer tickets, order inquiries, escalations, and replies will appear here in Phase 9."
+            />
+          </ProtectedRoute>
+        }
+      />
+
       <Route
         path="/admin"
         element={
@@ -67,6 +116,11 @@ export function AppRoutes() {
         <Route path="orders" element={<AdminOrdersPage />} />
         <Route path="users" element={<AdminUsersPage />} />
         <Route path="orders/:id" element={<AdminOrderDetailPage />} />
+        <Route path="staff" element={<AdminStaffPage />} />
+        <Route path="inventory" element={<AdminInventoryPage />} />
+        <Route path="payments" element={<AdminPaymentsPage />} />
+        <Route path="reports" element={<AdminReportsPage />} />
+        <Route path="audit-logs" element={<AdminAuditLogsPage />} />
         <Route path="legacy" element={<AdminDashboardPage />} />
       </Route>
       {/* Full-bleed 3D Studio Routes — all 15 independent sport customizers */}

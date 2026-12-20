@@ -10,6 +10,12 @@ export const authApi = {
       body: { credential }
     });
   },
+  adminGoogleSignIn({ credential }) {
+    return apiRequest("/api/auth/admin/google", {
+      method: "POST",
+      body: { credential }
+    });
+  },
   getSession(signal) {
     return apiRequest("/api/auth/me", { signal });
   },

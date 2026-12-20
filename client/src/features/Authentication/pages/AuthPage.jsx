@@ -67,12 +67,19 @@ export function AuthPage({ defaultMode = "login" }) {
     try {
       if (mode === "register") {
         await register({ name: name.trim(), email: email.trim(), password });
-        showToast("Account created! Welcome to Sportify India.", "success");
+        showToast("Account created! Welcome to DISEK – Spized for India.", "success");
+        navigate(redirectTo);
       } else {
-        await login({ email: email.trim(), password });
+        const loggedIn = await login({ email: email.trim(), password });
         showToast("Signed in successfully.", "success");
+        const roleHome = {
+          admin: "/admin/dashboard",
+          production: "/production",
+          team: "/team",
+          support: "/support"
+        }[loggedIn?.role];
+        navigate(roleHome || redirectTo);
       }
-      navigate(redirectTo);
     } catch (err) {
       setError(err.message || "Authentication failed. Please check your credentials.");
     } finally {

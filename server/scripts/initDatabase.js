@@ -72,12 +72,13 @@ async function main() {
         name VARCHAR(100) NOT NULL,
         email VARCHAR(255) UNIQUE NOT NULL,
         password_hash VARCHAR(255) NULL,
-        role ENUM('customer', 'admin') DEFAULT 'customer',
+        role ENUM('customer', 'admin', 'production', 'team', 'support') NOT NULL DEFAULT 'customer',
         google_sub VARCHAR(255) NULL UNIQUE,
         picture_url VARCHAR(512) NULL,
         email_verified BOOLEAN NOT NULL DEFAULT FALSE,
         auth_provider ENUM('local', 'google', 'hybrid') NOT NULL DEFAULT 'local',
         preferred_language VARCHAR(8) NOT NULL DEFAULT 'en',
+        is_active TINYINT(1) NOT NULL DEFAULT 1,
         last_login_at TIMESTAMP NULL,
         created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
       ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci`,
@@ -371,12 +372,80 @@ async function main() {
         design_alerts BOOLEAN NOT NULL DEFAULT TRUE,
         updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
         CONSTRAINT fk_notification_preferences_admin FOREIGN KEY (admin_user_id) REFERENCES users(id) ON DELETE CASCADE
+      ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci`,
+
+      // Audit logs & security events
+      `CREATE TABLE IF NOT EXISTS audit_logs (
+        id VARCHAR(64) PRIMARY KEY,
+        actor_user_id INT NULL,
+        actor_email VARCHAR(255) NULL,
+        action VARCHAR(120) NOT NULL,
+        entity_type VARCHAR(80) NOT NULL,
+        entity_id VARCHAR(150) NULL,
+        before_summary JSON NULL,
+        after_summary JSON NULL,
+        ip_address VARCHAR(64) NULL,
+        user_agent VARCHAR(255) NULL,
+        created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+        INDEX idx_audit_actor (actor_user_id),
+        INDEX idx_audit_entity (entity_type, entity_id),
+        INDEX idx_audit_created (created_at),
+        CONSTRAINT fk_audit_actor FOREIGN KEY (actor_user_id) REFERENCES users(id) ON DELETE SET NULL
+      ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci`,
+
+      `CREATE TABLE IF NOT EXISTS security_events (
+        id VARCHAR(64) PRIMARY KEY,
+        event_type VARCHAR(80) NOT NULL,
+        email VARCHAR(255) NULL,
+        ip_address VARCHAR(64) NULL,
+        detail VARCHAR(500) NULL,
+        created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+        INDEX idx_security_type (event_type, created_at),
+        INDEX idx_security_email (email)
+      ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci`,
+
+      `CREATE TABLE IF NOT EXISTS product_variants (
+        id INT AUTO_INCREMENT PRIMARY KEY,
+        product_id VARCHAR(150) NOT NULL,
+        size VARCHAR(32) NOT NULL,
+        sku VARCHAR(120) NULL,
+        price_override DECIMAL(10,2) NULL,
+        stock_qty INT NOT NULL DEFAULT 25,
+        low_stock_threshold INT NOT NULL DEFAULT 5,
+        is_active TINYINT(1) NOT NULL DEFAULT 1,
+        updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+        UNIQUE KEY uq_product_size (product_id, size),
+        INDEX idx_variants_stock (stock_qty, low_stock_threshold),
+        CONSTRAINT fk_variant_product FOREIGN KEY (product_id) REFERENCES catalog_products(product_id) ON DELETE CASCADE
+      ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci`,
+
+      `CREATE TABLE IF NOT EXISTS stock_adjustments (
+        id VARCHAR(64) PRIMARY KEY,
+        product_id VARCHAR(150) NOT NULL,
+        variant_id INT NULL,
+        size VARCHAR(32) NOT NULL,
+        delta INT NOT NULL,
+        previous_qty INT NOT NULL,
+        new_qty INT NOT NULL,
+        reason VARCHAR(255) NOT NULL,
+        admin_user_id INT NULL,
+        created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+        INDEX idx_stock_adj_product (product_id, created_at),
+        CONSTRAINT fk_stock_adj_admin FOREIGN KEY (admin_user_id) REFERENCES users(id) ON DELETE SET NULL
       ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci`
     ];
 
     for (const sql of statements) {
       await conn.query(sql);
     }
+
+    // Upgrade users.role ENUM safely (additive — preserves existing users & roles)
+    await conn.query(
+      `ALTER TABLE users
+       MODIFY COLUMN role ENUM('customer', 'admin', 'production', 'team', 'support')
+       NOT NULL DEFAULT 'customer'`
+    );
+    await ensureColumn(conn, dbName, "users", "is_active", "TINYINT(1) NOT NULL DEFAULT 1");
 
     // Backfill additive columns on older existing databases
     await ensureColumn(conn, dbName, "users", "preferred_language", "VARCHAR(8) NOT NULL DEFAULT 'en'");
@@ -404,12 +473,25 @@ async function main() {
       );
     }
 
-    // Default chatbot setting
-    await conn.execute(
-      `INSERT INTO app_settings (setting_key, setting_value)
-       VALUES ('chatbot_enabled', 'true')
-       ON DUPLICATE KEY UPDATE setting_key = setting_key`
-    );
+    // Default settings (idempotent — preserves existing values)
+    const defaultSettings = [
+      ["chatbot_enabled", "true"],
+      ["shipping_free_threshold", "2000"],
+      ["shipping_standard_fee", "99"],
+      ["name_print_fee", "100"],
+      ["number_print_fee", "50"],
+      ["low_stock_threshold", "5"],
+      ["store_name", "DISEK - Spized for India"],
+      ["store_support_email", "support@disek.in"]
+    ];
+    for (const [key, val] of defaultSettings) {
+      await conn.execute(
+        `INSERT INTO app_settings (setting_key, setting_value)
+         VALUES (?, ?)
+         ON DUPLICATE KEY UPDATE setting_key = setting_key`,
+        [key, val]
+      );
+    }
 
     // Default knowledge sources
     const sources = [
