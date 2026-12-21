@@ -2,6 +2,24 @@
 
 All changes made while merging **Repo A (`sportify_studio`)** and **Repo B (`Sportify_spized_for_india`)** into the `disek/` monorepo.
 
+## [Phase E — Production, Support & Team/Club Portals + 3D Studio Upgrade] (2026-12-21)
+
+### Added
+- **`database/migrations/015_phase_e_portals.sql`:** Additive migration adding `production_jobs`, `support_tickets`, `support_messages`, `teams`, `team_roster_members` (with unique `(team_id, jersey_number)` constraint), and `team_quotations`. Includes rollback note.
+- **`server/portals/productionRoutes.js`:** `authorize('production','admin')`-protected `/api/production/jobs` queue with server-enforced status transitions, mandatory rejection reasons, optional QC notes, order timeline sync, and `audit_logs`.
+- **`server/portals/supportRoutes.js`:** Customer-scoped & staff-scoped `/api/support/tickets` with conversation threads, hidden internal notes (`is_internal = 0` for customers), priorities, and escalations.
+- **`server/portals/teamRoutes.js`:** `authorize('team','admin')`-protected `/api/team/teams`, `/roster` (blocks duplicate jersey numbers per team with HTTP `409`), and `/quotations`.
+- **`client/src/services/portalsApi.js`:** Centralized API helper for all three portals.
+- **`client/src/features/Portals/PortalFrame.jsx`, `ProductionPortalPage.jsx`, `SupportPortalPage.jsx`, `TeamPortalPage.jsx`:** Replaced "Under development" portal shells with real database-backed UIs (zero fake numbers).
+- **`docs/3D_MODEL_SPEC.md`, `client/public/models/CREDITS.md`, `server/scripts/validateGlbs.js`:** Full 21-GLB inventory with exact material zones, CC BY 4.0 attributions, artist spec, and automated CLI validator.
+- **`client/src/features/Customizer/components/GlbLoadingOverlay.tsx`:** Anti-flicker 3D loader (150 ms show delay, 400 ms min display, real progress stages, slow-load timeout with Retry & 2D fallback, accessible `role="status"`).
+
+### Changed
+- **`server/server.js` & `server/scripts/initDatabase.js`:** Registered Phase E portal routes and idempotent table creation.
+- **`client/src/app/routes/AppRoutes.jsx`:** Replaced `PortalShellPage` placeholders with live `ProductionPortalPage`, `SupportPortalPage`, and `TeamPortalPage`.
+- **`client/src/features/Customizer/engine/UVTextureManager/UVTextureManager.ts` & `garment.types.ts`:** Expanded procedural pattern engine to all 20 core patterns (plus legacy sport presets preserved for backward compatibility).
+- **`client/src/features/Customizer/engine/ModelViewer/ModelViewer.tsx`:** Wired `<GlbLoadingOverlay />`.
+
 ## [Phase D — Payments Provider Layer & Razorpay Test Mode] (2026-12-21)
 
 ### Added

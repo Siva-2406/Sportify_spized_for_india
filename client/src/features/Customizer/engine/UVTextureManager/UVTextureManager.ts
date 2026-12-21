@@ -8,16 +8,29 @@ import type {
 } from "../../types/garment.types";
 
 export const PATTERN_LIBRARY: Array<{ id: PatternId; label: string }> = [
-  { id: "solid", label: "Solid Clean" },
+  { id: "solid", label: "Solid" },
   { id: "stripes", label: "Vertical Stripes" },
-  { id: "horizontal", label: "Horizontal Bands" },
-  { id: "diagonal", label: "Diagonal Slash" },
-  { id: "gradient", label: "Athletic Gradient" },
+  { id: "horizontal", label: "Horizontal Stripes" },
+  { id: "pinstripes", label: "Pinstripes" },
+  { id: "diagonal", label: "Diagonal Stripes" },
+  { id: "chevron", label: "Chevron" },
+  { id: "gradient", label: "Linear Gradient" },
+  { id: "radialGradient", label: "Radial Gradient" },
+  { id: "twoToneSplit", label: "Two-Tone Split" },
+  { id: "colorBlocks", label: "Colour Blocks" },
+  { id: "checks", label: "Checks / Gingham" },
+  { id: "argyle", label: "Diamonds / Argyle" },
+  { id: "triangles", label: "Triangles Geometric" },
+  { id: "hexagons", label: "Hexagons" },
+  { id: "dotted", label: "Dots / Halftone" },
+  { id: "wave", label: "Waves" },
+  { id: "zigzag", label: "Zigzag" },
+  { id: "camo", label: "Camouflage" },
+  { id: "digitalPixel", label: "Digital Pixel" },
+  { id: "brushSplatter", label: "Brush Splatter" },
+  // Legacy sport-specific presets (kept for saved-design compatibility)
   { id: "geometric", label: "Geometric Facets" },
   { id: "abstract", label: "Abstract Motion" },
-  { id: "dotted", label: "Micro Dot Matrix" },
-  { id: "camo", label: "Tactical Camo" },
-  { id: "wave", label: "Aquatic Wave" },
   { id: "grid", label: "Court Grid" },
   { id: "speedlines", label: "Speed Lines" },
   { id: "chessboard", label: "Chessboard Squares" },
@@ -278,6 +291,195 @@ function drawPattern(
       ctx.lineTo(0, h * 0.54);
       ctx.closePath();
       ctx.fill();
+      break;
+    }
+    case "pinstripes": {
+      ctx.fillStyle = secondaryColor;
+      ctx.globalAlpha = 0.65;
+      for (let x = 0; x < w; x += 28) {
+        ctx.fillRect(x, 0, 3, h);
+      }
+      break;
+    }
+    case "chevron": {
+      ctx.strokeStyle = secondaryColor;
+      ctx.lineWidth = 26;
+      for (let y = -40; y < h + 80; y += 96) {
+        ctx.beginPath();
+        ctx.moveTo(0, y + 48);
+        ctx.lineTo(w / 2, y);
+        ctx.lineTo(w, y + 48);
+        ctx.stroke();
+      }
+      ctx.strokeStyle = accentColor;
+      ctx.lineWidth = 8;
+      ctx.globalAlpha = 0.85;
+      for (let y = 8; y < h + 80; y += 96) {
+        ctx.beginPath();
+        ctx.moveTo(0, y + 48);
+        ctx.lineTo(w / 2, y);
+        ctx.lineTo(w, y + 48);
+        ctx.stroke();
+      }
+      break;
+    }
+    case "radialGradient": {
+      const rg = ctx.createRadialGradient(w * 0.5, h * 0.42, w * 0.04, w * 0.5, h * 0.42, w * 0.65);
+      rg.addColorStop(0, accentColor);
+      rg.addColorStop(0.45, secondaryColor);
+      rg.addColorStop(1, baseColor);
+      ctx.fillStyle = rg;
+      ctx.fillRect(0, 0, w, h);
+      break;
+    }
+    case "twoToneSplit": {
+      ctx.fillStyle = secondaryColor;
+      ctx.fillRect(w * 0.5, 0, w * 0.5, h);
+      ctx.fillStyle = accentColor;
+      ctx.fillRect(w * 0.492, 0, w * 0.016, h);
+      break;
+    }
+    case "colorBlocks": {
+      ctx.fillStyle = secondaryColor;
+      ctx.fillRect(0, 0, w, h * 0.28);
+      ctx.fillStyle = accentColor;
+      ctx.fillRect(0, h * 0.28, w, h * 0.08);
+      ctx.fillStyle = secondaryColor;
+      ctx.globalAlpha = 0.4;
+      ctx.fillRect(0, h * 0.78, w, h * 0.22);
+      break;
+    }
+    case "checks": {
+      const cell = 64;
+      ctx.fillStyle = secondaryColor;
+      ctx.globalAlpha = 0.35;
+      for (let y = 0; y < h; y += cell) {
+        ctx.fillRect(0, y, w, cell / 2);
+      }
+      for (let x = 0; x < w; x += cell) {
+        ctx.fillRect(x, 0, cell / 2, h);
+      }
+      break;
+    }
+    case "argyle": {
+      const s = 96;
+      ctx.fillStyle = secondaryColor;
+      ctx.globalAlpha = 0.42;
+      for (let y = 0; y < h + s; y += s) {
+        for (let x = 0; x < w + s; x += s) {
+          ctx.beginPath();
+          ctx.moveTo(x, y - s / 2);
+          ctx.lineTo(x + s / 2, y);
+          ctx.lineTo(x, y + s / 2);
+          ctx.lineTo(x - s / 2, y);
+          ctx.closePath();
+          ctx.fill();
+        }
+      }
+      ctx.strokeStyle = accentColor;
+      ctx.globalAlpha = 0.55;
+      ctx.lineWidth = 2;
+      for (let i = -h; i < w + h; i += s) {
+        ctx.beginPath();
+        ctx.moveTo(i, 0);
+        ctx.lineTo(i + h, h);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(i, 0);
+        ctx.lineTo(i - h, h);
+        ctx.stroke();
+      }
+      break;
+    }
+    case "triangles": {
+      const s = 88;
+      for (let row = 0; row * s < h + s; row++) {
+        for (let col = 0; col * s < w + s; col++) {
+          ctx.fillStyle = (row + col) % 3 === 0 ? secondaryColor : accentColor;
+          ctx.globalAlpha = (row + col) % 2 === 0 ? 0.32 : 0.16;
+          ctx.beginPath();
+          ctx.moveTo(col * s, row * s);
+          ctx.lineTo(col * s + s, row * s);
+          ctx.lineTo(col * s + s / 2, row * s + s);
+          ctx.closePath();
+          ctx.fill();
+        }
+      }
+      break;
+    }
+    case "hexagons":
+    case "honeycomb": {
+      const r = 36;
+      const dx = r * 1.5;
+      const dy = r * Math.sqrt(3);
+      ctx.strokeStyle = secondaryColor;
+      ctx.globalAlpha = 0.45;
+      ctx.lineWidth = 3;
+      for (let col = 0; col * dx < w + r; col++) {
+        for (let row = 0; row * dy < h + r; row++) {
+          const cx = col * dx;
+          const cy = row * dy + (col % 2 === 1 ? dy / 2 : 0);
+          ctx.beginPath();
+          for (let k = 0; k < 6; k++) {
+            const ang = (Math.PI / 3) * k;
+            const px = cx + r * Math.cos(ang);
+            const py = cy + r * Math.sin(ang);
+            if (k === 0) ctx.moveTo(px, py);
+            else ctx.lineTo(px, py);
+          }
+          ctx.closePath();
+          ctx.stroke();
+        }
+      }
+      break;
+    }
+    case "zigzag": {
+      ctx.strokeStyle = secondaryColor;
+      ctx.lineWidth = 10;
+      ctx.globalAlpha = 0.65;
+      for (let y = 32; y < h; y += 72) {
+        ctx.beginPath();
+        for (let x = 0; x <= w; x += 48) {
+          const yy = (x / 48) % 2 === 0 ? y - 16 : y + 16;
+          if (x === 0) ctx.moveTo(x, yy);
+          else ctx.lineTo(x, yy);
+        }
+        ctx.stroke();
+      }
+      break;
+    }
+    case "digitalPixel": {
+      const size = 24;
+      let seed = 1337;
+      const rand = () => {
+        seed = (seed * 16807) % 2147483647;
+        return (seed - 1) / 2147483646;
+      };
+      for (let y = 0; y < h; y += size) {
+        for (let x = 0; x < w; x += size) {
+          const v = rand();
+          if (v > 0.62) {
+            ctx.fillStyle = v > 0.85 ? accentColor : secondaryColor;
+            ctx.globalAlpha = 0.55;
+            ctx.fillRect(x, y, size - 2, size - 2);
+          }
+        }
+      }
+      break;
+    }
+    case "brushSplatter": {
+      let seed = 4242;
+      const rand = () => {
+        seed = (seed * 48271) % 2147483647;
+        return (seed - 1) / 2147483646;
+      };
+      for (let i = 0; i < 65; i++) {
+        ctx.fillStyle = i % 3 === 0 ? accentColor : secondaryColor;
+        ctx.globalAlpha = 0.25 + rand() * 0.45;
+        ctx.beginPath();
+        ctx.arc(rand() * w, rand() * h, 6 + rand() * 34, 0, Math.PI * 2);
+        ctx.fill();
+      }
       break;
     }
     default:

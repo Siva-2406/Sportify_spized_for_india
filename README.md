@@ -101,7 +101,8 @@ npm run dev             # Starts app at http://localhost:5173
 | DISEK full rebrand (logo, favicon, copy) | **Working** (Phase A) |
 | Payments provider layer (COD, Razorpay test mode + webhooks, dev-only `test_only`) | **Working** (Phase D — Razorpay activates once test keys are set in Railway) |
 | Cloudinary uploads (replace base64 in MySQL) | **Planned** |
-| Production, Team/Club, and Support portals | **Planned** (Phase E) |
+| Production, Team/Club, and Support portals | **Working** (Phase E — real MySQL tables & RBAC APIs) |
+| 3D Studio loading UX & 20-pattern procedural engine | **Working** (`GlbLoadingOverlay`, 20 patterns, `validateGlbs.js`, `docs/3D_MODEL_SPEC.md`) |
 
 ---
 

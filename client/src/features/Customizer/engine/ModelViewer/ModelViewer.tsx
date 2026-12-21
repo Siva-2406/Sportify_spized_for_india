@@ -2,7 +2,8 @@ import { Component, Suspense, useCallback, useEffect, useMemo, useRef, useState 
 import type { ReactNode } from "react";
 import { Canvas } from "@react-three/fiber";
 import * as THREE from "three";
-import { AlertTriangle, Layers, Loader2, RefreshCw } from "lucide-react";
+import { AlertTriangle, Layers, RefreshCw } from "lucide-react";
+import { GlbLoadingOverlay } from "../../components/GlbLoadingOverlay";
 import { GlbGarmentAdapter } from "../ModelLoader/GlbGarmentAdapter";
 import type { GlbLoadState } from "../ModelLoader/GlbGarmentAdapter";
 import type { GlbInspectionReport } from "../ModelLoader/poloGlbMaterials";
@@ -243,23 +244,12 @@ export function ModelViewer({
           />
         </Canvas>
 
-        {glbState.status === "loading" && (
-          <div className="cust-glb-overlay" role="status" aria-live="polite">
-            <div className="cust-glb-status-card">
-              <Loader2 size={24} className="cust-spin-icon" />
-              <strong>Loading 3D Garment Model</strong>
-              <span>
-                Fetching verified glTF 2.0 geometry ({glbState.progress}%)
-              </span>
-              <div className="cust-glb-progress-track" aria-hidden="true">
-                <div
-                  className="cust-glb-progress-fill"
-                  style={{ width: `${Math.max(8, glbState.progress)}%` }}
-                />
-              </div>
-            </div>
-          </div>
-        )}
+        <GlbLoadingOverlay
+          isLoading={glbState.status === "loading"}
+          progress={glbState.progress}
+          onRetry={() => setReloadKey((k) => k + 1)}
+          onSwitchTo2D={onSwitchTo2D}
+        />
 
         {glbState.status === "error" && (
           <div className="cust-glb-overlay" role="alert">
