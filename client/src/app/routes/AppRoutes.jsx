@@ -38,7 +38,9 @@ import {
 } from "../../features/AdminDashboard/pages/AdminPortalPages";
 import { ProtectedRoute } from "../../components/ProtectedRoute";
 import { RouteTitleUpdater } from "../../components/RouteTitleUpdater";
-import { PortalShellPage } from "../../features/Portals/PortalShellPage";
+import { ProductionPortalPage } from "../../features/Portals/ProductionPortalPage";
+import { SupportPortalPage } from "../../features/Portals/SupportPortalPage";
+import { TeamPortalPage } from "../../features/Portals/TeamPortalPage";
 import { NotFoundPage } from "../../features/About/pages/NotFoundPage";
 import { ContactPage } from "../../features/Contact";
 import {
@@ -62,11 +64,7 @@ export function AppRoutes() {
         path="/production"
         element={
           <ProtectedRoute allowedRoles={["production", "admin"]}>
-            <PortalShellPage
-              portalName="Production Portal"
-              roleLabel="PRODUCTION"
-              description="Design review queues, manufacturing progress, and quality checks will appear here in Phase 8."
-            />
+            <ProductionPortalPage />
           </ProtectedRoute>
         }
       />
@@ -74,11 +72,7 @@ export function AppRoutes() {
         path="/team"
         element={
           <ProtectedRoute allowedRoles={["team", "admin"]}>
-            <PortalShellPage
-              portalName="Team & Club Portal"
-              roleLabel="TEAM / CLUB"
-              description="Team roster management, shared designs, bulk quotations, and team orders will appear here in Phase 10."
-            />
+            <TeamPortalPage />
           </ProtectedRoute>
         }
       />
@@ -86,11 +80,7 @@ export function AppRoutes() {
         path="/support"
         element={
           <ProtectedRoute allowedRoles={["support", "admin"]}>
-            <PortalShellPage
-              portalName="Customer Support Portal"
-              roleLabel="SUPPORT"
-              description="Customer tickets, order inquiries, escalations, and replies will appear here in Phase 9."
-            />
+            <SupportPortalPage />
           </ProtectedRoute>
         }
       />

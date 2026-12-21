@@ -24,6 +24,9 @@ const {
 const { authorize } = require("./authMiddleware");
 const { registerAdminPortalRoutes } = require("./adminPortalRoutes");
 const { registerPaymentRoutes } = require("./payments/paymentRoutes");
+const { registerProductionRoutes } = require("./portals/productionRoutes");
+const { registerSupportRoutes } = require("./portals/supportRoutes");
+const { registerTeamRoutes } = require("./portals/teamRoutes");
 const {
   getAllowedSizes,
   getAllowedFits,
@@ -1448,6 +1451,9 @@ registerPaymentRoutes(
   db,
   requireAuth
 );
+registerProductionRoutes(app, db, requireAuth);
+registerSupportRoutes(app, db, requireAuth);
+registerTeamRoutes(app, db, requireAuth);
 if (process.env.NODE_ENV === "production") {
   const frontendPath = path.join(__dirname, "../client/dist");
 
