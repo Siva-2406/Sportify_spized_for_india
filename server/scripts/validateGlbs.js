@@ -1,5 +1,5 @@
 /**
- * CLI GLB Model Validator for DISEK 3D Customization Studio.
+ * CLI GLB Model Validator for Sportify 3D Customization Studio.
  * Validates header, UV coordinates (TEXCOORD_0), mesh/material names,
  * Draco compression, embedded image count, and file-size budgets.
  */

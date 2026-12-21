@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
 
-const BRAND_SUFFIX = "DISEK – Spized for India";
+const BRAND_SUFFIX = "Sportify";
 
 const EXACT_TITLES = {
   "/": `${BRAND_SUFFIX} | Custom Sportswear & 3D Kit Studio`,

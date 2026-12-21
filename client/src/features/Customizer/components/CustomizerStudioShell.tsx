@@ -228,7 +228,7 @@ export function CustomizerStudioShell({
 
   const modelAttribution = isPremiumFull
     ? {
-      title: "Sweater Pack (adapted by DISEK Studio)",
+      title: "Sweater Pack (adapted by Sportify Studio)",
       author: "MadeByYeshe",
       license: "CC BY 4.0",
       sourceUrl: "https://skfb.ly/pCGWO",
@@ -237,7 +237,7 @@ export function CustomizerStudioShell({
     }
     : isBinaryClothJersey
       ? {
-        title: "Men Regular Apparel Fit Sporty T-Shirt (adapted by DISEK Studio)",
+        title: "Men Regular Apparel Fit Sporty T-Shirt (adapted by Sportify Studio)",
         author: "BINARYCLOTH",
         license: "CC BY 4.0",
         sourceUrl: "https://sketchfab.com/3d-models/men-regular-apparel-fit-sporty-t-shirt-4d055bb8c1e04549a4b2dac7b27ebb2c",

@@ -31,7 +31,7 @@ export function AdminRouteGuard({ children }) {
           <h1>Access Denied</h1>
           <p>
             Signed in as <strong>{user.email}</strong> (role: <code>{user.role}</code>).
-            Only authorized administrators can access the DISEK Admin Portal.
+            Only authorized administrators can access the Sportify Admin Portal.
           </p>
           <div className="si-admin-auth-actions">
             <Link to="/dashboard" className="si-btn si-btn-primary">

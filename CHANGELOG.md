@@ -2,6 +2,12 @@
 
 All changes made while merging **Repo A (`sportify_studio`)** and **Repo B (`Sportify_spized_for_india`)** into the `disek/` monorepo.
 
+## [Rebrand to Sportify & Push to main] (2026-12-21)
+
+### Changed
+- Renamed all visible brand strings from `DISEK` / `DISEK – Spized for India` back to **`Sportify`** (`SPORTIFY INDIA`, `Sportify Studio`, `sportifyindia.in`) across **59 files** (118 replacements), including all 6 i18n locales, `Header`, `Footer`, `HeroSlider`, `SportifyIntro` handwriting animation, `PortalsHubPage`, `index.html`, and `server/` messages. Technical identifiers (`@disek.demo` demo staff guard, `sportify_studio` DB, `sportify_token` cookie) preserved untouched.
+- Safely merged `origin/main` history via `--allow-unrelated-histories -s ours` (zero history lost, no force-push) and pushed to `main` on `https://github.com/Siva-2406/Sportify_spized_for_india.git`.
+
 ## [UI/UX Redesign Branch — Restored DISEK Intro, 5-Portal Hub & Hero Alignment] (2026-12-21)
 
 ### Added

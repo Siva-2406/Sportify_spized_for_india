@@ -52,14 +52,14 @@ export function Header() {
 
       <div className="si-header-main">
         <div className="si-container si-header-inner">
-          <Link to="/" className="si-brand" aria-label="DISEK – Spized for India Home">
+          <Link to="/" className="si-brand" aria-label="Sportify Home">
             <span className="si-brand-emblem" aria-hidden="true">
               <span className="si-emblem-saffron" />
               <span className="si-emblem-white" />
               <span className="si-emblem-green" />
             </span>
             <span className="si-brand-text">
-              <strong>DISEK</strong>
+              <strong>Sportify</strong>
               <small>INDIA</small>
             </span>
           </Link>

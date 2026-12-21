@@ -24,7 +24,7 @@ export async function apiRequest(path, options = {}) {
     });
   } catch (err) {
     if (err.name === "AbortError") throw err;
-    throw new Error("Network error. Unable to reach DISEK – Spized for India server.");
+    throw new Error("Network error. Unable to reach Sportify server.");
   }
 
   let data = null;

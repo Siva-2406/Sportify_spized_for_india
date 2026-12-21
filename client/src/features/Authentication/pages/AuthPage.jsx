@@ -68,7 +68,7 @@ export function AuthPage({ defaultMode = "login" }) {
     try {
       if (mode === "register") {
         await register({ name: name.trim(), email: email.trim(), password });
-        showToast("Account created! Welcome to DISEK – Spized for India.", "success");
+        showToast("Account created! Welcome to Sportify.", "success");
         navigate(redirectTo);
       } else {
         const loggedIn = await login({ email: email.trim(), password });

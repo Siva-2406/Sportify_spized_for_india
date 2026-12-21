@@ -8,14 +8,14 @@ export function AboutPage() {
   return (
     <div className="si-static-page">
       <div className="si-container">
-        <Breadcrumbs items={[{ label: "About DISEK – Spized for India" }]} />
+        <Breadcrumbs items={[{ label: "About Sportify" }]} />
 
         <section className="si-static-hero si-card">
           <div>
-            <span className="si-kicker">About DISEK – Spized for India</span>
+            <span className="si-kicker">About Sportify</span>
             <h1>Built for Indian Teams Across All 15 Sports</h1>
             <p>
-              DISEK – Spized for India brings interactive 3D sportswear customization to Indian schools,
+              Sportify brings interactive 3D sportswear customization to Indian schools,
               colleges, academies, local clubs, and tournament squads — styled around India's
               Saffron, White, and Green identity.
             </p>
@@ -32,7 +32,7 @@ export function AboutPage() {
           </div>
           <img
             src={MEDIA_ASSETS.teamKitsEditorial}
-            alt="DISEK – Spized for India custom athletic apparel"
+            alt="Sportify custom athletic apparel"
             referrerPolicy="no-referrer"
           />
         </section>

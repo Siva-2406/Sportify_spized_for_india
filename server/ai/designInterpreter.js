@@ -413,7 +413,7 @@ export async function interpretDesignPrompt({
     .map((m) => `${m.role === "assistant" ? "AI" : "User"}: ${String(m.content || "").slice(0, 300)}`)
     .join("\n");
 
-  const systemInstruction = `You are the DISEK – Spized for India AI 3D Sportswear Design Assistant.
+  const systemInstruction = `You are the Sportify AI 3D Sportswear Design Assistant.
 Convert the customer's natural-language design instruction (in English, Tamil, Tanglish, Hindi, Bengali, Marathi, or Telugu) into a PARTIAL JSON update for the active 3D garment.
 
 CRITICAL RULES:

@@ -1,5 +1,5 @@
 /**
- * Automated end-to-end HTTP smoke tests for DISEK API.
+ * Automated end-to-end HTTP smoke tests for Sportify API.
  * Defaults to live Railway URL unless SMOKE_API_URL is set.
  * Usage: node server/scripts/smokeTest.js
  */
@@ -25,7 +25,7 @@ async function req(path, opts = {}) {
 }
 
 async function run() {
-  console.log(`Running DISEK API smoke tests against: ${API}\n`);
+  console.log(`Running Sportify API smoke tests against: ${API}\n`);
   let passed = 0;
 
   async function check(name, fn) {
@@ -94,7 +94,7 @@ async function run() {
   await check("Invalid login returns HTTP 401 (no stack trace)", async () => {
     const r = await req("/api/auth/login", {
       method: "POST",
-      body: JSON.stringify({ email: "nonexistent@disek.invalid", password: "wrong-password-123" })
+      body: JSON.stringify({ email: "nonexistent@sportifyindia.invalid", password: "wrong-password-123" })
     });
     assert([401, 400].includes(r.status), `Expected 400/401, got ${r.status}`);
     assert.strictEqual(r.body?.stack, undefined);

@@ -45,7 +45,7 @@ async function main() {
     .trim()
     .toLowerCase();
   const password = String(process.env.DEV_ADMIN_PASSWORD || "");
-  const name = String(process.env.DEV_ADMIN_NAME || "DISEK Dev Admin").trim();
+  const name = String(process.env.DEV_ADMIN_NAME || "Sportify Dev Admin").trim();
 
   if (!password || password.length < 8) {
     console.error(

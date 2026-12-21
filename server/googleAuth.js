@@ -298,7 +298,7 @@ function registerGoogleAuth(app, db, createSession) {
 
     const googleSub = String(profile.sub).trim();
     const email = String(profile.email).trim().toLowerCase();
-    const name = String(profile.name || "DISEK Admin").trim().slice(0, 100);
+    const name = String(profile.name || "Sportify Admin").trim().slice(0, 100);
     const picture = String(profile.picture || "").trim().slice(0, 512) || null;
 
     // Exact allowlist check (never reveal who is on the list)

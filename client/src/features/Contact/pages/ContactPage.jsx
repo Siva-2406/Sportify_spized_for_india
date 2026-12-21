@@ -54,7 +54,7 @@ export function ContactPage() {
 
         <div className="si-page-head">
           <span className="si-kicker">Team & Academy Desk</span>
-          <h1>Contact DISEK – Spized for India & Bulk Team Enquiry</h1>
+          <h1>Contact Sportify & Bulk Team Enquiry</h1>
           <p>
             Planning custom kits for a school, college, club, or corporate tournament? Submit your
             team requirements below.

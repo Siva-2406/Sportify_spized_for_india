@@ -51,7 +51,7 @@
     "cart": "কার্ট"
   },
   "hero": {
-    "kicker": "DISEK – Spized for India · ১৫টি খেলা · ৭৫টি এডিটযোগ্য 3D টেমপ্লেট",
+    "kicker": "Sportify · ১৫টি খেলা · ৭৫টি এডিটযোগ্য 3D টেমপ্লেট",
     "title": "আপনার দল ডিজাইন করুন। আপনার পরিচয় পরুন।",
     "subtitle": "ভারতীয় স্কুল, ক্লাব, একাডেমি এবং টুর্নামেন্ট দলের জন্য লাইভ 3D স্টুডিওতে তৈরি কাস্টম জার্সি, সিঙ্গলেট, পোলো এবং ট্র্যাকস্যুট।",
     "ctaStudio": "3D কাস্টমাইজার খুলুন",
@@ -248,7 +248,7 @@
     "orderSummary": "অর্ডার সারসংক্ষেপ"
   },
   "auth": {
-    "kicker": "DISEK – Spized for India অ্যাকাউন্ট",
+    "kicker": "Sportify অ্যাকাউন্ট",
     "signInTitle": "আপনার অ্যাকাউন্টে সাইন ইন করুন",
     "registerTitle": "গ্রাহক অ্যাকাউন্ট তৈরি করুন",
     "subtitle": "আপনার কাস্টম জার্সি অর্ডার ট্র্যাক করুন এবং সংরক্ষিত 3D ডিজাইন দেখুন।",
@@ -275,7 +275,7 @@
     "shareImage": "শেয়ার কার্ড ডাউনলোড"
   },
   "dashboard": {
-    "memberLabel": "DISEK – Spized for India সদস্য",
+    "memberLabel": "Sportify সদস্য",
     "accountSummary": "অ্যাকাউন্ট সারসংক্ষেপ",
     "profile": "প্রোফাইল",
     "myOrders": "আমার অর্ডার",
@@ -334,7 +334,7 @@
     "reportDetails": "অতিরিক্ত বিবরণ (ঐচ্ছিক)",
     "submitReport": "রিপোর্ট জমা দিন",
     "noReviewsTitle": "এই ফিল্টারে এখনো কোনো রিভিউ নেই",
-    "noReviewsDesc": "প্রকৃত DISEK – Spized for India গ্রাহকরা মতামত শেয়ার করলে এখানে রিভিউ দেখা যাবে।",
+    "noReviewsDesc": "প্রকৃত Sportify গ্রাহকরা মতামত শেয়ার করলে এখানে রিভিউ দেখা যাবে।",
     "beFirstReview": "প্রথম রিভিউ লিখুন",
     "modalTitle": "একটি গ্রাহক রিভিউ লিখুন",
     "selectSport": "খেলা নির্বাচন করুন",
@@ -444,7 +444,7 @@
     "platformHelp": "প্ল্যাটফর্ম ও সহায়তা",
     "customerReviews": "গ্রাহক রিভিউ",
     "companyPolicies": "কোম্পানি ও নীতিমালা",
-    "rightsReserved": "© {{year}} DISEK – Spized for India। সর্বস্বত্ব সংরক্ষিত।",
+    "rightsReserved": "© {{year}} Sportify। সর্বস্বত্ব সংরক্ষিত।",
     "footerBottomNote": "INR (₹) · গেরুয়া, সাদা ও ভারতীয় সবুজ রঙে"
   }
 }

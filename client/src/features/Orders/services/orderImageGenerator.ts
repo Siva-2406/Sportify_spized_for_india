@@ -422,7 +422,7 @@ export async function generateOrderSummaryPngBlob(
   ctx.textAlign = "center";
   ctx.fillStyle = "#0F172A";
   ctx.font = "700 20px sans-serif";
-  ctx.fillText("Thank you for choosing DISEK – Spized for India!", width / 2, footerY);
+  ctx.fillText("Thank you for choosing Sportify!", width / 2, footerY);
   ctx.fillStyle = "#64748B";
   ctx.font = "500 15px sans-serif";
   ctx.fillText(`${BRAND.supportEmail}  ·  ${BRAND.supportCity}`, width / 2, footerY + 26);
@@ -457,7 +457,7 @@ export async function shareOrDownloadOrderImage(
   ) {
     try {
       await navigator.share({
-        title: `DISEK – Spized for India Order #${order.orderId}`,
+        title: `Sportify Order #${order.orderId}`,
         text: `Order confirmation for #${order.orderId} (${formatINR(order.total)})`,
         files: [file]
       });

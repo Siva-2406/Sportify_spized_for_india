@@ -60,7 +60,7 @@ export async function downloadOrderProofPdf(
   doc.setTextColor(15, 23, 42);
   doc.setFont("helvetica", "bold");
   doc.setFontSize(18);
-  doc.text("DISEK INDIA", margin + 12, y + 6.5);
+  doc.text("SPORTIFY INDIA", margin + 12, y + 6.5);
 
   doc.setFont("helvetica", "normal");
   doc.setFontSize(9);
@@ -317,7 +317,7 @@ export async function downloadOrderProofPdf(
     doc.setFont("helvetica", "bold");
     doc.setFontSize(8.5);
     doc.setTextColor(15, 23, 42);
-    doc.text("Thank you for shopping with DISEK – Spized for India!", margin, pageHeight - 10.5);
+    doc.text("Thank you for shopping with Sportify!", margin, pageHeight - 10.5);
     doc.setFont("helvetica", "normal");
     doc.setTextColor(100, 116, 139);
     doc.text(

@@ -81,7 +81,7 @@ export function AdminLoginPage() {
         <div className="tricolour-bar" style={{ borderRadius: 4, marginBottom: 20 }} />
         <span className="si-kicker" style={{ display: "inline-flex", alignItems: "center", gap: 6 }}>
           <ShieldCheck size={14} />
-          DISEK – Admin Portal
+          Sportify – Admin Portal
         </span>
         <h1>Administrator Sign In</h1>
         <p>Restricted access. Authorized administrators only.</p>

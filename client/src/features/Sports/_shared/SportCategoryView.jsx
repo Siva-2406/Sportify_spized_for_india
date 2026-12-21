@@ -128,7 +128,7 @@ export function SportCategoryView({ sportConfig: staticSportConfig }) {
         <div className="si-container sport-hero-grid">
           <div className="sport-hero-copy">
             <span className="sport-hero-kicker">
-              DISEK – Spized for India · {sportConfig.categoryTag}
+              Sportify · {sportConfig.categoryTag}
             </span>
             <h1>{t("sports.customSportswearTitle", { name: sportDisplayName })}</h1>
             <p>{sportConfig.heroDescription}</p>

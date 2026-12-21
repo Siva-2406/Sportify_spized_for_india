@@ -56,7 +56,7 @@ export function SportImage({
       >
         <Trophy size={28} aria-hidden="true" style={{ opacity: 0.9 }} />
         <strong style={{ fontFamily: "var(--font-display)", fontSize: 20, letterSpacing: "0.04em" }}>
-          {sportName || "DISEK SPORT"}
+          {sportName || "SPORTIFY SPORT"}
         </strong>
         <span style={{ fontSize: 11, opacity: 0.8 }}>Custom Sportswear</span>
       </div>

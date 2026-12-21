@@ -42,7 +42,7 @@ function getSslConfig() {
 
 async function main() {
   const name = String(
-    parseArg("--name") || process.env.ADMIN_NAME || "DISEK Admin"
+    parseArg("--name") || process.env.ADMIN_NAME || "Sportify Admin"
   ).trim();
   const email = String(parseArg("--email") || process.env.ADMIN_EMAIL || "")
     .trim()

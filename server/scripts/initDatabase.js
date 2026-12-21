@@ -593,8 +593,8 @@ async function main() {
       ["name_print_fee", "100"],
       ["number_print_fee", "50"],
       ["low_stock_threshold", "5"],
-      ["store_name", "DISEK - Spized for India"],
-      ["store_support_email", "support@disek.in"]
+      ["store_name", "Sportify"],
+      ["store_support_email", "support@sportifyindia.in"]
     ];
     for (const [key, val] of defaultSettings) {
       await conn.execute(

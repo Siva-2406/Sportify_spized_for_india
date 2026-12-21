@@ -73,7 +73,7 @@ export const ORDER_TIMELINE_STAGES = [
   {
     key: "Order Placed",
     label: "Order Placed",
-    description: "Order received by DISEK – Spized for India and assigned a production ID."
+    description: "Order received by Sportify and assigned a production ID."
   },
   {
     key: "Payment Confirmed",
