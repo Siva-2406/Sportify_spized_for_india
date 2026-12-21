@@ -53,8 +53,29 @@ All **15 current sports** (`archery`, `athletics`, `badminton`, `basketball`, `b
 
 ## 4. Validation Checklist
 
-Run the automated CLI validator from `server/`:
+Run the automated CLI validator from the repo root:
 ```powershell
-node scripts/validateGlbs.js
+npm run validate:glbs
 ```
 Confirm zero missing UVs, zero oversized embedded textures, and acceptable file size before marking a garment `ready`.
+
+## 5. Batch 4 Archetype Status Matrix
+
+| Archetype | File(s) | Sports Covered | Status | Source / Licence | Notes |
+| --- | --- | --- | --- | --- | --- |
+| Polo (short sleeve) | `t-shirt_polo_lengan_pendek.glb` | Cricket, Tennis, Chess, Golf/Club | **`ready`** | Ikal.Ichwan (CC BY 4.0) | 17 meshes, 11 zones, UV:True, 1.56 MB |
+| Polo (long sleeve) | `polo_full_sleeve_refined.glb` | Cricket, Hockey, Tennis | **`ready`** | Derived in repo (verify commercial licence) | 17 meshes, 11 zones, UV:True, 1.27 MB |
+| Long-sleeve jersey | `jersey_premium_full.glb` | Cricket, Football, Hockey | **`ready`** | MadeByYeshe (CC BY 4.0) | 7 zones, UV:True, 182.5 KB |
+| Short-sleeve jersey (round/V-neck) | `base_round_half.glb`, `base_vneck_half.glb`, `jersey_customizable.glb`, `jersey_vneck_half.glb` | Cricket, Football, Kabaddi, Kho-Kho, Badminton, Volleyball, Handball, Tennis | **`prototype`** | Project repo (verify licence before launch) | 6–10 zones, UV:True, 661–726 KB |
+| Sleeveless jersey / singlet | `base_sleeveless.glb`, `jersey_round_neck_sleeveless.glb`, `jersey_vneck_sleeveless.glb` | Basketball, Athletics, Boxing, Kabaddi | **`prototype`** | Project repo (verify licence before launch) | 6–8 zones, UV:True, 567–660 KB |
+| Polo sleeveless | `jersey_polo_sleeveless.glb` | Tennis, Badminton, Chess | **`prototype`** | Project repo | **WARN: 2.04 MB** (compress with Draco) |
+| Tracksuit / Jacket | `base_tracksuit.glb` | All 15 sports | **`prototype`** | Project repo (verify licence) | 11 zones, UV:True, 817.7 KB |
+| Shorts / Jammers | `base_shorts.glb`, `base_jammers.glb` | Football, Basketball, Kabaddi, Kho-Kho, Athletics, Boxing, Swimming | **`prototype`** | Project repo (verify licence) | 7 zones, UV:True, 684.4 KB |
+| Trousers / Track pants | `base_trousers.glb` | Cricket, Athletics, Hockey | **`prototype`** | Project repo (verify licence) | 6 zones, UV:True, 675.2 KB |
+| Skirt / Skort | `base_skirt.glb` | Badminton, Tennis, Hockey (Women/Kids) | **`prototype`** | Project repo (verify licence) | 5 zones, UV:True, 244.4 KB |
+| Dress / Swimsuit | `base_dress.glb`, `base_swimsuit.glb` | Tennis/Badminton, Swimming | **`prototype`** | Project repo (verify licence) | 8–9 zones, UV:True, 655–948 KB |
+| Cycling Jersey | *(missing)* | Cycling (future expansion) | **`in_development`** | Supply GLB | Needs back pockets + zip collar zones |
+| Rugby Jersey | *(missing)* | Rugby (future expansion) | **`in_development`** | Supply GLB | Needs reinforced collar + raglan sleeve |
+| Hoodie | *(missing)* | Travel / Team wear | **`in_development`** | Supply GLB (do NOT use full-character meshes) | Needs hood, body, pocket, sleeves zones |
+| Dedicated Pro Cricket Jersey | *(missing)* | Cricket | **`in_development`** | Supply GLB | Optional upgrade over polo/base jersey |
+

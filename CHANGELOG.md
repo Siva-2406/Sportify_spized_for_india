@@ -2,6 +2,11 @@
 
 All changes made while merging **Repo A (`sportify_studio`)** and **Repo B (`Sportify_spized_for_india`)** into the `disek/` monorepo.
 
+## [Reliability Batch 4 — 3D GLB Sourcing Audit & Archetype Matrix] (2026-12-21)
+
+### Changed
+- **`docs/3D_MODEL_SPEC.md`:** Added the full Batch 4 Archetype Status Matrix covering all 21 existing verified GLB models (`ready` / `prototype`) and the 4 optional dedicated garments marked `in_development` (`cycling_jersey.glb`, `rugby_jersey.glb`, `hoodie.glb`, `cricket_jersey_pro.glb`).
+
 ## [Reliability Batch 3 — Homepage UI Upgrade] (2026-12-21)
 
 ### Changed
