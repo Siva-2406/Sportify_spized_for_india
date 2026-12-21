@@ -1,24 +1,24 @@
 :root {
-  /* Indian Tricolour Core Brand Tokens */
-  --tricolour-saffron: #FF671F;
-  --tricolour-saffron-btn: #D94D0C; /* WCAG AA safe with #FFFFFF text (4.6:1+) */
-  --tricolour-saffron-hover: #B83E06;
-  --tricolour-saffron-soft: #FFF3EC;
+  /* Core Modern Sportswear E-Commerce Palette */
+  --tricolour-saffron: #EA580C;     /* Vibrant Orange Accent */
+  --tricolour-saffron-btn: #C2410C; /* WCAG AA safe with #FFFFFF text (5.2:1) */
+  --tricolour-saffron-hover: #9A3412;
+  --tricolour-saffron-soft: #FFF7ED;
   --tricolour-white: #FFFFFF;
-  --tricolour-green: #046A38;
-  --tricolour-green-hover: #03542C;
-  --tricolour-green-soft: #EAF5EF;
-  --tricolour-chakra: #06038D;
+  --tricolour-green: #15803D;
+  --tricolour-green-hover: #166534;
+  --tricolour-green-soft: #F0FDF4;
+  --tricolour-chakra: #2563EB;      /* Electric Blue Secondary */
 
   /* Semantic Brand Tokens — Light Mode */
-  --brand-navy: #0D1B2A;
-  --brand-navy-light: #172A45;
+  --brand-navy: #0F172A;            /* Deep Navy / Charcoal Primary */
+  --brand-navy-light: #1E293B;
   --brand-orange: var(--tricolour-saffron);
   --brand-orange-btn: var(--tricolour-saffron-btn);
   --brand-orange-hover: var(--tricolour-saffron-hover);
   --brand-green: var(--tricolour-green);
   --brand-blue: var(--tricolour-chakra);
-  --brand-blue-soft: #EEF0FF;
+  --brand-blue-soft: #EFF6FF;
 
   /* Neutral Scale */
   --neutral-50: #F8FAFC;
@@ -60,9 +60,9 @@
   --stage-bg: #EEF2F6;
   --stage-floor: #D8E0EA;
 
-  /* Typography */
-  --font-display: 'Barlow Condensed', 'Noto Sans Tamil', 'Noto Sans Devanagari', 'Noto Sans Bengali', 'Noto Sans Telugu', system-ui, sans-serif;
-  --font-body: 'Plus Jakarta Sans', 'Noto Sans Tamil', 'Noto Sans Devanagari', 'Noto Sans Bengali', 'Noto Sans Telugu', system-ui, -apple-system, sans-serif;
+  /* Typography — Inter / Manrope / Poppins + 5 Indic Noto fonts */
+  --font-display: 'Manrope', 'Poppins', 'Inter', 'Noto Sans Tamil', 'Noto Sans Devanagari', 'Noto Sans Bengali', 'Noto Sans Telugu', system-ui, sans-serif;
+  --font-body: 'Inter', 'Noto Sans Tamil', 'Noto Sans Devanagari', 'Noto Sans Bengali', 'Noto Sans Telugu', system-ui, -apple-system, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, monospace;
 
   /* Type Scale */

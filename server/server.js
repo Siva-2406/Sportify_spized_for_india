@@ -27,6 +27,7 @@ const { registerPaymentRoutes } = require("./payments/paymentRoutes");
 const { registerProductionRoutes } = require("./portals/productionRoutes");
 const { registerSupportRoutes } = require("./portals/supportRoutes");
 const { registerTeamRoutes } = require("./portals/teamRoutes");
+const { i18nMiddleware } = require("./i18n/messages");
 const {
   getAllowedSizes,
   getAllowedFits,
@@ -115,6 +116,7 @@ app.use(
   })
 );
 app.use(cookieParser());
+app.use(i18nMiddleware);
 
 function getDbSslConfig() {
   const flag = String(process.env.DB_SSL || "").trim().toLowerCase();
@@ -155,7 +157,8 @@ async function healthHandler(req, res) {
     return res.json({
       status: "ok",
       db: "connected",
-      message: "MySQL database connected successfully"
+      lang: req.lang,
+      message: req.t("db_connected")
     });
   } catch (error) {
     console.error("Health check DB error:", error.code || error.message);
@@ -163,7 +166,8 @@ async function healthHandler(req, res) {
     return res.status(503).json({
       status: "error",
       db: "disconnected",
-      message: "Database connection failed"
+      lang: req.lang,
+      message: req.t("db_failed")
     });
   }
 }
@@ -1463,7 +1467,8 @@ if (process.env.NODE_ENV === "production") {
 
   app.use("/api", (req, res) => {
     res.status(404).json({
-      message: "API endpoint not found."
+      lang: req.lang,
+      message: req.t("not_found")
     });
   });
 
@@ -1480,7 +1485,8 @@ if (process.env.NODE_ENV === "production") {
 app.use((err, req, res, _next) => {
   if (err && err.message === "CORS origin not allowed.") {
     return res.status(403).json({
-      message: "Origin is not allowed by CORS policy."
+      lang: req.lang,
+      message: req.t("cors_blocked")
     });
   }
 
@@ -1489,9 +1495,10 @@ app.use((err, req, res, _next) => {
   if (res.headersSent) return;
 
   return res.status(err?.status || 500).json({
+    lang: req.lang,
     message: IS_PRODUCTION
-      ? "An unexpected server error occurred."
-      : err?.message || "Internal server error."
+      ? req.t("server_error")
+      : err?.message || req.t("server_error")
   });
 });
 

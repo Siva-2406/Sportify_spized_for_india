@@ -14,6 +14,7 @@ import { CATEGORY_LIST } from "../../../constants/customerCategories";
 import { formatINR } from "../../../utils/formatters";
 import { useCatalogue } from "../../../hooks";
 import { SportImage } from "../../../components/ui";
+import { SportIcon } from "../../../components/SportIcon";
 import { GarmentIllustration2D } from "../../Customizer";
 import { HeroSlider } from "../components/HeroSlider";
 import "../styles/home.css";
@@ -183,7 +184,10 @@ export function HomePage() {
                   />
                 </div>
                 <div className="si-home-sport-copy">
-                  <h3>{sportDisplayName}</h3>
+                  <h3 style={{ display: "flex", alignItems: "center", gap: 8 }}>
+                    <SportIcon slug={sport.slug} size={22} />
+                    <span>{sportDisplayName}</span>
+                  </h3>
                   <span>
                     {sport.categoryTag} · {t("common.kitsCount", { count: sport.products.length })}
                   </span>

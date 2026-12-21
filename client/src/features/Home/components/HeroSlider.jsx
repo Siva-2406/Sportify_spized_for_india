@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import { ArrowRight, Box, ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
+import { ArrowRight, Box, ChevronLeft, ChevronRight } from "lucide-react";
 import { MEDIA_ASSETS } from "../../../constants/mediaAssets";
 
 const HERO_SLIDES = [
@@ -81,7 +81,6 @@ export function HeroSlider() {
   const { t } = useTranslation();
   const [activeIndex, setActiveIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
-  const [userStopped, setUserStopped] = useState(false);
   const touchStartX = useRef(null);
 
   const totalSlides = HERO_SLIDES.length;
@@ -95,13 +94,13 @@ export function HeroSlider() {
   }, [totalSlides]);
 
   useEffect(() => {
-    if (isPaused || userStopped) return undefined;
+    if (isPaused) return undefined;
     if (typeof window !== "undefined" && window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches) {
       return undefined;
     }
     const timer = setInterval(goNext, 5000);
     return () => clearInterval(timer);
-  }, [isPaused, userStopped, goNext]);
+  }, [isPaused, goNext]);
 
   const activeSlide = HERO_SLIDES[activeIndex];
   const PrimaryIcon = activeSlide.primaryCta.icon || Box;
@@ -135,6 +134,7 @@ export function HeroSlider() {
           alt={slide.alt}
           className={`si-hero-bg si-hero-slide-img ${idx === activeIndex ? "active" : ""}`}
           loading={idx === 0 ? "eager" : "lazy"}
+          style={{ objectFit: "cover", objectPosition: "center 20%" }}
         />
       ))}
       <div className="si-hero-scrim" aria-hidden="true" />
@@ -174,15 +174,6 @@ export function HeroSlider() {
               aria-label="Next hero slide"
             >
               <ChevronRight size={18} />
-            </button>
-            <button
-              type="button"
-              className="si-hero-nav-btn"
-              onClick={() => setUserStopped((s) => !s)}
-              aria-label={userStopped ? "Resume hero slideshow" : "Pause hero slideshow"}
-              title={userStopped ? "Resume slideshow" : "Pause slideshow"}
-            >
-              {userStopped ? <Play size={15} /> : <Pause size={15} />}
             </button>
           </div>
 

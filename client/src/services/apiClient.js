@@ -7,8 +7,14 @@ export const API_BASE = (
 export async function apiRequest(path, options = {}) {
   const { method = "GET", body, signal } = options;
 
+  const activeLang =
+    (typeof document !== "undefined" && document.documentElement?.lang) ||
+    (typeof localStorage !== "undefined" && localStorage.getItem("i18nextLng")) ||
+    "en";
+
   const headers = {
     "X-Requested-With": "XMLHttpRequest",
+    "Accept-Language": String(activeLang).slice(0, 10),
     ...(body !== undefined ? { "Content-Type": "application/json" } : {}),
     ...(options.headers || {})
   };

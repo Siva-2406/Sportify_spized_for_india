@@ -2,6 +2,19 @@
 
 All changes made while merging **Repo A (`sportify_studio`)** and **Repo B (`Sportify_spized_for_india`)** into the `disek/` monorepo.
 
+## [Visual, Typography, Icons & 6-Language Backend Upgrade] (2026-12-21)
+
+### Added
+- **`client/src/components/SportIcon.jsx`:** Reusable 15-sport icon component wrapping the bespoke vector pictograms from `SportIcons15.jsx`, displayed on every card in the homepage 15-sport grid alongside `<SportImage />`.
+- **`server/i18n/messages.js`:** Centralized 6-language (`en`, `ta`, `hi`, `bn`, `mr`, `te`) backend localization catalog & `i18nMiddleware` (`Accept-Language` header / `?lang=` query param → `req.lang`, `req.t(key)`).
+
+### Changed
+- **`client/index.html` & `client/src/styles/tokens.css`:** Loaded **Inter**, **Manrope**, and **Poppins** alongside all 5 Indic Noto fonts (`Tamil`, `Devanagari`, `Bengali`, `Telugu`). Upgraded design tokens to deep navy/charcoal (`#0F172A`), electric blue (`#2563EB`), vibrant orange (`#EA580C` / AA-safe `#C2410C`), crisp white/soft grey (`#FFFFFF` / `#F8FAFC`), and professional status colours across light and dark modes.
+- **`client/src/features/Home/components/HeroSlider.jsx`:** Removed the pause/play control completely and added `object-fit: cover` / `object-position: center 20%` framing.
+- **`client/src/services/apiClient.js`:** Automatically sends `Accept-Language` header matching the active i18n locale on every API call.
+- **`server/server.js`:** Wired `i18nMiddleware` into `/health`, `/api` 404, CORS, and global error handlers.
+- *Pending honest note:* Image generation for the 4 remaining sport photos (`boxing`, `chess`, `handball`, `swimming`) returned upstream `HTTP 503` (no server capacity for `gemini-nano-banana-3`). Those 4 cards continue using the clean `<SportImage />` gradient + `<SportIcon />` fallback.
+
 ## [3D Studio Upgrade — Swimming, Boxing, Athletics & Archery GLBs] (2026-12-21)
 
 ### Fixed / Upgraded
