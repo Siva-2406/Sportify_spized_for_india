@@ -2,6 +2,13 @@
 
 All changes made while merging **Repo A (`sportify_studio`)** and **Repo B (`Sportify_spized_for_india`)** into the `disek/` monorepo.
 
+## [Reliability Batch 2 — AI Design & Chatbox Hardening] (2026-12-21)
+
+### Changed
+- **`server/aiProvider.js`:** Added `fetchWithRetry` (exponential backoff for transient `429`/`5xx`, fast fail on `401`/`403`), cost-safe `MAX_SAFE_TOKENS = 1500` cap, and friendly error codes (`AI_NOT_CONFIGURED`, `AI_QUOTA`, `AI_AUTH`, `AI_UPSTREAM`) without leaking keys or stack traces.
+- **`server/aiDesignRoutes.js`:** Synced `SUPPORTED_PATTERNS` with all **20 core studio patterns** (plus legacy presets), added `sanitizeDesignChanges` (validates hex colours, rejects unsupported patterns, trims/caps player name, team name, and jersey number), and updated `503` response to name the exact missing env vars (`AI_PROVIDER`, `GEMINI_API_KEY`, `GEMINI_CHAT_MODEL`).
+- **`client/src/features/Chatbot/components/ChatWindow.jsx`:** Added visible `"AI can make mistakes. Verify prices, sizing, and policies before ordering."` disclaimer below the chat input. (Verified `MarkdownLite` already blocks raw HTML and unsafe URLs.)
+
 ## [Reliability Batch 1 — Connections, Contract Fix & Smoke Tests] (2026-12-21)
 
 ### Added

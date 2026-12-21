@@ -141,6 +141,19 @@ npm run dev             # Starts app at http://localhost:5173
 
 ---
 
+## AI Design & Chatbox Setup (Batch 2)
+
+All AI calls go through the backend (`server/aiProvider.js`) with retry/backoff, `MAX_SAFE_TOKENS = 1500`, rate limiting, and metadata-only logging. No API keys are ever placed in `client/`.
+
+To enable Gemini responses locally (`server/.env`) and in production (Railway `disek-api` Variables), set **all three** variables:
+- `AI_PROVIDER=gemini`
+- `GEMINI_API_KEY=<your-gemini-api-key>`
+- `GEMINI_CHAT_MODEL=gemini-2.5-flash` (or your enabled Gemini model ID)
+
+If any of these are missing, both features disable gracefully with `aiConfigured: false` and HTTP `503` instead of crashing.
+
+---
+
 ## Payments (Phase D — Provider Layer & Razorpay Test Mode)
 
 - **Endpoints:**

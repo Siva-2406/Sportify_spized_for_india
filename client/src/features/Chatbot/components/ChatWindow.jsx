@@ -674,6 +674,17 @@ export function ChatWindow({
             : undefined
         }
       />
+      <p
+        style={{
+          margin: 0,
+          padding: "4px 12px 8px",
+          fontSize: 11,
+          textAlign: "center",
+          color: "var(--ink-muted)"
+        }}
+      >
+        AI can make mistakes. Verify prices, sizing, and policies before ordering.
+      </p>
     </section>
   );
 }

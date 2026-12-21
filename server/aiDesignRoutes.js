@@ -1,6 +1,57 @@
 const { rateLimit } = require("express-rate-limit");
 const { getActiveCatalogue } = require("./catalogueService");
 const { getAIConfig } = require("./aiConfig");
+const SUPPORTED_PATTERNS = [
+  // 20 core procedural patterns
+  "solid", "stripes", "horizontal", "pinstripes", "diagonal", "chevron",
+  "gradient", "radialGradient", "twoToneSplit", "colorBlocks", "checks",
+  "argyle", "triangles", "hexagons", "dotted", "wave", "zigzag",
+  "camo", "digitalPixel", "brushSplatter",
+  // Legacy sport-specific presets (backward compatible)
+  "geometric", "honeycomb", "abstract", "grid", "speedlines",
+  "chessboard", "target", "lightning", "tricolour"
+];
+
+const HEX_COLOR_RE = /^#[0-9a-f]{6}$/i;
+
+function sanitizeDesignChanges(rawChanges = {}, allowedPatterns = SUPPORTED_PATTERNS) {
+  const unsupported = [];
+  const clean = rawChanges && typeof rawChanges === "object" && !Array.isArray(rawChanges)
+    ? { ...rawChanges }
+    : {};
+
+  if (clean.patternId && !allowedPatterns.includes(clean.patternId)) {
+    delete clean.patternId;
+    unsupported.push("Requested pattern is not supported.");
+  }
+
+  if (clean.colours && typeof clean.colours === "object") {
+    const nextColours = {};
+    for (const [zone, val] of Object.entries(clean.colours)) {
+      if (typeof val === "string" && HEX_COLOR_RE.test(val.trim())) {
+        nextColours[zone] = val.trim().toUpperCase();
+      } else {
+        unsupported.push(`Ignored invalid colour for ${zone}.`);
+      }
+    }
+    clean.colours = nextColours;
+  }
+
+  if (clean.text && typeof clean.text === "object") {
+    if (typeof clean.text.playerName === "string") {
+      clean.text.playerName = clean.text.playerName.trim().slice(0, 24);
+    }
+    if (typeof clean.text.playerNumber === "string") {
+      clean.text.playerNumber = clean.text.playerNumber.replace(/[^0-9A-Za-z]/g, "").slice(0, 4);
+    }
+    if (typeof clean.text.teamName === "string") {
+      clean.text.teamName = clean.text.teamName.trim().slice(0, 32);
+    }
+  }
+
+  return { designChanges: clean, unsupported };
+}
+
 function registerAIDesignRoutes(app, requireAuth, db) {
   const aiLimiter = rateLimit({
     windowMs: 15 * 60 * 1000,
@@ -61,7 +112,9 @@ function registerAIDesignRoutes(app, requireAuth, db) {
 
         if (!aiConfig.configured) {
           return res.status(503).json({
-            message: "AI service is not configured yet."
+            code: "AI_NOT_CONFIGURED",
+            message:
+              "AI Design Assistant is disabled until AI_PROVIDER, GEMINI_API_KEY, and GEMINI_CHAT_MODEL are configured on the server."
           });
         }
 
@@ -73,13 +126,7 @@ function registerAIDesignRoutes(app, requireAuth, db) {
           name: product.sport,
           slug: product.sportSlug,
           modelConfig: {
-            allowedPatterns: [
-              "solid", "stripes", "horizontal",
-              "diagonal", "gradient", "geometric",
-              "honeycomb", "abstract", "dotted", "camo", "wave",
-              "grid", "speedlines", "chessboard",
-              "target", "lightning", "tricolour"
-            ]
+            allowedPatterns: SUPPORTED_PATTERNS
           }
         };
 
@@ -104,29 +151,32 @@ function registerAIDesignRoutes(app, requireAuth, db) {
             .includes(language) ? language : "en"
         });
 
-        if (
-          result.designChanges?.patternId &&
-          !sportConfig.modelConfig.allowedPatterns.includes(
-            result.designChanges.patternId
-          )
-        ) {
-          delete result.designChanges.patternId;
-          result.unsupportedRequests.push(
-            "Requested pattern is not supported."
-          );
-        }
+        const sanitized = sanitizeDesignChanges(
+          result.designChanges,
+          sportConfig.modelConfig.allowedPatterns
+        );
+        result.designChanges = sanitized.designChanges;
+        result.unsupportedRequests = [
+          ...(Array.isArray(result.unsupportedRequests) ? result.unsupportedRequests : []),
+          ...sanitized.unsupported
+        ];
 
         return res.json(result);
 
       } catch (error) {
-        console.error("AI design error:", error.name, error.statusCode);
+        console.error("AI design error:", error.name, error.statusCode || "");
+        const status = [429, 503].includes(error.statusCode) ? error.statusCode : 503;
 
-        return res.status(503).json({
-          message: "AI Design Assistant is temporarily unavailable."
+        return res.status(status).json({
+          code: error.code || "AI_UNAVAILABLE",
+          message:
+            status === 429
+              ? "AI quota reached. Please try again in a minute."
+              : "AI Design Assistant is temporarily unavailable."
         });
       }
     }
   );
 }
 
-module.exports = { registerAIDesignRoutes };
+module.exports = { registerAIDesignRoutes, SUPPORTED_PATTERNS, sanitizeDesignChanges };
