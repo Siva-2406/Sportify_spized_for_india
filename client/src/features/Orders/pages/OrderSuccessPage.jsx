@@ -15,7 +15,7 @@ export function OrderSuccessPage() {
           <CheckCircle2 size={48} className="si-success-icon" />
           <h1>Order Confirmed!</h1>
           <p>
-            Thank you for ordering with Sportify India. Your custom sportswear specifications have
+            Thank you for ordering with DISEK – Spized for India. Your custom sportswear specifications have
             been recorded.
           </p>
 

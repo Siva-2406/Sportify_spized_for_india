@@ -469,7 +469,7 @@ function registerChatRoutes(app, requireAuth, db) {
         };
 
         const systemPrompt = `
-You are Disek, the Sportify Studio sportswear assistant.
+You are Disek, the DISEK Studio sportswear assistant.
 
 Reply in ${languages[language] || "English"}.
 

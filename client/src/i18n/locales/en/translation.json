@@ -51,7 +51,7 @@
     "cart": "Shopping Cart"
   },
   "hero": {
-    "kicker": "SPORTIFY INDIA · 15 SPORTS · 75 EDITABLE 3D TEMPLATES",
+    "kicker": "DISEK INDIA · 15 SPORTS · 75 EDITABLE 3D TEMPLATES",
     "title": "DESIGN YOUR TEAM. WEAR YOUR IDENTITY.",
     "subtitle": "Custom athletic jerseys, singlets, polos, skirts, swimsuits, and squad tracksuits designed live in interactive 3D for Indian schools, clubs, academies, and tournament teams.",
     "ctaStudio": "Launch 3D Customizer",
@@ -248,7 +248,7 @@
     "orderSummary": "Order Summary"
   },
   "auth": {
-    "kicker": "Sportify India Account",
+    "kicker": "DISEK – Spized for India Account",
     "signInTitle": "Sign In to Your Account",
     "registerTitle": "Create Customer Account",
     "subtitle": "Track your custom jersey orders, manage team rosters, and access your saved 3D kit designs.",
@@ -275,7 +275,7 @@
     "shareImage": "Download Share Card"
   },
   "dashboard": {
-    "memberLabel": "Sportify India Member",
+    "memberLabel": "DISEK – Spized for India Member",
     "accountSummary": "Account Summary",
     "profile": "Profile",
     "myOrders": "My Orders",
@@ -301,7 +301,7 @@
   "reviews": {
     "pageKicker": "Verified Customer Community · All 15 Sports",
     "pageTitle": "Customer Reviews",
-    "pageSubtitle": "Real experiences and kit photos shared by Indian athletes, coaches, colleges, and clubs across Sportify India.",
+    "pageSubtitle": "Real experiences and kit photos shared by Indian athletes, coaches, colleges, and clubs across DISEK – Spized for India.",
     "writeReviewBtn": "Write a Review",
     "avgRating": "Average Rating",
     "totalReviews": "{{count}} published review",
@@ -334,7 +334,7 @@
     "reportDetails": "Additional details (optional)",
     "submitReport": "Submit Report",
     "noReviewsTitle": "No customer reviews yet for this filter",
-    "noReviewsDesc": "Reviews appear here only when real Sportify India customers share feedback on delivered or catalog sportswear.",
+    "noReviewsDesc": "Reviews appear here only when real DISEK – Spized for India customers share feedback on delivered or catalog sportswear.",
     "beFirstReview": "Be the first to review this kit",
     "modalTitle": "Write a Customer Review",
     "selectSport": "Select Sport",
@@ -356,7 +356,7 @@
     "pageOf": "Page {{page}} of {{totalPages}}",
     "verifiedHighlightsKicker": "VERIFIED ATHLETE FEEDBACK",
     "homeTitle": "Customer Kit Reviews",
-    "homeEmptySub": "Real feedback published directly by Sportify India customers and team captains.",
+    "homeEmptySub": "Real feedback published directly by DISEK – Spized for India customers and team captains.",
     "noReviewsYetTitle": "No published customer reviews yet",
     "noReviewsYetDesc": "Once squads receive their custom orders, verified ratings and kit photos appear here automatically.",
     "reviewFromOrders": "Review a Delivered Order"
@@ -444,7 +444,7 @@
     "platformHelp": "Platform & Help",
     "customerReviews": "Customer Reviews",
     "companyPolicies": "Company & Policies",
-    "rightsReserved": "© {{year}} Sportify India. All rights reserved.",
+    "rightsReserved": "© {{year}} DISEK – Spized for India. All rights reserved.",
     "footerBottomNote": "INR (₹) · Proudly Styled in Saffron, White & India Green"
   }
 }

@@ -2,6 +2,15 @@
 
 All changes made while merging **Repo A (`sportify_studio`)** and **Repo B (`Sportify_spized_for_india`)** into the `disek/` monorepo.
 
+## [Phase A — Full DISEK – Spized for India Rebrand] (2026-12-21)
+
+### Added
+- **Original geometric monogram SVG favicon** (`client/public/favicon.svg`) using DISEK's tricolour navy/saffron/green palette.
+
+### Changed
+- Replaced **83 visible brand occurrences** (`Sportify India`, `SPORTIFY INDIA`, `Sportify Studio`, `sportifyindia.in`) with **`DISEK – Spized for India`**, **`DISEK INDIA`**, **`DISEK Studio`**, and **`disek.in`** across **40 files**, including `Header.jsx`, `Footer.jsx`, `MobileMenu.jsx`, `brand.js`, all **6 i18n locale files** (`en`, `ta`, `hi`, `bn`, `mr`, `te`), About/Contact/Checkout/Orders/PDF/Image generators, Admin Dashboard, Customizer, Chatbot, and `server/` AI prompts.
+- *Intentionally preserved technical identifiers:* database name (`sportify_studio`), JWT cookie name (`sportify_token`), `localStorage` keys (`sportify-india-theme`), and CSS class prefixes (`si-*`) so existing sessions, carts, and live database data stay unbroken.
+
 ## [UI/UX Batch 3 — Page-by-Page UX, 404, Route Titles, Password Toggle] (2026-12-21)
 
 ### Added

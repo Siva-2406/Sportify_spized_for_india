@@ -13,7 +13,7 @@ export function MobileMenu({ open, onClose, user }) {
     <div className="si-mobile-drawer-backdrop" onClick={onClose} role="dialog" aria-modal="true">
       <div className="si-mobile-drawer" onClick={(e) => e.stopPropagation()}>
         <div className="si-mobile-drawer-head">
-          <strong className="font-display">SPORTIFY INDIA</strong>
+          <strong className="font-display">DISEK INDIA</strong>
           <button type="button" onClick={onClose} aria-label={t("common.close")}>
             <X size={20} />
           </button>

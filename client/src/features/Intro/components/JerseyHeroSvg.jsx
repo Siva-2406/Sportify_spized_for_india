@@ -6,7 +6,7 @@ export function JerseyHeroSvg({ className = "" }) {
       className={className}
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
-      aria-label="Sportify India custom athletic jersey silhouette"
+      aria-label="DISEK – Spized for India custom athletic jersey silhouette"
     >
       <defs>
         <linearGradient id="siJerseyBodyGrad" x1="25" y1="24" x2="195" y2="215" gradientUnits="userSpaceOnUse">

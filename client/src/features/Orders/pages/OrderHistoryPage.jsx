@@ -79,7 +79,7 @@ export function OrderHistoryPage() {
     return (
       <div className="si-container si-orders-empty">
         <h1>Sign In to View Orders</h1>
-        <p>Sign in with your Sportify India account to track your custom sportswear orders.</p>
+        <p>Sign in with your DISEK – Spized for India account to track your custom sportswear orders.</p>
         <Link to="/login?redirect=/orders" className="si-btn si-btn-primary">
           Sign In
         </Link>

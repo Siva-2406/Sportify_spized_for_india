@@ -66,7 +66,7 @@ export function ChatInput({
         </button>
       </form>
       <div className="dk-input-foot">
-        <span>Powered by Sportify India RAG · 15 Sports</span>
+        <span>Powered by DISEK – Spized for India RAG · 15 Sports</span>
         {value.length > 1100 && (
           <span className="tabular-nums">{value.length}/1500</span>
         )}

@@ -93,7 +93,7 @@ export default function Auth({ onBack, onAuth }) {
         </div>
 
         <span className="section-label">
-          SPORTIFY STUDIO
+          DISEK STUDIO
         </span>
 
         <h1>
@@ -103,7 +103,7 @@ export default function Auth({ onBack, onAuth }) {
         <p className="auth-subtitle">
           {isLogin
             ? "Login to access your account."
-            : "Create your Sportify Studio account."}
+            : "Create your DISEK Studio account."}
         </p>
 
         <form onSubmit={handleSubmit}>

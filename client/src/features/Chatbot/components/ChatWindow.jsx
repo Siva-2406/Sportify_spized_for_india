@@ -21,7 +21,7 @@ const WELCOME_MESSAGE = {
   id: "WELCOME-1",
   role: "assistant",
   content:
-    "Hi! Welcome to Sportify India! 👋\n\nI'm Disek, your AI sportswear assistant.\n\nI can help you explore our 15 sports, discover products, customize jerseys in 3D, understand pricing, track orders and answer your questions.\n\nWhat would you like to know today?",
+    "Hi! Welcome to DISEK – Spized for India! 👋\n\nI'm Disek, your AI sportswear assistant.\n\nI can help you explore our 15 sports, discover products, customize jerseys in 3D, understand pricing, track orders and answer your questions.\n\nWhat would you like to know today?",
   createdAt: new Date().toISOString()
 };
 

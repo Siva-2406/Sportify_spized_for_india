@@ -1,4 +1,4 @@
-// 15 custom vector SVG sport icons — one per Sportify India discipline (zero emojis)
+// 15 custom vector SVG sport icons — one per DISEK – Spized for India discipline (zero emojis)
 export const INTRO_SPORT_ICONS = [
   {
     id: "cricket",

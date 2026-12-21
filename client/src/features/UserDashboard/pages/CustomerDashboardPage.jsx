@@ -73,7 +73,7 @@ export function CustomerDashboardPage() {
 
         <div className="si-dash-head">
           <div>
-            <span className="si-kicker">Sportify India Member</span>
+            <span className="si-kicker">DISEK – Spized for India Member</span>
             <h1>Hello, {user.name}</h1>
             <p>{user.email} · Role: {user.role}</p>
           </div>
