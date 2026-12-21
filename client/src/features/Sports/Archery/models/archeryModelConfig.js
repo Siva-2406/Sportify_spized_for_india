@@ -1,7 +1,13 @@
 export const archeryModelConfig = {
   sportId: "archery",
   sportName: "Archery",
-  glbUrl: null,
+  glbUrl: "/models/polo_full_sleeve_refined.glb",
+  modelPaths: {
+    polo: "/models/t-shirt_polo_lengan_pendek.glb",
+    jersey: "/models/jersey_premium_full.glb",
+    trousers: "/models/base_trousers.glb",
+    tracksuit: "/models/base_tracksuit.glb"
+  },
   defaultGarmentType: "polo",
   defaultSleeveStyle: "half",
   defaultCollarStyle: "polo",
@@ -20,9 +26,13 @@ export const archeryModelConfig = {
   allowedPatterns: [
     "target",
     "geometric",
+    "hexagons",
+    "triangles",
+    "chevron",
     "diagonal",
     "tricolour",
     "stripes",
+    "pinstripes",
     "solid"
   ],
   supportedFabrics: ["lightweight", "cotton", "polyester"]

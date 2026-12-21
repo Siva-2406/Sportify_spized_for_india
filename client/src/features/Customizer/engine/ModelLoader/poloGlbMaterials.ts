@@ -206,7 +206,7 @@ export function resolvePoloMaterialRegion(materialName: string): PoloMaterialMap
     waisthem: "trim",
     armholetrimleft: "trim",
     armholetrimright: "trim",
-    waistband: "trim",
+    waistband: "waistband",
     waistbandtrim: "trim",
     hemleft: "trim",
     hemright: "trim",
@@ -310,13 +310,39 @@ export function shouldUsePoloGlbModel(
       (collarStyle ?? "").toLowerCase()
     );
 
-  return isPolo || isRoundNeck || isVNeck;
+  // Dedicated real sport GLB silhouettes in client/public/models/
+  const isDedicatedSportGlb = [
+    "swimsuit",
+    "jammers",
+    "singlet",
+    "shorts",
+    "trousers",
+    "tracksuit",
+    "skirt",
+    "dress"
+  ].includes(String(garmentType || ""));
+
+  return isPolo || isRoundNeck || isVNeck || isDedicatedSportGlb;
 }
 export function getPoloGlbPath(
   sleeveStyle?: string,
   garmentType?: string,
   collarStyle?: string
 ): string {
+  // Dedicated sport-specific silhouettes (Swimming, Boxing, Athletics, Archery, Bottoms, Tracksuit)
+  if (garmentType === "swimsuit") return BASE_GLB_PATHS.swimsuit;
+  if (garmentType === "jammers") return BASE_GLB_PATHS.jammers;
+  if (garmentType === "shorts") return BASE_GLB_PATHS.shorts;
+  if (garmentType === "trousers") return BASE_GLB_PATHS.trousers;
+  if (garmentType === "tracksuit") return BASE_GLB_PATHS.tracksuit;
+  if (garmentType === "skirt") return BASE_GLB_PATHS.skirt;
+  if (garmentType === "dress") return BASE_GLB_PATHS.dress;
+  if (garmentType === "singlet") {
+    return ["v", "vneck", "v-neck"].includes((collarStyle ?? "").toLowerCase())
+      ? BASE_GLB_PATHS.vneckSleeveless
+      : BASE_GLB_PATHS.sleeveless;
+  }
+
   // Polo Collar Sleeveless
   if (
     (garmentType === "jersey" ||

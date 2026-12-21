@@ -2,6 +2,15 @@
 
 All changes made while merging **Repo A (`sportify_studio`)** and **Repo B (`Sportify_spized_for_india`)** into the `disek/` monorepo.
 
+## [3D Studio Upgrade — Swimming, Boxing, Athletics & Archery GLBs] (2026-12-21)
+
+### Fixed / Upgraded
+- **`client/src/features/Customizer/engine/ModelLoader/poloGlbMaterials.ts`:**
+  - Enabled **8 existing dedicated GLB silhouettes** (`base_swimsuit.glb`, `base_jammers.glb`, `base_sleeveless.glb`, `jersey_vneck_sleeveless.glb`, `base_shorts.glb`, `base_trousers.glb`, `base_tracksuit.glb`, `base_skirt.glb`, `base_dress.glb`) inside `shouldUsePoloGlbModel()` and `getPoloGlbPath()` so Swimming, Boxing, Athletics, and Archery now render their **real GLB models** instead of falling back to parametric shapes.
+  - Mapped `waistband` to its own independent `"waistband"` customization zone (previously grouped under `"trim"`).
+- **4 Sport Model Configs** (`swimmingModelConfig.js`, `boxingModelConfig.js`, `athleticsModelConfig.js`, `archeryModelConfig.js`): Wired real `glbUrl` + `modelPaths` and expanded `allowedPatterns` with the new procedural patterns (`chevron`, `radialGradient`, `twoToneSplit`, `colorBlocks`, `hexagons`, `triangles`, `zigzag`, `digitalPixel`, `pinstripes`).
+- **`client/src/features/Sports/Archery/data/archeryConfig.js`:** Enabled `"full"` sleeve option on `archery-comp-tee` so archers can customize the long-sleeve jersey (`jersey_premium_full.glb`).
+
 ## [Rebrand to Sportify & Push to main] (2026-12-21)
 
 ### Changed

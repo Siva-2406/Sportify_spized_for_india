@@ -85,7 +85,7 @@ export const archeryConfig = {
       pattern: "geometric",
       defaultFabric: "mesh",
       collarOptions: ["round", "vneck"],
-      sleeveOptions: ["half"],
+      sleeveOptions: ["half", "full"],
       fits: ["Athletic Fit"],
       sizes: ["XS", "S", "M", "L", "XL", "XXL"],
       description: "UV-friendly lightweight shooting tee with smooth shoulder seams for chest guard comfort."

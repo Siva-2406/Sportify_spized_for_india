@@ -1,7 +1,13 @@
 export const boxingModelConfig = {
   sportId: "boxing",
   sportName: "Boxing",
-  glbUrl: null,
+  glbUrl: "/models/jersey_round_neck_sleeveless.glb",
+  modelPaths: {
+    singlet: "/models/jersey_round_neck_sleeveless.glb",
+    shorts: "/models/base_shorts.glb",
+    jersey: "/models/jersey_customizable.glb",
+    tracksuit: "/models/base_tracksuit.glb"
+  },
   defaultGarmentType: "singlet",
   defaultSleeveStyle: "sleeveless",
   defaultCollarStyle: "round",
@@ -20,7 +26,10 @@ export const boxingModelConfig = {
   allowedPatterns: [
     "lightning",
     "stripes",
+    "chevron",
     "diagonal",
+    "twoToneSplit",
+    "colorBlocks",
     "geometric",
     "tricolour",
     "gradient",

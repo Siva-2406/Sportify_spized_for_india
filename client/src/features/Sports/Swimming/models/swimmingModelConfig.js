@@ -1,7 +1,13 @@
 export const swimmingModelConfig = {
   sportId: "swimming",
   sportName: "Swimming",
-  glbUrl: null,
+  glbUrl: "/models/base_swimsuit.glb",
+  modelPaths: {
+    swimsuit: "/models/base_swimsuit.glb",
+    jammers: "/models/base_jammers.glb",
+    jersey: "/models/jersey_customizable.glb",
+    tracksuit: "/models/base_tracksuit.glb"
+  },
   defaultGarmentType: "swimsuit",
   defaultSleeveStyle: "sleeveless",
   defaultCollarStyle: "round",
@@ -20,9 +26,12 @@ export const swimmingModelConfig = {
   allowedPatterns: [
     "wave",
     "gradient",
+    "radialGradient",
     "speedlines",
+    "twoToneSplit",
     "tricolour",
     "diagonal",
+    "zigzag",
     "solid"
   ],
   supportedFabrics: ["waterResistant", "compression", "stretch"]
