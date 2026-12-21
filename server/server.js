@@ -135,7 +135,11 @@ const db = mysql.createPool({
   database: process.env.DB_NAME,
   ...(getDbSslConfig() ? { ssl: getDbSslConfig() } : {}),
   waitForConnections: true,
-  connectionLimit: 10
+  connectionLimit: 10,
+  queueLimit: 50,
+  connectTimeout: 10000,
+  enableKeepAlive: true,
+  keepAliveInitialDelay: 10000
 });
 
 app.get("/", (req, res) => {

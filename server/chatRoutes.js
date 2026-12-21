@@ -118,6 +118,57 @@ function registerChatRoutes(app, requireAuth, db) {
       });
     }
   });
+
+  // Escalate chat directly into the Phase E support_tickets table
+  app.post("/api/chat/escalate", requireAuth, limiter, async (req, res) => {
+    try {
+      const subject = String(req.body?.subject || "Chat Support Request").trim().slice(0, 200);
+      const message = String(req.body?.summary || req.body?.message || "").trim().slice(0, 2000);
+      const orderId = req.body?.orderId ? String(req.body.orderId).trim().slice(0, 50) : null;
+
+      if (!message) {
+        return res.status(400).json({ message: "Please include a short description for support." });
+      }
+
+      const id = crypto.randomUUID();
+      const ticketNumber = `TKT-${Math.floor(100000 + Math.random() * 900000)}`;
+      const conn = await db.getConnection();
+      try {
+        await conn.beginTransaction();
+        await conn.execute(
+          `INSERT INTO support_tickets (id, ticket_number, user_id, order_id, category, subject, priority, status)
+           VALUES (?, ?, ?, ?, 'enquiry', ?, 'normal', 'open')`,
+          [id, ticketNumber, req.user.id, orderId, subject]
+        );
+        await conn.execute(
+          `INSERT INTO support_messages (id, ticket_id, sender_user_id, sender_role, message, is_internal)
+           VALUES (?, ?, ?, ?, ?, 0)`,
+          [crypto.randomUUID(), id, req.user.id, req.user.role, message]
+        );
+        await conn.commit();
+      } catch (err) {
+        await conn.rollback().catch(() => {});
+        throw err;
+      } finally {
+        conn.release();
+      }
+
+      return res.status(201).json({
+        ticketId: id,
+        ticketNumber,
+        status: "open",
+        message: `Support ticket ${ticketNumber} created.`
+      });
+    } catch (error) {
+      if (error.code === "ER_NO_SUCH_TABLE") {
+        return res.status(503).json({
+          message: "Support tickets are unavailable right now. Please contact support@disek.in."
+        });
+      }
+      console.error("Chat escalate error:", error.code || error.name);
+      return res.status(500).json({ message: "Unable to create support ticket." });
+    }
+  });
   app.post(
     "/api/chat/feedback",
     requireAuth,

@@ -32,6 +32,16 @@ disek/
 
 ## Local Setup
 
+### One-Command Root Scripts (from `disek/`)
+```powershell
+npm run dev            # Runs Express backend (server/) + Vite frontend (client/) together
+npm run db:setup       # Idempotent schema + migrations + 86-product catalogue seed
+npm run db:demo        # Non-production demo staff accounts (refuses NODE_ENV=production)
+npm run build          # Builds client/dist
+npm run validate:glbs  # Validates all 21 GLB models in client/public/models/
+npm run smoke          # Runs automated API smoke tests (uses SMOKE_API_URL or live Railway)
+```
+
 ### 1. Database
 Create a MySQL database (`sportify_studio`) and run the SQL files listed in [`database/README.md`](./database/README.md) **in exact order**.
 

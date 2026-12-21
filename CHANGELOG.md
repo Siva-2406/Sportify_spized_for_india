@@ -2,6 +2,17 @@
 
 All changes made while merging **Repo A (`sportify_studio`)** and **Repo B (`Sportify_spized_for_india`)** into the `disek/` monorepo.
 
+## [Reliability Batch 1 — Connections, Contract Fix & Smoke Tests] (2026-12-21)
+
+### Added
+- **Root `package.json` & `scripts/dev.js`:** One-command local runner (`npm run dev`), plus `db:setup`, `db:demo`, `build`, `validate:glbs`, and `smoke` scripts. Zero extra dependencies.
+- **`POST /api/chat/escalate` in `server/chatRoutes.js`:** Fixed the missing-route mismatch called by `client/src/features/Chatbot/services/chatApi.js`; now inserts a real ticket into Phase E `support_tickets` + `support_messages` inside a DB transaction.
+- **`server/scripts/smokeTest.js`:** Automated HTTP smoke test suite checking `/health`, `/api/health`, 15-sport live catalogue, payment config safety, chat availability, unauthenticated `401` guards on 8 protected endpoints, and non-leaking invalid login handling.
+
+### Changed
+- **`server/server.js`:** Hardened MySQL connection pool with `queueLimit: 50`, `connectTimeout: 10000`, `enableKeepAlive: true`, and `keepAliveInitialDelay: 10000`.
+- **`README.md`:** Added Root Commands section and updated missing `server/.env` local checklist.
+
 ## [Phase E — Production, Support & Team/Club Portals + 3D Studio Upgrade] (2026-12-21)
 
 ### Added

@@ -1,0 +1,16 @@
+{
+  "name": "disek-spized-india",
+  "private": true,
+  "version": "1.0.0",
+  "description": "DISEK - Spized for India monorepo (React/Vite client + Express 5/MySQL server)",
+  "scripts": {
+    "dev": "node scripts/dev.js",
+    "dev:client": "npm --prefix client run dev",
+    "dev:server": "npm --prefix server run dev",
+    "build": "npm --prefix client run build",
+    "db:setup": "npm --prefix server run init-db",
+    "db:demo": "npm --prefix server run seed:demo",
+    "validate:glbs": "node server/scripts/validateGlbs.js",
+    "smoke": "node server/scripts/smokeTest.js"
+  }
+}
