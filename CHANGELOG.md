@@ -2,6 +2,12 @@
 
 All changes made while merging **Repo A (`sportify_studio`)** and **Repo B (`Sportify_spized_for_india`)** into the `disek/` monorepo.
 
+## [Removed Team Pro Subscription Model] (2026-12-21)
+
+### Removed
+- Removed Team Pro ₹10 subscription paywall, routes, API client, Admin Subscriptions page, and `subscriptionRoutes.js` / `016_team_pro_subscription.sql` (no database tables dropped in production — safe non-destructive removal).
+- Restored **free open access** to the **Team & Club Portal** (`/team`), while **keeping** CSV roster import, bulk quotations, and the **Sign-Out Confirmation Modal** (`SignOutConfirmModal.jsx`).
+
 ## [Sportify Team Pro Subscription — ₹10 / 30 Days & Sign-Out Confirmation] (2026-12-21)
 
 ### Added
