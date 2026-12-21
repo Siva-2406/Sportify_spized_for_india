@@ -37,7 +37,9 @@ import {
   AdminStaffPage
 } from "../../features/AdminDashboard/pages/AdminPortalPages";
 import { ProtectedRoute } from "../../components/ProtectedRoute";
+import { RouteTitleUpdater } from "../../components/RouteTitleUpdater";
 import { PortalShellPage } from "../../features/Portals/PortalShellPage";
+import { NotFoundPage } from "../../features/About/pages/NotFoundPage";
 import { ContactPage } from "../../features/Contact";
 import {
   AboutPage,
@@ -51,7 +53,9 @@ import {
 import { ReviewsPage } from "../../features/Reviews";
 export function AppRoutes() {
   return (
-    <Routes>
+    <>
+      <RouteTitleUpdater />
+      <Routes>
       <Route path="/admin/login" element={<AdminLoginPage />} />
 
       <Route
@@ -180,8 +184,9 @@ export function AppRoutes() {
         <Route path="/privacy" element={<PrivacyPolicyPage />} />
         <Route path="/terms" element={<TermsPage />} />
 
-        <Route path="*" element={<Navigate to="/" replace />} />
+        <Route path="*" element={<NotFoundPage />} />
       </Route>
     </Routes>
+    </>
   );
 }

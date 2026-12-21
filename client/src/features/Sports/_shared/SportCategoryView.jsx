@@ -9,6 +9,7 @@ import {
   normalizeCustomerCategory
 } from "../../../constants/customerCategories";
 import { SPORT_EDITORIAL_GALLERY } from "../../../constants/mediaAssets";
+import { SportImage } from "../../../components/ui";
 import { useUserLibrary, useCatalogue } from "../../../hooks";
 import { formatINR } from "../../../utils/formatters";
 import "../styles/sports.css";
@@ -146,13 +147,15 @@ export function SportCategoryView({ sportConfig: staticSportConfig }) {
           </div>
 
           <div className="sport-hero-visual">
-            {heroActionImg && (
-              <img
-                src={heroActionImg}
-                alt={`${sportDisplayName} Indian team sportswear showcase`}
-                className="sport-hero-photo"
-              />
-            )}
+            <SportImage
+              sportSlug={sportConfig.slug}
+              sportName={sportDisplayName}
+              src={heroActionImg}
+              alt={`${sportDisplayName} custom sportswear showcase`}
+              aspectRatio="16 / 9"
+              priority
+              className="sport-hero-photo"
+            />
             <GarmentIllustration2D
               garmentType={sportConfig.products[0].garmentType}
               customerCategory={visualCategory}

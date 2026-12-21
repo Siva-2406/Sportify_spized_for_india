@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link, useLocation, useNavigate, useSearchParams } from "react-router-dom";
-import { Lock, LogIn, Mail, User, UserPlus } from "lucide-react";
+import { Eye, EyeOff, Lock, LogIn, Mail, User, UserPlus } from "lucide-react";
 import { useAuth, useToast } from "../../../hooks";
 import "../styles/auth.css";
 import { GoogleSignInButton, isGoogleAuthEnabled } from "../components/GoogleSignInButton";
@@ -18,6 +18,7 @@ export function AuthPage({ defaultMode = "login" }) {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState("");
 
@@ -171,13 +172,21 @@ export function AuthPage({ defaultMode = "login" }) {
             <div className="si-input-icon">
               <Lock size={15} />
               <input
-                type="password"
+                type={showPassword ? "text" : "password"}
                 minLength={8}
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="Minimum 8 characters"
                 required
               />
+              <button
+                type="button"
+                onClick={() => setShowPassword((prev) => !prev)}
+                aria-label={showPassword ? "Hide password" : "Show password"}
+                style={{ background: "transparent", border: "none", padding: 4, cursor: "pointer", color: "var(--ink-secondary)", display: "inline-flex" }}
+              >
+                {showPassword ? <EyeOff size={15} /> : <Eye size={15} />}
+              </button>
             </div>
           </label>
 

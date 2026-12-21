@@ -2,6 +2,19 @@
 
 All changes made while merging **Repo A (`sportify_studio`)** and **Repo B (`Sportify_spized_for_india`)** into the `disek/` monorepo.
 
+## [UI/UX Batch 3 — Page-by-Page UX, 404, Route Titles, Password Toggle] (2026-12-21)
+
+### Added
+- **`client/src/features/About/pages/NotFoundPage.jsx`:** Branded, accessible 404 page replacing the silent catch-all redirect.
+- **`client/src/components/RouteTitleUpdater.jsx`:** Sets descriptive route-level `document.title` (`DISEK – Spized for India`) across storefronts, 3D studios, auth, and staff portals.
+
+### Changed
+- **`client/index.html`:** Updated `<title>` and Open Graph meta tags to `DISEK – Spized for India`.
+- **`client/src/app/routes/AppRoutes.jsx`:** Wired `<RouteTitleUpdater />` and `<NotFoundPage />`.
+- **`client/src/features/Sports/_shared/SportCategoryView.jsx`:** Upgraded sport hero visual to `<SportImage priority />` (anti-CLS `aspect-ratio`, `fetchPriority="high"`, branded gradient fallback for the 4 pending sports).
+- **`client/src/features/Authentication/pages/AuthPage.jsx` & `AdminLoginPage.jsx`:** Added accessible password visibility toggle (`Eye` / `EyeOff`).
+- **`README.md`:** Added Design System, Sport Images, and `CREDITS.md` guide.
+
 ## [UI/UX Batch 2 — AI-Generated Sport Images & CREDITS] (2026-12-21)
 
 ### Added

@@ -105,6 +105,15 @@ npm run dev             # Starts app at http://localhost:5173
 
 ---
 
+## Design System & Sport Images
+
+- **Tokens:** `client/src/styles/tokens.css` defines the colour palette (with WCAG AA-safe `--tricolour-saffron-btn`), typography scale, spacing scale, radii, shadows, z-index tiers, and dark-mode calibration.
+- **Reusable UI Primitives:** `client/src/components/ui/` (`Button`, `Badge`, `Card`, `Input`, `Select`, `Textarea`, `Skeleton`, `Spinner`, `EmptyState`, `ErrorState`, `Modal`, `Drawer`, `Tabs`, `Pagination`, `SportImage`).
+- **Sport Images:** Stored locally under `client/public/images/sports/<slug>/hero.jpg` (zero hotlinking) and attributed in [`client/public/images/CREDITS.md`](./client/public/images/CREDITS.md). To add or replace a sport image, place the licensed/generated file at `client/public/images/sports/<slug>/hero.jpg`, update `SPORT_EDITORIAL_GALLERY` in `client/src/constants/mediaAssets.js`, and record it in `CREDITS.md`.
+- **Pending images:** `boxing`, `chess`, `handball`, and `swimming` render a clean branded gradient + icon fallback via `<SportImage />` until images are added.
+
+---
+
 ## Admin Portal & Restricted Admin Google Sign-In
 
 - **Login URL:** `/admin/login` (separate from customer `/login`).
