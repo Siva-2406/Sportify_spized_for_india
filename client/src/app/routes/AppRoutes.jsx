@@ -41,6 +41,7 @@ import { RouteTitleUpdater } from "../../components/RouteTitleUpdater";
 import { ProductionPortalPage } from "../../features/Portals/ProductionPortalPage";
 import { SupportPortalPage } from "../../features/Portals/SupportPortalPage";
 import { TeamPortalPage } from "../../features/Portals/TeamPortalPage";
+import { PortalsHubPage } from "../../features/Portals/PortalsHubPage";
 import { NotFoundPage } from "../../features/About/pages/NotFoundPage";
 import { ContactPage } from "../../features/Contact";
 import {
@@ -155,6 +156,7 @@ export function AppRoutes() {
         })}
 
         <Route path="/products" element={<ProductsPage />} />
+        <Route path="/portals" element={<PortalsHubPage />} />
         <Route path="/reviews" element={<ReviewsPage />} />
         <Route path="/products/:productId" element={<ProductDetailsPage />} />
         <Route path="/wishlist" element={<WishlistPage />} />

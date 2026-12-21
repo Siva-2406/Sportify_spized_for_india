@@ -74,6 +74,7 @@ export function Header() {
               {t("nav.studio3d")}
             </NavLink>
             <NavLink to="/how-it-works">{t("nav.howItWorks")}</NavLink>
+            <NavLink to="/portals">Portals</NavLink>
             <NavLink to="/about">{t("nav.about")}</NavLink>
           </nav>
 

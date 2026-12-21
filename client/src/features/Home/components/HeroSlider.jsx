@@ -10,19 +10,19 @@ const HERO_SLIDES = [
     image: MEDIA_ASSETS.heroTricolourTeam,
     alt: "Indian athletes in custom saffron, navy, and green DISEK – Spized for India team jerseys under stadium floodlights",
     kickerKey: "hero.kicker",
-    kickerDefault: "DISEK INDIA · TRICOLOUR CUSTOM TEAMWEAR",
+    kickerDefault: "DISEK · SPIZED FOR INDIA",
     titleKey: "hero.title",
-    titleDefault: "Design Your Team. Wear Your Identity.",
+    titleDefault: "DESIGN YOUR GAME. WEAR YOUR IDENTITY.",
     subtitleKey: "hero.subtitle",
     subtitleDefault:
-      "Customize match-grade Indian sportswear across 15 sports with live 360° sculpted 3D previews, tricolour palettes, and direct squad roster ordering.",
-    primaryCta: { labelKey: "hero.ctaStudio", defaultLabel: "Start 3D Customization", to: "/customize/cricket", icon: Box },
-    secondaryCta: { labelKey: "hero.ctaSports", defaultLabel: "Explore 15 Sports", to: "/sports" }
+      "Create personalized sportswear with interactive 3D customization, team designs and premium sportswear collections.",
+    primaryCta: { labelKey: "hero.ctaStudio", defaultLabel: "Start Customizing", to: "/customize/cricket", icon: Box },
+    secondaryCta: { labelKey: "hero.ctaSports", defaultLabel: "Explore Sports", to: "/sports" }
   },
   {
     id: "slide-studio",
     image: MEDIA_ASSETS.heroCustomStudio,
-    alt: "Tailored breathable mesh Indian sports jerseys displayed in the Sportify custom design studio",
+    alt: "Tailored breathable mesh Indian sports jerseys displayed in the DISEK custom design studio",
     kickerKey: "heroSlider.slide2Kicker",
     kickerDefault: "INTERACTIVE 360° 3D GARMENT STUDIO",
     titleKey: "heroSlider.slide2Title",

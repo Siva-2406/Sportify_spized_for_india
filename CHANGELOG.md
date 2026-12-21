@@ -2,6 +2,17 @@
 
 All changes made while merging **Repo A (`sportify_studio`)** and **Repo B (`Sportify_spized_for_india`)** into the `disek/` monorepo.
 
+## [UI/UX Redesign Branch — Restored DISEK Intro, 5-Portal Hub & Hero Alignment] (2026-12-21)
+
+### Added
+- **Connected GitHub remote `origin` (`https://github.com/Siva-2406/Sportify_spized_for_india.git`)** read-only and created branch **`feature/full-project-ui-ux-redesign`** from `disek-upgrade` (never modified `main`).
+- **`client/src/features/Portals/PortalsHubPage.jsx` (`/portals`):** Five-portal selection dashboard (Customer, Admin, Production, Team/Club, Customer Support) with coordinated icons/accents and `"Shared Backend, Database and Storage."` footer bar. Linked in `Header.jsx`.
+- **Single-stroke `K` glyph in `client/src/features/Intro/utils/svgTextStrokes.js`:** Matches the exact `20x28` vector grid for animated handwriting of `DISEK`.
+
+### Changed
+- **Restored original animated loading screen (`client/src/features/Intro/components/SportifyIntro.jsx`):** Mounted in `App.jsx` so it plays **once per session** on initial site open (not on every route navigation). Preserved 100% of the original 15-sport icon fly-in, `JerseyHeroSvg`, fountain-pen handwriting stroke animation, exact timings (`1650/2250/3700/4250/4650ms`), `Skip Intro`, `Escape`, and `prefers-reduced-motion` bypass; updated ONLY the text from `SPORTIFY FOR INDIA / BY SPIZED` to **`DISEK / SPIZED FOR INDIA`**.
+- **`client/src/features/Home/components/HeroSlider.jsx`:** Updated Slide 1 heading to **`DESIGN YOUR GAME. WEAR YOUR IDENTITY.`**, supporting text, CTAs (`Start Customizing` / `Explore Sports`), and Slide 2 alt text (`Sportify` → `DISEK`).
+
 ## [Reliability Batch 4 — 3D GLB Sourcing Audit & Archetype Matrix] (2026-12-21)
 
 ### Changed

@@ -6,7 +6,7 @@ import { JerseyHeroSvg } from "./JerseyHeroSvg";
 import { buildStrokeLineLayout } from "../utils/svgTextStrokes";
 import "../styles/intro.css";
 
-const SESSION_KEY = "sportify_india_intro_seen_v1";
+const SESSION_KEY = "disek_india_intro_seen_v1";
 
 function shouldBypassIntro() {
   if (typeof window === "undefined") return true;
@@ -28,11 +28,11 @@ export function SportifyIntro({ onComplete }) {
   const [stage, setStage] = useState(1); // 1: 15 sports in, 2: converge + jersey, 3: pen writing, 4: hold lockup, 5: fade out
 
   const line1 = useMemo(
-    () => buildStrokeLineLayout("SPORTIFY FOR INDIA", { scale: 1.02, letterGap: 5.5, startY: 16 }),
+    () => buildStrokeLineLayout("DISEK", { scale: 1.38, letterGap: 9.5, startY: 14 }),
     []
   );
   const line2 = useMemo(
-    () => buildStrokeLineLayout("BY SPIZED", { scale: 0.72, letterGap: 6.5, startY: 64 }),
+    () => buildStrokeLineLayout("SPIZED FOR INDIA", { scale: 0.68, letterGap: 6.2, startY: 66 }),
     []
   );
 
@@ -116,7 +116,7 @@ export function SportifyIntro({ onComplete }) {
         transition={{ duration: 0.4, ease: "easeOut" }}
       >
         <div className="si-intro-top-bar" aria-hidden="true" />
-        <h2 className="si-intro-sr-title">SPORTIFY FOR INDIA — BY SPIZED</h2>
+        <h2 className="si-intro-sr-title">DISEK — SPIZED FOR INDIA</h2>
 
         <button
           type="button"
@@ -196,9 +196,9 @@ export function SportifyIntro({ onComplete }) {
                   <svg
                     viewBox="0 0 600 106"
                     className="si-intro-handwriting-svg"
-                    aria-label="SPORTIFY FOR INDIA BY SPIZED"
+                    aria-label="DISEK SPIZED FOR INDIA"
                   >
-                    {/* Line 1: SPORTIFY FOR INDIA */}
+                    {/* Line 1: DISEK */}
                     {line1.glyphs.map((g, idx) => (
                       <g
                         key={`l1-${idx}-${g.char}`}
@@ -212,7 +212,7 @@ export function SportifyIntro({ onComplete }) {
                       </g>
                     ))}
 
-                    {/* Line 2: BY SPIZED */}
+                    {/* Line 2: SPIZED FOR INDIA */}
                     {line2.glyphs.map((g, idx) => {
                       const delayMs = Math.round((line1.glyphs.length * 45) + 80 + idx * 45);
                       return (
