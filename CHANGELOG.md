@@ -2,6 +2,17 @@
 
 All changes made while merging **Repo A (`sportify_studio`)** and **Repo B (`Sportify_spized_for_india`)** into the `disek/` monorepo.
 
+## [UI/UX Batch 2 — AI-Generated Sport Images & CREDITS] (2026-12-21)
+
+### Added
+- **11 dedicated AI-generated sport image sets (13 JPG files)** under `client/public/images/sports/<slug>/`: `archery`, `athletics`, `badminton` (+ `gallery-1.jpg`), `basketball`, `cricket`, `football` (+ `gallery-1.jpg`), `hockey`, `kabaddi`, `kho-kho`, `tennis`, `volleyball`.
+- **`client/public/images/CREDITS.md`:** Full attribution labelling every image as AI-generated and listing the 4 pending sports (`boxing`, `chess`, `handball`, `swimming`) that hit image-generation quota `429`.
+- **`client/src/components/ui/SportImage.jsx`:** Lazy-loading, `aspect-ratio` anti-CLS, `fetchPriority="high"` hero support, meaningful `alt`, and branded gradient + icon fallback for missing/failed images.
+- **`database/migrations/013_sport_images.sql`:** Additive migration adding nullable `image_url` and `banner_url` columns to `catalog_sports` and setting paths for the 11 populated sports only.
+
+### Changed
+- **`client/src/constants/mediaAssets.js`:** Wired `SPORT_EDITORIAL_GALLERY` to the 11 local sport image paths (and empty arrays for the 4 pending sports so the UI shows the honest gradient fallback instead of unrelated photos).
+
 ## [UI/UX Batch 1 — Design System & Global Layout] (2026-12-21)
 
 ### Added

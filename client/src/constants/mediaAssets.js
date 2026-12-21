@@ -22,22 +22,25 @@ export const MEDIA_ASSETS = {
   categoryKids: catKidsSportswear
 };
 
+// Dedicated per-sport AI-generated imagery (served from client/public/images/sports/)
+// See client/public/images/CREDITS.md for attribution & pending sports.
 export const SPORT_EDITORIAL_GALLERY = {
-  cricket: [sportCricketEditorial, heroTricolourTeam, sportTeamKits],
-  kabaddi: [sportTeamKits, sportMultiAction, heroTricolourTeam],
-  khokho: [sportMultiAction, heroTricolourTeam, catKidsSportswear],
-  badminton: [catWomenSportswear, sportMultiAction, heroCustomStudio],
-  football: [heroTricolourTeam, sportTeamKits, heroSportifyIndia],
-  archery: [catMenSportswear, sportMultiAction, heroCustomStudio],
-  boxing: [heroSportifyIndia, catMenSportswear, sportMultiAction],
-  athletics: [sportMultiAction, catWomenSportswear, heroTricolourTeam],
-  hockey: [heroTricolourTeam, sportTeamKits, catMenSportswear],
-  volleyball: [sportTeamKits, sportMultiAction, catWomenSportswear],
-  chess: [heroCustomStudio, catKidsSportswear, catMenSportswear],
-  swimming: [sportMultiAction, catWomenSportswear, catKidsSportswear],
-  basketball: [heroSportifyIndia, heroTricolourTeam, sportTeamKits],
-  handball: [sportTeamKits, heroTricolourTeam, catMenSportswear],
-  tennis: [catWomenSportswear, catMenSportswear, heroCustomStudio]
+  archery: ["/images/sports/archery/hero.jpg"],
+  athletics: ["/images/sports/athletics/hero.jpg"],
+  badminton: ["/images/sports/badminton/hero.jpg", "/images/sports/badminton/gallery-1.jpg"],
+  basketball: ["/images/sports/basketball/hero.jpg"],
+  boxing: [], // Pending image generation quota — UI renders SportImage gradient fallback
+  chess: [], // Pending image generation quota — UI renders SportImage gradient fallback
+  cricket: ["/images/sports/cricket/hero.jpg"],
+  football: ["/images/sports/football/hero.jpg", "/images/sports/football/gallery-1.jpg"],
+  handball: [], // Pending image generation quota — UI renders SportImage gradient fallback
+  hockey: ["/images/sports/hockey/hero.jpg"],
+  kabaddi: ["/images/sports/kabaddi/hero.jpg"],
+  khokho: ["/images/sports/kho-kho/hero.jpg"],
+  "kho-kho": ["/images/sports/kho-kho/hero.jpg"],
+  swimming: [], // Pending image generation quota — UI renders SportImage gradient fallback
+  tennis: ["/images/sports/tennis/hero.jpg"],
+  volleyball: ["/images/sports/volleyball/hero.jpg"]
 };
 
 export function getCategoryPreviewImage(categoryId) {
