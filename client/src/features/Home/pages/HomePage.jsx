@@ -9,13 +9,33 @@ import {
   Sparkles,
   Users
 } from "lucide-react";
-import { MEDIA_ASSETS, getCategoryPreviewImage } from "../../../constants/mediaAssets";
+import { MEDIA_ASSETS, SPORT_EDITORIAL_GALLERY, getCategoryPreviewImage } from "../../../constants/mediaAssets";
 import { CATEGORY_LIST } from "../../../constants/customerCategories";
 import { formatINR } from "../../../utils/formatters";
 import { useCatalogue } from "../../../hooks";
+import { SportImage } from "../../../components/ui";
 import { GarmentIllustration2D } from "../../Customizer";
 import { HeroSlider } from "../components/HeroSlider";
 import "../styles/home.css";
+
+const HOME_FAQS = [
+  {
+    q: "How do I design a custom jersey?",
+    a: "Choose any of our 15 sports, select a garment, and open the 3D Studio to customize zone colours, 20 procedural patterns, team text, player numbers, and logos. Garments without a 3D mesh automatically use our 2D customizer fallback."
+  },
+  {
+    q: "Can teams and clubs place bulk kit orders?",
+    a: "Yes. Use the Team & Club Portal (/team) to create your team profile, add a player roster (with duplicate jersey number protection), and submit bulk quotation requests starting from 5 kits."
+  },
+  {
+    q: "Which payment methods are supported?",
+    a: "Cash on Delivery (COD) is always available. Razorpay test-mode online payments activate automatically when configured on the server; all order totals are computed server-side in INR."
+  },
+  {
+    q: "How do I track an order or get help?",
+    a: "Sign in to view your order history and tracking timeline under Orders, or open the Disek assistant to escalate a ticket directly to our Customer Support Portal."
+  }
+];
 
 const FEATURED_PRODUCT_IDS = [
   "cricket-match-jersey",
@@ -144,27 +164,22 @@ export function HomePage() {
           {ALL_SPORTS.filter(
             (sport) => sport.products.length > 0
           ).map((sport) => {
-            const lead = sport.products[0];
-            const tpl = sport.templates[0];
             const sportDisplayName = t(`sports.names.${sport.slug}`, { defaultValue: sport.name });
+            const heroSrc = SPORT_EDITORIAL_GALLERY[sport.slug]?.[0] || null;
             return (
               <Link
                 key={sport.id}
                 to={`/sports/${sport.slug}`}
                 className="si-home-sport-tile si-card"
+                style={{ overflow: "hidden" }}
               >
-                <div className="si-home-sport-art">
-                  <GarmentIllustration2D
-                    garmentType={lead.garmentType}
-                    colour={tpl.colours.body}
-                    secondary={tpl.colours.secondary}
-                    accent={tpl.colours.trim || "#FFFFFF"}
-                    sleeveStyle={lead.sleeveOptions?.[0] || "half"}
-                    collarStyle={lead.collarOptions?.[0] || "round"}
-                    pattern={tpl.patternId}
-                    name={sport.name}
-                    number="10"
-                    size={112}
+                <div className="si-home-sport-art" style={{ padding: 0 }}>
+                  <SportImage
+                    sportSlug={sport.slug}
+                    sportName={sportDisplayName}
+                    src={heroSrc}
+                    alt={`${sportDisplayName} custom sportswear kits`}
+                    aspectRatio="4 / 3"
                   />
                 </div>
                 <div className="si-home-sport-copy">
@@ -306,6 +321,7 @@ export function HomePage() {
             <img
               src={MEDIA_ASSETS.cricketEditorial}
               alt="Custom Indian cricket team match jersey"
+              loading="lazy"
             />
             <div className="si-editorial-body">
               <span className="si-kicker">{t("home.editorialCricketKicker")}</span>
@@ -322,17 +338,83 @@ export function HomePage() {
             <img
               src={MEDIA_ASSETS.teamKitsEditorial}
               alt="Multi-sport Indian team kits lineup"
+              loading="lazy"
             />
             <div className="si-editorial-body">
               <span className="si-kicker">{t("home.editorialBulkKicker")}</span>
               <h3>{t("home.editorialBulkTitle")}</h3>
               <p>{t("home.editorialBulkDesc")}</p>
-              <Link to="/contact" className="si-btn si-btn-green si-btn-sm">
-                <Users size={15} />
-                {t("home.editorialBulkBtn")}
-              </Link>
+              <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
+                <Link to="/team" className="si-btn si-btn-green si-btn-sm">
+                  <Users size={15} />
+                  {t("home.editorialBulkBtn")}
+                </Link>
+                <Link to="/contact" className="si-btn si-btn-outline si-btn-sm">
+                  Contact Sales
+                </Link>
+              </div>
             </div>
           </div>
+        </div>
+      </section>
+
+      {/* 6B. Try the AI Design Assistant Teaser */}
+      <section className="si-container si-section">
+        <div
+          className="si-card"
+          style={{
+            padding: "28px clamp(20px, 4vw, 40px)",
+            display: "flex",
+            flexWrap: "wrap",
+            alignItems: "center",
+            justifyContent: "space-between",
+            gap: 20,
+            background: "linear-gradient(135deg, rgba(6,3,141,0.06) 0%, rgba(217,77,12,0.08) 100%)"
+          }}
+        >
+          <div style={{ maxWidth: 620 }}>
+            <span className="si-kicker">AI-ASSISTED DESIGN</span>
+            <h2 className="si-section-title" style={{ marginTop: 6, marginBottom: 8 }}>
+              Describe your kit, preview it in seconds
+            </h2>
+            <p className="si-section-subtitle" style={{ margin: 0 }}>
+              Open the 3D Studio and try prompts like &ldquo;Navy and saffron cricket jersey with chevron pattern, number 18&rdquo;.
+              All colour and pattern outputs are strictly validated before applying to your kit.
+            </p>
+          </div>
+          <Link to="/customize/cricket" className="si-btn si-btn-primary">
+            <Sparkles size={16} aria-hidden="true" />
+            Try AI Designer in Studio
+          </Link>
+        </div>
+      </section>
+
+      {/* 6C. Frequently Asked Questions */}
+      <section className="si-container si-section">
+        <div className="si-section-header">
+          <div>
+            <span className="si-kicker">COMMON QUESTIONS</span>
+            <h2 className="si-section-title">Frequently Asked Questions</h2>
+          </div>
+          <Link to="/faq" className="si-btn si-btn-outline si-btn-sm">
+            Full FAQ <ArrowRight size={14} />
+          </Link>
+        </div>
+        <div style={{ display: "grid", gap: 10 }}>
+          {HOME_FAQS.map((item) => (
+            <details
+              key={item.q}
+              className="si-card"
+              style={{ padding: "14px 18px" }}
+            >
+              <summary style={{ cursor: "pointer", fontWeight: 700, fontSize: 15 }}>
+                {item.q}
+              </summary>
+              <p style={{ margin: "10px 0 0", fontSize: 14, color: "var(--ink-secondary)", lineHeight: 1.6 }}>
+                {item.a}
+              </p>
+            </details>
+          ))}
         </div>
       </section>
       {/* 7. Why DISEK – Spized for India */}

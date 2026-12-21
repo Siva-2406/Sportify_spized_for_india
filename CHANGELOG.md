@@ -2,6 +2,16 @@
 
 All changes made while merging **Repo A (`sportify_studio`)** and **Repo B (`Sportify_spized_for_india`)** into the `disek/` monorepo.
 
+## [Reliability Batch 3 — Homepage UI Upgrade] (2026-12-21)
+
+### Changed
+- **`client/src/features/Home/pages/HomePage.jsx`:**
+  - Replaced flat `GarmentIllustration2D` SVGs in the 15-sport explorer grid with `<SportImage />` (11 dedicated AI-generated sport photos with lazy loading & fixed `4 / 3` anti-CLS aspect ratio; honest gradient + icon fallback for the 4 pending sports).
+  - Added **"Try AI Designer in Studio"** teaser band linking directly to `/customize/cricket`.
+  - Updated Bulk Team Orders CTA to link directly to the live **Team & Club Portal** (`/team`), keeping `/contact` as a secondary option.
+  - Added native keyboard-accessible **FAQ accordion** (`<details>`/`<summary>`) containing only true project facts (zero fake stats/testimonials).
+  - Added `loading="lazy"` to editorial spotlight images.
+
 ## [Reliability Batch 2 — AI Design & Chatbox Hardening] (2026-12-21)
 
 ### Changed
