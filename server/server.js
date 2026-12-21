@@ -23,6 +23,7 @@ const {
 } = require("./orderTrackingRoutes");
 const { authorize } = require("./authMiddleware");
 const { registerAdminPortalRoutes } = require("./adminPortalRoutes");
+const { registerPaymentRoutes } = require("./payments/paymentRoutes");
 const {
   getAllowedSizes,
   getAllowedFits,
@@ -100,7 +101,16 @@ app.use(
   })
 );
 
-app.use(express.json({ limit: "8mb" }));
+app.use(
+  express.json({
+    limit: "8mb",
+    verify: (req, _res, buf) => {
+      if (req.originalUrl === "/api/payments/webhook") {
+        req.rawBody = buf.toString("utf8");
+      }
+    }
+  })
+);
 app.use(cookieParser());
 
 function getDbSslConfig() {
@@ -1429,6 +1439,11 @@ registerOrderTrackingAndLanguageRoutes(
   requireAuth
 );
 registerAdminPortalRoutes(
+  app,
+  db,
+  requireAuth
+);
+registerPaymentRoutes(
   app,
   db,
   requireAuth

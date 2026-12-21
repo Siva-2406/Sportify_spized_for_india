@@ -2,6 +2,20 @@
 
 All changes made while merging **Repo A (`sportify_studio`)** and **Repo B (`Sportify_spized_for_india`)** into the `disek/` monorepo.
 
+## [Phase D — Payments Provider Layer & Razorpay Test Mode] (2026-12-21)
+
+### Added
+- **`database/migrations/014_payments_provider_upgrade.sql`:** Additive migration adding `payment_status_history` (FK to `payments.id`) to audit every payment state transition. Includes rollback note.
+- **`server/payments/paymentProviders.js`:** Pluggable `PaymentProvider` registry supporting `cod` (Cash on Delivery), `razorpay` (test mode, enabled only when `RAZORPAY_KEY_ID` and `RAZORPAY_KEY_SECRET` are set), and `test_only` (development placeholder, strictly disabled when `NODE_ENV=production`). Implements timing-safe HMAC-SHA256 verification (`crypto.timingSafeEqual`) for both payment and webhook signatures.
+- **`server/payments/paymentRoutes.js`:** Registered `GET /api/payments/config` (public availability, never exposes secrets), `POST /api/payments/create-order` (computes exact amount in INR/paise from MySQL `orders.total`, ignores client-sent totals), `POST /api/payments/verify` (transactional signature verification + `order_status_history` + `audit_logs`), and `POST /api/payments/webhook` (raw-body `x-razorpay-signature` verification for `payment.captured` / `payment.failed`).
+- **`client/src/services/paymentApi.js`:** Centralized client payment API module (`getConfig`, `createOrder`, `verifyRazorpay`), exported from `client/src/services/index.js`.
+- **Unit tests (`scratch/test_payments.js`):** 4/4 passing tests for production gating (`test_only` & missing Razorpay keys disabled), public-only `keyId` exposure, and timing-safe HMAC payment/webhook signature verification.
+
+### Changed
+- **`server/server.js`:** Captures `req.rawBody` for `/api/payments/webhook` and registers `registerPaymentRoutes`.
+- **`server/scripts/initDatabase.js`:** Creates `payment_status_history` idempotently during deployment bootstrap.
+- **`README.md`:** Updated Feature Status and added Phase D Payments & Razorpay setup documentation.
+
 ## [Phase A — Full DISEK – Spized for India Rebrand] (2026-12-21)
 
 ### Added

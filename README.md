@@ -98,8 +98,8 @@ npm run dev             # Starts app at http://localhost:5173
 | 6 Indian languages (`en`, `ta`, `hi`, `bn`, `mr`, `te`) | **Working** |
 | AI Design Assistant & Disek RAG Chatbot | **Working** (requires `GEMINI_API_KEY` or local Ollama) |
 | Google Sign-In (Customer portal, verified-email linking) | **Working** (requires `GOOGLE_CLIENT_ID` / `VITE_GOOGLE_CLIENT_ID` + Google Cloud Authorized JS origins) |
-| DISEK full rebrand (logo, favicon, copy) | **Planned** (Phase A) |
-| Razorpay test-mode payments & webhooks | **Planned** (Phase D) |
+| DISEK full rebrand (logo, favicon, copy) | **Working** (Phase A) |
+| Payments provider layer (COD, Razorpay test mode + webhooks, dev-only `test_only`) | **Working** (Phase D — Razorpay activates once test keys are set in Railway) |
 | Cloudinary uploads (replace base64 in MySQL) | **Planned** |
 | Production, Team/Club, and Support portals | **Planned** (Phase E) |
 
@@ -127,6 +127,23 @@ npm run dev             # Starts app at http://localhost:5173
   ```
   Creates `admin@disek.demo`, `production@disek.demo`, `team@disek.demo`, and `support@disek.demo`. Both the seeder and login endpoint **block `@disek.demo` when `NODE_ENV=production`**.
 - **Roles & Portals:** `customer` (`/dashboard`), `admin` (`/admin/dashboard`), `production` (`/production`), `team` (`/team`), `support` (`/support`).
+
+---
+
+## Payments (Phase D — Provider Layer & Razorpay Test Mode)
+
+- **Endpoints:**
+  - `GET /api/payments/config` — Public provider availability (`cod`, `razorpay`, `test_only`). Exposes only public `keyId`, never secrets.
+  - `POST /api/payments/create-order` — Authenticated; computes exact amount in INR and paise from `orders.total` in MySQL (ignores any client-sent amount).
+  - `POST /api/payments/verify` — Authenticated; verifies Razorpay payment signature using timing-safe HMAC-SHA256 inside a DB transaction, updates `payments` & `orders`, logs `payment_status_history`, `order_status_history`, and `audit_logs`.
+  - `POST /api/payments/webhook` — Verifies `x-razorpay-signature` against raw request body (`req.rawBody`) for `payment.captured` and `payment.failed`.
+- **Provider safety rules:**
+  - `cod` (Cash on Delivery) is always enabled.
+  - `test_only` (development placeholder) is **strictly disabled** when `NODE_ENV=production`.
+  - `razorpay` is enabled only when both `RAZORPAY_KEY_ID` and `RAZORPAY_KEY_SECRET` are set.
+- **Razorpay Test Mode setup (when ready):**
+  1. In **Razorpay Dashboard (Test Mode)**, generate Test API keys and set `RAZORPAY_KEY_ID` (`rzp_test_...`) and `RAZORPAY_KEY_SECRET` in `server/.env` / Railway.
+  2. Create a webhook pointing to `https://disek-api-production.up.railway.app/api/payments/webhook`, subscribe to `payment.captured` and `payment.failed`, and set `RAZORPAY_WEBHOOK_SECRET` in `server/.env` / Railway.
 
 ---
 
