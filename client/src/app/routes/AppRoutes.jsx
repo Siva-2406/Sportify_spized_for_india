@@ -29,6 +29,7 @@ import { AdminNotificationsPage } from "../../features/AdminDashboard/pages/Admi
 import { AdminSettingsPage } from "../../features/AdminDashboard/pages/AdminSettingsPage";
 import { AdminReviewsPage } from "../../features/AdminDashboard/pages/AdminReviewsPage";
 import { AdminLoginPage } from "../../features/AdminDashboard/pages/AdminLoginPage";
+import { AdminSubscriptionsPage } from "../../features/AdminDashboard/pages/AdminSubscriptionsPage";
 import {
   AdminAuditLogsPage,
   AdminInventoryPage,
@@ -114,6 +115,7 @@ export function AppRoutes() {
         <Route path="staff" element={<AdminStaffPage />} />
         <Route path="inventory" element={<AdminInventoryPage />} />
         <Route path="payments" element={<AdminPaymentsPage />} />
+        <Route path="subscriptions" element={<AdminSubscriptionsPage />} />
         <Route path="reports" element={<AdminReportsPage />} />
         <Route path="audit-logs" element={<AdminAuditLogsPage />} />
         <Route path="legacy" element={<AdminDashboardPage />} />

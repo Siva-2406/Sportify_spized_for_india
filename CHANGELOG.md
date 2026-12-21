@@ -2,6 +2,20 @@
 
 All changes made while merging **Repo A (`sportify_studio`)** and **Repo B (`Sportify_spized_for_india`)** into the `disek/` monorepo.
 
+## [Sportify Team Pro Subscription — ₹10 / 30 Days & Sign-Out Confirmation] (2026-12-21)
+
+### Added
+- **`database/migrations/016_team_pro_subscription.sql` & `server/scripts/initDatabase.js`:** Additive migration adding `subscription_plans` (seeded with `team_pro`: `₹10.00 / 30 days`), `customer_subscriptions`, and `subscription_transactions`. Reuses existing Phase E `teams`, `team_roster_members`, and `team_quotations` (zero data deleted on expiry).
+- **`server/subscriptions/subscriptionRoutes.js`:** Public `GET /api/subscriptions/plan`, authenticated `GET /api/subscriptions/me` (auto-marks expired rows), `POST /api/subscriptions/create-order` (authoritative DB price, blocks `test_only` in production), transactional idempotent `POST /api/subscriptions/verify` (timing-safe HMAC-SHA256), and `authorize('admin')`-protected `GET /api/admin/subscriptions` + `PATCH /api/admin/subscriptions/plan` (audit-logged).
+- **`client/src/services/subscriptionApi.js`:** Centralized client API service.
+- **`client/src/components/TeamProPaywallModal.jsx`:** ₹10 / 30 Days subscription popup (benefits, garment-cost-separate notice, one-time manual renewal notice, `Subscribe Now – ₹10`, `Maybe Later`).
+- **`client/src/components/SignOutConfirmModal.jsx`:** Confirmation dialog (`"Are you sure you want to sign out?"`, `"Stay Signed In"`, `"Yes, Sign Out"`, Team Pro reminder) wired into `PortalFrame.jsx`.
+- **`client/src/features/AdminDashboard/pages/AdminSubscriptionsPage.jsx` (`/admin/subscriptions`):** Real-data subscriber stats, revenue, status filter, and editable plan price/duration/active toggle.
+
+### Changed
+- **`client/src/features/Portals/TeamPortalPage.jsx`:** Added live Team Pro access gate, expiry/renewal banner (preserves existing saved teams), and **CSV Roster Import** with duplicate jersey validation.
+- **`server/server.js`, `AppRoutes.jsx`, `AdminLayout.jsx`:** Registered routes and admin sidebar entry.
+
 ## [Visual, Typography, Icons & 6-Language Backend Upgrade] (2026-12-21)
 
 ### Added

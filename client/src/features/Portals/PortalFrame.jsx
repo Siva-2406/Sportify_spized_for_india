@@ -1,16 +1,23 @@
+import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { ExternalLink, LogOut, ShieldCheck } from "lucide-react";
 import { useAuth, useToast } from "../../hooks";
+import { SignOutConfirmModal } from "../../components/SignOutConfirmModal";
 
 export function PortalFrame({ portalName, roleLabel, navItems = [], activeTab, onTabChange, children }) {
   const { user, logout } = useAuth();
   const { showToast } = useToast();
   const navigate = useNavigate();
+  const [confirmOpen, setConfirmOpen] = useState(false);
+  const [signingOut, setSigningOut] = useState(false);
 
-  const handleLogout = async () => {
+  const handleConfirmLogout = async () => {
+    setSigningOut(true);
     await logout();
+    setSigningOut(false);
+    setConfirmOpen(false);
     showToast("Signed out.", "info");
-    navigate("/login");
+    navigate("/");
   };
 
   return (
@@ -76,7 +83,7 @@ export function PortalFrame({ portalName, roleLabel, navItems = [], activeTab, o
           </nav>
         </div>
 
-        <button type="button" className="si-btn si-btn-outline si-btn-sm" onClick={handleLogout}>
+        <button type="button" className="si-btn si-btn-outline si-btn-sm" onClick={() => setConfirmOpen(true)}>
           <LogOut size={14} aria-hidden="true" /> Sign Out
         </button>
       </aside>
@@ -90,6 +97,12 @@ export function PortalFrame({ portalName, roleLabel, navItems = [], activeTab, o
         </header>
         {children}
       </main>
+      <SignOutConfirmModal
+        open={confirmOpen}
+        busy={signingOut}
+        onCancel={() => setConfirmOpen(false)}
+        onConfirm={handleConfirmLogout}
+      />
     </div>
   );
 }

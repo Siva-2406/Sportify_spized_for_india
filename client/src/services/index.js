@@ -6,3 +6,4 @@ export { storageService } from "./storageService";
 export { reviewApi } from "./reviewApi";
 export { paymentApi } from "./paymentApi";
 export { portalsApi } from "./portalsApi";
+export { subscriptionApi } from "./subscriptionApi";

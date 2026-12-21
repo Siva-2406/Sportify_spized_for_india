@@ -69,6 +69,12 @@ const NAV_ITEMS = [
     icon: CreditCard
   },
   {
+    to: "/admin/subscriptions",
+    labelKey: "admin.subscriptions",
+    label: "Team Pro",
+    icon: ShieldCheck
+  },
+  {
     to: "/admin/staff",
     labelKey: "admin.staff",
     label: "Staff",

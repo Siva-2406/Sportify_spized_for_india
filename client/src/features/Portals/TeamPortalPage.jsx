@@ -1,9 +1,10 @@
 import { useCallback, useEffect, useState } from "react";
-import { FileText, Plus, Trash2, Users } from "lucide-react";
+import { Crown, FileText, Plus, Trash2, Upload, Users } from "lucide-react";
 import { PortalFrame } from "./PortalFrame";
-import { portalsApi } from "../../services";
+import { portalsApi, subscriptionApi } from "../../services";
 import { useToast } from "../../hooks";
 import { EmptyState, ErrorState, Spinner } from "../../components/ui";
+import { TeamProPaywallModal } from "../../components/TeamProPaywallModal";
 
 const SIZES = ["XS", "S", "M", "L", "XL", "XXL", "3XL"];
 
@@ -13,11 +14,44 @@ export function TeamPortalPage() {
   const [teams, setTeams] = useState([]);
   const [activeTeamId, setActiveTeamId] = useState("");
   const [rosterData, setRosterData] = useState({ team: null, members: [], quotations: [] });
+  const [subState, setSubState] = useState({
+    loading: true,
+    hasTeamProAccess: false,
+    status: "none",
+    remainingDays: 0,
+    plan: { priceInr: 10, durationDays: 30, name: "Sportify Team Pro" },
+    paymentProviders: {}
+  });
+  const [paywallOpen, setPaywallOpen] = useState(false);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
-  const [newTeam, setNewTeam] = useState({ name: "", sportSlug: "cricket", city: "", primaryColor: "#06038D", secondaryColor: "#FF671F" });
+  const [newTeam, setNewTeam] = useState({ name: "", sportSlug: "cricket", city: "", primaryColor: "#0F172A", secondaryColor: "#EA580C" });
   const [newPlayer, setNewPlayer] = useState({ playerName: "", jerseyNumber: "", size: "M", position: "", isCaptain: false });
   const [newQuote, setNewQuote] = useState({ quantity: 15, notes: "" });
+
+  const loadSubscription = useCallback(async () => {
+    try {
+      const [me, planRes] = await Promise.all([
+        subscriptionApi.getMySubscription(),
+        subscriptionApi.getPlan()
+      ]);
+      const next = {
+        loading: false,
+        hasTeamProAccess: Boolean(me.hasTeamProAccess),
+        status: me.status || "none",
+        remainingDays: me.remainingDays || 0,
+        subscription: me.subscription || null,
+        plan: planRes.plan || me.plan || { priceInr: 10, durationDays: 30, name: "Sportify Team Pro" },
+        paymentProviders: planRes.paymentProviders || {}
+      };
+      setSubState(next);
+      if (!next.hasTeamProAccess) {
+        setPaywallOpen(true);
+      }
+    } catch {
+      setSubState((s) => ({ ...s, loading: false }));
+    }
+  }, []);
 
   const loadTeams = useCallback(async () => {
     setLoading(true);
@@ -47,19 +81,29 @@ export function TeamPortalPage() {
   }, [showToast]);
 
   useEffect(() => {
+    loadSubscription();
     loadTeams();
-  }, [loadTeams]);
+  }, [loadSubscription, loadTeams]);
 
   useEffect(() => {
     if (activeTeamId) loadRoster(activeTeamId);
   }, [activeTeamId, loadRoster]);
 
+  const guardPro = () => {
+    if (!subState.hasTeamProAccess) {
+      setPaywallOpen(true);
+      return false;
+    }
+    return true;
+  };
+
   const handleCreateTeam = async (e) => {
     e.preventDefault();
+    if (!guardPro()) return;
     try {
       const res = await portalsApi.createTeam(newTeam);
       showToast("Team created.", "success");
-      setNewTeam({ name: "", sportSlug: "cricket", city: "", primaryColor: "#06038D", secondaryColor: "#FF671F" });
+      setNewTeam({ name: "", sportSlug: "cricket", city: "", primaryColor: "#0F172A", secondaryColor: "#EA580C" });
       setActiveTeamId(res.id);
       setTab("teams");
       await loadTeams();
@@ -70,7 +114,7 @@ export function TeamPortalPage() {
 
   const handleAddPlayer = async (e) => {
     e.preventDefault();
-    if (!activeTeamId) return;
+    if (!guardPro() || !activeTeamId) return;
     try {
       await portalsApi.addRosterMember(activeTeamId, newPlayer);
       setNewPlayer({ playerName: "", jerseyNumber: "", size: "M", position: "", isCaptain: false });
@@ -82,8 +126,41 @@ export function TeamPortalPage() {
     }
   };
 
+  const handleCsvUpload = async (e) => {
+    const file = e.target.files?.[0];
+    e.target.value = "";
+    if (!file || !guardPro() || !activeTeamId) return;
+    try {
+      const text = await file.text();
+      const lines = text.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
+      let added = 0;
+      let skipped = 0;
+      for (const [idx, line] of lines.entries()) {
+        if (idx === 0 && /name/i.test(line) && /number/i.test(line)) continue;
+        const [playerName, jerseyNumber, size = "M", position = ""] = line.split(",").map((c) => c.trim());
+        if (!playerName || !jerseyNumber) { skipped++; continue; }
+        try {
+          await portalsApi.addRosterMember(activeTeamId, {
+            playerName,
+            jerseyNumber,
+            size: SIZES.includes(size.toUpperCase()) ? size.toUpperCase() : "M",
+            position
+          });
+          added++;
+        } catch {
+          skipped++;
+        }
+      }
+      await loadRoster(activeTeamId);
+      await loadTeams();
+      showToast(`CSV import complete: ${added} added, ${skipped} skipped/duplicates.`, added ? "success" : "warning");
+    } catch {
+      showToast("Unable to parse CSV file.", "error");
+    }
+  };
+
   const handleRemovePlayer = async (memberId) => {
-    if (!activeTeamId) return;
+    if (!guardPro() || !activeTeamId) return;
     try {
       await portalsApi.deleteRosterMember(activeTeamId, memberId);
       await loadRoster(activeTeamId);
@@ -95,7 +172,7 @@ export function TeamPortalPage() {
 
   const handleQuote = async (e) => {
     e.preventDefault();
-    if (!activeTeamId) return;
+    if (!guardPro() || !activeTeamId) return;
     try {
       await portalsApi.requestQuotation(activeTeamId, {
         quantity: Number(newQuote.quantity) || 15,
@@ -118,11 +195,50 @@ export function TeamPortalPage() {
   return (
     <PortalFrame
       portalName="Team & Club Portal"
-      roleLabel="TEAM / CLUB"
+      roleLabel="TEAM PRO"
       navItems={navItems}
       activeTab={tab}
       onTabChange={setTab}
     >
+      {!subState.loading && !subState.hasTeamProAccess && (
+        <div
+          className="si-card"
+          style={{
+            marginBottom: 20,
+            padding: "16px 20px",
+            display: "flex",
+            flexWrap: "wrap",
+            alignItems: "center",
+            justifyContent: "space-between",
+            gap: 12,
+            borderLeft: "4px solid var(--tricolour-saffron)"
+          }}
+        >
+          <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
+            <Crown size={20} style={{ color: "var(--tricolour-saffron)" }} aria-hidden="true" />
+            <div>
+              <strong>
+                {subState.status === "expired"
+                  ? "Your Sportify Team Pro subscription has expired"
+                  : "Unlock Sportify Team Pro"}
+              </strong>
+              <div style={{ fontSize: 13, color: "var(--ink-secondary)" }}>
+                ₹{subState.plan.priceInr} / {subState.plan.durationDays} days (one-time payment, garments billed separately). Existing teams remain safely preserved.
+              </div>
+            </div>
+          </div>
+          <button type="button" className="si-btn si-btn-primary si-btn-sm" onClick={() => setPaywallOpen(true)}>
+            {subState.status === "expired" ? "Renew Subscription" : `Subscribe Now – ₹${subState.plan.priceInr}`}
+          </button>
+        </div>
+      )}
+
+      {!subState.loading && subState.hasTeamProAccess && subState.remainingDays > 0 && (
+        <div style={{ marginBottom: 14, fontSize: 13, color: "var(--status-success)", fontWeight: 600 }}>
+          Sportify Team Pro Active · {subState.remainingDays} day(s) remaining
+        </div>
+      )}
+
       {loading ? (
         <Spinner label="Loading teams..." />
       ) : error ? (
@@ -160,12 +276,12 @@ export function TeamPortalPage() {
         <EmptyState
           icon={Users}
           title="No teams yet"
-          description="Create your first team or club profile to manage player rosters and request bulk kit quotations."
-          action={<button type="button" className="si-btn si-btn-primary si-btn-sm" onClick={() => setTab("create")}>Create Team</button>}
+          description="Create your first team or club profile to manage player rosters, import CSV lists, and request bulk kit quotations."
+          action={<button type="button" className="si-btn si-btn-primary si-btn-sm" onClick={() => (guardPro() ? setTab("create") : null)}>Create Team</button>}
         />
       ) : (
         <div style={{ display: "grid", gap: 20 }}>
-          <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
+          <div style={{ display: "flex", gap: 10, flexWrap: "wrap", alignItems: "center" }}>
             {teams.map((t) => (
               <button
                 key={t.id}
@@ -233,6 +349,10 @@ export function TeamPortalPage() {
                   <input className="si-input" value={newPlayer.position} onChange={(e) => setNewPlayer({ ...newPlayer, position: e.target.value })} />
                 </label>
                 <button type="submit" className="si-btn si-btn-primary si-btn-sm">Add Player</button>
+                <label className="si-btn si-btn-outline si-btn-sm" style={{ cursor: "pointer" }}>
+                  <Upload size={14} aria-hidden="true" /> Import CSV
+                  <input type="file" accept=".csv,text/csv" onChange={handleCsvUpload} style={{ display: "none" }} />
+                </label>
               </form>
 
               <div className="si-table-wrap">
@@ -263,6 +383,17 @@ export function TeamPortalPage() {
           )}
         </div>
       )}
+
+      <TeamProPaywallModal
+        open={paywallOpen}
+        plan={subState.plan}
+        paymentProviders={subState.paymentProviders}
+        onClose={() => setPaywallOpen(false)}
+        onActivated={() => {
+          setPaywallOpen(false);
+          loadSubscription();
+        }}
+      />
     </PortalFrame>
   );
 }

@@ -27,6 +27,7 @@ const { registerPaymentRoutes } = require("./payments/paymentRoutes");
 const { registerProductionRoutes } = require("./portals/productionRoutes");
 const { registerSupportRoutes } = require("./portals/supportRoutes");
 const { registerTeamRoutes } = require("./portals/teamRoutes");
+const { registerSubscriptionRoutes } = require("./subscriptions/subscriptionRoutes");
 const { i18nMiddleware } = require("./i18n/messages");
 const {
   getAllowedSizes,
@@ -1462,6 +1463,7 @@ registerPaymentRoutes(
 registerProductionRoutes(app, db, requireAuth);
 registerSupportRoutes(app, db, requireAuth);
 registerTeamRoutes(app, db, requireAuth);
+registerSubscriptionRoutes(app, db, requireAuth);
 if (process.env.NODE_ENV === "production") {
   const frontendPath = path.join(__dirname, "../client/dist");
 
