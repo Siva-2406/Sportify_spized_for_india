@@ -2,6 +2,12 @@
 
 All changes made while merging **Repo A (`sportify_studio`)** and **Repo B (`Sportify_spized_for_india`)** into the `disek/` monorepo.
 
+## [Typography Update — Montserrat Across Full Website] (2026-12-21)
+
+### Changed
+- **`client/index.html`:** Loaded **Montserrat** (`ital,wght@0,100..900;1,100..900`) via Google Fonts alongside `JetBrains Mono` and all 5 Indic Noto fonts (`Tamil`, `Devanagari`, `Bengali`, `Telugu`).
+- **`client/src/styles/tokens.css`:** Set both `--font-display` and `--font-body` to **`'Montserrat'`** first (keeping Indic Noto fallbacks so all 6 languages render cleanly).
+
 ## [Removed Team Pro Subscription Model] (2026-12-21)
 
 ### Removed

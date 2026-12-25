@@ -60,9 +60,9 @@
   --stage-bg: #EEF2F6;
   --stage-floor: #D8E0EA;
 
-  /* Typography — Inter / Manrope / Poppins + 5 Indic Noto fonts */
-  --font-display: 'Manrope', 'Poppins', 'Inter', 'Noto Sans Tamil', 'Noto Sans Devanagari', 'Noto Sans Bengali', 'Noto Sans Telugu', system-ui, sans-serif;
-  --font-body: 'Inter', 'Noto Sans Tamil', 'Noto Sans Devanagari', 'Noto Sans Bengali', 'Noto Sans Telugu', system-ui, -apple-system, sans-serif;
+  /* Typography — Montserrat across the full site + 5 Indic Noto fallbacks */
+  --font-display: 'Montserrat', 'Noto Sans Tamil', 'Noto Sans Devanagari', 'Noto Sans Bengali', 'Noto Sans Telugu', system-ui, sans-serif;
+  --font-body: 'Montserrat', 'Noto Sans Tamil', 'Noto Sans Devanagari', 'Noto Sans Bengali', 'Noto Sans Telugu', system-ui, -apple-system, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, monospace;
 
   /* Type Scale */
