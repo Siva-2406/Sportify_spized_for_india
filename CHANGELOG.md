@@ -2,6 +2,13 @@
 
 All changes made while merging **Repo A (`sportify_studio`)** and **Repo B (`Sportify_spized_for_india`)** into the `disek/` monorepo.
 
+## [Hero 3s Speed, High-Contrast Metrics, Clean Bento & Studio Caption] (2026-12-27)
+
+### Changed
+- **Hero Slider (`HeroSlider.jsx`, `home.css`):** Changed auto-advance interval to **3 seconds (`3000ms`)**. Added full-frame layered dark gradient scrim + frosted glass dark backing (`rgba(12, 20, 36, 0.78)`) behind the bottom controls & metrics bar (`15`, `75`, `360°`, `INR ₹`) so overlay text is razor-sharp over every slide.
+- **Dedicated Sport Divisions Bento & Marquee (`SportDivisionCard.jsx`, `dedicated-sports.css`):** Removed sport icon pills and colour swatch dots for a cleaner editorial look, deepened the card bottom gradient scrim for strong text contrast, and aligned the CTA cleanly.
+- **3D Studio Stage Caption (`CustomizerStudioShell.jsx`):** Removed the inline `3D Model: ... by Ikal.Ichwan (CC BY 4.0)` text from the viewport caption bar (`client/public/models/CREDITS.md` remains preserved for license records).
+
 ## [Dedicated Sport Divisions — Bento Grid & L→R Seamless Showcase] (2026-12-27)
 
 ### Added

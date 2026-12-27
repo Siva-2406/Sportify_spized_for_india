@@ -31,7 +31,6 @@ import {
 import { ModelViewer } from "../engine/ModelViewer/ModelViewer";
 import { FABRIC_PROFILES } from "../engine/MaterialManager/MaterialManager";
 import {
-  POLO_GLB_ATTRIBUTION,
   shouldUsePoloGlbModel
 } from "../engine/ModelLoader/poloGlbMaterials";
 import type { GlbInspectionReport } from "../engine/ModelLoader/poloGlbMaterials";
@@ -215,36 +214,6 @@ export function CustomizerStudioShell({
     ["round", "v", "vneck", "v-neck"].includes(
       (design.collarStyle ?? "").toLowerCase()
     );
-
-  const isBinaryClothJersey =
-    isPoloGlbActive &&
-    design.garmentType === "jersey" &&
-    ["half", "sleeveless"].includes(
-      design.sleeveStyle ?? ""
-    ) &&
-    ["round", "v", "vneck", "v-neck"].includes(
-      (design.collarStyle ?? "").toLowerCase()
-    );
-
-  const modelAttribution = isPremiumFull
-    ? {
-      title: "Sweater Pack (adapted by DISEK Studio)",
-      author: "MadeByYeshe",
-      license: "CC BY 4.0",
-      sourceUrl: "https://skfb.ly/pCGWO",
-      authorUrl: "https://sketchfab.com/MadeByYeshe",
-      licenseUrl: "https://creativecommons.org/licenses/by/4.0/"
-    }
-    : isBinaryClothJersey
-      ? {
-        title: "Men Regular Apparel Fit Sporty T-Shirt (adapted by DISEK Studio)",
-        author: "BINARYCLOTH",
-        license: "CC BY 4.0",
-        sourceUrl: "https://sketchfab.com/3d-models/men-regular-apparel-fit-sporty-t-shirt-4d055bb8c1e04549a4b2dac7b27ebb2c",
-        authorUrl: "https://sketchfab.com/binaryclothofficial",
-        licenseUrl: "https://creativecommons.org/licenses/by/4.0/"
-      }
-      : POLO_GLB_ATTRIBUTION;
 
   const canTogglePoloGlb = shouldUsePoloGlbModel(
     design.garmentType,
@@ -943,40 +912,7 @@ export function CustomizerStudioShell({
             )}
 
             <div className="cust-stage-caption">
-              {isPoloGlbActive ? (
-                <>
-                  Drag to rotate 360° · Scroll to zoom · 3D Model:{" "}
-                  <a
-                    href={modelAttribution.sourceUrl}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="cust-attribution-link"
-                  >
-                    {modelAttribution.title}
-                  </a>{" "}
-                  by{" "}
-                  <a
-                    href={modelAttribution.authorUrl}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="cust-attribution-link"
-                  >
-                    {modelAttribution.author}
-                  </a>{" "}
-                  (
-                  <a
-                    href={modelAttribution.licenseUrl}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="cust-attribution-link"
-                  >
-                    {modelAttribution.license}
-                  </a>
-                  )
-                </>
-              ) : (
-                "Drag to rotate 360° · Scroll to zoom · Anatomically sculpted 3D garment prototype"
-              )}
+              Drag to rotate 360° · Scroll to zoom · Interactive DISEK 3D Studio
             </div>
           </div>
         </section>

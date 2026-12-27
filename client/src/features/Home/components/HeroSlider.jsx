@@ -4,7 +4,7 @@ import { useTranslation } from "react-i18next";
 import { ArrowRight, Box, ChevronLeft, ChevronRight } from "lucide-react";
 import { MEDIA_ASSETS } from "../../../constants/mediaAssets";
 
-const SLIDE_DURATION_MS = 5500;
+const SLIDE_DURATION_MS = 3000;
 
 const HERO_SLIDES = [
   {
