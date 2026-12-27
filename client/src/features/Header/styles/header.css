@@ -267,28 +267,43 @@
     gap: 8px;
   }
 
+  .si-brand-emblem {
+    width: 24px;
+    height: 24px;
+  }
+
   .si-brand-text strong {
-    font-size: 20px;
+    font-size: 19px;
   }
 
   .si-brand-text small {
-    font-size: 13px;
+    font-size: 12px;
   }
 
   .si-header-actions {
-    gap: 5px;
+    gap: 4px;
   }
 
   .si-icon-btn {
-    width: 34px;
-    height: 34px;
+    width: 32px;
+    height: 32px;
   }
 
   .si-account-link {
-    padding: 6px 8px;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    justify-content: center;
   }
 
   .si-account-link span {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .si-brand-text small,
+  .si-header-actions a[aria-label="Wishlist"] {
     display: none;
   }
 }
