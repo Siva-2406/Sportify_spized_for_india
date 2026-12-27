@@ -2,6 +2,11 @@
 
 All changes made while merging **Repo A (`sportify_studio`)** and **Repo B (`Sportify_spized_for_india`)** into the `disek/` monorepo.
 
+## [Outfit + Inter Typography Pairing] (2026-12-27)
+
+### Changed
+- **`client/index.html` & `client/src/styles/tokens.css`:** Switched `--font-display` from `Montserrat` to **`Outfit`** (`500, 600, 700, 800`) for logo, hero headings, sports titles, navigation highlights, and buttons while keeping **`Inter`** (`400, 500, 600, 700`) for product details, prices, descriptions, checkout, and dashboards.
+
 ## [Home Hero Redesign, Language English Labels & Split Auth UI] (2026-12-27)
 
 ### Added

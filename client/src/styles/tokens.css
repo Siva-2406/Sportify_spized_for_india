@@ -61,8 +61,8 @@
   --stage-bg: #EEF2F6;
   --stage-floor: #D8E0EA;
 
-  /* Typography — Montserrat (display/brand/nav/buttons) + Inter (UI/body/prices/tables) + Indic fallbacks */
-  --font-display: 'Montserrat', 'Noto Sans Tamil', 'Noto Sans Devanagari', 'Noto Sans Bengali', 'Noto Sans Telugu', system-ui, sans-serif;
+  /* Typography — Outfit (logo/hero/sports titles/buttons) + Inter (products/prices/checkout/dashboards) + Indic fallbacks */
+  --font-display: 'Outfit', 'Noto Sans Tamil', 'Noto Sans Devanagari', 'Noto Sans Bengali', 'Noto Sans Telugu', system-ui, sans-serif;
   --font-body: 'Inter', 'Noto Sans Tamil', 'Noto Sans Devanagari', 'Noto Sans Bengali', 'Noto Sans Telugu', system-ui, -apple-system, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, monospace;
 
