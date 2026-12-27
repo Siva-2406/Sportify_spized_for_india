@@ -12,23 +12,30 @@
 
 .sport-hero-kicker {
   display: inline-block;
+  font-family: var(--font-display);
   font-size: 12px;
   font-weight: 700;
-  letter-spacing: 0.08em;
-  color: #FFD1B8;
+  letter-spacing: var(--tracking-kicker);
+  text-transform: uppercase;
+  color: #FFD629;
   margin-bottom: 10px;
 }
 
 .sport-hero h1 {
-  font-size: clamp(2.4rem, 4.2vw, 3.6rem);
-  line-height: 1.04;
+  font-family: var(--font-display);
+  font-size: clamp(2.2rem, 4vw, 3.4rem);
+  font-weight: 800;
+  line-height: 1.06;
+  letter-spacing: var(--tracking-tight);
   margin: 0 0 14px;
   color: #FFFFFF;
 }
 
 .sport-hero p {
+  font-family: var(--font-body);
   font-size: 16px;
-  color: rgba(255, 255, 255, 0.86);
+  line-height: var(--leading-relaxed);
+  color: rgba(255, 255, 255, 0.9);
   max-width: 580px;
   margin: 0 0 24px;
 }

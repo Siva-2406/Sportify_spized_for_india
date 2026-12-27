@@ -61,9 +61,9 @@
   --stage-bg: #EEF2F6;
   --stage-floor: #D8E0EA;
 
-  /* Typography — Montserrat across the full site + 5 Indic Noto fallbacks */
+  /* Typography — Montserrat (display/brand/nav/buttons) + Inter (UI/body/prices/tables) + Indic fallbacks */
   --font-display: 'Montserrat', 'Noto Sans Tamil', 'Noto Sans Devanagari', 'Noto Sans Bengali', 'Noto Sans Telugu', system-ui, sans-serif;
-  --font-body: 'Montserrat', 'Noto Sans Tamil', 'Noto Sans Devanagari', 'Noto Sans Bengali', 'Noto Sans Telugu', system-ui, -apple-system, sans-serif;
+  --font-body: 'Inter', 'Noto Sans Tamil', 'Noto Sans Devanagari', 'Noto Sans Bengali', 'Noto Sans Telugu', system-ui, -apple-system, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, monospace;
 
   /* Type Scale */
@@ -75,6 +75,19 @@
   --text-2xl: 1.5rem;    /* 24px */
   --text-3xl: 2rem;      /* 32px */
   --text-display: clamp(2.25rem, 4vw, 3.5rem);
+
+  /* Line Heights */
+  --leading-tight: 1.1;
+  --leading-snug: 1.25;
+  --leading-normal: 1.5;
+  --leading-relaxed: 1.62;
+
+  /* Letter Spacing */
+  --tracking-tight: -0.02em;
+  --tracking-display: -0.01em;
+  --tracking-normal: 0;
+  --tracking-wide: 0.04em;
+  --tracking-kicker: 0.08em;
 
   /* Spacing Scale (4px grid) */
   --space-1: 4px;

@@ -54,7 +54,7 @@
 
 .si-cat-tab.active {
   background: var(--tricolour-saffron);
-  color: #FFFFFF;
+  color: var(--accent-ink, #101D35);
 }
 
 .si-card-rating {

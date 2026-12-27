@@ -89,9 +89,11 @@
 }
 
 .cust-rail-heading {
-  font-size: 13px;
+  font-size: 12px;
   font-family: var(--font-body);
-  font-weight: 700;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
   color: var(--ink-secondary);
   margin: 0 0 8px;
 }

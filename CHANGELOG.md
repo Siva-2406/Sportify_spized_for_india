@@ -2,6 +2,13 @@
 
 All changes made while merging **Repo A (`sportify_studio`)** and **Repo B (`Sportify_spized_for_india`)** into the `disek/` monorepo.
 
+## [Montserrat + Inter Typography System] (2026-12-27)
+
+### Changed
+- **`client/index.html`:** Loaded **`Montserrat`** (`500, 600, 700, 800`) and **`Inter`** (`400, 500, 600, 700`) via one optimized Google Fonts request alongside `JetBrains Mono` and the 4 Indic Noto fallback fonts (`display=swap`).
+- **`client/src/styles/tokens.css` & `global.css`:** Split `--font-display` (`Montserrat` for brand logo, headings, kickers, hero/promo banners, navigation highlights, and buttons) from `--font-body` (`Inter` for product names, descriptions, prices, forms, tables, checkout, dashboards, chatbot, and general UI). Added standardized `--leading-*` and `--tracking-*` tokens and removed the legacy `Arial` override in `App.css`.
+- **Portals & Readability:** Updated KPI figures (`admin-portal.css`, `admin.css`, `dashboard.css`, `reviews.css`), featured product titles/prices (`home.css`), 3D Studio rail labels (`customizer.css`), and active category tab contrast (`products.css` `#101D35` text on `#FFD629`). Replaced leftover `#FFD1B8` peach accents in `sports.css` and `footer.css` with `#FFD629` yellow.
+
 ## [Removed Indian-Flag / Tricolour Branding & Copy] (2026-12-27)
 
 ### Changed

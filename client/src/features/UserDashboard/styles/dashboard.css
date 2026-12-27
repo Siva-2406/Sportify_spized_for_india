@@ -95,10 +95,12 @@
 
 .si-dash-kpis strong {
   display: block;
-  font-family: var(--font-display);
-  font-size: 30px;
+  font-family: var(--font-body);
+  font-size: 28px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
   color: var(--ink-primary);
-  line-height: 1.1;
+  line-height: 1.15;
 }
 
 .si-dash-kpis span {

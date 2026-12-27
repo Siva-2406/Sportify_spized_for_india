@@ -15,9 +15,13 @@ html {
 body {
   margin: 0;
   min-width: 320px;
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  font-weight: 400;
   background-color: var(--bg-canvas);
   color: var(--ink-primary);
-  line-height: 1.55;
+  line-height: var(--leading-normal);
+  letter-spacing: var(--tracking-normal);
 }
 
 #root {
@@ -31,11 +35,32 @@ h2,
 h3,
 .font-display {
   font-family: var(--font-display);
-  letter-spacing: 0.01em;
+  line-height: var(--leading-snug);
+  letter-spacing: var(--tracking-display);
   text-wrap: balance;
 }
 
+h1 {
+  font-weight: 800;
+  letter-spacing: var(--tracking-tight);
+}
+
+h2 {
+  font-weight: 700;
+}
+
+h3 {
+  font-weight: 600;
+}
+
+input,
+select,
+textarea {
+  font-family: var(--font-body);
+}
+
 .tabular-nums {
+  font-family: var(--font-body);
   font-variant-numeric: tabular-nums;
 }
 
@@ -66,9 +91,10 @@ h3,
   gap: 8px;
   padding: 11px 22px;
   border-radius: var(--radius-md);
-  font-family: var(--font-body);
+  font-family: var(--font-display);
   font-size: 14px;
   font-weight: 600;
+  letter-spacing: 0.01em;
   line-height: 1;
   text-decoration: none;
   white-space: nowrap;
@@ -173,23 +199,29 @@ textarea:focus-visible {
 /* Section Typography */
 .si-kicker {
   display: block;
+  font-family: var(--font-display);
   font-size: 12px;
   font-weight: 700;
-  letter-spacing: 0.08em;
+  letter-spacing: var(--tracking-kicker);
+  text-transform: uppercase;
   color: var(--tricolour-saffron);
   margin-bottom: 6px;
 }
 
 .si-section-title {
-  font-size: clamp(2rem, 3.2vw, 2.75rem);
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
   font-weight: 700;
-  line-height: 1.08;
+  line-height: var(--leading-tight);
+  letter-spacing: var(--tracking-display);
   color: var(--ink-primary);
   margin: 0;
 }
 
 .si-section-subtitle {
+  font-family: var(--font-body);
   font-size: 15px;
+  line-height: var(--leading-relaxed);
   color: var(--ink-secondary);
   max-width: 640px;
   margin: 10px 0 0;
@@ -329,15 +361,18 @@ textarea:focus-visible {
 .si-table {
   width: 100%;
   border-collapse: collapse;
+  font-family: var(--font-body);
   font-size: var(--text-sm);
+  line-height: var(--leading-normal);
 }
 
 .si-table th {
   text-align: left;
   padding: 12px 14px;
+  font-family: var(--font-body);
   font-size: var(--text-xs);
-  font-weight: 700;
-  letter-spacing: 0.04em;
+  font-weight: 600;
+  letter-spacing: var(--tracking-wide);
   text-transform: uppercase;
   color: var(--ink-secondary);
   background: var(--bg-subtle);
