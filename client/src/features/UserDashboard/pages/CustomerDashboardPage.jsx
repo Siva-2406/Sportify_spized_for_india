@@ -176,7 +176,7 @@ export function CustomerDashboardPage() {
     await logout();
     setSigningOut(false);
     setConfirmOpen(false);
-    showToast("Signed out safely.", "info");
+    showToast("YOU'VE BEEN LOGGED OUT — See you again at DISEK!", "info");
     navigate("/");
   };
 

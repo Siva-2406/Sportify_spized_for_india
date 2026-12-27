@@ -2,6 +2,17 @@
 
 All changes made while merging **Repo A (`sportify_studio`)** and **Repo B (`Sportify_spized_for_india`)** into the `disek/` monorepo.
 
+## [Premium UI Animations, Web Audio Sound Effects & Feedback System] (2026-12-27)
+
+### Added
+- **`client/src/services/sound/SoundManager.js` & `client/src/hooks/useSoundEffects.js`:** Lightweight singleton **Web Audio API** synthesizer (0 external audio files, 0 KB network cost) with **9 distinct sounds**: `addToCart`, `orderSuccess`, `logout`, `removeFromCart`, `wishlistAdd`, `wishlistRemove`, `buttonClick`, `error`, and `saveDesign`. Defaults to **OFF** (`localStorage["disek-sound-enabled"]`), guards double-clicks, and handles autoplay blocks gracefully.
+- **`client/src/components/feedback/`:** Reusable `AnimatedCheckmark` (SVG stroke draw + expanding ripple), `SoundToggle` (header ON/OFF indicator), `OrderSuccessModal` (celebration popup with confetti burst + `VIEW MY ORDER` / `CONTINUE SHOPPING`), and `feedback.css` (`prefers-reduced-motion` safe).
+
+### Changed
+- **Order Success (`OrderSuccessPage.jsx`):** Upgraded to animated SVG green checkmark + subtle confetti + `"ORDER PLACED SUCCESSFULLY!"` / `"Your game. Your style. Your order is confirmed!"`, guarded per `orderId` in `sessionStorage` so refresh never replays sounds, and displays `"PAYMENT PENDING"` when online payment is pending.
+- **Logout Flow (`SignOutConfirmModal.jsx`, `AuthContext.jsx`, `CustomerDashboardPage.jsx`):** Upgraded to `"READY TO LEAVE?"` / `"CANCEL"` / `"YES, LOG OUT"` with animated exit door icon; plays `logout` sound strictly after `authApi.logout()` succeeds.
+- **Cart, Wishlist, Save Design & Error Wiring (`CartContext.jsx`, `UserLibraryContext.jsx`, `ToastContext.jsx`, `Header.jsx`):** Added cart-icon bounce (`dk-cart-bounce`), header `<SoundToggle />`, and distinct sound feedback on add/remove cart, wishlist toggle, save design, and error toasts. Compacted `480px` mobile header sizing to prevent overflow.
+
 ## [Customer Registration, Profile, Address Book & Interactive Delivery Map] (2026-12-27)
 
 ### Added

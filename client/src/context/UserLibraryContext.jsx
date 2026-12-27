@@ -1,6 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from "react";
 import { storageService } from "../services";
 import { designApi } from "../services/designApi";
+import { soundManager } from "../services/sound/SoundManager";
 import { useAuth } from "./AuthContext";
 
 const UserLibraryContext = createContext(null);
@@ -55,10 +56,13 @@ function ScopedUserLibraryProvider({ children, accountId, cloud }) {
   const saveDesign = async payload => mutate(async () => {
     if (cloud) {
       if (payload.designId && !remoteDesigns.some(d => d.designId === payload.designId)) throw new Error("Saved design unavailable. Refresh your library first.");
-      return upsert(await (payload.designId ? designApi.update(payload.designId, payload) : designApi.create(payload)));
+      const saved = upsert(await (payload.designId ? designApi.update(payload.designId, payload) : designApi.create(payload)));
+      soundManager.play("saveDesign");
+      return saved;
     }
     const entry = { ...payload, designId: payload.designId || crypto.randomUUID(), savedAt: new Date().toISOString() };
     writeLocal([entry, ...localDesigns.filter(d => d.designId !== entry.designId)]);
+    soundManager.play("saveDesign");
     return entry;
   });
   const duplicateDesign = async id => mutate(async () => {
@@ -87,7 +91,11 @@ function ScopedUserLibraryProvider({ children, accountId, cloud }) {
     const { designId: _designId, ...payload } = entry;
     return upsert(await designApi.create(payload));
   });
-  const toggleWishlist = useCallback(productId => setWishlist(prev => prev.includes(productId) ? prev.filter(id => id !== productId) : [productId, ...prev]), []);
+  const toggleWishlist = useCallback(productId => setWishlist(prev => {
+    const exists = prev.includes(productId);
+    soundManager.play(exists ? "wishlistRemove" : "wishlistAdd");
+    return exists ? prev.filter(id => id !== productId) : [productId, ...prev];
+  }), []);
   const addAddress = useCallback(address => {
     const entry = { ...address, id: address.id || crypto.randomUUID(), createdAt: new Date().toISOString() };
     setSavedAddresses(prev => [entry, ...prev]); return entry;

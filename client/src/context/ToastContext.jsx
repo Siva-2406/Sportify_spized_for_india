@@ -1,5 +1,6 @@
 import { createContext, useCallback, useContext, useState } from "react";
 import { X } from "lucide-react";
+import { soundManager } from "../services/sound/SoundManager";
 
 const ToastContext = createContext(null);
 
@@ -12,6 +13,9 @@ export function ToastProvider({ children }) {
 
   const showToast = useCallback(
     (message, type = "info") => {
+      if (type === "error") {
+        soundManager.play("error");
+      }
       const id = crypto.randomUUID();
       setToasts((prev) => [...prev.slice(-3), { id, message, type }]);
       setTimeout(() => {

@@ -1,6 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useState } from "react";
 import { googleLogout } from "@react-oauth/google";
 import { authApi, orderApi } from "../services";
+import { soundManager } from "../services/sound/SoundManager";
 
 const AuthContext = createContext(null);
 
@@ -88,6 +89,7 @@ export function AuthProvider({ children }) {
       // Ignore if Google script wasn't loaded (e.g. VITE_GOOGLE_CLIENT_ID missing)
     }
     await authApi.logout();
+    soundManager.play("logout");
     setUser(null);
     setOrders([]);
   }, []);

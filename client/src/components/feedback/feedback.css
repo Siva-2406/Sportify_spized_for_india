@@ -1,0 +1,243 @@
+/* DISEK Interactive Feedback, Checkmark, Celebration, Logout & Sound Toggle */
+
+/* Animated SVG Checkmark */
+.dk-check-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 88px;
+  height: 88px;
+  margin: 0 auto;
+}
+
+.dk-check-ripple {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 2px solid #16A34A;
+  opacity: 0;
+  animation: dkRipple 1.1s cubic-bezier(0.16, 1, 0.3, 1) 0.25s forwards;
+}
+
+.dk-check-svg {
+  width: 82px;
+  height: 82px;
+  display: block;
+}
+
+.dk-check-circle {
+  fill: rgba(22, 163, 74, 0.08);
+  stroke: #16A34A;
+  stroke-width: 3.5;
+  stroke-linecap: round;
+  stroke-dasharray: 226;
+  stroke-dashoffset: 226;
+  animation: dkStrokeDraw 0.58s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.dk-check-tick {
+  fill: none;
+  stroke: #16A34A;
+  stroke-width: 4.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 48;
+  stroke-dashoffset: 48;
+  animation: dkStrokeDraw 0.38s cubic-bezier(0.16, 1, 0.3, 1) 0.44s forwards;
+}
+
+@keyframes dkStrokeDraw {
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes dkRipple {
+  0% { transform: scale(0.86); opacity: 0.7; }
+  100% { transform: scale(1.42); opacity: 0; }
+}
+
+/* Order Success Celebration Modal */
+.dk-feedback-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 950;
+  background: rgba(12, 20, 36, 0.68);
+  backdrop-filter: blur(5px);
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  animation: dkFadeIn 0.2s ease-out;
+}
+
+@keyframes dkFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes dkModalPop {
+  from { opacity: 0; transform: translateY(16px) scale(0.95); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.dk-celebrate-modal {
+  position: relative;
+  width: min(470px, 100%);
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  text-align: center;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  box-shadow: var(--shadow-modal);
+  animation: dkModalPop 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.dk-celebrate-top-bar {
+  height: 4px;
+  background: #FFD629;
+}
+
+.dk-celebrate-body {
+  position: relative;
+  padding: 32px 28px 28px;
+  display: grid;
+  gap: 14px;
+}
+
+.dk-celebrate-body h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 2.8vw, 1.7rem);
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  color: var(--ink-primary);
+}
+
+.dk-celebrate-subtitle {
+  margin: 0;
+  font-size: 14.5px;
+  color: var(--ink-secondary);
+}
+
+.dk-celebrate-id {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 2px auto 0;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-hairline);
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink-primary);
+}
+
+.dk-celebrate-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+/* Subtle Confetti Particles */
+.dk-confetti-layer {
+  position: absolute;
+  top: 24px;
+  left: 50%;
+  width: 1px;
+  height: 1px;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.dk-confetti-dot {
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  border-radius: 2px;
+  opacity: 0;
+  animation: dkConfettiBurst 0.95s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes dkConfettiBurst {
+  0% { opacity: 0; transform: translate(0, 0) scale(0.4) rotate(0deg); }
+  20% { opacity: 1; }
+  100% { opacity: 0; transform: translate(var(--tx), var(--ty)) scale(1) rotate(var(--rot)); }
+}
+
+/* Logout Exit Door Animation */
+.dk-logout-icon-wrap {
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: var(--tricolour-saffron-soft);
+  color: #101D35;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 4px;
+  overflow: hidden;
+}
+
+.dark .dk-logout-icon-wrap {
+  color: #FFD629;
+}
+
+.dk-logout-icon-wrap svg {
+  animation: dkDoorNudge 1.6s ease-in-out infinite;
+}
+
+.dk-logout-icon-wrap.is-leaving svg {
+  animation: dkDoorSlideOut 0.38s cubic-bezier(0.4, 0, 1, 1) forwards;
+}
+
+@keyframes dkDoorNudge {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(3px); }
+}
+
+@keyframes dkDoorSlideOut {
+  0% { transform: translateX(0); opacity: 1; }
+  100% { transform: translateX(18px); opacity: 0; }
+}
+
+/* Cart Icon Bounce in Header */
+@keyframes dkCartBounce {
+  0% { transform: scale(1); }
+  30% { transform: scale(1.24) translateY(-2px); }
+  60% { transform: scale(0.94); }
+  100% { transform: scale(1); }
+}
+
+.dk-cart-bounce {
+  animation: dkCartBounce 0.48s cubic-bezier(0.16, 1, 0.3, 1);
+  border-color: #FFD629 !important;
+}
+
+/* Header Sound Toggle */
+.dk-sound-btn.is-on {
+  border-color: #FFD629;
+  color: var(--ink-primary);
+  background: var(--tricolour-saffron-soft);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dk-check-circle,
+  .dk-check-tick {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+  .dk-check-ripple,
+  .dk-confetti-layer,
+  .dk-logout-icon-wrap svg,
+  .dk-cart-bounce {
+    animation: none !important;
+  }
+  .dk-celebrate-modal,
+  .dk-feedback-backdrop {
+    animation: none;
+  }
+}

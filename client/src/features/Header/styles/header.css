@@ -290,6 +290,31 @@
 }
 
 @media (max-width: 480px) {
+  .si-header-inner {
+    padding-inline: 10px;
+    gap: 5px;
+  }
+
+  .si-brand-emblem {
+    width: 24px;
+    height: 24px;
+    font-size: 14px;
+  }
+
+  .si-brand-text strong {
+    font-size: 17px;
+  }
+
+  .si-header-actions {
+    gap: 3px;
+  }
+
+  .si-icon-btn,
+  .si-account-link {
+    width: 29px;
+    height: 29px;
+  }
+
   .si-brand-text small,
   .si-header-actions a[aria-label="Wishlist"] {
     display: none;

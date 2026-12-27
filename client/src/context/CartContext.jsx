@@ -4,6 +4,7 @@ import { calculateShipping } from "../utils/formatters";
 import { useAuth } from "./AuthContext";
 import { useCatalogue } from "./CatalogueContext";
 import { repriceCartItem } from "../utils/cartPricing";
+import { soundManager } from "../services/sound/SoundManager";
 const CartContext = createContext(null);
 
 export function CartProvider({ children }) {
@@ -60,11 +61,16 @@ function ScopedCartProvider({ children, accountId }) {
   Math.round(newItem.unitPrice * newItem.quantity * 100) / 100;
 
     setItems((prev) => [newItem, ...prev]);
+    soundManager.play("addToCart");
+    if (typeof window !== "undefined") {
+      window.dispatchEvent(new CustomEvent("disek-cart-bounce"));
+    }
     return newItem;
   }, []);
 
   const removeItem = useCallback((cartId) => {
     setItems((prev) => prev.filter((item) => item.cartId !== cartId));
+    soundManager.play("removeFromCart");
   }, []);
 
   const updateQuantity = useCallback((cartId, quantity) => {

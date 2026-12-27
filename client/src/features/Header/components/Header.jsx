@@ -1,7 +1,8 @@
 import { useTranslation } from "react-i18next";
 import { LanguageSelector } from "./LanguageSelector";
 import { ThemeToggle } from "../../../components/ThemeToggle";
-import { useState } from "react";
+import { SoundToggle } from "../../../components/feedback/SoundToggle";
+import { useEffect, useState } from "react";
 import { Link, NavLink, useNavigate } from "react-router-dom";
 import {
   Box,
@@ -24,7 +25,25 @@ export function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [query, setQuery] = useState("");
+  const [cartBouncing, setCartBouncing] = useState(false);
   const navigate = useNavigate();
+
+  useEffect(() => {
+    let timer;
+    const onBounce = () => {
+      setCartBouncing(false);
+      requestAnimationFrame(() => {
+        setCartBouncing(true);
+        window.clearTimeout(timer);
+        timer = window.setTimeout(() => setCartBouncing(false), 520);
+      });
+    };
+    window.addEventListener("disek-cart-bounce", onBounce);
+    return () => {
+      window.clearTimeout(timer);
+      window.removeEventListener("disek-cart-bounce", onBounce);
+    };
+  }, []);
 
   const handleSearch = (event) => {
     event.preventDefault();
@@ -74,6 +93,7 @@ export function Header() {
           </nav>
 
           <div className="si-header-actions">
+            <SoundToggle />
             <ThemeToggle />
             <button
               type="button"
@@ -91,7 +111,11 @@ export function Header() {
               )}
             </Link>
 
-            <Link to="/cart" className="si-icon-btn" aria-label="Shopping Cart">
+            <Link
+              to="/cart"
+              className={`si-icon-btn ${cartBouncing ? "dk-cart-bounce" : ""}`}
+              aria-label="Shopping Cart"
+            >
               <ShoppingBag size={18} />
               {cartCount > 0 && (
                 <span className="si-count-dot tabular-nums">{cartCount}</span>
