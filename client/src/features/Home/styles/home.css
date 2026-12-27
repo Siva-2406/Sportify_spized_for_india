@@ -42,13 +42,13 @@
 
   .si-hero-scrim {
     width: 100%;
-    top: auto;
-    height: 78%;
+    top: 0;
+    height: 100%;
     background: linear-gradient(
-      0deg,
-      rgba(12, 20, 36, 0.86) 0%,
-      rgba(12, 20, 36, 0.48) 60%,
-      rgba(12, 20, 36, 0) 100%
+      180deg,
+      rgba(12, 20, 36, 0.62) 0%,
+      rgba(12, 20, 36, 0.56) 45%,
+      rgba(12, 20, 36, 0.88) 100%
     );
   }
 }
