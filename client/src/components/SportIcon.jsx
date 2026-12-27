@@ -30,6 +30,10 @@ export function SportIcon({ slug, size = 20, className = "" }) {
       <span
         style={{
           display: "inline-flex",
+          width: 28,
+          height: 28,
+          alignItems: "center",
+          justifyContent: "center",
           transform: `scale(${size / 28})`,
           transformOrigin: "center"
         }}

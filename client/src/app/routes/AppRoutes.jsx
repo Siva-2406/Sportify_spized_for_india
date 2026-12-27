@@ -121,9 +121,15 @@ export function AppRoutes() {
       {/* Full-bleed 3D Studio Routes — all 15 independent sport customizers */}
       <Route element={<StudioLayout />}>
         <Route path="/customize" element={<Navigate to="/customize/cricket" replace />} />
+        <Route path="/studio" element={<Navigate to="/customize/cricket" replace />} />
         {SPORT_REGISTRY.map((sport) => {
           const CustomizerComponent = sport.CustomizerComponent;
           return [
+            <Route
+              key={`studio-alias-${sport.slug}`}
+              path={`/studio/${sport.slug}`}
+              element={<Navigate to={`/customize/${sport.slug}`} replace />}
+            />,
             <Route
               key={`cust-${sport.slug}`}
               path={`/customize/${sport.slug}`}

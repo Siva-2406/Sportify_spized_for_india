@@ -1,0 +1,336 @@
+/* DISEK — Dedicated Sport Divisions (Bento Grid + Seamless L->R Marquee) */
+
+.dk-sd-section {
+  padding-block: 52px 48px;
+  overflow: hidden;
+  background: var(--bg-canvas);
+}
+
+.dk-sd-header {
+  margin-bottom: 26px;
+}
+
+/* Bento Grid — Asymmetrical Editorial Layout */
+.dk-sd-bento {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-auto-rows: 215px;
+  gap: 16px;
+}
+
+.dk-sd-bento-hero {
+  grid-column: span 2;
+  grid-row: span 2;
+}
+
+.dk-sd-bento-wide {
+  grid-column: span 2;
+  grid-row: span 1;
+}
+
+/* Card Base */
+.dk-sd-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 16px;
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  text-decoration: none;
+  color: #FFFFFF;
+  background: #0C1424;
+  border: 1px solid var(--border-hairline);
+  transition: transform 240ms cubic-bezier(0.16, 1, 0.3, 1), border-color 220ms ease, box-shadow 240ms ease;
+}
+
+.dk-sd-card:hover,
+.dk-sd-card:focus-visible {
+  transform: translateY(-4px);
+  border-color: var(--tricolour-saffron);
+  box-shadow: var(--shadow-lift);
+}
+
+.dk-sd-media {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.dk-sd-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 22%;
+  display: block;
+  transition: transform 420ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.dk-sd-card:hover .dk-sd-media img {
+  transform: scale(1.07);
+}
+
+.dk-sd-fallback {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #101D35 0%, #17243A 100%);
+  color: #FFD629;
+}
+
+.dk-sd-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(12, 20, 36, 0.28) 0%,
+    rgba(12, 20, 36, 0.16) 38%,
+    rgba(12, 20, 36, 0.88) 100%
+  );
+  pointer-events: none;
+}
+
+.dk-sd-top-row {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.dk-sd-icon-pill {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  box-shadow: 0 4px 10px rgba(12, 20, 36, 0.25);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.dk-sd-icon-pill svg {
+  width: 22px;
+  height: 22px;
+  display: block;
+}
+
+.dk-sd-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(12, 20, 36, 0.68);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(6px);
+  font-family: var(--font-display);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #FFFFFF;
+}
+
+.dk-sd-content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.dk-sd-content h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  color: #FFFFFF;
+}
+
+.dk-sd-bento-hero .dk-sd-content h3 {
+  font-size: clamp(1.9rem, 3vw, 2.5rem);
+}
+
+.dk-sd-desc {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: rgba(255, 255, 255, 0.86);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.dk-sd-card:not(.dk-sd-bento-hero) .dk-sd-desc {
+  -webkit-line-clamp: 1;
+}
+
+.dk-sd-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.dk-sd-swatches {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.dk-sd-swatches span {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 255, 255, 0.72);
+}
+
+.dk-sd-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: var(--tricolour-saffron);
+  transition: gap 180ms ease;
+}
+
+.dk-sd-card:hover .dk-sd-cta {
+  gap: 8px;
+}
+
+/* Continuous Left-to-Right Seamless Horizontal Showcase */
+.dk-sd-marquee-wrap {
+  position: relative;
+  margin-top: 26px;
+  width: 100%;
+  overflow: hidden;
+}
+
+.dk-sd-marquee-fade {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 72px;
+  z-index: 4;
+  pointer-events: none;
+}
+
+.dk-sd-fade-left {
+  left: 0;
+  background: linear-gradient(90deg, var(--bg-canvas) 0%, transparent 100%);
+}
+
+.dk-sd-fade-right {
+  right: 0;
+  background: linear-gradient(270deg, var(--bg-canvas) 0%, transparent 100%);
+}
+
+.dk-sd-marquee-viewport {
+  overflow: hidden;
+  padding-block: 6px 10px;
+}
+
+@keyframes dkMarqueeLTR {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0%, 0, 0);
+  }
+}
+
+.dk-sd-marquee-track {
+  display: flex;
+  width: max-content;
+  gap: 16px;
+  animation: dkMarqueeLTR 58s linear infinite;
+  will-change: transform;
+}
+
+.dk-sd-marquee-wrap:hover .dk-sd-marquee-track,
+.dk-sd-marquee-wrap:focus-within .dk-sd-marquee-track {
+  animation-play-state: paused;
+}
+
+.dk-sd-marquee-item {
+  flex: 0 0 auto;
+  width: 270px;
+}
+
+.dk-sd-marquee {
+  height: 235px;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .dk-sd-bento {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: 210px;
+  }
+  .dk-sd-bento-hero {
+    grid-column: span 2;
+    grid-row: span 1;
+  }
+  .dk-sd-bento-wide {
+    grid-column: span 2;
+  }
+}
+
+@media (max-width: 640px) {
+  .dk-sd-section {
+    padding-block: 36px 32px;
+  }
+  .dk-sd-bento {
+    grid-template-columns: 1fr;
+    grid-auto-rows: 200px;
+  }
+  .dk-sd-bento-hero,
+  .dk-sd-bento-wide {
+    grid-column: span 1;
+  }
+  .dk-sd-marquee-fade {
+    width: 24px;
+  }
+  .dk-sd-marquee-viewport {
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    padding-inline: 16px;
+    -webkit-overflow-scrolling: touch;
+  }
+  .dk-sd-marquee-track {
+    animation: none;
+  }
+  .dk-sd-marquee-item {
+    width: 248px;
+    scroll-snap-align: start;
+  }
+  .dk-sd-marquee {
+    height: 215px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dk-sd-marquee-viewport {
+    overflow-x: auto;
+  }
+  .dk-sd-marquee-track {
+    animation: none;
+  }
+  .dk-sd-media img,
+  .dk-sd-card {
+    transition: none;
+  }
+}

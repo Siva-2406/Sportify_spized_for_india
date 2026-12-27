@@ -2,6 +2,14 @@
 
 All changes made while merging **Repo A (`sportify_studio`)** and **Repo B (`Sportify_spized_for_india`)** into the `disek/` monorepo.
 
+## [Dedicated Sport Divisions — Bento Grid & L→R Seamless Showcase] (2026-12-27)
+
+### Added
+- **`DedicatedSportDivisions.jsx`, `SportDivisionCard.jsx`, `dedicated-sports.css`:** Placed directly below the Hero Slider on `HomePage.jsx` with heading **DEDICATED SPORT DIVISIONS — Choose Your Sport. Enter Its 3D Studio.**
+  - Featured **Bento Grid** highlighting 6 flagship sports (Cricket hero span, Football wide span, Kabaddi, Basketball, Badminton, Swimming) with unique photos, live colour palette dots from `SPORT_REGISTRY`, template counts, icons, and `EXPLORE 3D STUDIO →` CTAs.
+  - Seamless GPU-accelerated **Left-to-Right horizontal auto-moving showcase** looping all **15 sports** smoothly (pauses on hover/focus, swipeable on mobile, `prefers-reduced-motion` safe, zero intrusive pause button).
+- **`/studio/:sportSlug` Route Aliases (`AppRoutes.jsx`):** Added clean redirects from `/studio` and `/studio/<slug>` straight to `/customize/<slug>` for all 15 independent sport 3D studios.
+
 ## [Complete 4-Theme Website Customization System] (2026-12-27)
 
 ### Added

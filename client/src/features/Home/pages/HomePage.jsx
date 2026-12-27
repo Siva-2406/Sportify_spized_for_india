@@ -18,6 +18,7 @@ import { SportImage } from "../../../components/ui";
 import { SportIcon } from "../../../components/SportIcon";
 import { GarmentIllustration2D } from "../../Customizer";
 import { HeroSlider } from "../components/HeroSlider";
+import { DedicatedSportDivisions } from "../components/DedicatedSportDivisions";
 import "../styles/home.css";
 
 const HOME_FAQS = [
@@ -74,6 +75,8 @@ export function HomePage() {
     <div className="si-home">
       {/* 1. Dynamic 5-Slide Hero Carousel */}
       <HeroSlider />
+      {/* 1A. Dedicated Sport Divisions — Bento Grid + Seamless L->R Showcase */}
+      <DedicatedSportDivisions />
       {loading && (
         <p className="si-container" role="status">
           Loading live catalogue...
