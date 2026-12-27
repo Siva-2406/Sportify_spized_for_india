@@ -2,6 +2,20 @@
 
 All changes made while merging **Repo A (`sportify_studio`)** and **Repo B (`Sportify_spized_for_india`)** into the `disek/` monorepo.
 
+## [Customer Registration, Profile, Address Book & Interactive Delivery Map] (2026-12-27)
+
+### Added
+- **India States & Districts Dataset (`server/data/indiaStatesDistricts.json`, `client/src/data/indiaStatesDistricts.json`):** Normalized official dataset covering all **36 States & Union Territories** (28 States + 8 UTs) and **731 real districts** (incl. all 38 Tamil Nadu districts, Ladakh, J&K, merged DNH & DD).
+- **Additive Database Migration (`database/migrations/016_customer_profile_and_addresses.sql` & `server/scripts/initDatabase.js`):** Extends `users` with `mobile_number`, `state`, `district`, `terms_accepted_at`, `updated_at`; adds `customer_addresses` table with split fields + `latitude`/`longitude`/`formatted_address`/`map_provider`/`location_accuracy`/`is_default`; extends `orders` with `delivery_latitude`, `delivery_longitude`, `delivery_formatted_address`, `delivery_map_provider` for immutable order snapshots.
+- **Backend APIs (`server/customerProfileRoutes.js`):** `GET /api/locations/states-districts`, `GET/PATCH /api/customer/profile`, `GET/POST /api/customer/addresses`, `PATCH/DELETE /api/customer/addresses/:id`, `PATCH /api/customer/addresses/:id/default`, and `GET /api/admin/customers/:customerId`. Enforces strict Indian `+91` mobile, 6-digit PIN, canonical state-district membership, and coordinate validation.
+- **Reusable Location & Map UI (`client/src/components/location/`):** `SearchableSelect`, `AddressFormFields` (split fields + `Home`/`Work`/`Other` pills), `DeliveryLocationMapModal` (free **Leaflet + OpenStreetMap + Nominatim** — zero API key required, explicit permission-gated GPS, draggable pin, search, reverse geocoding, graceful offline/denied fallbacks), and `MiniLocationMap`.
+
+### Changed
+- **Customer Registration (`AuthPage.jsx`):** Added mandatory `+91` Mobile Number, searchable State/UT, dynamically filtered searchable District, and Terms & Privacy consent checkbox.
+- **Customer Dashboard (`CustomerDashboardPage.jsx`):** Replaced browser-local address display with full DB-backed Profile editing (synced to `AuthContext`) and complete DB-backed Address Book CRUD with map previews.
+- **Checkout (`CheckoutPage.jsx`):** 3-step delivery flow with selectable saved DB address cards, inline split address form + **Choose Your Exact Location** button, Delivery Location Confirmation card with `MiniLocationMap`, and immutable delivery snapshot + coordinates saved to MySQL `orders`.
+- **Admin Portal (`AdminCustomers.jsx`, `AdminOrderDetails.jsx`):** Added State/District filters, mobile/location columns, expandable customer profile with saved addresses & order history, and interactive `MiniLocationMap` inside Order Details.
+
 ## [Outfit + Inter Typography Pairing] (2026-12-27)
 
 ### Changed

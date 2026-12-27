@@ -1,14 +1,41 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { CreditCard, MapPin, ShieldCheck } from "lucide-react";
+import { CheckCircle2, CreditCard, Edit3, MapPin, Plus, ShieldCheck } from "lucide-react";
 import { Breadcrumbs } from "../../Navigation";
-import { INDIAN_STATES_AND_UTS } from "../../../constants/indianStates";
-import { useAuth, useCart, useToast, useUserLibrary, useCatalogue } from "../../../hooks";
-import { orderApi } from "../../../services";
+import {
+  AddressFormFields,
+  MiniLocationMap,
+  formatIndianAddressLine
+} from "../../../components/location";
+import { useAuth, useCart, useToast, useCatalogue } from "../../../hooks";
+import { customerApi, orderApi } from "../../../services";
 import { formatINR } from "../../../utils/formatters";
 import { isValidEmail, isValidIndianMobile, isValidIndianPincode } from "../../../utils/validators";
 import "../styles/checkout.css";
 import { useTranslation } from "react-i18next";
+
+function makeEmptyAddress(user) {
+  return {
+    addressLabel: "Home",
+    recipientName: user?.name || "",
+    mobileNumber: user?.mobileNumber || "",
+    houseBuilding: "",
+    streetArea: "",
+    localityVillage: "",
+    landmark: "",
+    state: user?.state || "",
+    district: user?.district || "",
+    cityTown: "",
+    pincode: "",
+    latitude: null,
+    longitude: null,
+    formattedAddress: "",
+    mapProvider: null,
+    locationAccuracy: null,
+    isDefault: false
+  };
+}
+
 export function CheckoutPage() {
   const { t } = useTranslation();
   const { user, prependOrder } = useAuth();
@@ -22,7 +49,6 @@ export function CheckoutPage() {
     hasUnavailableItems,
     hasPriceChanges
   } = useCart();
-  const { savedAddresses, addAddress } = useUserLibrary();
   const { showToast } = useToast();
   const navigate = useNavigate();
   const { refreshCatalogue } = useCatalogue();
@@ -30,20 +56,49 @@ export function CheckoutPage() {
   useEffect(() => {
     refreshCatalogue();
   }, [refreshCatalogue]);
-  const [details, setDetails] = useState({
-    fullName: user?.name || "",
-    email: user?.email || "",
-    phone: "",
-    address: "",
-    city: "",
-    state: "Karnataka",
-    pincode: ""
-  });
-  const [saveAddressLocally, setSaveAddressLocally] = useState(true);
+
+  const [savedAddresses, setSavedAddresses] = useState([]);
+  const [addressesLoading, setAddressesLoading] = useState(false);
+  const [selectedAddressId, setSelectedAddressId] = useState(null);
+  const [showNewForm, setShowNewForm] = useState(false);
+  const [editingAddressId, setEditingAddressId] = useState(null);
+  const [email, setEmail] = useState(user?.email || "");
+  const [addressDraft, setAddressDraft] = useState(() => makeEmptyAddress(user));
+  const [saveToBook, setSaveToBook] = useState(true);
   const [payment, setPayment] = useState("cod");
   const [submitting, setSubmitting] = useState(false);
   const submittingRef = useRef(false);
   const [error, setError] = useState("");
+
+  useEffect(() => {
+    if (!user) return undefined;
+    setEmail(user.email || "");
+    const controller = new AbortController();
+    setAddressesLoading(true);
+    customerApi
+      .getAddresses(controller.signal)
+      .then((res) => {
+        if (controller.signal.aborted) return;
+        const list = res?.addresses || [];
+        setSavedAddresses(list);
+        if (list.length > 0) {
+          const def = list.find((a) => a.isDefault) || list[0];
+          setSelectedAddressId(def.id);
+          setShowNewForm(false);
+        } else {
+          setShowNewForm(true);
+        }
+      })
+      .catch(() => {
+        if (!controller.signal.aborted) {
+          setShowNewForm(true);
+        }
+      })
+      .finally(() => {
+        if (!controller.signal.aborted) setAddressesLoading(false);
+      });
+    return () => controller.abort();
+  }, [user]);
 
   if (!user) {
     return (
@@ -69,41 +124,119 @@ export function CheckoutPage() {
     );
   }
 
-  const applySavedAddress = (addr) => {
-    setDetails((prev) => ({
-      ...prev,
-      fullName: addr.fullName || prev.fullName,
-      phone: addr.phone || prev.phone,
-      address: addr.address || "",
-      city: addr.city || "",
-      state: addr.state || "Karnataka",
-      pincode: addr.pincode || ""
-    }));
+  const selectedSaved = savedAddresses.find((a) => a.id === selectedAddressId) || null;
+  const activeAddress = showNewForm ? addressDraft : selectedSaved;
+
+  const hasActiveCoords =
+    activeAddress &&
+    activeAddress.latitude !== null &&
+    activeAddress.latitude !== undefined &&
+    activeAddress.longitude !== null &&
+    activeAddress.longitude !== undefined &&
+    Number.isFinite(Number(activeAddress.latitude)) &&
+    Number.isFinite(Number(activeAddress.longitude));
+
+  const handleOpenEditSaved = (addr) => {
+    setEditingAddressId(addr.id);
+    setAddressDraft({
+      addressLabel: addr.addressLabel || "Home",
+      recipientName: addr.recipientName || "",
+      mobileNumber: addr.mobileNumber || "",
+      houseBuilding: addr.houseBuilding || "",
+      streetArea: addr.streetArea || "",
+      localityVillage: addr.localityVillage || "",
+      landmark: addr.landmark || "",
+      state: addr.state || "",
+      district: addr.district || "",
+      cityTown: addr.cityTown || "",
+      pincode: addr.pincode || "",
+      latitude: addr.latitude,
+      longitude: addr.longitude,
+      formattedAddress: addr.formattedAddress || "",
+      mapProvider: addr.mapProvider || null,
+      locationAccuracy: addr.locationAccuracy || null,
+      isDefault: Boolean(addr.isDefault)
+    });
+    setShowNewForm(true);
+    setError("");
+  };
+
+  const handleSaveAddressInline = async () => {
+    setError("");
+    if (
+      !addressDraft.recipientName.trim() ||
+      !isValidIndianMobile(addressDraft.mobileNumber) ||
+      !addressDraft.houseBuilding.trim() ||
+      !addressDraft.streetArea.trim() ||
+      !addressDraft.localityVillage.trim() ||
+      !addressDraft.state ||
+      !addressDraft.district ||
+      !addressDraft.cityTown.trim() ||
+      !isValidIndianPincode(addressDraft.pincode)
+    ) {
+      setError("Please complete all required delivery address fields with valid mobile and 6-digit PIN code.");
+      return;
+    }
+
+    try {
+      let saved;
+      if (editingAddressId) {
+        const res = await customerApi.updateAddress(editingAddressId, addressDraft);
+        saved = res?.address;
+        showToast("Address updated.", "success");
+      } else {
+        const res = await customerApi.createAddress(addressDraft);
+        saved = res?.address;
+        showToast("Address saved to your address book.", "success");
+      }
+      const listRes = await customerApi.getAddresses();
+      const nextList = listRes?.addresses || [];
+      setSavedAddresses(nextList);
+      if (saved?.id) setSelectedAddressId(saved.id);
+      setEditingAddressId(null);
+      setShowNewForm(false);
+    } catch (err) {
+      setError(err.message || "Unable to save address.");
+    }
   };
 
   const handleSubmit = async (event) => {
     event.preventDefault();
     if (submittingRef.current) return;
     setError("");
+
     if (!catalogueReady || hasUnavailableItems) {
-      setError(
-        "Please review your cart before placing an order."
-      );
+      setError("Please review your cart before placing an order.");
       return;
     }
-    if (!details.fullName.trim() || !isValidEmail(details.email)) {
-      setError("Please enter a valid full name and email address.");
+    if (!isValidEmail(email)) {
+      setError("Please enter a valid contact email address.");
       return;
     }
-    if (!isValidIndianMobile(details.phone)) {
+    if (!activeAddress) {
+      setError("Please select or enter a delivery address.");
+      return;
+    }
+    if (!activeAddress.recipientName?.trim()) {
+      setError("Recipient name is required.");
+      return;
+    }
+    if (!isValidIndianMobile(activeAddress.mobileNumber)) {
       setError("Enter a valid 10-digit Indian mobile number starting with 6, 7, 8, or 9.");
       return;
     }
-    if (!details.address.trim() || !details.city.trim() || !details.state) {
-      setError("Please complete your delivery address, city, and Indian state/UT.");
+    if (
+      !activeAddress.houseBuilding?.trim() ||
+      !activeAddress.streetArea?.trim() ||
+      !activeAddress.localityVillage?.trim() ||
+      !activeAddress.cityTown?.trim() ||
+      !activeAddress.state ||
+      !activeAddress.district
+    ) {
+      setError("Please complete house/building, street, locality, state, district, and city/town.");
       return;
     }
-    if (!isValidIndianPincode(details.pincode)) {
+    if (!isValidIndianPincode(activeAddress.pincode)) {
       setError("Enter a valid 6-digit Indian PIN code (cannot start with 0).");
       return;
     }
@@ -111,16 +244,46 @@ export function CheckoutPage() {
     submittingRef.current = true;
     setSubmitting(true);
     try {
+      // Save new/edited address to DB if requested while inline form is open
+      if (showNewForm && saveToBook) {
+        try {
+          if (editingAddressId) {
+            await customerApi.updateAddress(editingAddressId, activeAddress);
+          } else {
+            await customerApi.createAddress(activeAddress);
+          }
+        } catch {
+          // Do not block order placement if address book sync fails transiently
+        }
+      }
+
+      const fullAddressText = formatIndianAddressLine(activeAddress);
+      const customerSnapshot = {
+        fullName: activeAddress.recipientName.trim(),
+        email: email.trim().toLowerCase(),
+        phone: String(activeAddress.mobileNumber).replace(/\D/g, "").slice(-10),
+        address: fullAddressText,
+        addressLabel: activeAddress.addressLabel || "Home",
+        houseBuilding: activeAddress.houseBuilding.trim(),
+        streetArea: activeAddress.streetArea.trim(),
+        localityVillage: activeAddress.localityVillage.trim(),
+        landmark: String(activeAddress.landmark || "").trim(),
+        city: activeAddress.cityTown.trim(),
+        district: activeAddress.district,
+        state: activeAddress.state,
+        pincode: activeAddress.pincode.trim(),
+        latitude: hasActiveCoords ? Number(activeAddress.latitude) : null,
+        longitude: hasActiveCoords ? Number(activeAddress.longitude) : null,
+        formattedAddress: activeAddress.formattedAddress || fullAddressText,
+        mapProvider: hasActiveCoords ? activeAddress.mapProvider || "openstreetmap" : null
+      };
+
       const payloadItems = items.map((item) => ({
         id: item.id,
         catalogProductId: item.catalogProductId,
         designSnapshot: item.designSnapshot,
-        customerCategory:
-          item.designSnapshot?.customerCategory ??
-          item.customerCategory,
-        fit:
-          item.designSnapshot?.fit ??
-          item.fit,
+        customerCategory: item.designSnapshot?.customerCategory ?? item.customerCategory,
+        fit: item.designSnapshot?.fit ?? item.fit,
         secondary: item.secondary || "#111111",
         productName: item.productName,
         sport: item.sport,
@@ -135,45 +298,37 @@ export function CheckoutPage() {
         unitPrice: item.unitPrice
       }));
 
-      const payload = { customer: details, items: payloadItems, payment };
+      const payload = { customer: customerSnapshot, items: payloadItems, payment };
       const key = `sportify-pending-checkout-${user.id}`;
-      const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(JSON.stringify(payload)));
-      const fingerprint = Array.from(new Uint8Array(digest), b => b.toString(16).padStart(2, "0")).join("");
+      const digest = await crypto.subtle.digest(
+        "SHA-256",
+        new TextEncoder().encode(JSON.stringify(payload))
+      );
+      const fingerprint = Array.from(new Uint8Array(digest), (b) =>
+        b.toString(16).padStart(2, "0")
+      ).join("");
       let pending;
-      try { pending = JSON.parse(sessionStorage.getItem(key)); } catch { pending = null; }
+      try {
+        pending = JSON.parse(sessionStorage.getItem(key));
+      } catch {
+        pending = null;
+      }
       const requestId = pending?.fingerprint === fingerprint ? pending.id : crypto.randomUUID();
       sessionStorage.setItem(key, JSON.stringify({ id: requestId, fingerprint }));
+
       const data = await orderApi.placeOrder({ ...payload, requestId });
       if (!data?.order) throw new Error("Order confirmation missing. Please retry.");
 
-      if (saveAddressLocally) {
-        addAddress({
-          label: `${details.city} (${details.pincode})`,
-          fullName: details.fullName,
-          phone: details.phone,
-          address: details.address,
-          city: details.city,
-          state: details.state,
-          pincode: details.pincode
-        });
-      }
-
-      if (data?.order) {
-        prependOrder(data.order);
-      }
+      prependOrder(data.order);
       clearCart();
       sessionStorage.removeItem(key);
       showToast("Order placed successfully!", "success");
-      navigate("/order-success", { state: { order: data?.order } });
+      navigate("/order-success", { state: { order: data.order } });
     } catch (err) {
       if (err.status === 409) {
         refreshCatalogue();
       }
-
-      setError(
-        err.message ||
-        "Could not place order. Please check your details and try again."
-      );
+      setError(err.message || "Could not place order. Please check your details and try again.");
     } finally {
       submittingRef.current = false;
       setSubmitting(false);
@@ -190,240 +345,277 @@ export function CheckoutPage() {
           ]}
         />
 
-        <div className="si-page-head">
-          <span className="si-kicker">Express Delivery · INR Checkout</span>
-          <h1>{t("checkout.title")}</h1>
-        </div>
+        <span className="si-kicker">Express Delivery · INR Checkout</span>
+        <h1>{t("checkout.title")}</h1>
 
         <form className="si-checkout-layout" onSubmit={handleSubmit}>
-          <div className="si-checkout-forms">
-            {savedAddresses.length > 0 && (
-              <section className="si-card si-checkout-panel">
-                <h2>Saved Local Addresses</h2>
-                <div className="si-saved-addr-list">
-                  {savedAddresses.slice(0, 3).map((addr) => (
-                    <button
-                      key={addr.id}
-                      type="button"
-                      className="si-saved-addr-btn"
-                      onClick={() => applySavedAddress(addr)}
-                    >
-                      <strong>{addr.fullName}</strong>
-                      <span>
-                        {addr.address}, {addr.city}, {addr.state} – {addr.pincode}
-                      </span>
-                    </button>
-                  ))}
-                </div>
-              </section>
+          <div className="si-checkout-main">
+            {error && <div className="si-form-error" role="alert">{error}</div>}
+            {!catalogueReady && (
+              <div className="si-form-error" role="status">
+                Checking latest product prices and availability...
+              </div>
+            )}
+            {catalogueReady && hasUnavailableItems && (
+              <div className="si-form-error" role="alert">
+                One or more items in your cart are no longer available. Please review your cart.
+              </div>
+            )}
+            {catalogueReady && hasPriceChanges && !hasUnavailableItems && (
+              <div className="si-form-error" role="status">
+                Prices have been updated from the live catalogue. Please review the new total below.
+              </div>
             )}
 
-            <section className="si-card si-checkout-panel">
-              <h2>
-                <MapPin size={18} />
-                {t("checkout.shippingAddress")}
-              </h2>
-
-              {error && <div className="si-form-error">{error}</div>}
-
-              <div className="si-form-row">
-                <label>
-                  {t("checkout.fullName")} *
-                  <input
-                    type="text"
-                    value={details.fullName}
-                    onChange={(e) => setDetails({ ...details, fullName: e.target.value })}
-                    required
-                  />
-                </label>
-                <label>
-                  {t("checkout.email")} *
-                  <input
-                    type="email"
-                    value={details.email}
-                    onChange={(e) => setDetails({ ...details, email: e.target.value })}
-                    required
-                  />
-                </label>
+            {/* Step 1: Delivery Address */}
+            <section className="si-card si-checkout-card">
+              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 10, marginBottom: 14 }}>
+                <h2 style={{ margin: 0, display: "inline-flex", alignItems: "center", gap: 8 }}>
+                  <MapPin size={19} />
+                  1. Delivery Address
+                </h2>
+                {savedAddresses.length > 0 && !showNewForm && (
+                  <button
+                    type="button"
+                    className="si-btn si-btn-outline si-btn-sm"
+                    onClick={() => {
+                      setEditingAddressId(null);
+                      setAddressDraft(makeEmptyAddress(user));
+                      setShowNewForm(true);
+                    }}
+                  >
+                    <Plus size={14} /> Add New Address
+                  </button>
+                )}
               </div>
 
-              <div className="si-form-row">
-                <label>
-                  {t("checkout.phone")} *
-                  <input
-                    type="tel"
-                    maxLength={10}
-                    placeholder="9876543210"
-                    value={details.phone}
-                    onChange={(e) =>
-                      setDetails({ ...details, phone: e.target.value.replace(/\D/g, "") })
-                    }
-                    required
-                  />
-                </label>
-                <label>
-                  {t("checkout.pincode")} *
-                  <input
-                    type="text"
-                    inputMode="numeric"
-                    maxLength={6}
-                    placeholder="560001"
-                    value={details.pincode}
-                    onChange={(e) =>
-                      setDetails({ ...details, pincode: e.target.value.replace(/\D/g, "") })
-                    }
-                    required
-                  />
-                </label>
-              </div>
-
-              <label>
-                {t("checkout.pincode")} *
-                <textarea
-                  rows={3}
-                  placeholder="House/Flat No., Street, Landmark"
-                  value={details.address}
-                  onChange={(e) => setDetails({ ...details, address: e.target.value })}
+              <label style={{ display: "flex", flexDirection: "column", gap: 6, marginBottom: 14, fontSize: 13, fontWeight: 600 }}>
+                Order Confirmation Email *
+                <input
+                  type="email"
+                  className="si-input"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  placeholder="you@example.com"
                   required
                 />
               </label>
 
-              <div className="si-form-row">
-                <label>
-                  {t("checkout.city")} *
-                  <input
-                    type="text"
-                    placeholder="Bengaluru"
-                    value={details.city}
-                    onChange={(e) => setDetails({ ...details, city: e.target.value })}
-                    required
+              {addressesLoading ? (
+                <p style={{ color: "var(--ink-secondary)" }}>Loading saved addresses...</p>
+              ) : !showNewForm && savedAddresses.length > 0 ? (
+                <div className="dk-addr-grid">
+                  {savedAddresses.map((addr) => {
+                    const isSelected = addr.id === selectedAddressId;
+                    return (
+                      <div
+                        key={addr.id}
+                        role="radio"
+                        tabIndex={0}
+                        aria-checked={isSelected}
+                        onClick={() => setSelectedAddressId(addr.id)}
+                        onKeyDown={(e) => {
+                          if (e.key === "Enter" || e.key === " ") {
+                            e.preventDefault();
+                            setSelectedAddressId(addr.id);
+                          }
+                        }}
+                        className="si-card"
+                        style={{
+                          padding: 14,
+                          cursor: "pointer",
+                          borderColor: isSelected ? "#FFD629" : "var(--border-hairline)",
+                          borderWidth: isSelected ? 2 : 1,
+                          background: isSelected ? "var(--tricolour-saffron-soft)" : "var(--bg-surface)"
+                        }}
+                      >
+                        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 8, marginBottom: 6 }}>
+                          <div style={{ display: "inline-flex", gap: 6 }}>
+                            <span className="si-badge si-badge-neutral">{addr.addressLabel}</span>
+                            {addr.isDefault && <span className="si-badge si-badge-success">Default</span>}
+                          </div>
+                          <button
+                            type="button"
+                            className="si-icon-btn"
+                            aria-label="Edit address"
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              handleOpenEditSaved(addr);
+                            }}
+                          >
+                            <Edit3 size={13} />
+                          </button>
+                        </div>
+                        <strong style={{ display: "block", fontSize: 14 }}>{addr.recipientName}</strong>
+                        <span style={{ fontSize: 12.5, color: "var(--ink-secondary)" }}>+91 {addr.mobileNumber}</span>
+                        <p style={{ margin: "6px 0 0", fontSize: 12.5, color: "var(--ink-secondary)", lineHeight: 1.45 }}>
+                          {formatIndianAddressLine(addr)}
+                        </p>
+                        {addr.latitude !== null && addr.longitude !== null && (
+                          <span style={{ display: "inline-flex", alignItems: "center", gap: 4, marginTop: 6, fontSize: 11.5, fontWeight: 600, color: "var(--status-success)" }}>
+                            <CheckCircle2 size={12} aria-hidden="true" /> Exact map pin attached
+                          </span>
+                        )}
+                      </div>
+                    );
+                  })}
+                </div>
+              ) : (
+                <>
+                  <AddressFormFields
+                    value={addressDraft}
+                    onChange={setAddressDraft}
+                    showLabelPicker
+                    showDefaultCheckbox={savedAddresses.length === 0}
+                    idPrefix="co-addr"
                   />
-                </label>
-                <label>
-                  {t("checkout.state")} *
-                  <select
-                    value={details.state}
-                    onChange={(e) => setDetails({ ...details, state: e.target.value })}
-                    required
-                  >
-                    {INDIAN_STATES_AND_UTS.map((st) => (
-                      <option key={st} value={st}>
-                        {st}
-                      </option>
-                    ))}
-                  </select>
-                </label>
-              </div>
-
-              <label className="si-check-inline">
-                <input
-                  type="checkbox"
-                  checked={saveAddressLocally}
-                  onChange={(e) => setSaveAddressLocally(e.target.checked)}
-                />
-                <span>Save this delivery address locally in this browser for faster checkout</span>
-              </label>
+                  <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: 10, marginTop: 12 }}>
+                    <label className="dk-check-row">
+                      <input
+                        type="checkbox"
+                        checked={saveToBook}
+                        onChange={(e) => setSaveToBook(e.target.checked)}
+                      />
+                      <span>Save this address to my DISEK account</span>
+                    </label>
+                    {savedAddresses.length > 0 && (
+                      <div style={{ display: "inline-flex", gap: 8 }}>
+                        <button
+                          type="button"
+                          className="si-btn si-btn-outline si-btn-sm"
+                          onClick={() => {
+                            setShowNewForm(false);
+                            setEditingAddressId(null);
+                          }}
+                        >
+                          Use Saved Address
+                        </button>
+                        <button
+                          type="button"
+                          className="si-btn si-btn-navy si-btn-sm"
+                          onClick={handleSaveAddressInline}
+                        >
+                          {editingAddressId ? "Save Changes" : "Save & Select"}
+                        </button>
+                      </div>
+                    )}
+                  </div>
+                </>
+              )}
             </section>
 
-            <section className="si-card si-checkout-panel">
+            {/* Step 2: Delivery Location Confirmation */}
+            {activeAddress && activeAddress.pincode && (
+              <section className="si-card si-checkout-card">
+                <h2 style={{ display: "inline-flex", alignItems: "center", gap: 8 }}>
+                  <CheckCircle2 size={19} style={{ color: "var(--status-success)" }} />
+                  2. Delivery Location Confirmation
+                </h2>
+                <div style={{ display: "grid", gridTemplateColumns: hasActiveCoords ? "1fr 260px" : "1fr", gap: 16, alignItems: "start" }}>
+                  <div style={{ fontSize: 13.5, lineHeight: 1.6, color: "var(--ink-secondary)" }}>
+                    <strong style={{ color: "var(--ink-primary)", display: "block", fontSize: 15 }}>
+                      {activeAddress.recipientName || user.name}
+                    </strong>
+                    <span>+91 {activeAddress.mobileNumber}</span>
+                    <p style={{ margin: "6px 0" }}>{formatIndianAddressLine(activeAddress)}</p>
+                    <p style={{ margin: 0, fontWeight: 600, color: hasActiveCoords ? "var(--status-success)" : "var(--ink-secondary)" }}>
+                      {hasActiveCoords
+                        ? "Map pin attached — coordinates will be saved immutably with this order."
+                        : "Manual address only (no map pin attached)."}
+                    </p>
+                  </div>
+                  {hasActiveCoords && (
+                    <MiniLocationMap
+                      latitude={activeAddress.latitude}
+                      longitude={activeAddress.longitude}
+                      height={150}
+                    />
+                  )}
+                </div>
+              </section>
+            )}
+
+            {/* Step 3: Payment Method */}
+            <section className="si-card si-checkout-card">
               <h2>
-                <CreditCard size={18} />
-                {t("checkout.paymentMethod")}
+                <CreditCard size={19} />
+                3. {t("checkout.paymentTitle")}
               </h2>
 
-              <label className={`si-pay-card ${payment === "cod" ? "active" : ""}`}>
-                <input
-                  type="radio"
-                  name="payment"
-                  value="cod"
-                  checked={payment === "cod"}
-                  onChange={() => setPayment("cod")}
-                />
-                <div>
-                  <strong>Cash on Delivery (Demo)</strong>
-                  <span>Pay upon delivery — no online card or UPI transaction is charged here.</span>
-                </div>
-              </label>
+              <div className="si-pay-options">
+                <label className={`si-pay-card ${payment === "cod" ? "active" : ""}`}>
+                  <input
+                    type="radio"
+                    name="payment"
+                    value="cod"
+                    checked={payment === "cod"}
+                    onChange={() => setPayment("cod")}
+                  />
+                  <div>
+                    <strong>{t("checkout.codTitle")}</strong>
+                    <span>Pay in cash or UPI when your custom teamwear parcel arrives.</span>
+                  </div>
+                </label>
 
-              <label className={`si-pay-card ${payment === "demo" ? "active" : ""}`}>
-                <input
-                  type="radio"
-                  name="payment"
-                  value="demo"
-                  checked={payment === "demo"}
-                  onChange={() => setPayment("demo")}
-                />
-                <div>
-                  <strong>Simulated Online / UPI Checkout (Demo)</strong>
-                  <span>Records a test order through the DISEK backend API with no real payment.</span>
-                </div>
-              </label>
+                <label className={`si-pay-card ${payment === "demo" ? "active" : ""}`}>
+                  <input
+                    type="radio"
+                    name="payment"
+                    value="demo"
+                    checked={payment === "demo"}
+                    onChange={() => setPayment("demo")}
+                  />
+                  <div>
+                    <strong>{t("checkout.demoTitle")}</strong>
+                    <span>Simulated online payment for testing order placement end-to-end. No card details collected.</span>
+                  </div>
+                </label>
+              </div>
             </section>
           </div>
 
-          <aside className="si-card si-cart-summary">
+          <aside className="si-card si-checkout-summary">
             <h2>{t("checkout.orderSummary")}</h2>
-
-            {hasPriceChanges && (
-              <p role="status">
-                Prices have been updated.
-                Please review the total before placing your order.
-              </p>
-            )}
-
-            {(!catalogueReady || hasUnavailableItems) && (
-              <div className="si-form-error">
-                Catalogue verification required.
-                <Link to="/cart">
-                  Return to Cart
-                </Link>
-              </div>
-            )}
-
-            <div className="si-checkout-mini-list">
+            <div className="si-co-items tabular-nums">
               {items.map((item) => (
-                <div key={item.cartId} className="si-checkout-mini-item">
+                <div key={item.id} className="si-co-item">
                   <div>
                     <strong>{item.productName}</strong>
                     <span>
-                      Size {item.size} · Qty {item.quantity}
+                      {item.size} × {item.quantity}
                       {item.name ? ` · ${item.name}` : ""}
+                      {item.number ? ` #${item.number}` : ""}
                     </span>
                   </div>
-                  <strong className="tabular-nums">
-                    {formatINR(
-                      Math.round(item.unitPrice * item.quantity * 100) / 100
-                    )}
-                  </strong>
+                  <strong>{formatINR(item.unitPrice * item.quantity)}</strong>
                 </div>
               ))}
             </div>
 
             <div className="si-summary-row tabular-nums">
               <span>Subtotal</span>
-              <span>{formatINR(subtotal)}</span>
+              <strong>{formatINR(subtotal)}</strong>
             </div>
             <div className="si-summary-row tabular-nums">
               <span>Shipping</span>
-              <span>{shipping === 0 ? "FREE" : formatINR(shipping)}</span>
+              <strong>{shipping === 0 ? "FREE" : formatINR(shipping)}</strong>
             </div>
             <div className="si-summary-row si-summary-total tabular-nums">
-              <strong>Total</strong>
+              <span>Total Payable</span>
               <strong>{formatINR(total)}</strong>
             </div>
 
             <button
               type="submit"
-              className="si-btn si-btn-green si-btn-full"
-              disabled={
-                submitting ||
-                !catalogueReady ||
-                hasUnavailableItems
-              }
+              className="si-btn si-btn-primary si-btn-full"
+              disabled={submitting || !catalogueReady || hasUnavailableItems}
             >
-              <ShieldCheck size={17} />
-              {submitting ? t("common.submitting") : t("checkout.placeOrder")}
+              <ShieldCheck size={16} />
+              {submitting ? t("checkout.placingOrder") : `${t("checkout.placeOrder")} · ${formatINR(total)}`}
             </button>
+            <p className="si-co-note">
+              Your selected delivery address and map pin are saved as an immutable snapshot with this order.
+            </p>
           </aside>
         </form>
       </div>

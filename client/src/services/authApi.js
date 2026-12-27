@@ -27,10 +27,10 @@ export const authApi = {
     });
   },
 
-  register({ name, email, password }) {
+  register(payload) {
     return apiRequest("/api/auth/register", {
       method: "POST",
-      body: { name, email, password }
+      body: payload
     });
   },
 

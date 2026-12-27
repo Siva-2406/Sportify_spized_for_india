@@ -18,6 +18,7 @@
     "framer-motion": "^14.14.0",
     "i18next": "^27.2.11",
     "jspdf": "^4.2.1",
+    "leaflet": "^1.9.4",
     "lucide-react": "^1.82.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",

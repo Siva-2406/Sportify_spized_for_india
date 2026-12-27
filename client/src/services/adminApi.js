@@ -85,14 +85,23 @@ export const adminApi = {
     );
   },
 
-  getCustomers(search = "", page = 1, signal) {
+  getCustomers(search = "", page = 1, signal, filters = {}) {
     const params = new URLSearchParams({
       search,
       page: String(page)
     });
+    if (filters?.state) params.set("state", filters.state);
+    if (filters?.district) params.set("district", filters.district);
 
     return apiRequest(
       `/api/admin/customers?${params.toString()}`,
+      { signal }
+    );
+  },
+
+  getCustomerDetail(customerId, signal) {
+    return apiRequest(
+      `/api/admin/customers/${encodeURIComponent(customerId)}`,
       { signal }
     );
   },

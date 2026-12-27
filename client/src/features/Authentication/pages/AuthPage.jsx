@@ -12,6 +12,12 @@ import {
   UserPlus
 } from "lucide-react";
 import { useAuth, useToast } from "../../../hooks";
+import {
+  INDIA_STATES_LIST,
+  SearchableSelect,
+  getDistrictsForState
+} from "../../../components/location";
+import { isValidEmail, isValidIndianMobile } from "../../../utils/validators";
 import "../styles/auth.css";
 import { GoogleSignInButton, isGoogleAuthEnabled } from "../components/GoogleSignInButton";
 import { useTranslation } from "react-i18next";
@@ -28,12 +34,17 @@ export function AuthPage({ defaultMode = "login" }) {
   const [mode, setMode] = useState(initialMode);
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
+  const [mobileNumber, setMobileNumber] = useState("");
+  const [stateName, setStateName] = useState("");
+  const [district, setDistrict] = useState("");
   const [password, setPassword] = useState("");
+  const [termsAccepted, setTermsAccepted] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState("");
 
   const redirectTo = searchParams.get("redirect") || "/dashboard";
+  const districts = getDistrictsForState(stateName);
 
   if (user) {
     return (
@@ -65,7 +76,6 @@ export function AuthPage({ defaultMode = "login" }) {
   const handleGoogleCredential = async (credential) => {
     setError("");
     setSubmitting(true);
-
     try {
       await loginWithGoogle(credential);
       showToast("Signed in with Google!", "success");
@@ -81,15 +91,57 @@ export function AuthPage({ defaultMode = "login" }) {
   const handleSubmit = async (event) => {
     event.preventDefault();
     setError("");
-    setSubmitting(true);
 
+    const cleanName = name.trim();
+    const cleanEmail = email.trim().toLowerCase();
+
+    if (mode === "register") {
+      if (!cleanName) {
+        setError("Please enter your full name.");
+        return;
+      }
+      if (!isValidEmail(cleanEmail)) {
+        setError("Please enter a valid email address.");
+        return;
+      }
+      if (!isValidIndianMobile(mobileNumber)) {
+        setError("Enter a valid 10-digit Indian mobile number starting with 6, 7, 8, or 9.");
+        return;
+      }
+      if (!stateName) {
+        setError("Please select your State or Union Territory.");
+        return;
+      }
+      if (!district) {
+        setError("Please select your District.");
+        return;
+      }
+      if (password.length < 8) {
+        setError("Password must be at least 8 characters.");
+        return;
+      }
+      if (!termsAccepted) {
+        setError("Please accept the Terms & Conditions and Privacy Policy to continue.");
+        return;
+      }
+    }
+
+    setSubmitting(true);
     try {
       if (mode === "register") {
-        await register({ name: name.trim(), email: email.trim(), password });
+        await register({
+          name: cleanName,
+          email: cleanEmail,
+          mobileNumber,
+          state: stateName,
+          district,
+          termsAccepted: true,
+          password
+        });
         showToast("Account created! Welcome to DISEK.", "success");
         navigate(redirectTo);
       } else {
-        const loggedIn = await login({ email: email.trim(), password });
+        const loggedIn = await login({ email: cleanEmail, password });
         showToast("Signed in successfully.", "success");
         const roleHome = {
           admin: "/admin/dashboard",
@@ -108,11 +160,14 @@ export function AuthPage({ defaultMode = "login" }) {
 
   return (
     <div className="si-auth-page">
-      <div className="si-card si-auth-split">
+      <div className={`si-card si-auth-split ${mode === "register" ? "is-register" : ""}`}>
         <div className="si-auth-top-accent" aria-hidden="true" />
 
         {/* Left Column — DISEK Form Credentials */}
-        <section className="si-auth-left" aria-label={mode === "login" ? "Sign in form" : "Registration form"}>
+        <section
+          className="si-auth-left"
+          aria-label={mode === "login" ? "Sign in form" : "Registration form"}
+        >
           <div className="si-auth-brand">
             <span className="si-auth-emblem" aria-hidden="true">D</span>
             <div>
@@ -156,47 +211,123 @@ export function AuthPage({ defaultMode = "login" }) {
 
           {error && <div className="si-form-error" role="alert">{error}</div>}
 
-          <form className="si-auth-form" onSubmit={handleSubmit}>
+          <form className="si-auth-form" onSubmit={handleSubmit} noValidate>
             {mode === "register" && (
-              <label>
-                {t("auth.fullName")}
+              <>
+                <label htmlFor="auth-full-name">
+                  Full Name *
+                  <div className="si-input-icon">
+                    <User size={15} />
+                    <input
+                      id="auth-full-name"
+                      type="text"
+                      value={name}
+                      onChange={(e) => setName(e.target.value)}
+                      placeholder="Enter your full name"
+                      autoComplete="name"
+                      required
+                    />
+                  </div>
+                </label>
+
+                <div className="si-auth-two-col">
+                  <label htmlFor="auth-email">
+                    Email Address *
+                    <div className="si-input-icon">
+                      <Mail size={15} />
+                      <input
+                        id="auth-email"
+                        type="email"
+                        value={email}
+                        onChange={(e) => setEmail(e.target.value)}
+                        placeholder="you@example.com"
+                        autoComplete="email"
+                        required
+                      />
+                    </div>
+                  </label>
+
+                  <label htmlFor="auth-mobile">
+                    Mobile Number (+91) *
+                    <div className="dk-phone-input">
+                      <span className="dk-phone-code">+91</span>
+                      <input
+                        id="auth-mobile"
+                        type="tel"
+                        inputMode="numeric"
+                        maxLength={10}
+                        value={mobileNumber}
+                        onChange={(e) =>
+                          setMobileNumber(e.target.value.replace(/\D/g, "").slice(0, 10))
+                        }
+                        placeholder="10-digit mobile"
+                        autoComplete="tel-national"
+                        required
+                      />
+                    </div>
+                  </label>
+                </div>
+
+                <div className="si-auth-two-col">
+                  <SearchableSelect
+                    id="auth-state"
+                    label="State / Union Territory"
+                    value={stateName}
+                    options={INDIA_STATES_LIST}
+                    placeholder="Select State / UT"
+                    searchPlaceholder="Search state or UT..."
+                    onChange={(nextState) => {
+                      setStateName(nextState);
+                      setDistrict("");
+                    }}
+                    required
+                  />
+
+                  <SearchableSelect
+                    id="auth-district"
+                    label="District"
+                    value={district}
+                    options={districts}
+                    placeholder={stateName ? "Select District" : "Select State first"}
+                    searchPlaceholder="Search district..."
+                    disabled={!stateName}
+                    onChange={(d) => setDistrict(d)}
+                    required
+                  />
+                </div>
+              </>
+            )}
+
+            {mode === "login" && (
+              <label htmlFor="auth-login-email">
+                {t("auth.email")}
                 <div className="si-input-icon">
-                  <User size={15} />
+                  <Mail size={15} />
                   <input
-                    type="text"
-                    value={name}
-                    onChange={(e) => setName(e.target.value)}
-                    placeholder="Enter your full name"
+                    id="auth-login-email"
+                    type="email"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    placeholder="you@example.com"
+                    autoComplete="email"
                     required
                   />
                 </div>
               </label>
             )}
 
-            <label>
-              {t("auth.email")}
-              <div className="si-input-icon">
-                <Mail size={15} />
-                <input
-                  type="email"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  placeholder="you@example.com"
-                  required
-                />
-              </div>
-            </label>
-
-            <label>
-              {t("auth.password")}
+            <label htmlFor="auth-password">
+              {t("auth.password")} {mode === "register" ? "*" : ""}
               <div className="si-input-icon">
                 <Lock size={15} />
                 <input
+                  id="auth-password"
                   type={showPassword ? "text" : "password"}
                   minLength={8}
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="Minimum 8 characters"
+                  autoComplete={mode === "register" ? "new-password" : "current-password"}
                   required
                 />
                 <button
@@ -209,6 +340,21 @@ export function AuthPage({ defaultMode = "login" }) {
                 </button>
               </div>
             </label>
+
+            {mode === "register" && (
+              <label className="si-auth-consent">
+                <input
+                  type="checkbox"
+                  checked={termsAccepted}
+                  onChange={(e) => setTermsAccepted(e.target.checked)}
+                />
+                <span>
+                  I agree to the{" "}
+                  <Link to="/terms" target="_blank">Terms &amp; Conditions</Link> and{" "}
+                  <Link to="/privacy" target="_blank">Privacy Policy</Link>.
+                </span>
+              </label>
+            )}
 
             <button type="submit" className="si-btn si-btn-primary si-btn-full" disabled={submitting}>
               {submitting
@@ -229,7 +375,7 @@ export function AuthPage({ defaultMode = "login" }) {
               {mode === "login" ? "Continue with Google" : "Join DISEK in one click"}
             </h2>
             <p>
-              Sign in securely with your Google account to save 3D designs, manage team rosters, and check out faster.
+              Sign in securely with your Google account to save 3D designs, manage delivery addresses, and check out faster.
             </p>
 
             {isGoogleAuthEnabled ? (
@@ -254,9 +400,9 @@ export function AuthPage({ defaultMode = "login" }) {
             )}
 
             <ul className="si-auth-perks">
-              <li><CheckCircle2 size={15} aria-hidden="true" /> Save & reopen custom 3D jersey designs</li>
-              <li><CheckCircle2 size={15} aria-hidden="true" /> Build squads & bulk quotes across 15 sports</li>
-              <li><CheckCircle2 size={15} aria-hidden="true" /> Real-time order tracking & receipt downloads</li>
+              <li><CheckCircle2 size={15} aria-hidden="true" /> Save &amp; reopen custom 3D jersey designs</li>
+              <li><CheckCircle2 size={15} aria-hidden="true" /> Smart address book with map pin delivery</li>
+              <li><CheckCircle2 size={15} aria-hidden="true" /> Real-time order tracking &amp; receipt downloads</li>
             </ul>
           </div>
         </aside>

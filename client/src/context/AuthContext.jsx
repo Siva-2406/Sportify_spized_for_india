@@ -96,6 +96,10 @@ export function AuthProvider({ children }) {
     setOrders((prev) => [order, ...prev]);
   }, []);
 
+  const updateUser = useCallback((nextUser) => {
+    setUser((prev) => (prev ? { ...prev, ...nextUser } : nextUser));
+  }, []);
+
   return (
     <AuthContext.Provider
       value={{
@@ -109,7 +113,8 @@ export function AuthProvider({ children }) {
         register,
         logout,
         refreshOrders,
-        prependOrder
+        prependOrder,
+        updateUser
       }}
     >
       {children}

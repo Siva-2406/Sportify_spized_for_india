@@ -570,6 +570,48 @@ async function main() {
     await ensureColumn(conn, dbName, "orders", "expected_delivery_date", "DATE NULL");
     await ensureColumn(conn, dbName, "orders", "cancellation_reason", "VARCHAR(255) NULL");
 
+    // 016: Customer profile fields, saved delivery addresses, and order coordinates
+    await ensureColumn(conn, dbName, "users", "mobile_number", "VARCHAR(20) NULL");
+    await ensureColumn(conn, dbName, "users", "state", "VARCHAR(100) NULL");
+    await ensureColumn(conn, dbName, "users", "district", "VARCHAR(100) NULL");
+    await ensureColumn(conn, dbName, "users", "terms_accepted_at", "TIMESTAMP NULL");
+    await ensureColumn(conn, dbName, "users", "updated_at", "TIMESTAMP NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP");
+
+    await conn.query(`
+      CREATE TABLE IF NOT EXISTS customer_addresses (
+        id INT AUTO_INCREMENT PRIMARY KEY,
+        customer_id INT NOT NULL,
+        address_label ENUM('Home', 'Work', 'Other') NOT NULL DEFAULT 'Home',
+        recipient_name VARCHAR(100) NOT NULL,
+        mobile_number VARCHAR(20) NOT NULL,
+        house_building VARCHAR(150) NOT NULL,
+        street_area VARCHAR(200) NOT NULL,
+        locality_village VARCHAR(150) NOT NULL,
+        landmark VARCHAR(150) NULL,
+        state VARCHAR(100) NOT NULL,
+        district VARCHAR(100) NOT NULL,
+        city_town VARCHAR(100) NOT NULL,
+        pincode CHAR(6) NOT NULL,
+        latitude DECIMAL(10,7) NULL,
+        longitude DECIMAL(10,7) NULL,
+        formatted_address VARCHAR(500) NULL,
+        map_provider VARCHAR(40) NULL,
+        location_accuracy VARCHAR(40) NULL,
+        location_selected_at TIMESTAMP NULL,
+        is_default TINYINT(1) NOT NULL DEFAULT 0,
+        created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+        updated_at TIMESTAMP NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+        INDEX idx_customer_addresses_customer (customer_id),
+        INDEX idx_customer_addresses_state_district (state, district),
+        CONSTRAINT fk_customer_addresses_user FOREIGN KEY (customer_id) REFERENCES users(id) ON DELETE CASCADE
+      ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci
+    `);
+
+    await ensureColumn(conn, dbName, "orders", "delivery_latitude", "DECIMAL(10,7) NULL");
+    await ensureColumn(conn, dbName, "orders", "delivery_longitude", "DECIMAL(10,7) NULL");
+    await ensureColumn(conn, dbName, "orders", "delivery_formatted_address", "VARCHAR(500) NULL");
+    await ensureColumn(conn, dbName, "orders", "delivery_map_provider", "VARCHAR(40) NULL");
+
     // Seed 15 sports (idempotent)
     const sports = [
       "archery", "athletics", "badminton", "basketball", "boxing",

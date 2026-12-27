@@ -1,10 +1,16 @@
 import { X } from "lucide-react";
 import { formatDateIN, formatINR } from "../../../utils/formatters";
 import { GarmentIllustration2D } from "../../Customizer/components/GarmentIllustration2D";
+import { MiniLocationMap } from "../../../components/location";
+
 export function AdminOrderDetails({ order, onClose }) {
   if (!order) return null;
 
   const customer = order.customer || {};
+  const lat = order.deliveryLatitude ?? customer.latitude ?? null;
+  const lng = order.deliveryLongitude ?? customer.longitude ?? null;
+  const hasCoords =
+    lat !== null && lng !== null && Number.isFinite(Number(lat)) && Number.isFinite(Number(lng));
 
   return (
     <section className="si-card si-admin-detail">
@@ -31,14 +37,23 @@ export function AdminOrderDetails({ order, onClose }) {
           <h3>Customer Information</h3>
           <p>Name: {customer.fullName || order.customerName}</p>
           <p>Email: {customer.email || order.customerEmail}</p>
-          <p>Phone: {customer.phone || "Not provided"}</p>
+          <p>Phone: {customer.phone ? `+91 ${customer.phone}` : "Not provided"}</p>
         </div>
 
         <div>
           <h3>Shipping Address</h3>
           <p>{customer.address}</p>
-          <p>{customer.city}, {customer.state}</p>
-          <p>{customer.pincode}</p>
+          <p>
+            {customer.city}
+            {customer.district ? `, ${customer.district}` : ""}
+            {customer.state ? `, ${customer.state}` : ""}
+          </p>
+          <p>PIN: {customer.pincode}</p>
+          {hasCoords && (
+            <div style={{ marginTop: 10 }}>
+              <MiniLocationMap latitude={lat} longitude={lng} height={140} />
+            </div>
+          )}
         </div>
 
         <div>

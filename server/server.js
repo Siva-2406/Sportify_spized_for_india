@@ -27,6 +27,13 @@ const { registerPaymentRoutes } = require("./payments/paymentRoutes");
 const { registerProductionRoutes } = require("./portals/productionRoutes");
 const { registerSupportRoutes } = require("./portals/supportRoutes");
 const { registerTeamRoutes } = require("./portals/teamRoutes");
+const {
+  registerCustomerProfileRoutes,
+  normalizeIndianMobile,
+  isValidIndianMobile,
+  validateStateAndDistrict,
+  sanitizeCoordinates
+} = require("./customerProfileRoutes");
 const { i18nMiddleware } = require("./i18n/messages");
 const {
   getAllowedSizes,
@@ -220,7 +227,15 @@ const registerLimiter = rateLimit({
 
 app.post("/api/auth/register", registerLimiter, async (req, res) => {
   try {
-    const { name, email, password } = req.body;
+    const {
+      name,
+      email,
+      password,
+      mobileNumber,
+      state,
+      district,
+      termsAccepted
+    } = req.body;
 
     if (
       typeof name !== "string" ||
@@ -256,6 +271,27 @@ app.post("/api/auth/register", registerLimiter, async (req, res) => {
       });
     }
 
+    let cleanMobile = null;
+    if (mobileNumber !== undefined && mobileNumber !== null && String(mobileNumber).trim() !== "") {
+      if (!isValidIndianMobile(mobileNumber)) {
+        return res.status(400).json({
+          message: "Enter a valid 10-digit Indian mobile number starting with 6, 7, 8, or 9."
+        });
+      }
+      cleanMobile = normalizeIndianMobile(mobileNumber);
+    }
+
+    let cleanState = null;
+    let cleanDistrict = null;
+    if (String(state || "").trim() || String(district || "").trim()) {
+      const sd = validateStateAndDistrict(state, district);
+      if (!sd.valid) {
+        return res.status(400).json({ message: sd.message });
+      }
+      cleanState = sd.state;
+      cleanDistrict = sd.district;
+    }
+
     const [existing] = await db.execute(
       "SELECT id FROM users WHERE email = ?",
       [cleanEmail]
@@ -268,19 +304,24 @@ app.post("/api/auth/register", registerLimiter, async (req, res) => {
     }
 
     const passwordHash = await bcrypt.hash(password, 12);
+    const termsAt = termsAccepted === true ? new Date() : null;
 
     const [result] = await db.execute(
       `INSERT INTO users
-       (name, email, password_hash)
-       VALUES (?, ?, ?)`,
-      [cleanName, cleanEmail, passwordHash]
+       (name, email, mobile_number, state, district, terms_accepted_at, password_hash)
+       VALUES (?, ?, ?, ?, ?, ?, ?)`,
+      [cleanName, cleanEmail, cleanMobile, cleanState, cleanDistrict, termsAt, passwordHash]
     );
 
     const user = {
       id: result.insertId,
       name: cleanName,
       email: cleanEmail,
-      role: "customer"
+      mobileNumber: cleanMobile || "",
+      state: cleanState || "",
+      district: cleanDistrict || "",
+      role: "customer",
+      createdAt: new Date().toISOString()
     };
 
     createSession(res, user);
@@ -381,7 +422,11 @@ app.post("/api/auth/login", loginLimiter, async (req, res) => {
         id: user.id,
         name: user.name,
         email: user.email,
-        role: user.role
+        role: user.role,
+        mobileNumber: user.mobile_number || "",
+        state: user.state || "",
+        district: user.district || "",
+        createdAt: user.created_at || null
       }
     });
 
@@ -434,9 +479,14 @@ app.get("/api/auth/me", async (req, res) => {
         name: row.name,
         email: row.email,
         role: row.role,
+        mobileNumber: row.mobile_number || "",
+        state: row.state || "",
+        district: row.district || "",
         pictureUrl: row.picture_url || null,
         authProvider: row.auth_provider || "local",
         emailVerified: Boolean(row.email_verified),
+        createdAt: row.created_at || null,
+        updatedAt: row.updated_at || null,
         isActive: row.is_active === undefined ? true : Boolean(row.is_active)
       }
     });
@@ -926,12 +976,37 @@ app.post("/api/orders", requireAuth, orderLimiter, async (req, res) => {
 
     const status = "Order Placed";
 
-    
+    const parsedCoords = sanitizeCoordinates(customer.latitude, customer.longitude);
+    if (parsedCoords.error) {
+      return res.status(400).json({ message: parsedCoords.error });
+    }
+    const deliveryLat = parsedCoords.latitude;
+    const deliveryLng = parsedCoords.longitude;
+    const deliveryFormatted = customer.formattedAddress
+      ? String(customer.formattedAddress).trim().slice(0, 500)
+      : null;
+    const deliveryProvider =
+      deliveryLat !== null && deliveryLng !== null
+        ? String(customer.mapProvider || "openstreetmap").trim().slice(0, 40)
+        : null;
+
+    const immutableCustomerSnapshot = {
+      ...customer,
+      latitude: deliveryLat,
+      longitude: deliveryLng,
+      formattedAddress: deliveryFormatted || "",
+      mapProvider: deliveryProvider || null
+    };
+
     await db.execute(
       `INSERT INTO orders (
         order_id,
         user_id,
         customer_details,
+        delivery_latitude,
+        delivery_longitude,
+        delivery_formatted_address,
+        delivery_map_provider,
         items,
         subtotal,
         shipping,
@@ -941,11 +1016,15 @@ app.post("/api/orders", requireAuth, orderLimiter, async (req, res) => {
         status,
         request_id,
         request_hash
-      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
       [
         orderId,
         req.user.id,
-        JSON.stringify(customer),
+        JSON.stringify(immutableCustomerSnapshot),
+        deliveryLat,
+        deliveryLng,
+        deliveryFormatted,
+        deliveryProvider,
         JSON.stringify(verifiedItems),
         subtotal,
         shipping,
@@ -972,7 +1051,11 @@ app.post("/api/orders", requireAuth, orderLimiter, async (req, res) => {
       order: {
         orderId,
         date: new Date().toISOString(),
-        customer,
+        customer: immutableCustomerSnapshot,
+        deliveryLatitude: deliveryLat,
+        deliveryLongitude: deliveryLng,
+        deliveryFormattedAddress: deliveryFormatted || "",
+        deliveryMapProvider: deliveryProvider,
         items: verifiedItems,
         subtotal,
         shipping,
@@ -1077,6 +1160,10 @@ app.get("/api/orders", requireAuth, async (req, res) => {
         typeof row.customer_details === "string"
           ? JSON.parse(row.customer_details)
           : row.customer_details,
+      deliveryLatitude: row.delivery_latitude !== null && row.delivery_latitude !== undefined ? Number(row.delivery_latitude) : null,
+      deliveryLongitude: row.delivery_longitude !== null && row.delivery_longitude !== undefined ? Number(row.delivery_longitude) : null,
+      deliveryFormattedAddress: row.delivery_formatted_address || "",
+      deliveryMapProvider: row.delivery_map_provider || null,
 
       items:
         typeof row.items === "string"
@@ -1118,6 +1205,8 @@ app.get(
       const search = String(req.query.search || "")
         .trim()
         .slice(0, 100);
+      const filterState = String(req.query.state || "").trim().slice(0, 100);
+      const filterDistrict = String(req.query.district || "").trim().slice(0, 100);
 
       const page = Math.max(
         1,
@@ -1127,13 +1216,23 @@ app.get(
       const limit = 20;
       const offset = (page - 1) * limit;
       const keyword = `%${search}%`;
+      const whereParts = ["u.role = 'customer'", "(u.name LIKE ? OR u.email LIKE ? OR COALESCE(u.mobile_number, '') LIKE ?)"];
+      const whereParams = [keyword, keyword, keyword];
+      if (filterState) {
+        whereParts.push("u.state = ?");
+        whereParams.push(filterState);
+      }
+      if (filterDistrict) {
+        whereParts.push("u.district = ?");
+        whereParams.push(filterDistrict);
+      }
+      const whereSql = whereParts.join(" AND ");
 
       const [countRows] = await db.execute(
         `SELECT COUNT(*) AS total
-         FROM users
-         WHERE role = 'customer'
-         AND (name LIKE ? OR email LIKE ?)`,
-        [keyword, keyword]
+         FROM users u
+         WHERE ${whereSql}`,
+        whereParams
       );
 
       const [rows] = await db.execute(
@@ -1141,6 +1240,9 @@ app.get(
           u.id,
           u.name,
           u.email,
+          u.mobile_number,
+          u.state,
+          u.district,
           u.created_at,
           u.last_login_at,
           u.auth_provider,
@@ -1157,17 +1259,17 @@ app.get(
          FROM users u
          LEFT JOIN orders o ON o.user_id = u.id
 
-         WHERE u.role = 'customer'
-         AND (u.name LIKE ? OR u.email LIKE ?)
+         WHERE ${whereSql}
 
          GROUP BY
            u.id, u.name, u.email,
+           u.mobile_number, u.state, u.district,
            u.created_at, u.last_login_at,
            u.auth_provider
 
          ORDER BY u.created_at DESC, u.id DESC
          LIMIT ${limit} OFFSET ${offset}`,
-        [keyword, keyword]
+        whereParams
       );
 
       const total = Number(countRows[0].total);
@@ -1177,6 +1279,9 @@ app.get(
           id: row.id,
           name: row.name,
           email: row.email,
+          mobileNumber: row.mobile_number || "",
+          state: row.state || "",
+          district: row.district || "",
           createdAt: row.created_at,
           lastLoginAt: row.last_login_at,
           authProvider: row.auth_provider,
@@ -1320,6 +1425,10 @@ app.get(
           typeof row.customer_details === "string"
             ? JSON.parse(row.customer_details)
             : row.customer_details,
+        deliveryLatitude: row.delivery_latitude !== null && row.delivery_latitude !== undefined ? Number(row.delivery_latitude) : null,
+        deliveryLongitude: row.delivery_longitude !== null && row.delivery_longitude !== undefined ? Number(row.delivery_longitude) : null,
+        deliveryFormattedAddress: row.delivery_formatted_address || "",
+        deliveryMapProvider: row.delivery_map_provider || null,
 
         items:
           typeof row.items === "string"
@@ -1462,6 +1571,7 @@ registerPaymentRoutes(
 registerProductionRoutes(app, db, requireAuth);
 registerSupportRoutes(app, db, requireAuth);
 registerTeamRoutes(app, db, requireAuth);
+registerCustomerProfileRoutes(app, db, requireAuth, requireAdmin);
 if (process.env.NODE_ENV === "production") {
   const frontendPath = path.join(__dirname, "../client/dist");
 
