@@ -1,54 +1,55 @@
 :root {
-  /* Core Modern Sportswear E-Commerce Palette */
-  --tricolour-saffron: #EA580C;     /* Vibrant Orange Accent */
-  --tricolour-saffron-btn: #C2410C; /* WCAG AA safe with #FFFFFF text (5.2:1) */
-  --tricolour-saffron-hover: #9A3412;
-  --tricolour-saffron-soft: #FFF7ED;
+  /* DISEK Primary Palette — Light Theme */
+  --tricolour-saffron: #FFD629;     /* Primary accent – Yellow */
+  --tricolour-saffron-btn: #FFD629;
+  --tricolour-saffron-hover: #EAB900; /* Accent hover */
+  --tricolour-saffron-soft: rgba(255, 214, 41, 0.16);
   --tricolour-white: #FFFFFF;
-  --tricolour-green: #15803D;
-  --tricolour-green-hover: #166534;
-  --tricolour-green-soft: #F0FDF4;
-  --tricolour-chakra: #2563EB;      /* Electric Blue Secondary */
+  --tricolour-green: #16834A;       /* Success */
+  --tricolour-green-hover: #126B3C;
+  --tricolour-green-soft: #E9F6EE;
+  --tricolour-chakra: #101D35;
+  --accent-ink: #101D35;            /* AAA contrast on #FFD629 yellow */
 
   /* Semantic Brand Tokens — Light Mode */
-  --brand-navy: #0F172A;            /* Deep Navy / Charcoal Primary */
-  --brand-navy-light: #1E293B;
+  --brand-navy: #101D35;
+  --brand-navy-light: #1B2D4E;
   --brand-orange: var(--tricolour-saffron);
   --brand-orange-btn: var(--tricolour-saffron-btn);
   --brand-orange-hover: var(--tricolour-saffron-hover);
   --brand-green: var(--tricolour-green);
   --brand-blue: var(--tricolour-chakra);
-  --brand-blue-soft: #EFF6FF;
+  --brand-blue-soft: #F2F4F7;
 
   /* Neutral Scale */
-  --neutral-50: #F8FAFC;
-  --neutral-100: #F1F5F9;
-  --neutral-200: #E2E8F0;
-  --neutral-300: #CBD5E1;
+  --neutral-50: #F2F4F7;
+  --neutral-100: #F2F4F7;
+  --neutral-200: #E1E5EB;
+  --neutral-300: #E1E5EB;
   --neutral-400: #94A3B8;
-  --neutral-500: #64748B;
-  --neutral-600: #475569;
+  --neutral-500: #586477;
+  --neutral-600: #586477;
   --neutral-700: #334155;
-  --neutral-800: #1E293B;
-  --neutral-900: #0F172A;
+  --neutral-800: #17243A;
+  --neutral-900: #101D35;
 
   /* Surface & Ink Tokens */
-  --bg-canvas: var(--neutral-50);
-  --bg-surface: #FFFFFF;
-  --bg-subtle: var(--neutral-100);
+  --bg-canvas: #FFFFFF;             /* Primary background */
+  --bg-surface: #FFFFFF;            /* Card background */
+  --bg-subtle: #F2F4F7;             /* Secondary background */
   --bg-elevated: #FFFFFF;
 
-  --ink-primary: var(--neutral-900);
-  --ink-secondary: var(--neutral-600);
-  --ink-muted: var(--neutral-500);
+  --ink-primary: #101D35;           /* Primary text */
+  --ink-secondary: #586477;         /* Secondary text */
+  --ink-muted: #586477;
   --ink-inverse: #FFFFFF;
 
-  --border-hairline: var(--neutral-200);
-  --border-strong: var(--neutral-300);
+  --border-hairline: #E1E5EB;       /* Borders */
+  --border-strong: #E1E5EB;
 
   /* Status Tokens */
-  --status-success: #046A38;
-  --status-success-soft: #EAF5EF;
+  --status-success: #16834A;        /* Success */
+  --status-success-soft: #E9F6EE;
   --status-warning: #92400E;
   --status-warning-soft: #FEF3C7;
   --status-error: #B91C1C;
@@ -121,31 +122,32 @@
 :root.dark {
   color-scheme: dark;
 
-  --tricolour-saffron: #FF7833;
-  --tricolour-saffron-btn: #EA580C; /* AA contrast with white text */
-  --tricolour-saffron-hover: #F97316;
-  --tricolour-saffron-soft: rgba(255, 103, 31, 0.16);
-  --tricolour-green: #10B981;
-  --tricolour-green-hover: #059669;
-  --tricolour-green-soft: rgba(16, 185, 129, 0.16);
-  --tricolour-chakra: #60A5FA;
+  --tricolour-saffron: #FFD629;       /* Primary accent – Yellow */
+  --tricolour-saffron-btn: #FFD629;
+  --tricolour-saffron-hover: #FFE36B; /* Accent hover */
+  --tricolour-saffron-soft: rgba(255, 214, 41, 0.16);
+  --tricolour-green: #16834A;
+  --tricolour-green-hover: #1D9B58;
+  --tricolour-green-soft: rgba(22, 131, 74, 0.18);
+  --tricolour-chakra: #FFD629;
+  --accent-ink: #101D35;              /* AAA contrast on #FFD629 yellow */
 
-  --brand-navy: #0B1324;
-  --brand-navy-light: #162238;
-  --brand-blue-soft: rgba(96, 165, 250, 0.16);
+  --brand-navy: #0C1424;              /* Primary background */
+  --brand-navy-light: #17243A;        /* Card background */
+  --brand-blue-soft: rgba(255, 214, 41, 0.12);
 
-  --bg-canvas: #0B1120;
-  --bg-surface: #111827;
-  --bg-subtle: #1E293B;
-  --bg-elevated: #1E293B;
+  --bg-canvas: #0C1424;               /* Primary background */
+  --bg-surface: #17243A;              /* Card background */
+  --bg-subtle: #111D30;               /* Secondary background */
+  --bg-elevated: #17243A;
 
-  --ink-primary: #F8FAFC;
-  --ink-secondary: #CBD5E1;
-  --ink-muted: #94A3B8;
+  --ink-primary: #FFFFFF;             /* Primary text */
+  --ink-secondary: #AAB6C8;           /* Secondary text */
+  --ink-muted: #AAB6C8;
   --ink-inverse: #FFFFFF;
 
-  --border-hairline: #1F2937;
-  --border-strong: #334155;
+  --border-hairline: #29374B;         /* Borders */
+  --border-strong: #29374B;
 
   --status-success: #34D399;
   --status-success-soft: rgba(16, 185, 129, 0.16);

@@ -103,7 +103,7 @@ textarea:focus-visible {
 
 .si-btn-primary {
   background-color: var(--tricolour-saffron-btn);
-  color: var(--ink-inverse);
+  color: var(--accent-ink, #101D35);
 }
 
 .si-btn-primary:hover:not(:disabled) {
@@ -323,7 +323,7 @@ textarea:focus-visible {
 .si-badge-warning { background: var(--status-warning-soft); color: var(--status-warning); }
 .si-badge-error { background: var(--status-error-soft); color: var(--status-error); }
 .si-badge-info { background: var(--status-info-soft); color: var(--status-info); }
-.si-badge-accent { background: var(--tricolour-saffron-soft); color: var(--tricolour-saffron-btn); }
+.si-badge-accent { background: var(--tricolour-saffron-soft); color: var(--ink-primary); }
 
 /* Responsive Data Table */
 .si-table-wrap {

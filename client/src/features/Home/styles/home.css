@@ -19,13 +19,31 @@
 
 .si-hero-scrim {
   position: absolute;
-  inset: 0;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: min(62%, 780px);
   background: linear-gradient(
-    98deg,
-    rgba(15, 23, 42, 0.78) 0%,
-    rgba(15, 23, 42, 0.44) 50%,
-    rgba(15, 23, 42, 0.12) 100%
+    90deg,
+    rgba(16, 29, 53, 0.72) 0%,
+    rgba(16, 29, 53, 0.36) 58%,
+    rgba(16, 29, 53, 0) 100%
   );
+  pointer-events: none;
+}
+
+@media (max-width: 768px) {
+  .si-hero-scrim {
+    width: 100%;
+    top: auto;
+    height: 72%;
+    background: linear-gradient(
+      0deg,
+      rgba(16, 29, 53, 0.76) 0%,
+      rgba(16, 29, 53, 0.36) 55%,
+      rgba(16, 29, 53, 0) 100%
+    );
+  }
 }
 
 .si-hero-content {
@@ -40,7 +58,7 @@
   font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.1em;
-  color: #FFD1B8;
+  color: #FFD629;
   margin-bottom: 14px;
 }
 

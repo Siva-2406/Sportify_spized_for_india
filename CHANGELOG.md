@@ -2,6 +2,13 @@
 
 All changes made while merging **Repo A (`sportify_studio`)** and **Repo B (`Sportify_spized_for_india`)** into the `disek/` monorepo.
 
+## [Yellow/Navy Theme Tokens & Slim Hero Scrim] (2026-12-27)
+
+### Changed
+- **`client/src/styles/tokens.css`:** Applied exact Light (`#FFFFFF`, `#F2F4F7`, `#101D35`, `#586477`, `#FFD629`, `#EAB900`, `#E1E5EB`, `#16834A`) and Dark (`#0C1424`, `#111D30`, `#17243A`, `#FFFFFF`, `#AAB6C8`, `#FFD629`, `#FFE36B`, `#29374B`) theme colour codes with AAA-contrast `#101D35` text on `#FFD629` accents.
+- **`client/src/styles/global.css` & `header.css`:** Set `.si-btn-primary` and `.si-count-dot` text colour to `var(--accent-ink, #101D35)` for sharp readability on `#FFD629` yellow.
+- **`client/src/features/Home/styles/home.css`:** Reduced `.si-hero-scrim` from full-screen to left `min(62%, 780px)` fading to transparent (and compact bottom `72%` on mobile `<= 768px`), plus `#FFD629` hero kicker.
+
 ## [Full DISEK Rebrand, 15/15 Sport Photos, UI Polish & Sign-Out Modal] (2026-12-27)
 
 ### Added
