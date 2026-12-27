@@ -235,6 +235,63 @@ textarea:focus-visible {
   box-shadow: var(--shadow-card);
 }
 
+/* Dark Theme Global Readability & Surface Polish */
+.dark input::placeholder,
+.dark textarea::placeholder {
+  color: #9AA9BF;
+  opacity: 1;
+}
+
+.dark select option {
+  background-color: var(--bg-surface);
+  color: var(--ink-primary);
+}
+
+.dark .si-btn-outline {
+  background-color: rgba(255, 255, 255, 0.03);
+  border-color: var(--border-strong);
+  color: var(--ink-primary);
+}
+
+.dark .si-btn-outline:hover:not(:disabled) {
+  border-color: var(--tricolour-saffron);
+  color: var(--tricolour-saffron);
+  background-color: var(--tricolour-saffron-soft);
+}
+
+.dark .si-input,
+.dark .si-select,
+.dark .si-textarea {
+  background-color: rgba(12, 20, 36, 0.55);
+  border-color: var(--border-strong);
+  color: var(--ink-primary);
+}
+
+.dark .si-input:focus,
+.dark .si-select:focus,
+.dark .si-textarea:focus {
+  border-color: var(--tricolour-saffron);
+}
+
+.dark .si-table th {
+  color: var(--ink-primary);
+  background-color: rgba(255, 255, 255, 0.04);
+}
+
+.dark .si-table tbody tr:hover {
+  background-color: rgba(255, 255, 255, 0.035);
+}
+
+.dark .si-badge-neutral {
+  background: rgba(255, 255, 255, 0.09);
+  color: var(--ink-primary);
+}
+
+.dark .si-badge-accent {
+  background: var(--tricolour-saffron-soft);
+  color: var(--tricolour-saffron);
+}
+
 /* Toast Notifications */
 .si-toast-stack {
   position: fixed;

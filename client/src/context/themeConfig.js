@@ -25,8 +25,8 @@ export const WEBSITE_THEMES = [
       primary: "#FFFFFF",
       accent: "#FFD629",
       accentInk: "#101D35",
-      textSecondary: "#AAB6C8",
-      border: "#29374B"
+      textSecondary: "#C8D4E6",
+      border: "#2F4058"
     },
     swatches: ["#FFFFFF", "#FFD629", "#101D35"]
   },
@@ -53,8 +53,8 @@ export const WEBSITE_THEMES = [
       primary: "#FFFFFF",
       accent: "#FF8A24",
       accentInk: "#101D35",
-      textSecondary: "#B7C6DF",
-      border: "#263B60"
+      textSecondary: "#D0DDF2",
+      border: "#2E4670"
     },
     swatches: ["#174EA6", "#FF8A24", "#E9EFF9"]
   },
@@ -81,8 +81,8 @@ export const WEBSITE_THEMES = [
       primary: "#FFFFFF",
       accent: "#C5F542",
       accentInk: "#101418",
-      textSecondary: "#AAB5B8",
-      border: "#303B40"
+      textSecondary: "#C8D3D6",
+      border: "#36434A"
     },
     swatches: ["#151C24", "#C5F542", "#F0F3F2"]
   },
@@ -109,8 +109,8 @@ export const WEBSITE_THEMES = [
       primary: "#FFFFFF",
       accent: "#FF671F",
       accentInk: "#FFFFFF",
-      textSecondary: "#B0BED4",
-      border: "#253453"
+      textSecondary: "#CBD6EA",
+      border: "#2C3E62"
     },
     swatches: ["#FF671F", "#FFFFFF", "#046A38"]
   }

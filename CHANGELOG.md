@@ -2,6 +2,12 @@
 
 All changes made while merging **Repo A (`sportify_studio`)** and **Repo B (`Sportify_spized_for_india`)** into the `disek/` monorepo.
 
+## [Dark Mode UI & Text Contrast Upgrade] (2026-12-27)
+
+### Changed
+- **Brighter Dark Mode Text & Borders (`tokens.css`, `themeConfig.js`):** Upgraded `--ink-primary` (`#F8FAFC`), `--ink-secondary` (`#C8D4E6` Solar, `#D0DDF2` Royal, `#C8D3D6` Carbon, `#CBD6EA` Tricolour), `--ink-muted`, `--border-hairline`/`--border-strong`, and status colours (`#4ADE80`, `#FCD34D`, `#FCA5A5`, `#93C5FD`) across all 4 themes, plus subtle inner-edge card highlights.
+- **Global Dark UI Polish (`global.css`, `header.css`, `footer.css`):** Brightened placeholders (`#9AA9BF`), native `<select>` options, `.si-btn-outline` hover states, dark inputs/tables/badges, nav links, utility strip, and footer links/bottom text.
+
 ## [Hero 3s Speed, High-Contrast Metrics, Clean Bento & Studio Caption] (2026-12-27)
 
 ### Changed

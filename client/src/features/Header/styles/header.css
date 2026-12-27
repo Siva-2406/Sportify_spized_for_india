@@ -8,7 +8,7 @@
 
 .si-utility-strip {
   background: var(--brand-navy);
-  color: rgba(255, 255, 255, 0.86);
+  color: rgba(255, 255, 255, 0.92);
   font-size: 12px;
   padding: 6px 0;
 }
@@ -128,6 +128,16 @@
 .si-nav a.active {
   color: var(--ink-primary);
   background: var(--bg-subtle);
+}
+
+.dark .si-nav a {
+  color: var(--ink-secondary);
+}
+
+.dark .si-nav a:hover,
+.dark .si-nav a.active {
+  color: #FFFFFF;
+  background: rgba(255, 255, 255, 0.08);
 }
 
 .si-nav a.si-nav-studio {

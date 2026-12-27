@@ -32,7 +32,7 @@
 
 .si-footer-brand .si-footer-note {
   font-family: var(--font-body);
-  color: rgba(255, 255, 255, 0.78);
+  color: rgba(255, 255, 255, 0.86);
   font-size: 13.5px;
   font-weight: 400;
   line-height: var(--leading-relaxed);
@@ -43,7 +43,7 @@
   flex-wrap: wrap;
   gap: 8px;
   font-size: 12px;
-  color: rgba(255, 255, 255, 0.65);
+  color: rgba(255, 255, 255, 0.8);
   margin-top: 14px;
 }
 
@@ -73,7 +73,7 @@
 .si-footer-col a,
 .si-footer-col span {
   font-size: 13px;
-  color: rgba(255, 255, 255, 0.75);
+  color: rgba(255, 255, 255, 0.86);
   text-decoration: none;
 }
 
@@ -82,7 +82,7 @@
 }
 
 .si-footer-bottom {
-  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
   padding: 18px 0;
 }
 
@@ -93,7 +93,7 @@
   flex-wrap: wrap;
   gap: 12px;
   font-size: 12px;
-  color: rgba(255, 255, 255, 0.65);
+  color: rgba(255, 255, 255, 0.78);
 }
 
 @media (max-width: 960px) {
