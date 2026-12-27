@@ -1,5 +1,8 @@
 import heroDisekAthletes from "../assets/images/hero_disek_athletes.jpg";
 import heroDisekStudio from "../assets/images/hero_disek_studio.jpg";
+import heroDisekCategories from "../assets/images/hero_disek_categories.jpg";
+import heroDisekAction from "../assets/images/hero_disek_action.jpg";
+import heroDisekTeams from "../assets/images/hero_disek_teams.jpg";
 import heroSportifyIndia from "../assets/images/hero_sportify_india_1796830905400.jpg";
 import heroTricolourTeam from "../assets/images/hero_tricolour_team_1796902722856.jpg";
 import heroCustomStudio from "../assets/images/hero_custom_studio_1796902732683.jpg";
@@ -14,6 +17,9 @@ import catKidsSportswear from "../assets/images/cat_kids_sportswear_179690273399
 export const MEDIA_ASSETS = {
   heroDisekAthletes,
   heroDisekStudio,
+  heroDisekCategories,
+  heroDisekAction,
+  heroDisekTeams,
   heroCampaign: heroSportifyIndia,
   heroTricolourTeam,
   heroCustomStudio,

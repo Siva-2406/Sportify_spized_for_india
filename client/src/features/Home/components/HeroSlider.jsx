@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import { ArrowRight, Box, ChevronLeft, ChevronRight } from "lucide-react";
+import { ArrowRight, Box } from "lucide-react";
 import { MEDIA_ASSETS } from "../../../constants/mediaAssets";
 
 const SLIDE_DURATION_MS = 3000;
@@ -39,9 +39,9 @@ const HERO_SLIDES = [
   },
   {
     id: "slide-cuts",
-    image: MEDIA_ASSETS.cricketEditorial,
-    alt: "Custom cricket team match jersey engineered for Men, Women, and Junior athletes",
-    position: "center 22%",
+    image: MEDIA_ASSETS.heroDisekCategories,
+    alt: "Adult woman, man, and youth athletes wearing matched deep navy, white, and sporty yellow DISEK performance kits in a dark arena",
+    position: "right 18%",
     kickerKey: "heroSlider.slide3Kicker",
     kickerDefault: "MEN · WOMEN · KIDS SILHOUETTES",
     titleKey: "heroSlider.slide3Title",
@@ -54,9 +54,9 @@ const HERO_SLIDES = [
   },
   {
     id: "slide-15-sports",
-    image: MEDIA_ASSETS.studioBanner,
-    alt: "DISEK interactive 3D kit customization studio workbench",
-    position: "center center",
+    image: MEDIA_ASSETS.heroDisekAction,
+    alt: "Track runner, footballer, and basketball player in night stadium action wearing matching navy, white, and sporty yellow DISEK kits",
+    position: "right center",
     kickerKey: "heroSlider.slide4Kicker",
     kickerDefault: "15 DEDICATED SPORTS DIVISIONS",
     titleKey: "heroSlider.slide4Title",
@@ -69,9 +69,9 @@ const HERO_SLIDES = [
   },
   {
     id: "slide-teams",
-    image: MEDIA_ASSETS.teamKitsEditorial,
-    alt: "Matched school, college, and club team jersey kits lined up for squad delivery",
-    position: "center 30%",
+    image: MEDIA_ASSETS.heroDisekTeams,
+    alt: "Custom deep navy, crisp white, and sporty yellow matching team jerseys hanging in a luxury dark stadium locker room",
+    position: "right center",
     kickerKey: "heroSlider.slide5Kicker",
     kickerDefault: "SCHOOLS · COLLEGES · CLUBS · ACADEMIES",
     titleKey: "heroSlider.slide5Title",
@@ -172,25 +172,6 @@ export function HeroSlider() {
 
         <div className="si-hero-footer-bar">
           <div className="si-hero-slider-controls">
-            <div className="si-hero-arrows">
-              <button
-                type="button"
-                className="si-hero-nav-btn"
-                onClick={goPrev}
-                aria-label="Previous hero slide"
-              >
-                <ChevronLeft size={17} />
-              </button>
-              <button
-                type="button"
-                className="si-hero-nav-btn"
-                onClick={goNext}
-                aria-label="Next hero slide"
-              >
-                <ChevronRight size={17} />
-              </button>
-            </div>
-
             <div className="si-hero-dots" role="tablist" aria-label="Choose slide">
               {HERO_SLIDES.map((slide, idx) => (
                 <button

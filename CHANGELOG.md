@@ -2,6 +2,13 @@
 
 All changes made while merging **Repo A (`sportify_studio`)** and **Repo B (`Sportify_spized_for_india`)** into the `disek/` monorepo.
 
+## [Hero Slider Campaign Refresh & Cleaner Controls] (2026-12-27)
+
+### Changed
+- **Removed Arrow Buttons (`HeroSlider.jsx`, `home.css`):** Removed previous/next circular arrow buttons and dead `.si-hero-arrows`/`.si-hero-nav-btn` styles; pagination dots, 3-second auto-advance, hover/focus pause, and touch swipe remain active.
+- **Slightly Taller Hero Banner (`home.css`):** Increased `.si-hero` height from `410px–470px` to `500px–560px` (`430px` minimum on mobile `<= 768px`) for stronger visual presence.
+- **Cohesive 5-Slide Campaign Photography (`mediaAssets.js`, `HeroSlider.jsx`):** Replaced Slides 3, 4, and 5 with brand-new deep navy, crisp white, and sporty yellow 16:9 campaign visuals (`hero_disek_categories.jpg`, `hero_disek_action.jpg`, `hero_disek_teams.jpg`) matching Slides 1 & 2 (`hero_disek_athletes.jpg`, `hero_disek_studio.jpg`).
+
 ## [Dark Mode UI & Text Contrast Upgrade] (2026-12-27)
 
 ### Changed
