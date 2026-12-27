@@ -1,6 +1,42 @@
 .sport-hero {
+  position: relative;
+  overflow: hidden;
   color: #FFFFFF;
-  padding: 56px 0;
+  padding: 58px 0;
+  background: #0C1424;
+}
+
+.sport-hero-photo-banner {
+  min-height: 360px;
+  display: flex;
+  align-items: center;
+}
+
+.sport-hero-backdrop-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 22%;
+  z-index: 0;
+}
+
+.sport-hero-backdrop-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(12, 20, 36, 0.90) 0%,
+    rgba(12, 20, 36, 0.65) 48%,
+    rgba(12, 20, 36, 0.35) 100%
+  );
+  z-index: 1;
+}
+
+.sport-hero > .si-container {
+  position: relative;
+  z-index: 2;
 }
 
 .sport-hero-grid {
@@ -53,8 +89,9 @@
   gap: 14px;
   padding: 18px;
   border-radius: var(--radius-lg);
-  background: rgba(255, 255, 255, 0.1);
-  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(12, 20, 36, 0.62);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  backdrop-filter: blur(8px);
 }
 
 .sport-hero-photo {
@@ -304,51 +341,99 @@
 .all-sports-filter {
   margin-top: 24px;
   margin-bottom: 0;
+  align-items: center;
 }
 
 .all-sports-filter .sport-tabs {
   background: rgba(255, 255, 255, 0.12);
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  max-width: 100%;
+  scrollbar-width: thin;
 }
 
 .all-sports-filter .sport-tab-btn {
-  color: rgba(255, 255, 255, 0.85);
+  color: rgba(255, 255, 255, 0.88);
+  flex-shrink: 0;
 }
 
 .all-sports-filter .sport-tab-btn.active {
-  background: var(--bg-surface);
-  color: var(--ink-primary);
+  background: var(--tricolour-saffron);
+  color: var(--accent-ink, #101D35);
 }
 
 .all-sports-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 20px;
+  gap: 22px;
+  align-items: stretch;
 }
 
 .all-sport-card {
   display: flex;
   flex-direction: column;
+  height: 100%;
   overflow: hidden;
   text-decoration: none;
   color: inherit;
-  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast), border-color var(--transition-fast);
 }
 
 .all-sport-card:hover {
-  transform: translateY(-3px);
+  transform: translateY(-4px);
   box-shadow: var(--shadow-lift);
+  border-color: var(--tricolour-saffron);
 }
 
-.all-sport-card-visual {
-  padding: 20px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: var(--bg-subtle);
+.all-sport-card-media {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  background: #0C1424;
+}
+
+.all-sport-card-media img {
+  transition: transform 360ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.all-sport-card:hover .all-sport-card-media img {
+  transform: scale(1.05);
+}
+
+.all-sport-media-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(12, 20, 36, 0.08) 0%, rgba(12, 20, 36, 0.0) 50%, rgba(12, 20, 36, 0.55) 100%);
+  pointer-events: none;
+}
+
+.all-sport-category-pill,
+.all-sport-template-pill {
+  position: absolute;
+  top: 12px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  backdrop-filter: blur(8px);
+}
+
+.all-sport-category-pill {
+  left: 12px;
+  background: rgba(12, 20, 36, 0.76);
+  color: #FFFFFF;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+}
+
+.all-sport-template-pill {
+  right: 12px;
+  background: var(--tricolour-saffron);
+  color: var(--accent-ink, #101D35);
 }
 
 .all-sport-card-body {
-  padding: 18px 20px;
+  padding: 18px 20px 20px;
   display: flex;
   flex-direction: column;
   gap: 6px;
@@ -357,13 +442,23 @@
 
 .all-sport-card-body h2 {
   margin: 0;
-  font-size: 26px;
+  font-size: 24px;
   color: var(--ink-primary);
+}
+
+.all-sport-card-body h2 a {
+  text-decoration: none;
+  color: inherit;
+}
+
+.all-sport-card-body h2 a:hover {
+  color: var(--accent-text);
 }
 
 .all-sport-card-body p {
   margin: 0 0 12px;
-  font-size: 13px;
+  font-size: 13.5px;
+  line-height: 1.5;
   color: var(--ink-secondary);
   flex: 1;
 }
@@ -371,6 +466,7 @@
 .all-sport-card-actions {
   display: flex;
   gap: 8px;
+  flex-wrap: wrap;
   padding-top: 12px;
   border-top: 1px solid var(--border-hairline);
 }

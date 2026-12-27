@@ -1,11 +1,16 @@
 .si-orders-page,
 .si-order-success-page {
-  padding-bottom: 64px;
+  padding: 20px 0 72px;
 }
 
 .si-orders-empty {
-  padding: 72px 24px;
+  max-width: 560px;
+  margin: 56px auto;
+  padding: 48px 28px;
   text-align: center;
+  border-radius: var(--radius-xl);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
 }
 
 .si-orders-head {
@@ -64,9 +69,13 @@
 }
 
 .si-status-label {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--status-success-soft);
   font-size: 12px;
   font-weight: 700;
-  color: var(--tricolour-green);
+  color: var(--status-success);
 }
 
 .si-order-items {
@@ -193,32 +202,36 @@
   display: grid;
   place-items: center;
   border-radius: 50%;
-  background: #e5e7eb;
-  color: #6b7280;
+  background: var(--bg-surface);
+  border: 2px solid var(--border-strong);
+  color: var(--ink-muted);
   font-size: 12px;
+  font-weight: 700;
 }
 
 .si-tracking-step.completed .si-tracking-dot {
-  background: #15803d;
-  color: white;
+  background: var(--status-success);
+  border-color: var(--status-success);
+  color: #0C1424;
 }
 
 .si-tracking-step.completed::after {
-  background: #15803d;
+  background: var(--status-success);
 }
 
 .si-tracking-step.completed {
-  color: #15803d;
+  color: var(--status-success);
 }
 
 .si-tracking-step.active .si-tracking-dot {
-  background: #ea580c;
-  color: white;
-  box-shadow: 0 0 0 4px rgba(234, 88, 12, 0.15);
+  background: var(--tricolour-saffron);
+  border-color: var(--tricolour-saffron);
+  color: var(--accent-ink, #101D35);
+  box-shadow: 0 0 0 4px var(--tricolour-saffron-soft);
 }
 
 .si-tracking-step.active {
-  color: #ea580c;
+  color: var(--accent-text);
 }
 
 .si-tracking-cancelled {
@@ -227,8 +240,9 @@
   gap: 12px;
   padding: 16px;
   border-radius: 10px;
-  background: #fef2f2;
-  color: #b91c1c;
+  background: var(--status-error-soft);
+  border: 1px solid var(--status-error);
+  color: var(--status-error);
 }
 
 .si-tracking-cancelled p {

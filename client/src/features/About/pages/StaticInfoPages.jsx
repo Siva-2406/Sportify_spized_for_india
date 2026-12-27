@@ -1,5 +1,11 @@
+import { useState } from "react";
+import { Ruler } from "lucide-react";
 import { Breadcrumbs } from "../../Navigation";
-import { SIZE_CHARTS } from "../../../constants/sizeCharts";
+import {
+  CATEGORY_SIZE_CHARTS,
+  MEASURE_TIPS,
+  convertMeasurementCell
+} from "../../../constants/sizeCharts";
 import { BRAND } from "../../../constants/brand";
 import "../styles/pages.css";
 
@@ -50,29 +56,85 @@ export function FaqPage() {
 }
 
 export function SizeGuidePage() {
+  const [category, setCategory] = useState("men");
+  const [unit, setUnit] = useState("cm");
+
+  const tabs = [
+    { id: "men", label: "Men / Gents (XS–4XL)" },
+    { id: "women", label: "Women / Ladies (XS–3XL)" },
+    { id: "kids", label: "Kids / Junior (2–16Y)" }
+  ];
+
+  const charts = CATEGORY_SIZE_CHARTS[category] || CATEGORY_SIZE_CHARTS.men;
+
   return (
     <div className="si-static-page">
       <div className="si-container">
-        <Breadcrumbs items={[{ label: "Size Guide (cm)" }]} />
+        <Breadcrumbs items={[{ label: "Size Guide" }]} />
         <div className="si-page-head">
-          <span className="si-kicker">Centimetre Sizing</span>
+          <span className="si-kicker">Complete Sizing Charts · Men · Women · Kids</span>
           <h1>Sportswear Size Guide</h1>
           <p>
-            Measure chest, waist, and garment length flat in centimetres. For pro athletic compression
-            fits (Kabaddi, Swimming, Athletics), size up if you prefer extra room.
+            Exact garment and body measurements across Men (XS–4XL), Women contoured fits (XS–3XL),
+            and every Kids &amp; Youth age category (2–3Y through 16Y). Toggle seamlessly between centimetres and inches.
           </p>
         </div>
 
+        {/* Category Tabs + Unit Toggle */}
+        <div className="si-size-toolbar">
+          <div className="si-tabs-list" role="tablist" aria-label="Sizing category">
+            {tabs.map((tab) => (
+              <button
+                key={tab.id}
+                type="button"
+                role="tab"
+                aria-selected={category === tab.id}
+                className={`si-tab-btn ${category === tab.id ? "active" : ""}`}
+                onClick={() => setCategory(tab.id)}
+              >
+                {tab.label}
+              </button>
+            ))}
+          </div>
+
+          <div
+            className="si-theme-segmented"
+            role="group"
+            aria-label="Measurement unit toggle"
+            title="Switch table measurements between centimetres (cm) and inches (in)"
+          >
+            <button
+              type="button"
+              className={`si-theme-seg-btn ${unit === "cm" ? "active" : ""}`}
+              aria-pressed={unit === "cm"}
+              onClick={() => setUnit("cm")}
+            >
+              cm
+            </button>
+            <button
+              type="button"
+              className={`si-theme-seg-btn ${unit === "in" ? "active" : ""}`}
+              aria-pressed={unit === "in"}
+              onClick={() => setUnit("in")}
+            >
+              inches
+            </button>
+          </div>
+        </div>
+
         <div className="si-charts-stack">
-          {Object.entries(SIZE_CHARTS).map(([key, chart]) => (
+          {Object.entries(charts).map(([key, chart]) => (
             <section key={key} className="si-card si-chart-card">
-              <h2>{chart.label}</h2>
+              <div className="si-chart-head">
+                <h2>{chart.label} ({unit})</h2>
+                {chart.note && <p>{chart.note}</p>}
+              </div>
               <div className="si-table-wrap">
                 <table className="si-size-table tabular-nums">
                   <thead>
                     <tr>
-                      {chart.columns.map((col) => (
-                        <th key={col}>{col}</th>
+                      {chart.columns.map((col, i) => (
+                        <th key={col}>{i === 0 ? col : `${col} (${unit})`}</th>
                       ))}
                     </tr>
                   </thead>
@@ -80,7 +142,9 @@ export function SizeGuidePage() {
                     {chart.rows.map((row) => (
                       <tr key={row[0]}>
                         {row.map((cell, idx) => (
-                          <td key={`${row[0]}-${idx}`}>{idx === 0 ? <strong>{cell}</strong> : cell}</td>
+                          <td key={`${row[0]}-${idx}`}>
+                            {idx === 0 ? <strong>{cell}</strong> : convertMeasurementCell(cell, unit)}
+                          </td>
                         ))}
                       </tr>
                     ))}
@@ -90,6 +154,24 @@ export function SizeGuidePage() {
             </section>
           ))}
         </div>
+
+        {/* How to Measure Guide */}
+        <section className="si-measure-section">
+          <div className="si-page-head" style={{ paddingBottom: 14 }}>
+            <span className="si-kicker">Fit Accuracy Tips</span>
+            <h2 style={{ margin: 0, display: "inline-flex", alignItems: "center", gap: 8, fontSize: 26 }}>
+              <Ruler size={22} /> How to Measure Correctly
+            </h2>
+          </div>
+          <div className="si-measure-grid">
+            {MEASURE_TIPS.map((tip) => (
+              <article key={tip.title} className="si-card si-measure-card">
+                <h3>{tip.title}</h3>
+                <p>{tip.detail}</p>
+              </article>
+            ))}
+          </div>
+        </section>
       </div>
     </div>
   );

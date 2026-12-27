@@ -2,7 +2,8 @@ import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { ArrowRight, Box, Search } from "lucide-react";
-import { GarmentIllustration2D } from "../Customizer";
+import { SPORT_EDITORIAL_GALLERY } from "../../constants/mediaAssets";
+import { SportImage } from "../../components/ui";
 import { useCatalogue } from "../../hooks";
 import "./styles/sports.css";
 
@@ -97,41 +98,36 @@ export function AllSportsPage() {
         <div className="all-sports-grid">
           {filteredSports.map((sport) => {
             const heroProduct = sport.products[0];
-            const leadTemplate = sport.templates[0];
             const sportDisplayName = t(`sports.names.${sport.slug}`, { defaultValue: sport.name });
             const sportDesc = t(`sports.descriptions.${sport.slug}`, {
               defaultValue: sport.shortDescription
             });
+            const heroPhoto = SPORT_EDITORIAL_GALLERY[sport.slug]?.[0] || null;
             return (
               <article key={sport.id} className="all-sport-card si-card">
-                <div
-                  className="all-sport-card-visual"
-                  style={{
-                    background: `linear-gradient(135deg, ${sport.bannerAccent}18 0%, #F8FAFC 100%)`
-                  }}
-                >
-                  <GarmentIllustration2D
-                    garmentType={heroProduct.garmentType}
-                    colour={leadTemplate.colours.body}
-                    secondary={leadTemplate.colours.secondary}
-                    accent={leadTemplate.colours.trim || "#FFFFFF"}
-                    sleeveStyle={heroProduct.sleeveOptions?.[0] || "half"}
-                    collarStyle={heroProduct.collarOptions?.[0] || "round"}
-                    pattern={leadTemplate.patternId}
-                    name={sport.name}
-                    number="10"
-                    size={165}
+                <Link to={`/sports/${sport.slug}`} className="all-sport-card-media">
+                  <SportImage
+                    sportSlug={sport.slug}
+                    sportName={sportDisplayName}
+                    src={heroPhoto}
+                    alt={`${sportDisplayName} custom sportswear action photo`}
+                    aspectRatio="4 / 3"
                   />
-                </div>
+                  <span className="all-sport-media-scrim" aria-hidden="true" />
+                  <span className="all-sport-category-pill">{sport.categoryTag}</span>
+                  <span className="all-sport-template-pill tabular-nums">
+                    {t("common.templatesCount", { count: sport.templates.length })}
+                  </span>
+                </Link>
                 <div className="all-sport-card-body">
                   <div className="sport-product-meta">
-                    <span>{sport.categoryTag}</span>
-                    <span>·</span>
                     <span>{t("common.kitsCount", { count: sport.products.length })}</span>
                     <span>·</span>
-                    <span>{t("common.templatesCount", { count: sport.templates.length })}</span>
+                    <span>Custom 3D Ready</span>
                   </div>
-                  <h2>{sportDisplayName}</h2>
+                  <h2>
+                    <Link to={`/sports/${sport.slug}`}>{sportDisplayName}</Link>
+                  </h2>
                   <p>{sportDesc}</p>
                   <div className="all-sport-card-actions">
                     <Link to={`/sports/${sport.slug}`} className="si-btn si-btn-outline si-btn-sm">

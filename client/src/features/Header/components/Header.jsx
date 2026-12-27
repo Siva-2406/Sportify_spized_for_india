@@ -1,7 +1,6 @@
 import { useTranslation } from "react-i18next";
 import { LanguageSelector } from "./LanguageSelector";
 import { ThemeToggle } from "../../../components/ThemeToggle";
-import { SoundToggle } from "../../../components/feedback/SoundToggle";
 import { useEffect, useState } from "react";
 import { Link, NavLink, useNavigate } from "react-router-dom";
 import {
@@ -93,18 +92,23 @@ export function Header() {
           </nav>
 
           <div className="si-header-actions">
-            <SoundToggle />
             <ThemeToggle />
             <button
               type="button"
               className="si-icon-btn"
               onClick={() => setSearchOpen((prev) => !prev)}
               aria-label="Search sportswear"
+              title="Search jerseys, sports & kits"
             >
               <Search size={18} />
             </button>
 
-            <Link to="/wishlist" className="si-icon-btn" aria-label="Wishlist">
+            <Link
+              to="/wishlist"
+              className="si-icon-btn"
+              aria-label={`Wishlist (${wishlist.length} saved)`}
+              title={`Wishlist (${wishlist.length} saved)`}
+            >
               <Heart size={18} />
               {wishlist.length > 0 && (
                 <span className="si-count-dot tabular-nums">{wishlist.length}</span>
@@ -114,7 +118,8 @@ export function Header() {
             <Link
               to="/cart"
               className={`si-icon-btn ${cartBouncing ? "dk-cart-bounce" : ""}`}
-              aria-label="Shopping Cart"
+              aria-label={`Shopping Cart (${cartCount} items)`}
+              title={`Shopping Cart (${cartCount} items)`}
             >
               <ShoppingBag size={18} />
               {cartCount > 0 && (
@@ -123,13 +128,21 @@ export function Header() {
             </Link>
 
             {user?.role === "admin" && (
-              <Link to="/admin" className="si-account-link si-admin-link">
+              <Link
+                to="/admin"
+                className="si-account-link si-admin-link"
+                title="Open Admin Console"
+              >
                 <ShieldCheck size={16} />
                 <span>{t("nav.admin")}</span>
               </Link>
             )}
 
-            <Link to={user ? "/dashboard" : "/login"} className="si-account-link">
+            <Link
+              to={user ? "/dashboard" : "/login"}
+              className="si-account-link"
+              title={user ? "Account dashboard, orders & theme settings" : "Sign in or create account"}
+            >
               <User size={16} />
               <span>
                 {user ? user.name.split(" ")[0] : t("nav.signIn")}
@@ -140,7 +153,8 @@ export function Header() {
               type="button"
               className="si-icon-btn si-menu-toggle"
               onClick={() => setMenuOpen(true)}
-              aria-label="Open menu"
+              aria-label="Open navigation menu"
+              title="Open navigation menu"
             >
               <Menu size={20} />
             </button>

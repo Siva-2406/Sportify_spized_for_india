@@ -46,6 +46,18 @@ export function AuthPage({ defaultMode = "login" }) {
   const redirectTo = searchParams.get("redirect") || "/dashboard";
   const districts = getDistrictsForState(stateName);
 
+  const destinationLabel = (() => {
+    const clean = redirectTo.split("?")[0];
+    if (clean === "/checkout") return "Checkout & Payment";
+    if (clean === "/orders") return "My Orders & Tracking";
+    if (clean === "/cart") return "Shopping Cart";
+    if (clean.startsWith("/customize")) return "3D Customization Studio";
+    if (clean === "/team") return "Team & Club Portal";
+    if (clean === "/support") return "Customer Support";
+    if (clean === "/production") return "Production Portal";
+    return "Customer Account Dashboard";
+  })();
+
   if (user) {
     return (
       <div className="si-auth-page">
@@ -176,9 +188,21 @@ export function AuthPage({ defaultMode = "login" }) {
             </div>
           </div>
 
-          <span className="si-kicker">{t("auth.kicker")}</span>
+          <span className="si-kicker">
+            {mode === "login" ? "Customer Sign-In" : "Customer Registration"}
+          </span>
           <h1>{mode === "login" ? t("auth.signInTitle") : t("auth.registerTitle")}</h1>
           <p className="si-auth-lead">{t("auth.subtitle")}</p>
+
+          <div className="si-auth-destination" role="status">
+            <span>
+              {mode === "login" ? "Signing in to continue to: " : "After registering, you will continue to: "}
+              <strong>{destinationLabel}</strong>
+            </span>
+            <Link to="/admin/login" className="si-auth-staff-link">
+              Staff / Admin login →
+            </Link>
+          </div>
 
           <div className="si-auth-tabs" role="tablist">
             <button

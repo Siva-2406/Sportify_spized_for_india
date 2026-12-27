@@ -24,15 +24,15 @@
   background:
     linear-gradient(
       90deg,
-      rgba(12, 20, 36, 0.90) 0%,
-      rgba(12, 20, 36, 0.62) 48%,
-      rgba(12, 20, 36, 0.16) 100%
+      rgba(12, 20, 36, 0.80) 0%,
+      rgba(12, 20, 36, 0.42) 38%,
+      rgba(12, 20, 36, 0.04) 72%
     ),
     linear-gradient(
       180deg,
-      rgba(12, 20, 36, 0.25) 0%,
-      rgba(12, 20, 36, 0.15) 50%,
-      rgba(12, 20, 36, 0.86) 100%
+      rgba(12, 20, 36, 0.14) 0%,
+      rgba(12, 20, 36, 0.02) 56%,
+      rgba(12, 20, 36, 0.62) 100%
     );
   pointer-events: none;
   z-index: 1;
@@ -635,7 +635,7 @@
 
 .si-hero-slide-img.active {
   opacity: 1;
-  transform: scale(1.06);
+  transform: scale(1.025);
 }
 
 .si-hero-slider.is-paused .si-hero-slide-img.active {

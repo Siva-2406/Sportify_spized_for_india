@@ -2,6 +2,16 @@
 
 All changes made while merging **Repo A (`sportify_studio`)** and **Repo B (`Sportify_spized_for_india`)** into the `disek/` monorepo.
 
+## [Navbar, Hero Clarity, Checkout/Orders, Size Guide, Auth Context, Language Popover & Real Sports Photos] (2026-12-27)
+
+### Changed
+- **Navbar (`Header.jsx`, `header.css`, `ThemeToggle.jsx`):** Removed the sound toggle icon from the navbar, highlighted the **3D Studio** button dynamically using the active theme accent (`--tricolour-saffron` + `--accent-ink`), added clear descriptive tooltips on all navbar toggles (`Appearance`, `Search`, `Wishlist`, `Cart`, `Account`, `Menu`), and replaced the plain `<select>` language switcher with a sleek accessible custom popover dropdown (`LanguageSelector.jsx`) displaying code badges, native names, English labels, and active checkmarks.
+- **Hero Slider Clarity (`home.css`):** Lightened the center/right scrim overlay so all 5 campaign photographs display sharply while preserving left-side text contrast and 3-second auto-advance.
+- **Checkout & Orders UI (`checkout.css`, `orders.css`):** Fixed mismatched checkout classes (`.si-checkout-main`, `.si-checkout-card`, `.si-checkout-summary`, `.si-co-items`, `.si-pay-options`, `.dk-addr-grid`, `.dk-check-row`), upgraded payment radio cards and sticky order summary sidebar, and polished Orders tracking timeline for Light & Dark modes.
+- **Complete Size Guide (`sizeCharts.js`, `StaticInfoPages.jsx`, `pages.css`):** Added Men (`XS–4XL`), Women contoured (`XS–3XL`), and ALL Kids/Youth age categories (`2–3Y`, `4–5Y`, `6–7Y`, `8–9Y`, `10–11Y`, `12–13Y`, `14–15Y`, `16Y`) across Jerseys, Singlets, Shorts/Trousers/Skirts, and Swimwear, plus interactive Category tabs, **`cm` / `inches` toggle**, and **How to Measure** guide cards.
+- **Sign-In Destination Clarity (`AuthPage.jsx`, `auth.css`):** Added a clear banner showing the exact portal/page being signed into (e.g., `Checkout & Payment`, `My Orders & Tracking`, `Customer Account Dashboard`, `3D Customization Studio`) plus a direct `Staff / Admin login →` link.
+- **Sports Directory & Detail Pages (`AllSportsPage.jsx`, `SportCategoryView.jsx`, `sports.css`):** Replaced flat 2D card illustrations with real editorial sports photography (`SPORT_EDITORIAL_GALLERY`), full-bleed photo hero banners with layered scrims, category & template count pills, single-row scrollable filter pills, and equal-height cards.
+
 ## [Full Website UI/UX & Accessibility Overhaul] (2026-12-27)
 
 ### Fixed & Improved

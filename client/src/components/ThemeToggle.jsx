@@ -36,20 +36,27 @@ export function ThemeToggle({ variant = "cycle", className = "" }) {
     );
   }
 
+  const nextLabel =
+    themeMode === "light"
+      ? "Dark"
+      : themeMode === "dark"
+        ? "System"
+        : "Light";
+
   const label =
     themeMode === "system"
-      ? `Theme: System (${resolvedTheme})`
+      ? `Appearance: System (${resolvedTheme})`
       : themeMode === "dark"
-        ? "Theme: Dark"
-        : "Theme: Light";
+        ? "Appearance: Dark"
+        : "Appearance: Light";
 
   return (
     <button
       type="button"
       onClick={cycleTheme}
       className={`si-icon-btn si-theme-toggle-btn ${className}`}
-      aria-label={`${label}. Click to switch theme`}
-      title={label}
+      aria-label={`${label}. Click to switch to ${nextLabel}`}
+      title={`${label} — click to switch to ${nextLabel}`}
       data-testid="theme-toggle-btn"
     >
       {themeMode === "system" ? (

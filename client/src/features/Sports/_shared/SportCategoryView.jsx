@@ -9,7 +9,6 @@ import {
   normalizeCustomerCategory
 } from "../../../constants/customerCategories";
 import { SPORT_EDITORIAL_GALLERY } from "../../../constants/mediaAssets";
-import { SportImage } from "../../../components/ui";
 import { useUserLibrary, useCatalogue } from "../../../hooks";
 import { formatINR } from "../../../utils/formatters";
 import "../styles/sports.css";
@@ -119,12 +118,16 @@ export function SportCategoryView({ sportConfig: staticSportConfig }) {
   return (
     <div className={`sport-page sport-theme-${sportConfig.slug}`}>
       {/* Sport Hero Banner */}
-      <section
-        className="sport-hero"
-        style={{
-          background: `linear-gradient(125deg, ${sportConfig.bannerAccent} 0%, #0D1B2A 72%)`
-        }}
-      >
+      <section className="sport-hero sport-hero-photo-banner">
+        {heroActionImg && (
+          <img
+            src={heroActionImg}
+            alt=""
+            aria-hidden="true"
+            className="sport-hero-backdrop-img"
+          />
+        )}
+        <div className="sport-hero-backdrop-scrim" aria-hidden="true" />
         <div className="si-container sport-hero-grid">
           <div className="sport-hero-copy">
             <span className="sport-hero-kicker">
@@ -140,22 +143,13 @@ export function SportCategoryView({ sportConfig: staticSportConfig }) {
                 <Box size={16} />
                 {t("sports.openSportStudio", { name: sportDisplayName })}
               </Link>
-              <a href="#sport-templates" className="si-btn si-btn-outline">
+              <a href="#sport-templates" className="si-btn si-hero-btn-ghost">
                 {t("sports.exploreTemplates", { count: sportConfig.templates.length })}
               </a>
             </div>
           </div>
 
           <div className="sport-hero-visual">
-            <SportImage
-              sportSlug={sportConfig.slug}
-              sportName={sportDisplayName}
-              src={heroActionImg}
-              alt={`${sportDisplayName} custom sportswear showcase`}
-              aspectRatio="16 / 9"
-              priority
-              className="sport-hero-photo"
-            />
             <GarmentIllustration2D
               garmentType={sportConfig.products[0].garmentType}
               customerCategory={visualCategory}
