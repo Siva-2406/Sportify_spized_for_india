@@ -12,7 +12,7 @@ const STEPS = [
   {
     num: "02",
     title: "Pick a Template or Start Blank",
-    body: "Load one of 5 editable sport-specific templates (75 total across the platform) or begin from a solid Tricolour base."
+    body: "Load one of 5 editable sport-specific templates (75 total across the platform) or begin from a clean pro-team base."
   },
   {
     num: "03",
@@ -22,7 +22,7 @@ const STEPS = [
   {
     num: "04",
     title: "Review, Save & Check Out in INR",
-    body: "Inspect every 360° angle, download a PNG preview snapshot, add single or team-roster quantities to your cart, and check out with Indian PIN code & mobile validation."
+    body: "Inspect every 360° angle, download a PNG preview snapshot, add single or team-roster quantities to your cart, and check out seamlessly."
   }
 ];
 

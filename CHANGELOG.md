@@ -1,6 +1,13 @@
-# CHANGELOG — DISEK – Spized for India Integration
+# CHANGELOG — DISEK
 
 All changes made while merging **Repo A (`sportify_studio`)** and **Repo B (`Sportify_spized_for_india`)** into the `disek/` monorepo.
+
+## [Removed Indian-Flag / Tricolour Branding & Copy] (2026-12-27)
+
+### Changed
+- **Visual Identity & Chrome:** Replaced all orange/white/green tricolour flag bars, emblems, and icons with the clean navy (`#101D35` / `#0C1424`) + yellow (`#FFD629`) DISEK system across `client/public/favicon.svg`, `.tricolour-bar` (`global.css`), Header emblem (`D` monogram badge, removed `INDIA` label), Footer, MobileMenu, AdminLayout, PortalFrame, PortalShellPage, Chatbot launcher/avatar/CSS, Intro jersey/top bar/pen/15 sport icons (`SportIcons15.jsx`), and PDF/PNG order receipts (`orderPdfGenerator.ts`, `orderImageGenerator.ts`).
+- **Intro Animation:** Replaced `"SPIZED FOR INDIA"` / `"Made for India"` with `"CUSTOM 3D STUDIO"` / `"Pro Teamwear"` and added missing `M`, `U`, and `3` stroke glyphs to `client/src/features/Intro/utils/svgTextStrokes.js` so the handwriting reveal renders completely.
+- **International Copy & All 6 Locales:** Removed `"DISEK INDIA"`, `"Indian Tricolour"`, `"Proudly Styled in Saffron, White & India Green"`, `"BHARAT"` sample teams, and India-centric marketing copy across `client/index.html`, `brand.js`, `HeroSlider.jsx`, `HomePage.jsx`, `AboutPage.jsx`, `HowItWorksPage.jsx`, `StaticInfoPages.jsx`, `ProductImageGallery.jsx`, `ColourPicker.tsx`, `AIDesignSuggestions.tsx`, `AIDesignInput.tsx`, `MaterialManager.ts`, `UVTextureManager.ts`, `12` sport configs, and all `6` i18n locale files (`en`, `ta`, `hi`, `bn`, `mr`, `te`). Preserved `INR ₹` checkout functionality, 6-language support, and internal IDs (`patternId: "tricolour"`, CSS variables) for zero breakage.
 
 ## [Yellow/Navy Theme Tokens & Slim Hero Scrim] (2026-12-27)
 

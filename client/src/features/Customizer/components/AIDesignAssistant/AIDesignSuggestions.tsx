@@ -5,10 +5,10 @@ interface AIDesignSuggestionsProps {
 
 const QUICK_DESIGN_PROMPTS = [
   {
-    id: "indian-team",
-    label: "Professional Indian Team Jersey",
+    id: "pro-team",
+    label: "Pro Club Navy & Yellow",
     prompt:
-      "Design a professional Indian team jersey in royal blue with saffron orange side stripes, India green trim, athletic fit, and clean white team lettering"
+      "Design a pro club jersey in deep navy with vibrant yellow side stripes, crisp white collar, athletic fit, and clean white team lettering"
   },
   {
     id: "modern-minimal",
@@ -29,16 +29,16 @@ const QUICK_DESIGN_PROMPTS = [
       "Style a premium matte black jersey with metallic gold speedlines pattern, gold collar, and gold cuffs"
   },
   {
-    id: "traditional-tricolour",
-    label: "Traditional Indian Colours",
+    id: "tri-band",
+    label: "Bold Tri-Band Racing",
     prompt:
-      "Apply an Indian tricolour theme with saffron orange, crisp white, and India green accents on lightweight breathable fabric"
+      "Apply a bold tri-band athletic theme with navy blue, crisp white, and bright yellow accents on lightweight breathable fabric"
   },
   {
     id: "futuristic",
     label: "Futuristic Sports Design",
     prompt:
-      "Create a futuristic esports-inspired honeycomb jersey in deep charcoal and neon saffron orange with mesh breathable panels"
+      "Create a futuristic esports-inspired honeycomb jersey in deep charcoal and electric yellow with mesh breathable panels"
   },
   {
     id: "college-tournament",

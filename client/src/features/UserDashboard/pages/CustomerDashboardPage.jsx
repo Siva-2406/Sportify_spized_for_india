@@ -293,7 +293,7 @@ export function CustomerDashboardPage() {
               <div className="si-card si-dash-card">
                 <h2>Saved Delivery Addresses ({savedAddresses.length})</h2>
                 <p className="si-local-notice">
-                  Saved locally in this browser for quick pre-fill during Indian Checkout.
+                  Saved locally in this browser for quick pre-fill during Checkout.
                 </p>
                 {savedAddresses.length === 0 ? (
                   <p className="si-muted-note">No saved delivery addresses yet.</p>

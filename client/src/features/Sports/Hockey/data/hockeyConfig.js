@@ -69,7 +69,7 @@ export const hockeyConfig = {
       sleeveOptions: ["half", "full"],
       fits: ["Athletic Fit", "Regular Fit"],
       sizes: ["XS", "S", "M", "L", "XL", "XXL"],
-      description: "High-ventilation astroturf jersey with tricolour piping and bold player number placement."
+      description: "High-ventilation astroturf jersey with tri-band piping and bold player number placement."
     },
     {
       id: "hockey-turf-shorts",

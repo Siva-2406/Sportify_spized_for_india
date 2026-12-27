@@ -186,12 +186,12 @@ export function CheckoutPage() {
         <Breadcrumbs
           items={[
             { label: "Cart", to: "/cart" },
-            { label: "Indian Checkout" }
+            { label: "Checkout" }
           ]}
         />
 
         <div className="si-page-head">
-          <span className="si-kicker">Pan-India Delivery · INR Checkout</span>
+          <span className="si-kicker">Express Delivery · INR Checkout</span>
           <h1>{t("checkout.title")}</h1>
         </div>
 

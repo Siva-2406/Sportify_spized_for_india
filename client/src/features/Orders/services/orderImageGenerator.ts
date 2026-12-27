@@ -173,18 +173,13 @@ export async function generateOrderSummaryPngBlob(
   ctx.lineWidth = 2;
   ctx.stroke();
 
-  // Tricolour top header strip clipped to card top
+  // Brand top header strip clipped to card top
   ctx.save();
   roundRect(ctx, cardX, cardY, cardW, cardH, 28);
   ctx.clip();
-  const barW = cardW / 3;
-  ctx.fillStyle = "#FF671F";
-  ctx.fillRect(cardX, cardY, barW, 10);
-  ctx.fillStyle = "#FFFFFF";
-  ctx.fillRect(cardX + barW, cardY, barW, 10);
-  ctx.fillStyle = "#046A38";
-  ctx.fillRect(cardX + barW * 2, cardY, barW, 10);
-  ctx.fillStyle = "#E2E8F0";
+  ctx.fillStyle = "#FFD629";
+  ctx.fillRect(cardX, cardY, cardW, 10);
+  ctx.fillStyle = "#E1E5EB";
   ctx.fillRect(cardX, cardY + 10, cardW, 1);
   ctx.restore();
 
@@ -193,49 +188,33 @@ export async function generateOrderSummaryPngBlob(
   let y = cardY + 56;
 
   // Brand emblem + title row
-  roundRect(ctx, innerX, y, 42, 42, 9);
-  ctx.fillStyle = "#FFFFFF";
+  roundRect(ctx, innerX, y, 42, 42, 10);
+  ctx.fillStyle = "#101D35";
   ctx.fill();
-  ctx.strokeStyle = "#CBD5E1";
-  ctx.lineWidth = 1.5;
-  ctx.stroke();
-  ctx.save();
-  roundRect(ctx, innerX, y, 42, 42, 9);
-  ctx.clip();
-  ctx.fillStyle = "#FF671F";
-  ctx.fillRect(innerX, y, 42, 14);
-  ctx.fillStyle = "#FFFFFF";
-  ctx.fillRect(innerX, y + 14, 42, 14);
-  ctx.fillStyle = "#046A38";
-  ctx.fillRect(innerX, y + 28, 42, 14);
-  ctx.beginPath();
-  ctx.arc(innerX + 21, y + 21, 4, 0, Math.PI * 2);
-  ctx.fillStyle = "#06038D";
-  ctx.fill();
-  ctx.restore();
+  ctx.fillStyle = "#FFD629";
+  ctx.font = "900 24px sans-serif";
+  ctx.textAlign = "center";
+  ctx.fillText("D", innerX + 21, y + 30);
 
-  ctx.fillStyle = "#0F172A";
+  ctx.fillStyle = "#101D35";
   ctx.font = "800 30px sans-serif";
   ctx.textAlign = "left";
   ctx.fillText("DISEK", innerX + 56, y + 31);
-  ctx.fillStyle = "#046A38";
-  ctx.font = "800 18px sans-serif";
-  ctx.fillText("INDIA", innerX + 206, y + 31);
 
   // Status pill on right
   const statusLabel = String(order.status || "Order Placed").toUpperCase();
   ctx.font = "700 16px sans-serif";
   const pillW = Math.max(170, ctx.measureText(statusLabel).width + 40);
   roundRect(ctx, innerX + innerW - pillW, y + 4, pillW, 34, 999);
-  ctx.fillStyle = order.status === "Cancelled" ? "#FEE2E2" : "#ECFDF5";
+  ctx.fillStyle = order.status === "Cancelled" ? "#FEE2E2" : "#E9F6EE";
   ctx.fill();
-  ctx.fillStyle = order.status === "Cancelled" ? "#B91C1C" : "#046A38";
+  ctx.fillStyle = order.status === "Cancelled" ? "#B91C1C" : "#16834A";
   ctx.textAlign = "center";
   ctx.fillText(statusLabel, innerX + innerW - pillW / 2, y + 27);
 
   y += 82;
   ctx.textAlign = "left";
-  ctx.fillStyle = "#FF671F";
+  ctx.fillStyle = "#586477";
   ctx.font = "700 15px sans-serif";
   ctx.fillText("ORDER CONFIRMATION", innerX, y);
 
@@ -345,7 +324,7 @@ export async function generateOrderSummaryPngBlob(
   ctx.font = "800 20px sans-serif";
   ctx.fillText("Payment & Price Breakdown", innerX + 24, py);
   ctx.textAlign = "right";
-  ctx.fillStyle = payInfo.isConfirmedPaid ? "#046A38" : "#B45309";
+  ctx.fillStyle = payInfo.isConfirmedPaid ? "#16834A" : "#B45309";
   ctx.font = "700 16px sans-serif";
   ctx.fillText(`Payment: ${payInfo.paymentStatus}`, innerX + innerW - 24, py);
   ctx.textAlign = "left";
@@ -373,7 +352,7 @@ export async function generateOrderSummaryPngBlob(
     ctx.textAlign = "left";
     ctx.fillText(label, innerX + 24, py);
 
-    ctx.fillStyle = isTotal ? "#FF671F" : "#0F172A";
+    ctx.fillStyle = isTotal ? "#101D35" : "#101D35";
     ctx.font = isTotal ? "800 24px sans-serif" : "600 18px sans-serif";
     ctx.textAlign = "right";
     ctx.fillText(value, innerX + innerW - 24, py);
@@ -402,7 +381,7 @@ export async function generateOrderSummaryPngBlob(
     const eta = order.expectedDeliveryDate
       ? `Estimated Delivery: ${formatDateIN(order.expectedDeliveryDate)}`
       : `Method: ${payInfo.methodLabel}`;
-    ctx.fillStyle = "#046A38";
+    ctx.fillStyle = "#16834A";
     ctx.font = "600 16px sans-serif";
     ctx.fillText(
       `${eta}${order.trackingNumber ? `  ·  Tracking: ${order.trackingNumber}` : ""}`,

@@ -38,7 +38,7 @@ export const volleyballConfig = {
       id: "volleyball-team-blue",
       name: "Team Blue",
       patternId: "tricolour",
-      sampleTeam: "BHARAT VOLLEY",
+      sampleTeam: "APEX VOLLEY",
       textColour: "#FFFFFF",
       colours: { body: "#1D4ED8", secondary: "#FF671F", sidePanels: "#046A38", trim: "#FFFFFF" }
     },

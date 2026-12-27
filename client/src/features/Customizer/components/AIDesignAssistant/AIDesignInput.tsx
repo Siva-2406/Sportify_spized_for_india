@@ -48,7 +48,7 @@ export function AIDesignInput({
         value={value}
         onChange={(e) => onChange(e.target.value)}
         onKeyDown={handleKeyDown}
-        placeholder="Describe your jersey... e.g., Blue and saffron cricket jersey with diagonal stripes, full sleeves, name KARTHIK and number 7"
+        placeholder="Describe your jersey... e.g., Navy and yellow cricket jersey with diagonal stripes, full sleeves, name ALEX and number 7"
       />
       <div className="cust-ai-btn-row">
         <button

@@ -7,7 +7,7 @@ export const handballConfig = {
   categoryTag: "Indoor Contact",
   bannerAccent: "#B91C1C",
   shortDescription: "Tear-resistant handball jerseys, agile shorts, long-sleeve goalkeeper kits, and team tracksuits.",
-  heroDescription: "Construct durable, grab-resistant handball kits for Indian university, club, and premier league teams with live 3D editing.",
+  heroDescription: "Construct durable, grab-resistant handball kits for university, club, and premier league teams with live 3D editing.",
   modelConfig: handballModelConfig,
   templates: [
     {
@@ -38,7 +38,7 @@ export const handballConfig = {
       id: "handball-court-energy",
       name: "Court Energy",
       patternId: "tricolour",
-      sampleTeam: "BHARAT HANDBALL",
+      sampleTeam: "APEX HANDBALL",
       textColour: "#FFFFFF",
       colours: { body: "#046A38", secondary: "#FF671F", sidePanels: "#FFFFFF", trim: "#FF671F" }
     },
@@ -141,7 +141,7 @@ export const handballConfig = {
       defaultFabric: "polyester",
       fits: ["Regular Fit"],
       sizes: ["S", "M", "L", "XL", "XXL"],
-      description: "Full-zip warm-up tracksuit top with tricolour trim and team emblem customization."
+      description: "Full-zip warm-up tracksuit top with tri-band trim and team emblem customization."
     }
   ]
 };

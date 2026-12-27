@@ -36,13 +36,13 @@ export function JerseyHeroSvg({ className = "" }) {
       {/* Raglan shoulder accent panels */}
       <path
         d="M51 38C60 49 63 63 62 76C58 80 54 86 47 95L21 78C33 52 42 42 51 38Z"
-        fill="#FF671F"
-        fillOpacity="0.92"
+        fill="#FFD629"
+        fillOpacity="0.95"
       />
       <path
         d="M169 38C160 49 157 63 158 76C162 80 166 86 173 95L199 78C187 52 178 42 169 38Z"
-        fill="#046A38"
-        fillOpacity="0.92"
+        fill="#FFD629"
+        fillOpacity="0.95"
       />
 
       {/* Athletic chest chevron stripe */}
@@ -53,20 +53,20 @@ export function JerseyHeroSvg({ className = "" }) {
       />
       <path
         d="M64 114L110 131L156 114V119L110 136L64 119V114Z"
-        fill="#FF671F"
+        fill="#FFD629"
       />
 
       {/* Contoured athletic crew neck collar */}
       <path
         d="M78 28C89 44 131 44 142 28C136 23 124 21 110 21C96 21 84 23 78 28Z"
-        fill="#08121E"
+        fill="#0C1424"
         stroke="#FFFFFF"
         strokeWidth="2.4"
         strokeLinejoin="round"
       />
       <path
         d="M84 31C95 41 125 41 136 31"
-        stroke="#FF671F"
+        stroke="#FFD629"
         strokeWidth="2.2"
         strokeLinecap="round"
       />
@@ -79,7 +79,7 @@ export function JerseyHeroSvg({ className = "" }) {
 
       {/* Chest crest badge */}
       <circle cx="136" cy="79" r="9.5" fill="#FFFFFF" fillOpacity="0.14" stroke="#FFFFFF" strokeOpacity="0.55" strokeWidth="1.4" />
-      <circle cx="136" cy="79" r="4" fill="#FF671F" />
+      <circle cx="136" cy="79" r="4" fill="#FFD629" />
     </svg>
   );
 }

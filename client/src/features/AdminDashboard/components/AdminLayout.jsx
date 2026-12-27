@@ -174,7 +174,7 @@ export function AdminLayout() {
             <ShieldCheck size={20} style={{ color: "var(--tricolour-saffron)", flexShrink: 0 }} />
             {!collapsed && (
               <div>
-                <strong>DISEK INDIA</strong>
+                <strong>DISEK</strong>
                 <small>ADMIN PORTAL</small>
               </div>
             )}

@@ -36,7 +36,7 @@ export const PATTERN_LIBRARY: Array<{ id: PatternId; label: string }> = [
   { id: "chessboard", label: "Chessboard Squares" },
   { id: "target", label: "Archery Target Rings" },
   { id: "lightning", label: "Kabaddi Lightning" },
-  { id: "tricolour", label: "Tricolour Sash" }
+  { id: "tricolour", label: "Tri-Band Sash" }
 ];
 
 function drawPattern(

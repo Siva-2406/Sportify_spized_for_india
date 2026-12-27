@@ -8,9 +8,9 @@ const HERO_SLIDES = [
   {
     id: "slide-identity",
     image: MEDIA_ASSETS.heroTricolourTeam,
-    alt: "Indian athletes in custom saffron, navy, and green DISEK team jerseys under stadium floodlights",
+    alt: "Athletes in custom navy and yellow DISEK team jerseys under stadium floodlights",
     kickerKey: "hero.kicker",
-    kickerDefault: "DISEK · SPIZED FOR INDIA",
+    kickerDefault: "DISEK · CUSTOM 3D TEAMWEAR",
     titleKey: "hero.title",
     titleDefault: "DESIGN YOUR GAME. WEAR YOUR IDENTITY.",
     subtitleKey: "hero.subtitle",
@@ -22,56 +22,56 @@ const HERO_SLIDES = [
   {
     id: "slide-studio",
     image: MEDIA_ASSETS.heroCustomStudio,
-    alt: "Tailored breathable mesh Indian sports jerseys displayed in the DISEK custom design studio",
+    alt: "Tailored breathable mesh sports jerseys displayed in the DISEK custom design studio",
     kickerKey: "heroSlider.slide2Kicker",
     kickerDefault: "INTERACTIVE 360° 3D GARMENT STUDIO",
     titleKey: "heroSlider.slide2Title",
     titleDefault: "Sculpted Panel-by-Panel. Ready in 3D.",
     subtitleKey: "heroSlider.slide2Subtitle",
     subtitleDefault:
-      "Switch collars, sleeves, 17 patterns, 11 breathable fabrics, custom crest uploads, and Indian player lettering in real time.",
+      "Switch collars, sleeves, 20 patterns, 11 breathable fabrics, custom crest uploads, and player lettering in real time.",
     primaryCta: { labelKey: "heroSlider.slide2Primary", defaultLabel: "Launch Football Studio", to: "/customize/football", icon: Box },
     secondaryCta: { labelKey: "heroSlider.slide2Secondary", defaultLabel: "Browse 86 Kits", to: "/products" }
   },
   {
     id: "slide-categories",
     image: MEDIA_ASSETS.cricketEditorial,
-    alt: "Custom cricket team match jersey engineered for Indian Men, Women, and Junior athletes",
+    alt: "Custom cricket team match jersey engineered for Men, Women, and Junior athletes",
     kickerKey: "heroSlider.slide3Kicker",
     kickerDefault: "MEN · WOMEN · KIDS SILHOUETTES",
     titleKey: "heroSlider.slide3Title",
     titleDefault: "Dedicated Cuts for Men, Women & Kids.",
     subtitleKey: "heroSlider.slide3Subtitle",
     subtitleDefault:
-      "Distinct anatomical 3D proportions and Indian cm size charts covering Gents XS–3XL, Ladies contoured XS–XXL, and Junior age sizing 4–15Y.",
+      "Distinct anatomical 3D proportions and cm size charts covering Men XS–3XL, Women contoured XS–XXL, and Junior age sizing 4–15Y.",
     primaryCta: { labelKey: "heroSlider.slide3Primary", defaultLabel: "Shop Men & Women Kits", to: "/products?category=women", icon: Box },
     secondaryCta: { labelKey: "heroSlider.slide3Secondary", defaultLabel: "Kids Junior Kits", to: "/products?category=kids" }
   },
   {
     id: "slide-15-sports",
     image: MEDIA_ASSETS.sportMultiAction,
-    alt: "Multi-sport Indian athletes competing in custom Badminton, Athletics, and Basketball uniforms",
+    alt: "Multi-sport athletes competing in custom Badminton, Athletics, and Basketball uniforms",
     kickerKey: "heroSlider.slide4Kicker",
-    kickerDefault: "15 DEDICATED INDIAN SPORTS DIVISIONS",
+    kickerDefault: "15 DEDICATED SPORTS DIVISIONS",
     titleKey: "heroSlider.slide4Title",
     titleDefault: "Built for Every Court, Pitch & Track.",
     subtitleKey: "heroSlider.slide4Subtitle",
     subtitleDefault:
       "Dedicated sport apparel for Cricket, Kabaddi, Kho-Kho, Badminton, Football, Hockey, Volleyball, Swimming, Athletics, Archery, Boxing, Chess, Basketball, Handball & Tennis.",
     primaryCta: { labelKey: "heroSlider.slide4Primary", defaultLabel: "Explore All 15 Sports", to: "/sports", icon: Box },
-    secondaryCta: { labelKey: "heroSlider.slide4Secondary", defaultLabel: "Indian Size Guide (cm)", to: "/size-guide" }
+    secondaryCta: { labelKey: "heroSlider.slide4Secondary", defaultLabel: "Size Guide (cm)", to: "/size-guide" }
   },
   {
     id: "slide-teams",
     image: MEDIA_ASSETS.teamKitsEditorial,
-    alt: "Matched Indian school, college, and club team jersey kits lined up for squad delivery",
+    alt: "Matched school, college, and club team jersey kits lined up for squad delivery",
     kickerKey: "heroSlider.slide5Kicker",
     kickerDefault: "SCHOOLS · COLLEGES · CLUBS · ACADEMIES",
     titleKey: "heroSlider.slide5Title",
-    titleDefault: "Complete Team Roster Ordering Across India.",
+    titleDefault: "Complete Team Roster Ordering.",
     subtitleKey: "heroSlider.slide5Subtitle",
     subtitleDefault:
-      "Assign individual player names, unique jersey numbers, and Captain badges in one checkout with pan-India PIN code delivery.",
+      "Assign individual player names, unique jersey numbers, and Captain badges in one streamlined team order.",
     primaryCta: { labelKey: "heroSlider.slide5Primary", defaultLabel: "Build Team Roster", to: "/customize/kabaddi", icon: Box },
     secondaryCta: { labelKey: "heroSlider.slide5Secondary", defaultLabel: "Request Bulk Quote", to: "/contact" }
   }

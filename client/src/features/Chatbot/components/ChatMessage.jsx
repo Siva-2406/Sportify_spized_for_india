@@ -26,7 +26,7 @@ export function DisekAvatar({ size = 28 }) {
           strokeWidth="2"
           strokeLinejoin="round"
         />
-        <circle cx="14" cy="14" r="3.5" fill="#FF671F" />
+        <circle cx="14" cy="14" r="3.5" fill="#FFD629" />
       </svg>
     </span>
   );

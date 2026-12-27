@@ -30,7 +30,7 @@ export const FABRIC_PROFILES: Record<FabricId, FabricProfile> = {
   dryFit: {
     id: "dryFit",
     label: "Dry-Fit Micro-Pique",
-    description: "Moisture-wicking micro-channel jersey knit for Indian heat.",
+    description: "Moisture-wicking micro-channel jersey knit for peak performance.",
     weavePattern: "knit",
     roughness: 0.68,
     metalness: 0.01,

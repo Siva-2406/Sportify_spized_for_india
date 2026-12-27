@@ -53,14 +53,9 @@ export function Header() {
       <div className="si-header-main">
         <div className="si-container si-header-inner">
           <Link to="/" className="si-brand" aria-label="DISEK Home">
-            <span className="si-brand-emblem" aria-hidden="true">
-              <span className="si-emblem-saffron" />
-              <span className="si-emblem-white" />
-              <span className="si-emblem-green" />
-            </span>
+            <span className="si-brand-emblem" aria-hidden="true">D</span>
             <span className="si-brand-text">
               <strong>DISEK</strong>
-              <small>INDIA</small>
             </span>
           </Link>
 

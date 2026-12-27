@@ -174,7 +174,7 @@
 
 /* 4-Step Flow */
 .si-steps-band {
-  background: linear-gradient(180deg, var(--tricolour-saffron-soft) 0%, var(--bg-canvas) 50%, var(--tricolour-green-soft) 100%);
+  background: var(--bg-subtle);
   border-block: 1px solid var(--border-hairline);
   padding-block: 64px;
 }

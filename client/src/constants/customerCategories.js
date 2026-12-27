@@ -17,7 +17,7 @@ export const CUSTOMER_CATEGORIES = {
     shortLabel: "Women",
     badgeNote: "Contoured Women's Fit",
     description:
-      "Anatomically contoured shoulder-to-waist drape with balanced hip ease, sculpted armhole mobility, and tailored neckline options for Indian female athletes.",
+      "Anatomically contoured shoulder-to-waist drape with balanced hip ease, sculpted armhole mobility, and tailored neckline options for female athletes.",
     chestRangeCm: "80–118 cm",
     sizes: ["XS", "S", "M", "L", "XL", "XXL"],
     fits: ["Women's Contoured Fit", "Women's Athletic Taper", "Court Comfort Fit"],

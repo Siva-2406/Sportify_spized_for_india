@@ -6,7 +6,7 @@ export const kabaddiConfig = {
   name: "Kabaddi",
   categoryTag: "Contact Arena",
   bannerAccent: "#991B1B",
-  shortDescription: "High-stretch sleeveless jerseys, reinforced shorts, and mat-ready team uniforms built for Indian Kabaddi.",
+  shortDescription: "High-stretch sleeveless jerseys, reinforced shorts, and mat-ready team uniforms built for pro Kabaddi.",
   heroDescription: "Customize fitted sleeveless Kabaddi jerseys, contrast armhole trims, lightning motion graphics, and matching raid shorts in 3D.",
   modelConfig: kabaddiModelConfig,
   templates: [
@@ -14,7 +14,7 @@ export const kabaddiConfig = {
       id: "kabaddi-warrior-red",
       name: "Warrior Red",
       patternId: "lightning",
-      sampleTeam: "BHARAT RAIDERS",
+      sampleTeam: "PRO RAIDERS",
       textColour: "#FFFFFF",
       colours: { body: "#DC2626", secondary: "#EAB308", sidePanels: "#0F172A", trim: "#FFFFFF" }
     },

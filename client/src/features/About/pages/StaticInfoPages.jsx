@@ -34,7 +34,7 @@ export function FaqPage() {
         <div className="si-page-head">
           <span className="si-kicker">Help Center</span>
           <h1>Frequently Asked Questions</h1>
-          <p>Answers about 3D customization, Indian sizing, team orders, and account storage.</p>
+          <p>Answers about 3D customization, sizing, team orders, and account storage.</p>
         </div>
         <div className="si-faq-list">
           {FAQS.map((item) => (
@@ -55,7 +55,7 @@ export function SizeGuidePage() {
       <div className="si-container">
         <Breadcrumbs items={[{ label: "Size Guide (cm)" }]} />
         <div className="si-page-head">
-          <span className="si-kicker">Indian Centimetre Sizing</span>
+          <span className="si-kicker">Centimetre Sizing</span>
           <h1>Sportswear Size Guide</h1>
           <p>
             Measure chest, waist, and garment length flat in centimetres. For pro athletic compression
@@ -105,10 +105,10 @@ export function ShippingReturnsPage() {
           <h1>Shipping & Returns Policy</h1>
         </div>
         <div className="si-card si-prose">
-          <h2>Shipping Across India</h2>
+          <h2>Standard Shipping</h2>
           <p>
             Orders above ₹{BRAND.freeShippingThreshold.toLocaleString("en-IN")} qualify for free
-            standard shipping across serviceable Indian PIN codes. Standard orders under ₹
+            standard shipping across all serviceable PIN codes. Standard orders under ₹
             {BRAND.freeShippingThreshold.toLocaleString("en-IN")} carry a flat ₹
             {BRAND.standardShippingFee} delivery charge shown transparently at checkout.
           </p>

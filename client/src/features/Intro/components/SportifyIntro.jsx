@@ -32,7 +32,7 @@ export function SportifyIntro({ onComplete }) {
     []
   );
   const line2 = useMemo(
-    () => buildStrokeLineLayout("SPIZED FOR INDIA", { scale: 0.68, letterGap: 6.2, startY: 66 }),
+    () => buildStrokeLineLayout("CUSTOM 3D STUDIO", { scale: 0.68, letterGap: 6.2, startY: 66 }),
     []
   );
 
@@ -212,7 +212,7 @@ export function SportifyIntro({ onComplete }) {
                       </g>
                     ))}
 
-                    {/* Line 2: SPIZED FOR INDIA */}
+                    {/* Line 2: CUSTOM 3D STUDIO */}
                     {line2.glyphs.map((g, idx) => {
                       const delayMs = Math.round((line1.glyphs.length * 45) + 80 + idx * 45);
                       return (
@@ -247,8 +247,8 @@ export function SportifyIntro({ onComplete }) {
                         <g transform="translate(0, -2) rotate(-32)">
                           <path
                             d="M0 0 L6 -14 L12 -9 L0 0Z"
-                            fill="#FF671F"
-                            stroke="#0F172A"
+                            fill="#FFD629"
+                            stroke="#101D35"
                             strokeWidth="1.4"
                           />
                           <rect
@@ -258,11 +258,11 @@ export function SportifyIntro({ onComplete }) {
                             height="18"
                             rx="3"
                             transform="rotate(24 6 -14)"
-                            fill="#0D1B2A"
+                            fill="#101D35"
                             stroke="#FFFFFF"
                             strokeWidth="1.2"
                           />
-                          <circle cx="0" cy="0" r="2.2" fill="#046A38" />
+                          <circle cx="0" cy="0" r="2.2" fill="#FFD629" />
                         </g>
                       </motion.g>
                     )}
@@ -275,7 +275,7 @@ export function SportifyIntro({ onComplete }) {
                       animate={{ opacity: 1, y: 0 }}
                       transition={{ duration: 0.25 }}
                     >
-                      15 Sports · 3D Kit Studio · Made for India
+                      15 Sports · 3D Kit Studio · Pro Teamwear
                     </motion.p>
                   )}
                 </motion.div>

@@ -29,8 +29,8 @@ export function ChatbotLauncher({
                 strokeWidth="2"
                 strokeLinejoin="round"
               />
-              <circle cx="12" cy="13.5" r="1.2" fill="#FF671F" />
-              <circle cx="16" cy="13.5" r="1.2" fill="#046A38" />
+              <circle cx="12" cy="13.5" r="1.2" fill="#FFD629" />
+              <circle cx="16" cy="13.5" r="1.2" fill="#FFFFFF" />
             </svg>
           )}
         </span>

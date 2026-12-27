@@ -1,5 +1,5 @@
 ﻿/* ==========================================================================
-   DISEK INDIA ΓÇö ADMINISTRATION PORTAL STYLES (LIGHT & DARK THEME NATIVE)
+   DISEK — ADMINISTRATION PORTAL STYLES (LIGHT & DARK THEME NATIVE)
    ========================================================================== */
 
 .si-admin-shell {
@@ -335,7 +335,7 @@
 
 .si-bar-fill {
   width: 100%;
-  background: linear-gradient(180deg, var(--tricolour-saffron) 0%, var(--tricolour-green) 100%);
+  background: linear-gradient(180deg, #FFD629 0%, #EAB900 100%);
   border-radius: 6px 6px 0 0;
   transition: height 280ms ease;
 }
@@ -1022,7 +1022,7 @@
 }
 
 .si-design-feedback-input:focus {
-  outline: 2px solid #ff671f;
+  outline: 2px solid #FFD629;
   outline-offset: 2px;
 }
 

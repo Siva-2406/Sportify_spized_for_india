@@ -27,7 +27,7 @@ export function Footer() {
       <div className="tricolour-bar" aria-hidden="true" />
       <div className="si-container si-footer-grid">
         <div className="si-footer-brand">
-          <strong className="font-display">DISEK INDIA</strong>
+          <strong className="font-display">DISEK</strong>
           <p>{t("hero.title")}</p>
           <p className="si-footer-note">{t("footer.taglineNote")}</p>
           <div className="si-footer-lang" role="group" aria-label={t("nav.languageLabel")}>

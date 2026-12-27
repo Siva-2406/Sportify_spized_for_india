@@ -1115,7 +1115,7 @@ export function CustomizerStudioShell({
                 <div className="cust-field">
                   <div className="cust-row-between">
                     <label className="cust-field-label">
-                      Indian {activeCategoryMeta.shortLabel} Size ({activeCategory === "kids" ? "Age" : "cm"})
+                      {activeCategoryMeta.shortLabel} Size ({activeCategory === "kids" ? "Age" : "cm"})
                     </label>
                     <button
                       type="button"

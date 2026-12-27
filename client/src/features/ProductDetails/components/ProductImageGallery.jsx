@@ -178,8 +178,8 @@ export function ProductImageGallery({
             <div className="si-pdp-swatch-row">
               <span title="Primary Body" style={{ background: product.colour }} />
               <span title="Secondary Trim" style={{ background: secondary }} />
-              <span title="India Kesari Accent" style={{ background: "#FF671F" }} />
-              <span title="India Green Accent" style={{ background: "#046A38" }} />
+              <span title="Yellow Accent" style={{ background: "#FFD629" }} />
+              <span title="Navy Base" style={{ background: "#101D35" }} />
             </div>
           </div>
         </div>
@@ -204,12 +204,12 @@ export function ProductImageGallery({
           </div>
           <div className="si-pdp-fabric-details">
             <h4>{fabricInfo.label} Textile Specification</h4>
-            <p>{fabricInfo.description || "Moisture-wicking micro-perforated Indian match knit engineered for humid conditions and crisp sublimation printing."}</p>
+            <p>{fabricInfo.description || "Moisture-wicking micro-perforated match knit engineered for breathability and crisp sublimation printing."}</p>
             <div className="si-pdp-swatch-row">
               <span title="Primary Body" style={{ background: product.colour }} />
               <span title="Secondary Trim" style={{ background: secondary }} />
-              <span title="Tricolour Kesari" style={{ background: "#FF671F" }} />
-              <span title="Tricolour Green" style={{ background: "#046A38" }} />
+              <span title="Yellow Accent" style={{ background: "#FFD629" }} />
+              <span title="Navy Base" style={{ background: "#101D35" }} />
             </div>
           </div>
         </div>
@@ -222,7 +222,7 @@ export function ProductImageGallery({
           {!actionImgError ? (
             <img
               src={actionImage}
-              alt={`${product.sportName} Indian athletes wearing custom ${product.garmentLabel} in match action`}
+              alt={`${product.sportName} athletes wearing custom ${product.garmentLabel} in match action`}
               loading="lazy"
               onError={() => setActionImgError(true)}
             />

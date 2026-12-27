@@ -22,7 +22,7 @@ export const athleticsConfig = {
       id: "athletics-track-energy",
       name: "Track Energy",
       patternId: "tricolour",
-      sampleTeam: "BHARAT SPRINT",
+      sampleTeam: "APEX SPRINT",
       textColour: "#FFFFFF",
       colours: { body: "#FF671F", secondary: "#046A38", sidePanels: "#FFFFFF", trim: "#FFFFFF" }
     },

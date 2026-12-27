@@ -46,7 +46,7 @@ export const swimmingConfig = {
       id: "swimming-streamline-pro",
       name: "Streamline Pro",
       patternId: "tricolour",
-      sampleTeam: "BHARAT AQUATICS",
+      sampleTeam: "APEX AQUATICS",
       textColour: "#FFFFFF",
       colours: { body: "#0D1B2A", secondary: "#FF671F", sidePanels: "#046A38", trim: "#FFFFFF" }
     }

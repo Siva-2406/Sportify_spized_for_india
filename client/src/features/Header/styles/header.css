@@ -33,7 +33,7 @@
 }
 
 .si-utility-links a:hover {
-  color: #FFD1B8;
+  color: #FFD629;
 }
 
 .si-header-main {
@@ -57,42 +57,26 @@
 }
 
 .si-brand-emblem {
-  width: 28px;
-  height: 28px;
-  border-radius: 7px;
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-  border: 1px solid var(--border-strong);
-  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--brand-navy);
+  color: #FFD629;
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-weight: 900;
+  line-height: 1;
+  border: 1px solid rgba(255, 214, 41, 0.35);
+  box-shadow: 0 2px 6px rgba(16, 29, 53, 0.14);
 }
 
-.si-emblem-saffron {
-  flex: 1;
-  background: var(--tricolour-saffron);
-}
-
-.si-emblem-white {
-  flex: 1;
-  background: var(--tricolour-white);
-  position: relative;
-}
-
-.si-emblem-white::after {
-  content: "";
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  background: var(--tricolour-chakra);
-  transform: translate(-50%, -50%);
-}
-
-.si-emblem-green {
-  flex: 1;
-  background: var(--tricolour-green);
+.dark .si-brand-emblem {
+  background: #FFD629;
+  color: #101D35;
+  border-color: #FFD629;
 }
 
 .si-brand-text {
@@ -145,13 +129,14 @@
 }
 
 .si-nav a.si-nav-studio {
-  color: var(--tricolour-saffron);
+  color: var(--ink-primary);
+  background: var(--tricolour-saffron-soft);
 }
 
 .si-nav a.si-nav-studio:hover,
 .si-nav a.si-nav-studio.active {
-  background: var(--tricolour-saffron-soft);
-  color: var(--tricolour-saffron-hover);
+  background: var(--tricolour-saffron);
+  color: var(--accent-ink, #101D35);
 }
 
 .si-header-actions {

@@ -4,7 +4,7 @@ export const khoKhoConfig = {
   id: "kho-kho",
   slug: "kho-kho",
   name: "Kho-Kho",
-  categoryTag: "Indian Heritage Speed",
+  categoryTag: "Pro Sprint Series",
   bannerAccent: "#D94F04",
   shortDescription: "Ultra-light sprint jerseys, agile shorts, training tees, and squad tracksuits for Kho-Kho teams.",
   heroDescription: "Engineered for lightning-fast pole dives and rapid turns. Customize breathable Kho-Kho kits with dynamic speedlines, squad names, and crisp back numbers.",
@@ -46,7 +46,7 @@ export const khoKhoConfig = {
       id: "khokho-traditional-modern",
       name: "Traditional Modern",
       patternId: "tricolour",
-      sampleTeam: "BHARAT KHO",
+      sampleTeam: "APEX KHO",
       textColour: "#FFFFFF",
       colours: { body: "#046A38", secondary: "#FF671F", sidePanels: "#FFFFFF", trim: "#FF671F" }
     }
@@ -122,7 +122,7 @@ export const khoKhoConfig = {
       defaultFabric: "polyester",
       fits: ["Regular Fit"],
       sizes: ["S", "M", "L", "XL", "XXL"],
-      description: "Full-zip warm-up tracksuit top featuring team crest and tricolour shoulder stripe."
+      description: "Full-zip warm-up tracksuit top featuring team crest and tri-band shoulder stripe."
     }
   ]
 };

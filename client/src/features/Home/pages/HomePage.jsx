@@ -64,7 +64,7 @@ export function HomePage() {
 
   return (
     <div className="si-home">
-      {/* 1. Dynamic 5-Slide Indian Tricolour Hero Carousel */}
+      {/* 1. Dynamic 5-Slide Hero Carousel */}
       <HeroSlider />
       {loading && (
         <p className="si-container" role="status">
@@ -98,7 +98,7 @@ export function HomePage() {
             <p className="si-section-subtitle">
               {t("categories.homeSubtitle", {
                 defaultValue:
-                  "Dedicated anatomical 3D silhouettes and Indian cm size charts across Men / Gents, Women / Ladies, and Kids / Junior."
+                  "Dedicated anatomical 3D silhouettes and cm size charts across Men, Women, and Kids."
               })}
             </p>
           </div>
@@ -114,7 +114,7 @@ export function HomePage() {
               <div className="si-category-card-media">
                 <img
                   src={getCategoryPreviewImage(cat.id)}
-                  alt={`${cat.label} custom Indian sportswear collection`}
+                  alt={`${cat.label} custom sportswear collection`}
                   loading="lazy"
                 />
               </div>
@@ -285,7 +285,7 @@ export function HomePage() {
                   }
                   colour={product.colour}
                   secondary={product.secondary || "#FFFFFF"}
-                  accent="#FF671F"
+                  accent="#FFD629"
                   sleeveStyle={product.sleeveOptions?.[0] || "half"}
                   collarStyle={product.collarOptions?.[0] || "round"}
                   pattern={product.pattern}
@@ -324,7 +324,7 @@ export function HomePage() {
           <div className="si-editorial-card si-card">
             <img
               src={MEDIA_ASSETS.cricketEditorial}
-              alt="Custom Indian cricket team match jersey"
+              alt="Custom cricket team match jersey"
               loading="lazy"
             />
             <div className="si-editorial-body">
@@ -341,7 +341,7 @@ export function HomePage() {
           <div className="si-editorial-card si-card">
             <img
               src={MEDIA_ASSETS.teamKitsEditorial}
-              alt="Multi-sport Indian team kits lineup"
+              alt="Multi-sport team kits lineup"
               loading="lazy"
             />
             <div className="si-editorial-body">
@@ -373,7 +373,7 @@ export function HomePage() {
             alignItems: "center",
             justifyContent: "space-between",
             gap: 20,
-            background: "linear-gradient(135deg, rgba(6,3,141,0.06) 0%, rgba(217,77,12,0.08) 100%)"
+            background: "linear-gradient(135deg, var(--bg-subtle) 0%, var(--tricolour-saffron-soft) 100%)"
           }}
         >
           <div style={{ maxWidth: 620 }}>
@@ -382,7 +382,7 @@ export function HomePage() {
               Describe your kit, preview it in seconds
             </h2>
             <p className="si-section-subtitle" style={{ margin: 0 }}>
-              Open the 3D Studio and try prompts like &ldquo;Navy and saffron cricket jersey with chevron pattern, number 18&rdquo;.
+              Open the 3D Studio and try prompts like &ldquo;Navy and yellow cricket jersey with chevron pattern, number 18&rdquo;.
               All colour and pattern outputs are strictly validated before applying to your kit.
             </p>
           </div>

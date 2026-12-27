@@ -7,7 +7,7 @@ export const tennisConfig = {
   categoryTag: "Racquet Club",
   bannerAccent: "#046A38",
   shortDescription: "Court polos, match tees, pleated tennis skirts, pocketed shorts, and lawn club tracksuits.",
-  heroDescription: "Design crisp club polos, pleated skirts, and match-day tennis shorts with classic lawn greens, tricolour piping, and club crests in 3D.",
+  heroDescription: "Design crisp club polos, pleated skirts, and match-day tennis shorts with classic lawn greens, tri-band piping, and club crests in 3D.",
   modelConfig: tennisModelConfig,
   templates: [
     {

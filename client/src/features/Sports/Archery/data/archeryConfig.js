@@ -46,7 +46,7 @@ export const archeryConfig = {
       id: "archery-arrow-motion",
       name: "Arrow Motion",
       patternId: "tricolour",
-      sampleTeam: "BHARAT RANGE",
+      sampleTeam: "APEX RANGE",
       textColour: "#0F172A",
       colours: { body: "#FFFFFF", secondary: "#FF671F", sidePanels: "#046A38", trim: "#06038D" }
     }
@@ -122,7 +122,7 @@ export const archeryConfig = {
       defaultFabric: "polyester",
       fits: ["Regular Fit"],
       sizes: ["S", "M", "L", "XL", "XXL"],
-      description: "Full-zip range jacket featuring crisp tricolour accents and space for state federation badges."
+      description: "Full-zip range jacket featuring crisp tri-band accents and space for state federation badges."
     }
   ]
 };

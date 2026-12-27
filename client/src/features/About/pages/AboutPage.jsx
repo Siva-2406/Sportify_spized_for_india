@@ -13,11 +13,11 @@ export function AboutPage() {
         <section className="si-static-hero si-card">
           <div>
             <span className="si-kicker">About DISEK</span>
-            <h1>Built for Indian Teams Across All 15 Sports</h1>
+            <h1>Built for Teams Across All 15 Sports</h1>
             <p>
-              DISEK brings interactive 3D sportswear customization to Indian schools,
-              colleges, academies, local clubs, and tournament squads — styled around India's
-              Saffron, White, and Green identity.
+              DISEK brings interactive 3D sportswear customization to schools,
+              colleges, academies, local clubs, and tournament squads — powered by a clean,
+              modern athletic identity.
             </p>
             <div className="si-hero-actions">
               <Link to="/sports" className="si-btn si-btn-primary">
@@ -59,7 +59,7 @@ export function AboutPage() {
             <h3>Individual & Squad Ordering</h3>
             <p>
               Order a single personalized kit or attach an entire team size roster with clear INR
-              pricing and Indian delivery address validation.
+              pricing and transparent delivery address validation.
             </p>
           </article>
           <article className="si-card">

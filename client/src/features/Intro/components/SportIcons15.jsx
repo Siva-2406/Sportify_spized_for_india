@@ -12,7 +12,7 @@ export const INTRO_SPORT_ICONS = [
         <path
           d="M16 44L38 14L44 19L22 49L16 44Z"
           fill="#FFF3EC"
-          stroke="#FF671F"
+          stroke="#EAB900"
           strokeWidth="2.6"
           strokeLinejoin="round"
         />
@@ -22,7 +22,7 @@ export const INTRO_SPORT_ICONS = [
           strokeWidth="3.5"
           strokeLinecap="round"
         />
-        <circle cx="46" cy="42" r="7" fill="#046A38" stroke="#FFFFFF" strokeWidth="1.8" />
+        <circle cx="46" cy="42" r="7" fill="#101D35" stroke="#FFFFFF" strokeWidth="1.8" />
         <path d="M41.5 38.5C44.5 41 44.5 43.5 41.5 45.5" stroke="#FFFFFF" strokeWidth="1.5" strokeLinecap="round" />
       </svg>
     )
@@ -36,7 +36,7 @@ export const INTRO_SPORT_ICONS = [
     targetY: -145,
     render: () => (
       <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
-        <circle cx="32" cy="14" r="5.5" fill="#FF671F" />
+        <circle cx="32" cy="14" r="5.5" fill="#EAB900" />
         <path
           d="M22 25L32 21L44 26L49 20M32 21L30 37L20 49M30 37L42 46L46 53"
           stroke="#06038D"
@@ -44,7 +44,7 @@ export const INTRO_SPORT_ICONS = [
           strokeLinecap="round"
           strokeLinejoin="round"
         />
-        <path d="M12 53H52" stroke="#046A38" strokeWidth="2.4" strokeLinecap="round" strokeDasharray="4 4" />
+        <path d="M12 53H52" stroke="#101D35" strokeWidth="2.4" strokeLinecap="round" strokeDasharray="4 4" />
       </svg>
     )
   },
@@ -57,8 +57,8 @@ export const INTRO_SPORT_ICONS = [
     targetY: -155,
     render: () => (
       <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
-        <rect x="47" y="13" width="4.5" height="39" rx="2.2" fill="#046A38" />
-        <circle cx="24" cy="16" r="5" fill="#FF671F" />
+        <rect x="47" y="13" width="4.5" height="39" rx="2.2" fill="#101D35" />
+        <circle cx="24" cy="16" r="5" fill="#EAB900" />
         <path
           d="M14 28L25 24L35 28L43 24M25 24L22 39L12 50M22 39L35 44L38 53"
           stroke="#0F172A"
@@ -91,8 +91,8 @@ export const INTRO_SPORT_ICONS = [
         <path d="M33 33L46 49" stroke="#0F172A" strokeWidth="3.2" strokeLinecap="round" />
         <path
           d="M44 17L53 13L50 22L44 17Z"
-          fill="#FF671F"
-          stroke="#FF671F"
+          fill="#EAB900"
+          stroke="#EAB900"
           strokeWidth="1.5"
           strokeLinejoin="round"
         />
@@ -130,8 +130,8 @@ export const INTRO_SPORT_ICONS = [
     render: () => (
       <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
         <circle cx="38" cy="32" r="16" stroke="#06038D" strokeWidth="2.4" fill="#FFFFFF" />
-        <circle cx="38" cy="32" r="10" stroke="#046A38" strokeWidth="2.4" fill="#EAF5EF" />
-        <circle cx="38" cy="32" r="4" fill="#FF671F" />
+        <circle cx="38" cy="32" r="10" stroke="#101D35" strokeWidth="2.4" fill="#F2F4F7" />
+        <circle cx="38" cy="32" r="4" fill="#EAB900" />
         <path d="M12 32H37M31 27L38 32L31 37" stroke="#0F172A" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
       </svg>
     )
@@ -147,7 +147,7 @@ export const INTRO_SPORT_ICONS = [
       <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
         <path
           d="M19 25C19 17 25 13 33 13C41 13 46 18 46 26V36C46 40 43 43 38 43H25C20 43 17 39 17 34V29C17 26.5 18 25 19 25Z"
-          fill="#FF671F"
+          fill="#EAB900"
           stroke="#0F172A"
           strokeWidth="2.4"
         />
@@ -165,10 +165,10 @@ export const INTRO_SPORT_ICONS = [
     targetY: -25,
     render: () => (
       <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
-        <circle cx="37" cy="14" r="5" fill="#FF671F" />
+        <circle cx="37" cy="14" r="5" fill="#EAB900" />
         <path
           d="M17 28L28 24L38 26L48 22M28 24L25 38L14 50M25 38L37 42L43 52"
-          stroke="#046A38"
+          stroke="#101D35"
           strokeWidth="3.2"
           strokeLinecap="round"
           strokeLinejoin="round"
@@ -193,7 +193,7 @@ export const INTRO_SPORT_ICONS = [
           strokeLinecap="round"
           strokeLinejoin="round"
         />
-        <circle cx="46" cy="46" r="5.5" fill="#FF671F" />
+        <circle cx="46" cy="46" r="5.5" fill="#EAB900" />
       </svg>
     )
   },
@@ -209,7 +209,7 @@ export const INTRO_SPORT_ICONS = [
         <circle cx="32" cy="32" r="19" fill="#FFF3EC" stroke="#06038D" strokeWidth="2.6" />
         <path
           d="M15 26C25 22 38 24 49 34M26 14C29 24 27 38 19 47M39 49C37 38 41 26 48 20"
-          stroke="#FF671F"
+          stroke="#EAB900"
           strokeWidth="2.4"
           strokeLinecap="round"
         />
@@ -228,7 +228,7 @@ export const INTRO_SPORT_ICONS = [
         <path
           d="M21 51H43V46H21V51ZM24 46C24 38 29 34 31 30C27 30 22 31 20 27C19 24 23 16 32 13L35 17C40 18 43 24 42 32C41 38 39 42 39 46H24Z"
           fill="#0F172A"
-          stroke="#FF671F"
+          stroke="#EAB900"
           strokeWidth="2.2"
           strokeLinejoin="round"
         />
@@ -245,7 +245,7 @@ export const INTRO_SPORT_ICONS = [
     targetY: 138,
     render: () => (
       <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
-        <circle cx="41" cy="21" r="5" fill="#FF671F" />
+        <circle cx="41" cy="21" r="5" fill="#EAB900" />
         <path d="M16 32L29 25L39 30L49 27" stroke="#06038D" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round" />
         <path
           d="M10 42C15 38 20 38 25 42C30 46 35 46 40 42C45 38 50 38 54 42"
@@ -255,7 +255,7 @@ export const INTRO_SPORT_ICONS = [
         />
         <path
           d="M12 50C17 47 21 47 26 50C31 53 35 53 40 50C45 47 49 47 52 50"
-          stroke="#046A38"
+          stroke="#101D35"
           strokeWidth="2.2"
           strokeLinecap="round"
         />
@@ -271,7 +271,7 @@ export const INTRO_SPORT_ICONS = [
     targetY: 85,
     render: () => (
       <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
-        <circle cx="32" cy="32" r="19" fill="#FF671F" stroke="#0F172A" strokeWidth="2.4" />
+        <circle cx="32" cy="32" r="19" fill="#EAB900" stroke="#0F172A" strokeWidth="2.4" />
         <path d="M13 32H51M32 13V51" stroke="#0F172A" strokeWidth="2.1" />
         <path
           d="M19 18C26 26 26 38 19 46M45 18C38 26 38 38 45 46"
@@ -294,12 +294,12 @@ export const INTRO_SPORT_ICONS = [
         <circle cx="29" cy="14" r="4.8" fill="#06038D" />
         <path
           d="M16 25L28 21L38 25L45 17M28 21L26 36L16 48M26 36L37 41L42 51"
-          stroke="#046A38"
+          stroke="#101D35"
           strokeWidth="3"
           strokeLinecap="round"
           strokeLinejoin="round"
         />
-        <circle cx="48" cy="14" r="4.5" fill="#FF671F" />
+        <circle cx="48" cy="14" r="4.5" fill="#EAB900" />
       </svg>
     )
   },
@@ -318,12 +318,12 @@ export const INTRO_SPORT_ICONS = [
           rx="11"
           ry="14"
           transform="rotate(-35 26 24)"
-          fill="#EAF5EF"
-          stroke="#046A38"
+          fill="#F2F4F7"
+          stroke="#101D35"
           strokeWidth="2.8"
         />
         <path d="M35 34L48 50" stroke="#0F172A" strokeWidth="3.5" strokeLinecap="round" />
-        <circle cx="46" cy="22" r="6" fill="#BEF264" stroke="#046A38" strokeWidth="2" />
+        <circle cx="46" cy="22" r="6" fill="#BEF264" stroke="#101D35" strokeWidth="2" />
       </svg>
     )
   }

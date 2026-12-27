@@ -46,7 +46,7 @@ export const basketballConfig = {
       id: "basketball-urban-geometry",
       name: "Urban Geometry",
       patternId: "tricolour",
-      sampleTeam: "BHARAT BALL",
+      sampleTeam: "APEX HOOPS",
       textColour: "#FFFFFF",
       colours: { body: "#046A38", secondary: "#FF671F", sidePanels: "#FFFFFF", trim: "#FF671F" }
     }

@@ -38,39 +38,33 @@ export async function downloadOrderProofPdf(
     }
   };
 
-  // Tricolour top strip
-  const segW = contentW / 3;
-  doc.setFillColor(255, 103, 31);
-  doc.rect(margin, y, segW, 2.2, "F");
-  doc.setFillColor(226, 232, 240);
-  doc.rect(margin + segW, y, segW, 2.2, "F");
-  doc.setFillColor(4, 106, 56);
-  doc.rect(margin + segW * 2, y, segW, 2.2, "F");
+  // Brand top accent strip
+  doc.setFillColor(255, 214, 41);
+  doc.rect(margin, y, contentW, 2.2, "F");
   y += 8;
 
   // Brand emblem + company title
-  doc.setFillColor(255, 103, 31);
-  doc.rect(margin, y, 9, 3, "F");
-  doc.setDrawColor(203, 213, 225);
-  doc.setFillColor(255, 255, 255);
-  doc.rect(margin, y + 3, 9, 3, "FD");
-  doc.setFillColor(4, 106, 56);
-  doc.rect(margin, y + 6, 9, 3, "F");
+  doc.setFillColor(16, 29, 53);
+  doc.roundedRect(margin, y, 9, 9, 1.5, 1.5, "F");
+  doc.setTextColor(255, 214, 41);
+  doc.setFont("helvetica", "bold");
+  doc.setFontSize(8);
+  doc.text("D", margin + 4.5, y + 6.3, { align: "center" });
 
-  doc.setTextColor(15, 23, 42);
+  doc.setTextColor(16, 29, 53);
   doc.setFont("helvetica", "bold");
   doc.setFontSize(18);
-  doc.text("DISEK INDIA", margin + 12, y + 6.5);
+  doc.text("DISEK", margin + 12, y + 6.5);
 
   doc.setFont("helvetica", "normal");
   doc.setFontSize(9);
-  doc.setTextColor(71, 85, 105);
+  doc.setTextColor(88, 100, 119);
   doc.text("Custom Sportswear & 3D Kit Studio", margin + 12, y + 11.2);
 
   // Document title on right
   doc.setFont("helvetica", "bold");
   doc.setFontSize(12);
-  doc.setTextColor(255, 103, 31);
+  doc.setTextColor(16, 29, 53);
   doc.text("ORDER CONFIRMATION / RECEIPT", pageWidth - margin, y + 6, {
     align: "right"
   });

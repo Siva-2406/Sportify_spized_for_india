@@ -21,7 +21,7 @@
     "sizesCount": "{{count}} Sizes"
   },
   "nav": {
-    "utilityBanner": "Custom 3D Teamwear across 15 Indian Sports · Prices in INR (₹)",
+    "utilityBanner": "Custom 3D Teamwear across 15 Sports · Prices in INR (₹)",
     "sizeGuide": "Size Guide",
     "bulkEnquiry": "Bulk Team Enquiry",
     "adminPortal": "Admin Portal",
@@ -51,15 +51,15 @@
     "cart": "Shopping Cart"
   },
   "hero": {
-    "kicker": "DISEK INDIA · 15 SPORTS · 75 EDITABLE 3D TEMPLATES",
+    "kicker": "DISEK · 15 SPORTS · 75 EDITABLE 3D TEMPLATES",
     "title": "DESIGN YOUR TEAM. WEAR YOUR IDENTITY.",
-    "subtitle": "Custom athletic jerseys, singlets, polos, skirts, swimsuits, and squad tracksuits designed live in interactive 3D for Indian schools, clubs, academies, and tournament teams.",
+    "subtitle": "Custom athletic jerseys, singlets, polos, skirts, swimsuits, and squad tracksuits designed live in interactive 3D for schools, clubs, academies, and tournament teams.",
     "ctaStudio": "Launch 3D Customizer",
     "ctaSports": "Explore All 15 Sports",
     "metricSportsLabel": "Dedicated Sports",
     "metricTemplatesLabel": "Editable Templates",
     "metricPreviewLabel": "Live 3D Preview",
-    "metricCurrencyLabel": "Pan-India Sizing"
+    "metricCurrencyLabel": "Global Sizing"
   },
   "home": {
     "sportsKicker": "Dedicated Sport Divisions",
@@ -69,13 +69,13 @@
     "stepsKicker": "Simple 4-Step Studio Workflow",
     "stepsTitle": "From Blank Kit to Match Day",
     "step1Title": "Pick Your Sport & Garment",
-    "step1Desc": "Choose from 15 Indian sports and distinct garments — jerseys, polos, singlets, shorts, skirts, swimsuits, jammers, or tracksuits.",
+    "step1Desc": "Choose from 15 sports and distinct garments — jerseys, polos, singlets, shorts, skirts, swimsuits, jammers, or tracksuits.",
     "step2Title": "Customize Colours & Patterns in 3D",
-    "step2Desc": "Style torso, sleeves, collar, and side panels with 16 athletic patterns including Indian Tricolour stripes, speedlines, and wave motifs.",
+    "step2Desc": "Style torso, sleeves, collar, and side panels with 20 athletic patterns including tri-band stripes, speedlines, and wave motifs.",
     "step3Title": "Add Names, Numbers & Crests",
     "step3Desc": "Upload PNG/JPG/WebP team emblems, set player names and numbers, choose performance fabrics, and inspect from every 360° camera angle.",
     "step4Title": "Order Individual or Full Team Roster",
-    "step4Desc": "Add individual kits or multi-player squad rosters to your cart and check out smoothly in INR with Indian PIN code and state delivery validation.",
+    "step4Desc": "Add individual kits or multi-player squad rosters to your cart and check out smoothly with transparent pricing and delivery validation.",
     "promoKicker": "Interactive 3D Kit Engine",
     "promoTitle": "SEE YOUR DESIGN COME TO LIFE.",
     "promoDesc": "Rotate your jersey 360°, compare Studio, Stadium Floodlight, and Outdoor Daylight lighting presets, switch fabrics, undo/redo edits, and download high-resolution PNG previews before ordering.",
@@ -85,7 +85,7 @@
     "promoBtnCricket": "Try Cricket 3D Studio",
     "promoBtnKabaddi": "Try Kabaddi 3D Studio",
     "featuredKicker": "Featured Custom Apparel",
-    "featuredTitle": "Popular Team Kits Across India",
+    "featuredTitle": "Popular Team Kits",
     "browseAllProducts": "Browse All {{count}} Products",
     "customize3d": "Customize 3D",
     "editorialCricketKicker": "Cricket · Flagship Division",
@@ -100,12 +100,12 @@
     "trust1Desc": "Clear per-garment pricing with instant print customization calculations before checkout.",
     "trust2Title": "Honest 3D Prototype Preview",
     "trust2Desc": "Real-time procedural 3D garments with GLB drop-in architecture ready for production models.",
-    "trust3Title": "Built for Indian Teams",
-    "trust3Desc": "Supports Indian states & UTs, 6-digit PIN validation, centimetre sizing, and squad rosters."
+    "trust3Title": "Built for Teams",
+    "trust3Desc": "Supports team rosters, centimetre sizing, individual player names, numbers, and fast delivery."
   },
   "sports": {
     "allSportsKicker": "15 Dedicated Sport Divisions · 75 Editable Templates",
-    "allSportsTitle": "Every Indian Sport, Built in Its Own 3D Studio",
+    "allSportsTitle": "Every Sport, Built in Its Own 3D Studio",
     "allSportsSubtitle": "Select any of our 15 custom sportswear disciplines to browse sport-specific garments, preview 5 ready-to-edit design templates, and launch the live 3D Customizer.",
     "searchPlaceholder": "Search 15 sports...",
     "allGroup": "All",
@@ -140,7 +140,7 @@
       "tennis": "Tennis"
     },
     "descriptions": {
-      "cricket": "T20, ODI & club match jerseys, collared whites, sleeveless sweaters, and travel tracksuits built for Indian pitches.",
+      "cricket": "T20, one-day & club match jerseys, collared whites, sleeveless sweaters, and travel tracksuits engineered for peak performance.",
       "kabaddi": "Abrasion-resistant, stretch-fit Kabaddi raid jerseys, compression shorts, and warm-up kits for mat and soil tournaments.",
       "kho-kho": "Ultra-light chase singlets, runner vests, and split-flex shorts engineered for rapid turns and pole dives.",
       "badminton": "Featherlight court polos, breathable sleeveless vests, and pleated sports skirts designed for indoor smash mobility.",
@@ -148,7 +148,7 @@
       "archery": "Snug-sleeve archery competition tees, chest-clear quarter-zips, and range caps built for stable anchor form.",
       "boxing": "Satin-sheen boxing fight vests, wide-waist competition trunks, and ring walkout robes with bold club lettering.",
       "athletics": "Aerodynamic track & field singlets, marathon racerbacks, and split compression shorts for sprint and distance events.",
-      "hockey": "Moisture-wicking turf hockey jerseys, skorts, and goalkeeper smocks crafted for high-intensity Indian turf play.",
+      "hockey": "Moisture-wicking turf hockey jerseys, skorts, and goalkeeper smocks crafted for high-intensity turf play.",
       "volleyball": "Fitted indoor & beach volleyball jerseys, libero contrast kits, and high-stretch court spandex shorts.",
       "chess": "Smart tailored tournament polos, Olympiad team blazers, and breathable long-hour hall shirts with crisp embroidery.",
       "swimming": "Chlorine-resistant racing jammers, women's performance swimsuits, and poolside team track jackets.",
@@ -221,23 +221,23 @@
     "teamRoster": "Team Roster ({{count}} players):",
     "each": "each",
     "orderSummary": "Order Summary",
-    "freeShipHint": "Add {{amount}} more to unlock free Pan-India standard shipping.",
+    "freeShipHint": "Add {{amount}} more to unlock free standard shipping.",
     "freeShipQualified": "You qualify for FREE standard India delivery.",
     "subtotal": "Subtotal ({{count}} items)",
     "shipping": "Standard Shipping",
     "free": "FREE",
     "totalInr": "Total (INR)",
-    "proceedCheckout": "Proceed to Indian Checkout",
+    "proceedCheckout": "Proceed to Checkout",
     "signInCheckout": "Sign In to Checkout",
     "continueShopping": "Continue Shopping"
   },
   "checkout": {
-    "kicker": "Indian Delivery & Payment",
+    "kicker": "Delivery & Payment",
     "title": "Checkout",
     "shippingAddress": "Delivery Address (India)",
     "fullName": "Full Name",
     "email": "Email Address",
-    "phone": "10-Digit Indian Mobile",
+    "phone": "10-Digit Mobile Number",
     "address": "Street / Building / Campus Address",
     "city": "City / District",
     "state": "State / Union Territory",
@@ -301,7 +301,7 @@
   "reviews": {
     "pageKicker": "Verified Customer Community · All 15 Sports",
     "pageTitle": "Customer Reviews",
-    "pageSubtitle": "Real experiences and kit photos shared by Indian athletes, coaches, colleges, and clubs across DISEK.",
+    "pageSubtitle": "Real experiences and kit photos shared by athletes, coaches, colleges, and clubs across DISEK.",
     "writeReviewBtn": "Write a Review",
     "avgRating": "Average Rating",
     "totalReviews": "{{count}} published review",
@@ -394,36 +394,42 @@
   "heroSlider": {
     "slide2Kicker": "INTERACTIVE 360° 3D GARMENT STUDIO",
     "slide2Title": "Sculpted Panel-by-Panel. Ready in 3D.",
-    "slide2Subtitle": "Switch collars, sleeves, 17 patterns, 11 breathable fabrics, custom crest uploads, and Indian player lettering in real time.",
+    "slide2Subtitle": "Switch collars, sleeves, 20 patterns, 11 breathable fabrics, custom crest uploads, and player lettering in real time.",
     "slide2Primary": "Launch Football Studio",
     "slide2Secondary": "Browse 86 Kits",
     "slide3Kicker": "MEN · WOMEN · KIDS SILHOUETTES",
     "slide3Title": "Dedicated Cuts for Men, Women & Kids.",
-    "slide3Subtitle": "Distinct anatomical 3D proportions and Indian cm size charts covering Gents XS–3XL, Ladies contoured XS–XXL, and Junior age sizing 4–15Y.",
+    "slide3Subtitle": "Distinct anatomical 3D proportions and cm size charts covering Men XS–3XL, Women contoured XS–XXL, and Junior age sizing 4–15Y.",
     "slide3Primary": "Shop Men & Women Kits",
     "slide3Secondary": "Kids Junior Kits",
-    "slide4Kicker": "15 DEDICATED INDIAN SPORTS DIVISIONS",
+    "slide4Kicker": "15 DEDICATED SPORTS DIVISIONS",
     "slide4Title": "Built for Every Court, Pitch & Track.",
     "slide4Subtitle": "Dedicated sport apparel for Cricket, Kabaddi, Kho-Kho, Badminton, Football, Hockey, Volleyball, Swimming, Athletics, Archery, Boxing, Chess, Basketball, Handball & Tennis.",
     "slide4Primary": "Explore All 15 Sports",
-    "slide4Secondary": "Indian Size Guide (cm)",
+    "slide4Secondary": "Size Guide (cm)",
     "slide5Kicker": "SCHOOLS · COLLEGES · CLUBS · ACADEMIES",
     "slide5Title": "Complete Team Roster Ordering Across India.",
-    "slide5Subtitle": "Assign individual player names, unique jersey numbers, and Captain badges in one checkout with pan-India PIN code delivery.",
+    "slide5Subtitle": "Assign individual player names, unique jersey numbers, and Captain badges in one streamlined team checkout.",
     "slide5Primary": "Build Team Roster",
     "slide5Secondary": "Request Bulk Quote"
   },
   "categories": {
     "kicker": "CUSTOMIZED FOR EVERY ATHLETE",
     "homeTitle": "Shop & Customize by Category",
-    "homeSubtitle": "Dedicated anatomical 3D silhouettes and Indian cm size charts across Men / Gents, Women / Ladies, and Kids / Junior.",
+    "homeSubtitle": "Dedicated anatomical 3D silhouettes and cm size charts across Men, Women, and Kids.",
     "browseKits": "Browse Kits",
     "allLabel": "All Categories",
     "filterLabel": "Customer Category",
     "categoryLabel": "Category",
-    "men": { "shortLabel": "Men / Gents" },
-    "women": { "shortLabel": "Women / Ladies" },
-    "kids": { "shortLabel": "Kids / Junior" }
+    "men": {
+      "shortLabel": "Men / Gents"
+    },
+    "women": {
+      "shortLabel": "Women / Ladies"
+    },
+    "kids": {
+      "shortLabel": "Kids / Junior"
+    }
   },
   "gallery": {
     "front": "Front",
@@ -436,7 +442,7 @@
     "zoomPreview": "Zoom product view"
   },
   "footer": {
-    "taglineNote": "Custom 3D athletic teamwear built for Indian clubs, schools, colleges, and tournament squads across 15 sports.",
+    "taglineNote": "Custom 3D athletic teamwear built for clubs, schools, colleges, and tournament squads across 15 sports.",
     "languagesHeading": "Languages:",
     "sportsCol1": "Sports (1–8)",
     "sportsCol2": "Sports (9–15)",
@@ -445,6 +451,6 @@
     "customerReviews": "Customer Reviews",
     "companyPolicies": "Company & Policies",
     "rightsReserved": "© {{year}} DISEK. All rights reserved.",
-    "footerBottomNote": "INR (₹) · Proudly Styled in Saffron, White & India Green"
+    "footerBottomNote": "Custom Sportswear · Interactive 3D Studio"
   }
 }

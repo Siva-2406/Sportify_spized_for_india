@@ -1,16 +1,16 @@
-const INDIA_PALETTE = [
-  { name: "Saffron Kesari", hex: "#FF671F" },
+const TEAM_PALETTE = [
+  { name: "DISEK Yellow", hex: "#FFD629" },
   { name: "Pure White", hex: "#FFFFFF" },
-  { name: "India Green", hex: "#046A38" },
-  { name: "Chakra Navy", hex: "#06038D" },
-  { name: "India Royal Blue", hex: "#1D4ED8" },
-  { name: "Midnight Slate", hex: "#0F172A" },
+  { name: "DISEK Navy", hex: "#101D35" },
+  { name: "Deep Slate", hex: "#0C1424" },
+  { name: "Royal Blue", hex: "#1D4ED8" },
+  { name: "Emerald Green", hex: "#16834A" },
   { name: "Crimson Red", hex: "#DC2626" },
-  { name: "Championship Gold", hex: "#EAB308" },
+  { name: "Championship Gold", hex: "#EAB900" },
   { name: "Sky Cyan", hex: "#0284C7" },
   { name: "Royal Purple", hex: "#7C3AED" },
   { name: "Steel Charcoal", hex: "#334155" },
-  { name: "Emerald Turf", hex: "#15803D" }
+  { name: "Electric Orange", hex: "#FF671F" }
 ];
 
 interface ColourZoneOption {
@@ -87,9 +87,9 @@ export function ColourPicker({
       )}
 
       <div className="cust-field">
-        <label className="cust-field-label">Indian Team Palette</label>
+        <label className="cust-field-label">Pro Team Palette</label>
         <div className="cust-palette-grid">
-          {INDIA_PALETTE.map((c) => (
+          {TEAM_PALETTE.map((c) => (
             <button
               key={c.hex}
               type="button"

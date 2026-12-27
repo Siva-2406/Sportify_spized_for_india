@@ -6,21 +6,21 @@ export const cricketConfig = {
   name: "Cricket",
   categoryTag: "Bat & Ball",
   bannerAccent: "#06038D",
-  shortDescription: "Match jerseys, tailored trousers, training tees, and team tracksuits engineered for Indian summers.",
-  heroDescription: "Design custom Indian cricket team jerseys, collared polos, practice vests, and match trousers with breathable mesh textures and 3D player personalization.",
+  shortDescription: "Match jerseys, tailored trousers, training tees, and team tracksuits engineered for peak match conditions.",
+  heroDescription: "Design custom cricket team jerseys, collared polos, practice vests, and match trousers with breathable mesh textures and 3D player personalization.",
   modelConfig: cricketModelConfig,
   templates: [
     {
       id: "cricket-classic-blue",
       name: "Classic Blue",
       patternId: "diagonal",
-      sampleTeam: "BHARAT XI",
+      sampleTeam: "DISEK XI",
       textColour: "#FFFFFF",
       colours: { body: "#06038D", secondary: "#FF671F", sidePanels: "#FF671F", shoulders: "#FF671F", trim: "#FFFFFF" }
     },
     {
       id: "cricket-tricolour",
-      name: "Indian Tricolour Inspired",
+      name: "Tri-Band Pro Series",
       patternId: "tricolour",
       sampleTeam: "INDIA CLUB",
       textColour: "#FFFFFF",

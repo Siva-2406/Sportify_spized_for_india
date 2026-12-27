@@ -108,7 +108,7 @@ export const ORDER_TIMELINE_STAGES = [
   {
     key: "Out for Delivery",
     label: "Out for Delivery",
-    description: "Courier partner is delivering your parcel to your Indian address."
+    description: "Courier partner is delivering your parcel to your delivery address."
   },
   {
     key: "Delivered",

@@ -9,7 +9,7 @@ export const BRAND = {
   namePrintFee: 100,
   numberPrintFee: 50,
   supportEmail: "support@disek.in",
-  supportCity: "Bengaluru, India",
+  supportCity: "Global Teamwear Studio",
   supportedLanguages: [
     { code: "en", label: "English", nativeLabel: "English", active: true },
     { code: "ta", label: "Tamil", nativeLabel: "தமிழ்", active: true },

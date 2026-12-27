@@ -100,7 +100,7 @@ export function ContactPage() {
 
             <div className="si-form-row">
               <label>
-                Indian Mobile (10 digits) *
+                Mobile Number (10 digits) *
                 <input
                   type="tel"
                   value={form.phone}
@@ -174,7 +174,7 @@ export function ContactPage() {
             <div className="si-card si-contact-info-card">
               <MapPin size={20} />
               <h3>Operations Base</h3>
-              <p>{BRAND.supportCity} · Pan-India PIN Code Delivery</p>
+              <p>{BRAND.supportCity} · Fast Doorstep Delivery</p>
             </div>
             <div className="si-card si-contact-info-card">
               <Users size={20} />

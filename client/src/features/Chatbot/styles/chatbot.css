@@ -1,5 +1,5 @@
 /* ==========================================================================
-   ASK DISEK ANYTHING YOU WANT — DISEK INDIA AI SUPPORT WIDGET
+   ASK DISEK ANYTHING YOU WANT — DISEK AI SUPPORT WIDGET
    Bottom-left anchored, Light & Dark theme native, mobile-responsive
    ========================================================================== */
 
@@ -24,19 +24,20 @@
   height: 56px;
   border-radius: 50%;
   border: 2px solid rgba(255, 255, 255, 0.22);
-  background: linear-gradient(135deg, var(--brand-navy) 0%, #172A45 70%, #FF671F 160%);
+  background: linear-gradient(135deg, var(--brand-navy) 0%, #17243A 100%);
   color: #FFFFFF;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  box-shadow: 0 12px 28px rgba(13, 27, 42, 0.28);
+  box-shadow: 0 12px 28px rgba(12, 20, 36, 0.28);
   transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 200ms ease;
 }
 
 .dk-launcher-btn:hover {
   transform: translateY(-2px) scale(1.04);
-  box-shadow: 0 16px 34px rgba(255, 103, 31, 0.32);
+  box-shadow: 0 16px 34px rgba(255, 214, 41, 0.28);
+  border-color: #FFD629;
 }
 
 .dk-launcher-btn.is-open {

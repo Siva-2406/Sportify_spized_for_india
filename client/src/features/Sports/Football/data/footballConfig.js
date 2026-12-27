@@ -6,7 +6,7 @@ export const footballConfig = {
   name: "Football",
   categoryTag: "Field Team",
   bannerAccent: "#1E3A8A",
-  shortDescription: "Home, away, third & goalkeeper jerseys, match shorts, and club tracksuits for Indian football squads.",
+  shortDescription: "Home, away, third & goalkeeper jerseys, match shorts, and club tracksuits for football squads.",
   heroDescription: "Design full club kits including home/away jerseys, long-sleeve goalkeeper kits, and matching numbered football shorts in interactive 3D.",
   modelConfig: footballModelConfig,
   templates: [
