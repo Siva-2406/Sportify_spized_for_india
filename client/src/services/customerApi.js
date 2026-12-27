@@ -44,5 +44,12 @@ export const customerApi = {
 
   getStatesAndDistricts(signal) {
     return apiRequest("/api/locations/states-districts", { signal });
+  },
+
+  saveThemePreference({ selectedTheme, appearanceMode }) {
+    return apiRequest("/api/customer/theme", {
+      method: "PATCH",
+      body: { selectedTheme, appearanceMode }
+    });
   }
 };

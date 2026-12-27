@@ -16,6 +16,13 @@ const STATE_DISTRICT_MAP = new Map(
 );
 
 const VALID_ADDRESS_LABELS = new Set(["Home", "Work", "Other"]);
+const VALID_COLOR_THEMES = new Set([
+  "solar-performance",
+  "royal-sport",
+  "carbon-velocity",
+  "indian-tricolour"
+]);
+const VALID_APPEARANCE_MODES = new Set(["light", "dark", "system"]);
 
 function normalizeIndianMobile(raw) {
   const digits = String(raw || "").replace(/\D/g, "");
@@ -184,6 +191,7 @@ function registerCustomerProfileRoutes(app, db, requireAuth, requireAdmin) {
     try {
       const [rows] = await db.execute(
         `SELECT id, name, email, mobile_number, state, district, role,
+                selected_theme, appearance_mode,
                 auth_provider, email_verified, picture_url, created_at, updated_at
          FROM users WHERE id = ?`,
         [req.user.id]
@@ -200,6 +208,8 @@ function registerCustomerProfileRoutes(app, db, requireAuth, requireAdmin) {
           mobileNumber: r.mobile_number || "",
           state: r.state || "",
           district: r.district || "",
+          selectedTheme: r.selected_theme || "solar-performance",
+          appearanceMode: r.appearance_mode || "light",
           role: r.role,
           authProvider: r.auth_provider || "local",
           emailVerified: Boolean(r.email_verified),
@@ -312,6 +322,32 @@ function registerCustomerProfileRoutes(app, db, requireAuth, requireAdmin) {
       }
       console.error("Update customer profile error:", error.code || error.message);
       return res.status(500).json({ message: "Unable to update profile." });
+    }
+  });
+
+  // PATCH authenticated user's theme preference
+  app.patch("/api/customer/theme", requireAuth, async (req, res) => {
+    try {
+      const selectedTheme = String(req.body?.selectedTheme || "").trim();
+      const appearanceMode = String(req.body?.appearanceMode || "").trim();
+      if (!VALID_COLOR_THEMES.has(selectedTheme)) {
+        return res.status(400).json({ message: "Invalid colour theme selected." });
+      }
+      if (!VALID_APPEARANCE_MODES.has(appearanceMode)) {
+        return res.status(400).json({ message: "Invalid appearance mode selected." });
+      }
+      await db.execute(
+        "UPDATE users SET selected_theme = ?, appearance_mode = ? WHERE id = ?",
+        [selectedTheme, appearanceMode, req.user.id]
+      );
+      return res.json({
+        message: "Theme preference saved to your account.",
+        selectedTheme,
+        appearanceMode
+      });
+    } catch (error) {
+      console.error("Update theme preference error:", error.code || error.message);
+      return res.status(500).json({ message: "Unable to save theme preference." });
     }
   });
 

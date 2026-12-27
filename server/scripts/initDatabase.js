@@ -612,6 +612,10 @@ async function main() {
     await ensureColumn(conn, dbName, "orders", "delivery_formatted_address", "VARCHAR(500) NULL");
     await ensureColumn(conn, dbName, "orders", "delivery_map_provider", "VARCHAR(40) NULL");
 
+    // 017: Per-account website theme preferences
+    await ensureColumn(conn, dbName, "users", "selected_theme", "VARCHAR(40) NOT NULL DEFAULT 'solar-performance'");
+    await ensureColumn(conn, dbName, "users", "appearance_mode", "VARCHAR(16) NOT NULL DEFAULT 'light'");
+
     // Seed 15 sports (idempotent)
     const sports = [
       "archery", "athletics", "badminton", "basketball", "boxing",

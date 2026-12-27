@@ -19,6 +19,7 @@ import {
 import { Breadcrumbs } from "../../Navigation";
 import { GarmentIllustration2D } from "../../Customizer";
 import { SignOutConfirmModal } from "../../../components/SignOutConfirmModal";
+import { ThemeCustomizerModal } from "../../../components/ThemeCustomizerModal";
 import {
   AddressFormFields,
   INDIA_STATES_LIST,
@@ -27,7 +28,7 @@ import {
   formatIndianAddressLine,
   getDistrictsForState
 } from "../../../components/location";
-import { useAuth, useToast, useUserLibrary } from "../../../hooks";
+import { useAuth, useTheme, useToast, useUserLibrary } from "../../../hooks";
 import { customerApi } from "../../../services";
 import { formatDateIN, formatINR } from "../../../utils/formatters";
 import "../styles/dashboard.css";
@@ -66,6 +67,7 @@ function emptyAddressForm(user) {
 export function CustomerDashboardPage() {
   const { t } = useTranslation();
   const { user, orders, logout, updateUser } = useAuth();
+  const { activeThemeMeta, themeMode, applyThemeLocal } = useTheme();
   const {
     savedDesigns,
     cloudDesigns,
@@ -85,6 +87,7 @@ export function CustomerDashboardPage() {
 
   const [activeTab, setActiveTab] = useState("profile");
   const [confirmOpen, setConfirmOpen] = useState(false);
+  const [themeModalOpen, setThemeModalOpen] = useState(false);
   const [signingOut, setSigningOut] = useState(false);
 
   // Real DB-backed Profile state
@@ -129,6 +132,9 @@ export function CustomerDashboardPage() {
           state: profRes.profile.state || "",
           district: profRes.profile.district || ""
         });
+        if (profRes.profile.selectedTheme && profRes.profile.appearanceMode) {
+          applyThemeLocal(profRes.profile.selectedTheme, profRes.profile.appearanceMode);
+        }
       }
       setAddresses(addrRes?.addresses || []);
     } catch (err) {
@@ -141,7 +147,7 @@ export function CustomerDashboardPage() {
         setAddressesLoading(false);
       }
     }
-  }, [user]);
+  }, [user, applyThemeLocal]);
 
   useEffect(() => {
     if (!user) return undefined;
@@ -512,6 +518,42 @@ export function CustomerDashboardPage() {
                     <MapPin size={15} /> Manage Delivery Addresses
                   </button>
                 </div>
+
+                {/* Personalize Your DISEK Experience — Theme Customizer Section */}
+                <div
+                  className="si-card"
+                  style={{
+                    marginTop: 22,
+                    padding: 20,
+                    background: "var(--bg-subtle)",
+                    border: "1px solid var(--border-hairline)",
+                    display: "flex",
+                    flexWrap: "wrap",
+                    alignItems: "center",
+                    justifyContent: "space-between",
+                    gap: 16
+                  }}
+                >
+                  <div style={{ maxWidth: 480 }}>
+                    <span className="si-kicker" style={{ marginBottom: 4 }}>
+                      Personalize Your DISEK Experience
+                    </span>
+                    <h3 style={{ margin: "0 0 4px", fontSize: 18 }}>
+                      Active Theme: {activeThemeMeta?.name} ({themeMode})
+                    </h3>
+                    <p style={{ margin: 0, fontSize: 13.5, color: "var(--ink-secondary)" }}>
+                      Choose your favourite colours and Light/Dark appearance across all pages, checkout, and 3D Studio controls.
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    className="si-btn si-btn-primary"
+                    onClick={() => setThemeModalOpen(true)}
+                  >
+                    <Palette size={16} aria-hidden="true" />
+                    CUSTOMIZE WEBSITE THEME
+                  </button>
+                </div>
               </div>
             )}
 
@@ -819,6 +861,12 @@ export function CustomerDashboardPage() {
         busy={signingOut}
         onCancel={() => setConfirmOpen(false)}
         onConfirm={handleConfirmLogout}
+      />
+
+      <ThemeCustomizerModal
+        open={themeModalOpen}
+        onClose={() => setThemeModalOpen(false)}
+        isAuthenticated={Boolean(user)}
       />
     </div>
   );

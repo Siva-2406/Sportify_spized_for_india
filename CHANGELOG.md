@@ -2,6 +2,19 @@
 
 All changes made while merging **Repo A (`sportify_studio`)** and **Repo B (`Sportify_spized_for_india`)** into the `disek/` monorepo.
 
+## [Complete 4-Theme Website Customization System] (2026-12-27)
+
+### Added
+- **4 Global Themes × Light & Dark Mode (`themeConfig.js`, `tokens.css`):**
+  1. **Solar Performance** *(default)* — White × Sporty Yellow (`#FFD629`) × Deep Navy (`#101D35`)
+  2. **Royal Sport** — Royal Blue (`#174EA6`) × Orange (`#FF8A24`) × Titanium (`#F7F9FC` / `#14274A`)
+  3. **Carbon Velocity** — Ice White × Neon Green (`#C5F542`) × Graphite (`#151C24` / `#101418`)
+  4. **Indian Tricolour** — Saffron (`#FF671F`) × White × India Green (`#046A38`) × Ashoka Navy (`#06038D`)
+- **Semantic CSS Aliases (`tokens.css`):** Exposed `--color-background`, `--color-surface`, `--color-surface-secondary`, `--color-primary`, `--color-accent`, `--color-text`, `--color-text-secondary`, `--color-border`, `--color-success`, `--color-error`, `--color-card`, `--color-input`, and `--color-shadow` alongside all existing variables.
+- **Additive DB Migration & API (`017_user_theme_preferences.sql`, `initDatabase.js`, `customerProfileRoutes.js`):** Added `users.selected_theme` and `users.appearance_mode` plus `PATCH /api/customer/theme`. Restores per-account theme on login and resets safely to default on logout.
+- **Theme Customizer Modal (`ThemeCustomizerModal.jsx`, `theme-customizer.css`):** Accessible 4-theme card selector with Light & Dark mini-previews, palette swatches, `Selected` indicator, segmented Light / Dark / System switch, cross-tab sync, instant live preview, and honest save-state status.
+- **Profile Page CTA (`CustomerDashboardPage.jsx`):** Added **PERSONALIZE YOUR DISEK EXPERIENCE** section with prominent **CUSTOMIZE WEBSITE THEME** button.
+
 ## [Premium UI Animations, Web Audio Sound Effects & Feedback System] (2026-12-27)
 
 ### Added

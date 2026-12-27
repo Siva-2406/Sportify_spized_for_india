@@ -28,6 +28,10 @@
       (function () {
         try {
           var mode = localStorage.getItem("sportify-india-theme") || "light";
+          var colorTheme = localStorage.getItem("disek-color-theme") || "solar-performance";
+          var allowed = ["solar-performance", "royal-sport", "carbon-velocity", "indian-tricolour"];
+          if (allowed.indexOf(colorTheme) === -1) colorTheme = "solar-performance";
+          document.documentElement.dataset.colorTheme = colorTheme;
           var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
           var dark = mode === "dark" || (mode === "system" && prefersDark);
           if (dark) document.documentElement.classList.add("dark");

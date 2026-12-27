@@ -426,6 +426,8 @@ app.post("/api/auth/login", loginLimiter, async (req, res) => {
         mobileNumber: user.mobile_number || "",
         state: user.state || "",
         district: user.district || "",
+        selectedTheme: user.selected_theme || "solar-performance",
+        appearanceMode: user.appearance_mode || "light",
         createdAt: user.created_at || null
       }
     });
@@ -482,6 +484,8 @@ app.get("/api/auth/me", async (req, res) => {
         mobileNumber: row.mobile_number || "",
         state: row.state || "",
         district: row.district || "",
+        selectedTheme: row.selected_theme || "solar-performance",
+        appearanceMode: row.appearance_mode || "light",
         pictureUrl: row.picture_url || null,
         authProvider: row.auth_provider || "local",
         emailVerified: Boolean(row.email_verified),
