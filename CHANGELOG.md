@@ -2,6 +2,16 @@
 
 All changes made while merging **Repo A (`sportify_studio`)** and **Repo B (`Sportify_spized_for_india`)** into the `disek/` monorepo.
 
+## [Home Hero Redesign, Language English Labels & Split Auth UI] (2026-12-27)
+
+### Added
+- **2 New Solar Performance Hero Banners:** Generated unbranded 16:9 deep-navy/white/yellow hero images (`hero_disek_athletes.jpg` & `hero_disek_studio.jpg`) in `client/src/assets/images/` replacing the old tricolour team banner as Slides 1 & 2.
+
+### Changed
+- **Compact Hero Slider & Animations (`HeroSlider.jsx`, `home.css`):** Reduced hero height (`410px–470px` desktop) and card media heights (`si-category-card-media` `190px`, `si-editorial-card img` `215px`), added smooth Ken Burns subtle zoom, staggered headline/CTA entrance (`siHeroRise`), progress-fill active indicator dot (`siDotProgress`), ghost secondary button, and `prefers-reduced-motion` support.
+- **Language Dropdown English Labels (`LanguageSelector.jsx`, `Footer.jsx`):** Every non-English option now displays both its native script and English name everywhere (e.g., `தமிழ் (Tamil)`, `हिन्दी (Hindi)`, `বাংলা (Bengali)`, `मराठी (Marathi)`, `తెలుగు (Telugu)`).
+- **Split Sign-In / Sign-Up & Branded Sign-Out (`AuthPage.jsx`, `auth.css`, `SignOutConfirmModal.jsx`):** Redesigned Auth into a 2-column DISEK-branded card with email/password form + `D` logo on the left and a deep-navy **Continue with Google** panel on the right (responsive stack on mobile), plus a matching DISEK-branded Sign-Out confirmation modal.
+
 ## [Montserrat + Inter Typography System] (2026-12-27)
 
 ### Changed

@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { motion } from "framer-motion";
 import { useTranslation } from "react-i18next";
 import {
   ArrowRight,
@@ -48,6 +49,13 @@ const FEATURED_PRODUCT_IDS = [
   "badminton-sports-skirt",
   "chess-club-polo"
 ];
+
+const REVEAL_PROPS = {
+  initial: { opacity: 0, y: 18 },
+  whileInView: { opacity: 1, y: 0 },
+  viewport: { once: true, amount: 0.12 },
+  transition: { duration: 0.45, ease: [0.16, 1, 0.3, 1] }
+};
 
 export function HomePage() {
   const { t } = useTranslation();
@@ -148,7 +156,7 @@ export function HomePage() {
       </section>
 
       {/* 2. 15-Sport Modular Explorer */}
-      <section className="si-container si-section">
+      <motion.section {...REVEAL_PROPS} className="si-container si-section">
         <div className="si-section-header">
           <div>
             <span className="si-kicker">{t("home.sportsKicker")}</span>
@@ -196,7 +204,7 @@ export function HomePage() {
             );
           })}
         </div>
-      </section>
+      </motion.section>
 
       {/* 3. How It Works (4-Step Flow) */}
       <section className="si-steps-band">
@@ -253,8 +261,8 @@ export function HomePage() {
 
           <div className="si-studio-promo-media">
             <img
-              src={MEDIA_ASSETS.studioBanner}
-              alt="DISEK 3D jersey studio workbench"
+              src={MEDIA_ASSETS.heroDisekStudio}
+              alt="DISEK 3D jersey studio showcase in navy, white, and sporty yellow"
               loading="lazy"
             />
           </div>

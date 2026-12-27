@@ -50,7 +50,9 @@ export function Footer() {
                   fontFamily: "inherit"
                 }}
               >
-                {lang.nativeName}
+                {lang.code === "en"
+                  ? "English"
+                  : `${lang.nativeName} (${lang.englishName})`}
               </button>
             ))}
           </div>

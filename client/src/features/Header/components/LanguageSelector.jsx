@@ -27,7 +27,9 @@ export function LanguageSelector({ compact = false, className = "" }) {
       >
         {SUPPORTED_LANGUAGES.map((lang) => (
           <option key={lang.code} value={lang.code}>
-            {compact ? lang.shortCode : `${lang.nativeName} (${lang.englishName})`}
+            {lang.code === "en"
+              ? "English"
+              : `${lang.nativeName} (${lang.englishName})`}
           </option>
         ))}
       </select>
