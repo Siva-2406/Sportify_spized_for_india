@@ -1,33 +1,28 @@
 function getAIConfig() {
-  const provider = (
-    process.env.AI_PROVIDER || "none"
-  ).trim().toLowerCase();
+  const rawProvider = (process.env.AI_PROVIDER || "").trim().toLowerCase();
+  const hasGeminiKey = Boolean((process.env.GEMINI_API_KEY || "").trim());
+  const isProduction = process.env.NODE_ENV === "production";
 
-  const isProduction =
-    process.env.NODE_ENV === "production";
+  // Explicit opt-out or Ollama selection
+  if (rawProvider === "none") {
+    return { provider: "none", model: null, configured: false };
+  }
 
-  if (provider === "gemini") {
-    const model = (
-      process.env.GEMINI_CHAT_MODEL || ""
-    ).trim();
-
+  if (rawProvider === "ollama") {
     return {
-      provider: "gemini",
-      model: model || null,
-      configured: Boolean(
-        process.env.GEMINI_API_KEY?.trim() &&
-        model
-      )
+      provider: "ollama",
+      model: (process.env.OLLAMA_MODEL || "llama3.2:3b").trim(),
+      configured: !isProduction
     };
   }
 
-  if (provider === "ollama") {
+  // Use Gemini when explicitly selected OR automatically when GEMINI_API_KEY is present
+  if (rawProvider === "gemini" || (!rawProvider && hasGeminiKey)) {
+    const model = (process.env.GEMINI_CHAT_MODEL || "gemini-2.5-flash").trim();
     return {
-      provider: "ollama",
-      model:
-        process.env.OLLAMA_MODEL ||
-        "llama3.2:3b",
-      configured: !isProduction
+      provider: "gemini",
+      model: model || "gemini-2.5-flash",
+      configured: hasGeminiKey && Boolean(model)
     };
   }
 

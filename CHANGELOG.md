@@ -2,6 +2,18 @@
 
 All changes made while merging **Repo A (`sportify_studio`)** and **Repo B (`Sportify_spized_for_india`)** into the `disek/` monorepo.
 
+## [DISEK AI Chatbot — Guest Support, RAG Knowledge Base, Copy & Bottom-Right UI] (2026-12-27)
+
+### Changed & Added
+- **Bottom-Right `Ask DISEK AI` Launcher (`SportifyChatbot.jsx`, `ChatbotLauncher.jsx`, `chatbot.css`):** Removed the guest visibility block so **all visitors** (guests and signed-in customers; still hidden for admin portal accounts) see the sleek bottom-right **`Ask DISEK AI`** pill button with online status indicator.
+- **Upgraded Chat Window (`ChatWindow.jsx`, `ChatMessage.jsx`, `chatApi.js`):** Header set to **`DISEK AI` / `Your Smart Sportswear Assistant`**, updated welcome message & 7 interactive suggestion chips, added **Copy Response** button with `"Copied"` feedback, guest-friendly transient history (zero `401` console errors), multi-turn context sent to backend, and crisp contrast for primary action buttons/links in Light & Dark modes.
+- **Verified Website Knowledge Base (`server/disekKnowledgeBase.js`, `server/knowledgeIndexer.js`):** Added structured verified brand info, all real website routes, Men/Women/Kids (2–16Y) size guide summary, 3D customization steps, team/bulk order workflow, shipping/replacement policies, and Tamil/Tanglish/Hindi/Telugu/Kannada/Malayalam/Bengali language detection.
+- **Backend RAG & Guest API (`server/chatRoutes.js`, `server/aiConfig.js`):**
+  - Enabled guest + authenticated chat on `POST /api/chat/message` via `optionalAuth` (strictly keeping order lookups, history, feedback, and escalation authenticated).
+  - Fixed RAG bug where `knowledgeRetrieval.retrieveRelevantChunks()` was skipped for Gemini (now runs for **both `gemini` AND `ollama`**).
+  - Added smart auto-detection in `aiConfig.js` (uses `gemini` + default `gemini-2.5-flash` automatically when `GEMINI_API_KEY` is set on the server).
+  - Added multi-turn conversation memory (`last 8 turns`) + honest structured fallback from live MySQL catalogue/routes/policies when `GEMINI_API_KEY` is not yet configured on Railway (zero fake simulated AI).
+
 ## [Navbar, Hero Clarity, Checkout/Orders, Size Guide, Auth Context, Language Popover & Real Sports Photos] (2026-12-27)
 
 ### Changed

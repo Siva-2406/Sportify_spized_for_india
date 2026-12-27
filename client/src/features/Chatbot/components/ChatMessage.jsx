@@ -1,5 +1,6 @@
+import { useState } from "react";
 import { Link } from "react-router-dom";
-import { ArrowRight, Headset } from "lucide-react";
+import { ArrowRight, Check, Copy, Headset } from "lucide-react";
 import { MarkdownLite } from "../utils/markdownLite";
 import { ProductRecommendationCard } from "./ProductRecommendationCard";
 import { ChatFeedback } from "./ChatFeedback";
@@ -40,6 +41,17 @@ export function ChatMessage({
   onOpenEscalation
 }) {
   const isUser = message.role === "user";
+  const [copied, setCopied] = useState(false);
+
+  const handleCopy = async () => {
+    try {
+      await navigator.clipboard.writeText(String(message.content || ""));
+      setCopied(true);
+      setTimeout(() => setCopied(false), 1800);
+    } catch {
+      // Clipboard API may be blocked in restricted contexts
+    }
+  };
 
   return (
     <div className={`dk-msg-row ${isUser ? "is-user" : "is-assistant"}`}>
@@ -119,6 +131,18 @@ export function ChatMessage({
 
         <div className="dk-msg-meta">
           <span className="dk-msg-time">{formatMsgTime(message.createdAt)}</span>
+          {!isUser && !isStreaming && message.content && (
+            <button
+              type="button"
+              className="dk-fb-btn"
+              onClick={handleCopy}
+              aria-label="Copy response"
+              title="Copy response"
+            >
+              {copied ? <Check size={12} /> : <Copy size={12} />}
+              <span>{copied ? "Copied" : "Copy"}</span>
+            </button>
+          )}
           {!isUser && !isStreaming && message.id && !String(message.id).startsWith("WELCOME") && (
             <ChatFeedback
               messageId={message.id}

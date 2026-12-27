@@ -6,6 +6,7 @@ const {
     getEmbeddingConfig,
     generateEmbedding
 } = require("./embeddingProvider");
+const { buildStaticKnowledgeDocuments } = require("./disekKnowledgeBase");
 const MAX_KNOWLEDGE_CHUNKS = 1500;
 const MAX_EMBEDDING_FAILURES = 3;
 const MAX_EMBEDDING_TIME_MS = 180000;
@@ -177,6 +178,13 @@ function createKnowledgeIndexer(db) {
                     sportSlug: doc.sportSlug,
                     content: doc.content
                 });
+            }
+        }
+
+        // Verified website routes, policies, size guide & team/bulk guides
+        for (const doc of buildStaticKnowledgeDocuments()) {
+            if (enabledSources.has(doc.sourceKey)) {
+                documents.push(doc);
             }
         }
 

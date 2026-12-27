@@ -21,9 +21,19 @@ const WELCOME_MESSAGE = {
   id: "WELCOME-1",
   role: "assistant",
   content:
-    "Hi! Welcome to DISEK! 👋\n\nI'm Disek, your AI sportswear assistant.\n\nI can help you explore our 15 sports, discover products, customize jerseys in 3D, understand pricing, track orders and answer your questions.\n\nWhat would you like to know today?",
+    "Hello! Welcome to **DISEK – SPIZED FOR INDIA**.\n\nI'm **DISEK AI**, your personal sportswear assistant. I can help you explore sports categories, customize jerseys in 3D, understand sizing, discover features, and get assistance with orders.\n\nWhat would you like to know today?",
   createdAt: new Date().toISOString()
 };
+
+const DEFAULT_SUGGESTIONS = [
+  { id: "what", label: "What is DISEK?", prompt: "What is DISEK?" },
+  { id: "sports", label: "Which sports do you support?", prompt: "Which sports do you support?" },
+  { id: "3d", label: "How does 3D customization work?", prompt: "How does 3D customization work?" },
+  { id: "design", label: "Design my own jersey", prompt: "How can I design my own jersey?" },
+  { id: "bulk", label: "Team & bulk orders", prompt: "Do you support team and bulk orders?" },
+  { id: "order", label: "How to place an order", prompt: "How can I place an order?" },
+  { id: "support", label: "Contact support", prompt: "How can I contact customer support?" }
+];
 
 export function ChatWindow({
   isOpen,
@@ -95,17 +105,17 @@ export function ChatWindow({
       setAiConfigured(Boolean(data?.aiConfigured));
 
       setSuggestions(
-        Array.isArray(data?.suggestions)
+        Array.isArray(data?.suggestions) && data.suggestions.length >= 6
           ? data.suggestions
-          : []
+          : DEFAULT_SUGGESTIONS
       );
 
     } catch {
       if (signal?.aborted) return;
 
-      setChatbotEnabled(null);
+      setChatbotEnabled(true);
       setAiConfigured(false);
-      setSuggestions([]);
+      setSuggestions(DEFAULT_SUGGESTIONS);
     }
   }, []);
 
@@ -131,6 +141,7 @@ export function ChatWindow({
     };
   }, [isOpen, refreshAvailability]);
   const loadInitialState = useCallback(async () => {
+    if (!user) return;
     try {
       const histRes = await chatApi.getHistory();
       if (Array.isArray(histRes?.conversations)) {
@@ -145,7 +156,7 @@ export function ChatWindow({
     } catch {
       // Keep welcome state accessible even if initial fetch had transient issue
     }
-  }, []);
+  }, [user]);
 
   useEffect(() => {
     if (!initializedRef.current) {
@@ -197,11 +208,18 @@ export function ChatWindow({
 
     try {
       let currentConvId = activeConversationId;
+      const guestHistory = !user
+        ? messages
+            .filter((m) => m.id !== "WELCOME-1" && m.content?.trim())
+            .slice(-8)
+            .map((m) => ({ role: m.role, content: m.content }))
+        : undefined;
       await chatApi.streamMessage(
         {
           message: text,
-          conversationId: activeConversationId,
-          language: chatLang
+          conversationId: user ? activeConversationId : null,
+          language: chatLang,
+          history: guestHistory
         },
         {
           signal: controller.signal,
@@ -247,12 +265,14 @@ export function ChatWindow({
               )
             );
             if (!isOpen) onNewReplyUnread?.();
-            chatApi
-              .getHistory(currentConvId || "")
-              .then((h) => {
-                if (Array.isArray(h?.conversations)) setConversations(h.conversations);
-              })
-              .catch(() => { });
+            if (user) {
+              chatApi
+                .getHistory(currentConvId || "")
+                .then((h) => {
+                  if (Array.isArray(h?.conversations)) setConversations(h.conversations);
+                })
+                .catch(() => {});
+            }
           },
           onError: (err) => {
             throw err;
@@ -336,6 +356,11 @@ export function ChatWindow({
 
   const handleClearChat = async () => {
     setErrorMsg("");
+    if (!user) {
+      setActiveConversationId(null);
+      setMessages([WELCOME_MESSAGE]);
+      return;
+    }
     try {
       await chatApi.clearHistory(activeConversationId || "");
       setActiveConversationId(null);
@@ -393,36 +418,36 @@ export function ChatWindow({
           <div className="dk-header-brand">
             <DisekAvatar size={36} />
             <div className="dk-header-titles">
-              <h2>Ask Disek anything you want</h2>
+              <h2>DISEK AI</h2>
               <p>
                 <span
-                  className={`dk-status-dot ${chatbotEnabled === true && aiConfigured
+                  className={`dk-status-dot ${chatbotEnabled === true
                       ? "online"
                       : "offline"
                     }`}
                   aria-hidden="true"
                 />
                 {chatbotEnabled === null
-                  ? "Availability unknown"
+                  ? "Checking status..."
                   : !chatbotEnabled
                     ? "Temporarily Unavailable"
-                    : aiConfigured
-                      ? "Your DISEK AI Assistant"
-                      : "Product Search & Order Tracking"}
+                    : "Your Smart Sportswear Assistant"}
               </p>
             </div>
           </div>
 
           <div className="dk-header-controls">
-            <button
-              type="button"
-              className="dk-hdr-btn"
-              onClick={() => setShowHistoryDrawer((v) => !v)}
-              title="Conversation history"
-              aria-label="Conversation history"
-            >
-              <History size={15} />
-            </button>
+            {user && (
+              <button
+                type="button"
+                className="dk-hdr-btn"
+                onClick={() => setShowHistoryDrawer((v) => !v)}
+                title="Conversation history"
+                aria-label="Conversation history"
+              >
+                <History size={15} />
+              </button>
+            )}
             <button
               type="button"
               className="dk-hdr-btn"
@@ -665,7 +690,7 @@ export function ChatWindow({
             ? "Checking availability..."
             : !chatbotEnabled
               ? "Disek is temporarily unavailable"
-              : "Ask Disek about jerseys, 3D Studio, sizing, or orders..."
+              : "Ask about jerseys, sizing, 3D, or orders..."
         }
         error={errorMsg}
         onRetry={

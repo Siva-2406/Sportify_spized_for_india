@@ -43,7 +43,7 @@ export const chatApi = {
   },
 
   async streamMessage(
-    { message, conversationId, language },
+    { message, conversationId, language, history },
     { onMeta, onChunk, onDone, onError, signal } = {}
   ) {
     const response = await fetch(`${API_BASE}/api/chat/message`, {
@@ -58,6 +58,7 @@ export const chatApi = {
         message,
         conversationId,
         language,
+        ...(Array.isArray(history) && history.length > 0 ? { history } : {}),
         stream: true
       })
     });

@@ -5,8 +5,8 @@
 
 .dk-launcher-wrap {
   position: fixed;
-  left: 20px;
-  bottom: 20px;
+  right: 22px;
+  bottom: 22px;
   z-index: 80;
   display: flex;
   align-items: center;
@@ -15,33 +15,57 @@
 
 .dk-launcher-wrap.in-studio {
   bottom: 72px;
-  left: 16px;
+  right: 16px;
 }
 
 .dk-launcher-btn {
   position: relative;
-  width: 56px;
-  height: 56px;
-  border-radius: 50%;
-  border: 2px solid rgba(255, 255, 255, 0.22);
+  height: 50px;
+  padding: 0 18px 0 14px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(255, 214, 41, 0.5);
   background: linear-gradient(135deg, var(--brand-navy) 0%, #17243A 100%);
   color: #FFFFFF;
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  gap: 9px;
   cursor: pointer;
-  box-shadow: 0 12px 28px rgba(12, 20, 36, 0.28);
-  transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 200ms ease;
+  box-shadow: 0 12px 28px rgba(12, 20, 36, 0.34);
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 180ms ease, border-color 180ms ease;
 }
 
 .dk-launcher-btn:hover {
-  transform: translateY(-2px) scale(1.04);
-  box-shadow: 0 16px 34px rgba(255, 214, 41, 0.28);
-  border-color: #FFD629;
+  transform: translateY(-2px);
+  box-shadow: 0 16px 34px rgba(12, 20, 36, 0.44);
+  border-color: var(--tricolour-saffron);
 }
 
 .dk-launcher-btn.is-open {
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border-radius: 50%;
   background: var(--brand-navy);
+}
+
+.dk-launcher-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--font-display);
+  font-size: 13.5px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+
+.dk-launcher-online-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #22C55E;
+  box-shadow: 0 0 0 2px rgba(34, 197, 94, 0.28);
 }
 
 .dk-launcher-glow {
@@ -104,26 +128,26 @@
 /* CHAT WINDOW (DESKTOP) */
 .dk-window {
   position: fixed;
-  left: 20px;
-  bottom: 88px;
-  width: 410px;
+  right: 22px;
+  bottom: 84px;
+  width: 416px;
   max-width: calc(100vw - 32px);
-  height: min(620px, calc(100vh - 112px));
+  height: min(630px, calc(100vh - 112px));
   z-index: 82;
   display: flex;
   flex-direction: column;
   border-radius: 16px;
-  border: 1px solid var(--border-hairline);
+  border: 1px solid var(--border-strong);
   background: var(--bg-surface);
   color: var(--ink-primary);
-  box-shadow: 0 22px 54px rgba(15, 23, 42, 0.22);
+  box-shadow: 0 22px 54px rgba(15, 23, 42, 0.26);
   overflow: hidden;
   animation: dkWindowSlideIn 220ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .dk-window.in-studio {
-  bottom: 136px;
-  left: 16px;
+  bottom: 132px;
+  right: 16px;
 }
 
 @keyframes dkWindowSlideIn {
@@ -463,7 +487,7 @@
 }
 
 .dk-md-link {
-  color: var(--tricolour-saffron);
+  color: var(--accent-text);
   font-weight: 600;
   text-decoration: underline;
 }
@@ -544,6 +568,18 @@
   cursor: pointer;
   text-align: left;
   transition: border-color 150ms ease, background-color 150ms ease, transform 150ms ease;
+}
+
+.dark .dk-suggestion-btn {
+  background: #1B2A42;
+  border-color: #3E526E;
+  color: #F8FAFC;
+}
+
+.dark .dk-suggestion-btn:hover:not(:disabled) {
+  border-color: var(--tricolour-saffron);
+  background: var(--tricolour-saffron-soft);
+  color: var(--tricolour-saffron);
 }
 
 .dk-suggestion-btn:hover:not(:disabled) {
@@ -654,7 +690,7 @@
 
 .dk-prod-btn-primary {
   background: var(--tricolour-saffron);
-  color: #FFFFFF;
+  color: var(--accent-ink, #101D35);
 }
 
 /* ACTION LINKS & ESCALATION */
@@ -681,7 +717,7 @@
 .dk-action-btn.primary {
   background: var(--tricolour-saffron);
   border-color: var(--tricolour-saffron);
-  color: #FFFFFF;
+  color: var(--accent-ink, #101D35);
 }
 
 .dk-escalate-strip {
@@ -895,16 +931,17 @@
 .dk-textarea {
   flex: 1;
   resize: none;
-  min-height: 40px;
-  max-height: 110px;
-  padding: 9px 11px;
+  min-height: 44px;
+  max-height: 112px;
+  padding: 10px 12px;
   border-radius: 10px;
   border: 1px solid var(--border-strong);
   background: var(--bg-canvas);
   color: var(--ink-primary);
   font-family: inherit;
   font-size: 13.5px;
-  line-height: 1.4;
+  line-height: 1.45;
+  overflow-y: auto;
 }
 
 .dk-send-btn {
@@ -913,7 +950,7 @@
   border-radius: 10px;
   border: none;
   background: var(--tricolour-saffron);
-  color: #FFFFFF;
+  color: var(--accent-ink, #101D35);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -941,13 +978,22 @@
 /* MOBILE RESPONSIVE DRAWER */
 @media (max-width: 640px) {
   .dk-launcher-wrap {
-    left: 14px;
+    right: 14px;
     bottom: 14px;
   }
 
   .dk-launcher-wrap.in-studio {
     bottom: 66px;
-    left: 12px;
+    right: 12px;
+  }
+
+  .dk-launcher-btn {
+    height: 46px;
+    padding: 0 14px 0 12px;
+  }
+
+  .dk-launcher-label {
+    font-size: 12.5px;
   }
 
   .dk-launcher-tooltip {

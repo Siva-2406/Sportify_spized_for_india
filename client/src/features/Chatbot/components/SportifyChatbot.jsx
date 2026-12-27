@@ -30,7 +30,7 @@ export function SportifyChatbot() {
   const handleClose = () => {
     setIsOpen(false);
   };
-  if (!user || user.role === "admin") {
+  if (user?.role === "admin") {
     return null;
   }
   return (
@@ -42,12 +42,12 @@ export function SportifyChatbot() {
               className={`dk-window dk-loading-shell ${inStudio ? "in-studio" : ""}`}
               aria-live="polite"
             >
-              <div className="dk-loading-body">Loading Ask Disek...</div>
+              <div className="dk-loading-body">Loading DISEK AI...</div>
             </div>
           }
         >
           <LazyChatWindow
-            key={user.id}
+            key={user?.id || "guest"}
             isOpen={isOpen}
             inStudio={inStudio}
             onMinimize={handleClose}
