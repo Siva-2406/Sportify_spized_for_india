@@ -294,6 +294,7 @@ function registerCustomerProfileRoutes(app, db, requireAuth, requireAdmin) {
 
       const [updatedRows] = await db.execute(
         `SELECT id, name, email, mobile_number, state, district, role,
+                selected_theme, appearance_mode,
                 auth_provider, email_verified, picture_url, created_at, updated_at
          FROM users WHERE id = ?`,
         [req.user.id]
@@ -309,6 +310,8 @@ function registerCustomerProfileRoutes(app, db, requireAuth, requireAdmin) {
           mobileNumber: r.mobile_number || "",
           state: r.state || "",
           district: r.district || "",
+          selectedTheme: r.selected_theme || "solar-performance",
+          appearanceMode: r.appearance_mode || "light",
           authProvider: r.auth_provider || "local",
           emailVerified: Boolean(r.email_verified),
           pictureUrl: r.picture_url || null,
