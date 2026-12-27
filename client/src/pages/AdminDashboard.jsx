@@ -145,7 +145,7 @@ export default function AdminDashboard({ onBack }) {
 
         <div>
           <span className="section-label">
-            SPORTIFY MANAGEMENT
+            DISEK MANAGEMENT
           </span>
 
           <h1>

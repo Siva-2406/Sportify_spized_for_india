@@ -162,7 +162,7 @@ function registerChatRoutes(app, requireAuth, db) {
     } catch (error) {
       if (error.code === "ER_NO_SUCH_TABLE") {
         return res.status(503).json({
-          message: "Support tickets are unavailable right now. Please contact support@sportifyindia.in."
+          message: "Support tickets are unavailable right now. Please contact support@disek.in."
         });
       }
       console.error("Chat escalate error:", error.code || error.name);
@@ -520,7 +520,7 @@ function registerChatRoutes(app, requireAuth, db) {
         };
 
         const systemPrompt = `
-You are Disek, the Sportify Studio sportswear assistant.
+You are Disek, the DISEK Studio sportswear assistant.
 
 Reply in ${languages[language] || "English"}.
 

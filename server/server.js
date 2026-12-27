@@ -146,7 +146,7 @@ const db = mysql.createPool({
 
 app.get("/", (req, res) => {
   res.json({
-    message: "Sportify Backend is running!"
+    message: "DISEK Backend is running!"
   });
 });
 

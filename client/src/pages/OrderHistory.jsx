@@ -21,7 +21,7 @@ export default function OrderHistory({
       </button>
 
       <span className="section-label">
-        YOUR SPORTIFY JOURNEY
+        YOUR DISEK JOURNEY
       </span>
 
       <h1>MY ORDERS</h1>

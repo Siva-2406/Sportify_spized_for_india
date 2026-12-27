@@ -28,7 +28,7 @@ export function SportifyIntro({ onComplete }) {
   const [stage, setStage] = useState(1); // 1: 15 sports in, 2: converge + jersey, 3: pen writing, 4: hold lockup, 5: fade out
 
   const line1 = useMemo(
-    () => buildStrokeLineLayout("Sportify", { scale: 1.38, letterGap: 9.5, startY: 14 }),
+    () => buildStrokeLineLayout("DISEK", { scale: 1.38, letterGap: 9.5, startY: 14 }),
     []
   );
   const line2 = useMemo(
@@ -110,13 +110,13 @@ export function SportifyIntro({ onComplete }) {
         data-intro-stage={stage}
         role="dialog"
         aria-modal="true"
-        aria-label="Sportify animated brand intro"
+        aria-label="DISEK animated brand intro"
         initial={{ opacity: 1 }}
         animate={{ opacity: stage === 5 ? 0 : 1 }}
         transition={{ duration: 0.4, ease: "easeOut" }}
       >
         <div className="si-intro-top-bar" aria-hidden="true" />
-        <h2 className="si-intro-sr-title">SPORTIFY</h2>
+        <h2 className="si-intro-sr-title">DISEK</h2>
 
         <button
           type="button"
@@ -196,9 +196,9 @@ export function SportifyIntro({ onComplete }) {
                   <svg
                     viewBox="0 0 600 106"
                     className="si-intro-handwriting-svg"
-                    aria-label="SPORTIFY"
+                    aria-label="DISEK"
                   >
-                    {/* Line 1: Sportify */}
+                    {/* Line 1: DISEK */}
                     {line1.glyphs.map((g, idx) => (
                       <g
                         key={`l1-${idx}-${g.char}`}

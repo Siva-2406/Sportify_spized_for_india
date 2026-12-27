@@ -184,7 +184,7 @@ export function AdminDashboardPage() {
         <ShieldAlert size={40} style={{ color: "var(--status-error)", marginBottom: 12 }} />
         <h1>Admin Access Required</h1>
         <p>
-          This page is restricted to Sportify administrator accounts (`role: "admin"`).
+          This page is restricted to DISEK administrator accounts (`role: "admin"`).
         </p>
         <div className="si-hero-actions" style={{ justifyContent: "center" }}>
           <Link to="/login?redirect=/admin" className="si-btn si-btn-primary">
@@ -206,7 +206,7 @@ export function AdminDashboardPage() {
         <div className="si-admin-head">
           <div>
             <span className="si-kicker">Role-Protected Operations Console</span>
-            <h1>Sportify Admin Dashboard</h1>
+            <h1>DISEK Admin Dashboard</h1>
             <p>Live orders and customer metrics synced from `/api/admin/dashboard`.</p>
           </div>
           <div className="si-admin-header-actions">

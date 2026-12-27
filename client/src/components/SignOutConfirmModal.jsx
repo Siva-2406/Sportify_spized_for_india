@@ -47,7 +47,7 @@ export function SignOutConfirmModal({ open, onCancel, onConfirm, busy = false })
           }}
         >
           <Sparkles size={14} style={{ color: "var(--tricolour-chakra)", flexShrink: 0 }} aria-hidden="true" />
-          More designs. More customization. More possibilities with Sportify.
+          More designs. More customization. More possibilities with DISEK.
         </p>
         <div style={{ display: "flex", justifyContent: "flex-end", gap: 10, marginTop: 6 }}>
           <button type="button" className="si-btn si-btn-outline si-btn-sm" onClick={onCancel} disabled={busy}>

@@ -29,16 +29,16 @@ export const SPORT_EDITORIAL_GALLERY = {
   athletics: ["/images/sports/athletics/hero.jpg"],
   badminton: ["/images/sports/badminton/hero.jpg", "/images/sports/badminton/gallery-1.jpg"],
   basketball: ["/images/sports/basketball/hero.jpg"],
-  boxing: [], // Pending image generation quota — UI renders SportImage gradient fallback
-  chess: [], // Pending image generation quota — UI renders SportImage gradient fallback
+  boxing: ["/images/sports/boxing/hero.jpg"],
+  chess: ["/images/sports/chess/hero.jpg"],
   cricket: ["/images/sports/cricket/hero.jpg"],
   football: ["/images/sports/football/hero.jpg", "/images/sports/football/gallery-1.jpg"],
-  handball: [], // Pending image generation quota — UI renders SportImage gradient fallback
+  handball: ["/images/sports/handball/hero.jpg"],
   hockey: ["/images/sports/hockey/hero.jpg"],
   kabaddi: ["/images/sports/kabaddi/hero.jpg"],
   khokho: ["/images/sports/kho-kho/hero.jpg"],
   "kho-kho": ["/images/sports/kho-kho/hero.jpg"],
-  swimming: [], // Pending image generation quota — UI renders SportImage gradient fallback
+  swimming: ["/images/sports/swimming/hero.jpg"],
   tennis: ["/images/sports/tennis/hero.jpg"],
   volleyball: ["/images/sports/volleyball/hero.jpg"]
 };

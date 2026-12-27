@@ -1,5 +1,5 @@
 export const BRAND = {
-  name: "Sportify",
+  name: "DISEK",
   tagline: "DESIGN YOUR TEAM. WEAR YOUR IDENTITY.",
   secondaryTagline: "Your Sport. Your Colours. Your Identity.",
   currency: "INR",
@@ -8,7 +8,7 @@ export const BRAND = {
   standardShippingFee: 99,
   namePrintFee: 100,
   numberPrintFee: 50,
-  supportEmail: "support@sportifyindia.in",
+  supportEmail: "support@disek.in",
   supportCity: "Bengaluru, India",
   supportedLanguages: [
     { code: "en", label: "English", nativeLabel: "English", active: true },

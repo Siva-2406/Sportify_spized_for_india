@@ -30,7 +30,7 @@ export async function apiRequest(path, options = {}) {
     });
   } catch (err) {
     if (err.name === "AbortError") throw err;
-    throw new Error("Network error. Unable to reach Sportify server.");
+    throw new Error("Network error. Unable to reach DISEK server.");
   }
 
   let data = null;

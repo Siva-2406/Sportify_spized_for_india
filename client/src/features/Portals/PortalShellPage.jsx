@@ -20,7 +20,7 @@ export function PortalShellPage({ portalName, description, roleLabel }) {
           <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 24 }}>
             <ShieldCheck size={20} style={{ color: "var(--tricolour-saffron)" }} />
             <div>
-              <strong style={{ display: "block", fontSize: 14 }}>Sportify – INDIA</strong>
+              <strong style={{ display: "block", fontSize: 14 }}>DISEK – INDIA</strong>
               <small style={{ color: "var(--ink-muted)", fontSize: 11 }}>{roleLabel}</small>
             </div>
           </div>

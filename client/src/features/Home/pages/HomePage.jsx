@@ -254,7 +254,7 @@ export function HomePage() {
           <div className="si-studio-promo-media">
             <img
               src={MEDIA_ASSETS.studioBanner}
-              alt="Sportify 3D jersey studio workbench"
+              alt="DISEK 3D jersey studio workbench"
               loading="lazy"
             />
           </div>
@@ -421,7 +421,7 @@ export function HomePage() {
           ))}
         </div>
       </section>
-      {/* 7. Why Sportify */}
+      {/* 7. Why DISEK */}
       <section className="si-trust-band">
         <div className="si-container si-trust-grid">
           <div>

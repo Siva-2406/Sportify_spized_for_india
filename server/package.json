@@ -1,7 +1,7 @@
 {
   "name": "disek-server",
   "version": "1.0.0",
-  "description": "Sportify backend API (Express 5 + MySQL)",
+  "description": "DISEK backend API (Express 5 + MySQL)",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",

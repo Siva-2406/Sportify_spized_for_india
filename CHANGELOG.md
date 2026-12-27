@@ -2,6 +2,18 @@
 
 All changes made while merging **Repo A (`sportify_studio`)** and **Repo B (`Sportify_spized_for_india`)** into the `disek/` monorepo.
 
+## [Full DISEK Rebrand, 15/15 Sport Photos, UI Polish & Sign-Out Modal] (2026-12-27)
+
+### Added
+- **4 Final AI-Generated Sport Photos (`boxing`, `chess`, `handball`, `swimming`):** Now **15/15 sports** have unique photorealistic unbranded images under `client/public/images/sports/<slug>/hero.jpg` (17 JPGs total; recorded in `client/public/images/CREDITS.md`).
+- **Configurable Vite dev proxy target (`client/vite.config.js`):** Reads `process.env.VITE_API_PROXY_TARGET || 'http://localhost:5000'` so local dev can seamlessly talk to either local Express+MySQL or the live Railway API without hardcoding URLs.
+
+### Changed
+- **Full Rebrand `Sportify` → `DISEK` (66 files, 135 replacements):** Updated all user-facing strings across `client/src/`, `client/index.html`, all 6 i18n locales (`en`, `ta`, `hi`, `bn`, `mr`, `te`), `server/`, and `README.md` (`DISEK`, `DISEK INDIA`, `DISEK Studio`, `disek.in`, intro handwriting `DISEK / SPIZED FOR INDIA`). Preserved technical identifiers (`sportify_studio`, `sportify_token`, `sportify-india-theme`, CSS `si-*` prefix, internal component names) for zero breakage.
+- **UI Polish (`client/src/features/Home/styles/home.css`):** Deeper navy hero scrim for sharp Montserrat white-text contrast, subtle zoom-on-hover sport photography, elevated card hover lift, and rounded card corners. Fixed stray duplicate CSS properties in `.si-home-sport-tile:hover`.
+- **Sign-Out Confirmation Everywhere:** Wired `<SignOutConfirmModal />` into `AdminLayout.jsx` and `CustomerDashboardPage.jsx` (matching Production, Team, and Support portals).
+- **Code Quality:** Removed unused `designId` warning in `UserLibraryContext.jsx`.
+
 ## [Typography Update — Montserrat Across Full Website] (2026-12-21)
 
 ### Changed

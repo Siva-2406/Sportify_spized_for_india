@@ -24,7 +24,7 @@ export function ProductRecommendationCard({ product, onNavigate }) {
           sleeveStyle={product.sleeveOptions?.[0] || "half"}
           collarStyle={product.collarOptions?.[0] || "round"}
           pattern={product.pattern || "diagonal"}
-          name={product.sportName || product.sport || "SPORTIFY"}
+          name={product.sportName || product.sport || "DISEK"}
           number="10"
           size={72}
         />

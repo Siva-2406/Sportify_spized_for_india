@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 import { Breadcrumbs } from "../../Navigation";
 import { GarmentIllustration2D } from "../../Customizer";
+import { SignOutConfirmModal } from "../../../components/SignOutConfirmModal";
 import { useAuth, useToast, useUserLibrary } from "../../../hooks";
 import { formatDateIN, formatINR } from "../../../utils/formatters";
 import "../styles/dashboard.css";
@@ -42,6 +43,8 @@ export function CustomerDashboardPage() {
   const { showToast } = useToast();
   const navigate = useNavigate();
   const [activeTab, setActiveTab] = useState("profile");
+  const [confirmOpen, setConfirmOpen] = useState(false);
+  const [signingOut, setSigningOut] = useState(false);
 
   const runDesignAction = async (action, message) => {
     try { await action(); showToast(message, "success"); }
@@ -60,8 +63,11 @@ export function CustomerDashboardPage() {
     );
   }
 
-  const handleLogout = async () => {
+  const handleConfirmLogout = async () => {
+    setSigningOut(true);
     await logout();
+    setSigningOut(false);
+    setConfirmOpen(false);
     showToast("Signed out safely.", "info");
     navigate("/");
   };
@@ -73,7 +79,7 @@ export function CustomerDashboardPage() {
 
         <div className="si-dash-head">
           <div>
-            <span className="si-kicker">Sportify Member</span>
+            <span className="si-kicker">DISEK Member</span>
             <h1>Hello, {user.name}</h1>
             <p>{user.email} · Role: {user.role}</p>
           </div>
@@ -84,7 +90,7 @@ export function CustomerDashboardPage() {
                 Admin Console
               </Link>
             )}
-            <button type="button" className="si-btn si-btn-outline si-btn-sm" onClick={handleLogout}>
+            <button type="button" className="si-btn si-btn-outline si-btn-sm" onClick={() => setConfirmOpen(true)}>
               <LogOut size={15} />
               Sign Out
             </button>
@@ -351,6 +357,12 @@ export function CustomerDashboardPage() {
           </section>
         </div>
       </div>
+      <SignOutConfirmModal
+        open={confirmOpen}
+        busy={signingOut}
+        onCancel={() => setConfirmOpen(false)}
+        onConfirm={handleConfirmLogout}
+      />
     </div>
   );
 }

@@ -217,7 +217,7 @@ export async function generateOrderSummaryPngBlob(
   ctx.fillStyle = "#0F172A";
   ctx.font = "800 30px sans-serif";
   ctx.textAlign = "left";
-  ctx.fillText("SPORTIFY", innerX + 56, y + 31);
+  ctx.fillText("DISEK", innerX + 56, y + 31);
   ctx.fillStyle = "#046A38";
   ctx.font = "800 18px sans-serif";
   ctx.fillText("INDIA", innerX + 206, y + 31);
@@ -248,7 +248,7 @@ export async function generateOrderSummaryPngBlob(
   ctx.fillStyle = "#475569";
   ctx.font = "500 18px sans-serif";
   ctx.fillText(
-    `Placed on ${formatDateIN(order.date)}  ·  Customer: ${order.customer?.fullName || "Sportify Customer"}`,
+    `Placed on ${formatDateIN(order.date)}  ·  Customer: ${order.customer?.fullName || "DISEK Customer"}`,
     innerX,
     y
   );
@@ -422,7 +422,7 @@ export async function generateOrderSummaryPngBlob(
   ctx.textAlign = "center";
   ctx.fillStyle = "#0F172A";
   ctx.font = "700 20px sans-serif";
-  ctx.fillText("Thank you for choosing Sportify!", width / 2, footerY);
+  ctx.fillText("Thank you for choosing DISEK!", width / 2, footerY);
   ctx.fillStyle = "#64748B";
   ctx.font = "500 15px sans-serif";
   ctx.fillText(`${BRAND.supportEmail}  ·  ${BRAND.supportCity}`, width / 2, footerY + 26);
@@ -457,7 +457,7 @@ export async function shareOrDownloadOrderImage(
   ) {
     try {
       await navigator.share({
-        title: `Sportify Order #${order.orderId}`,
+        title: `DISEK Order #${order.orderId}`,
         text: `Order confirmation for #${order.orderId} (${formatINR(order.total)})`,
         files: [file]
       });

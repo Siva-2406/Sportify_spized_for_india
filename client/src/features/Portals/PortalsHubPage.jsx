@@ -61,7 +61,7 @@ export function PortalsHubPage() {
   return (
     <div className="si-container si-section">
       <div style={{ maxWidth: 680, marginBottom: 28 }}>
-        <span className="si-kicker">SPORTIFY PLATFORM</span>
+        <span className="si-kicker">DISEK PLATFORM</span>
         <h1 className="si-section-title" style={{ marginTop: 6 }}>Five Connected Portals</h1>
         <p className="si-section-subtitle">
           Choose the workspace that matches your role across custom sportswear shopping, manufacturing, team management, support, and administration.

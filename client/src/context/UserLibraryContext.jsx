@@ -84,7 +84,7 @@ function ScopedUserLibraryProvider({ children, accountId, cloud }) {
     if (!cloud) throw new Error("Customer login required.");
     const entry = localDesigns.find(d => d.designId === id);
     if (!entry) throw new Error("Local draft not found.");
-    const { designId, ...payload } = entry;
+    const { designId: _designId, ...payload } = entry;
     return upsert(await designApi.create(payload));
   });
   const toggleWishlist = useCallback(productId => setWishlist(prev => prev.includes(productId) ? prev.filter(id => id !== productId) : [productId, ...prev]), []);

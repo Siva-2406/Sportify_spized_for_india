@@ -4,7 +4,7 @@ import { useId } from "react";
 export default function JerseyPreview({
   colour = "#b5ff00",
   secondary = "#111111",
-  name = "SPORTIFY",
+  name = "DISEK",
   number = "10",
   pattern = "diagonal",
   sport = "Football"

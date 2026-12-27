@@ -1,4 +1,4 @@
-# Sportify — Spized for India
+# DISEK – Spized for India
 
 Custom sportswear e-commerce platform with an interactive **3D garment customization studio** across **15 sports**, built with React 19 + Vite + Three.js (`client/`), Node.js + Express 5 (`server/`), and MySQL (`database/`).
 

@@ -5,7 +5,7 @@ import "../styles/pages.css";
 
 const FAQS = [
   {
-    q: "Which sports can I customize on Sportify?",
+    q: "Which sports can I customize on DISEK?",
     a: "We offer 15 dedicated sport divisions: Cricket, Kabaddi, Kho-Kho, Badminton, Football, Archery, Boxing, Athletics, Hockey, Volleyball, Chess, Swimming, Basketball, Handball, and Tennis."
   },
   {
@@ -142,7 +142,7 @@ export function PrivacyPolicyPage() {
         <div className="si-card si-prose">
           <h2>Information We Collect</h2>
           <p>
-            When you create an account or place an order, Sportify stores your name, email
+            When you create an account or place an order, DISEK stores your name, email
             address, delivery contact details, and order specifications to fulfil and track your
             custom sportswear orders.
           </p>

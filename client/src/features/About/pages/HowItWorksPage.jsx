@@ -34,7 +34,7 @@ export function HowItWorksPage() {
 
         <div className="si-page-head">
           <span className="si-kicker">3D Customizer Guide</span>
-          <h1>How Sportify Works</h1>
+          <h1>How DISEK Works</h1>
           <p>
             Design professional custom teamwear in four guided steps — no graphic design software
             required.

@@ -49,7 +49,7 @@ export function CheckoutPage() {
     return (
       <div className="si-container si-checkout-gate">
         <h1>Sign In Required for Checkout</h1>
-        <p>Please sign in or create an account so your Sportify order is linked to your profile.</p>
+        <p>Please sign in or create an account so your DISEK order is linked to your profile.</p>
         <Link to="/login?redirect=/checkout" className="si-btn si-btn-primary">
           Sign In / Register
         </Link>
@@ -355,7 +355,7 @@ export function CheckoutPage() {
                 />
                 <div>
                   <strong>Simulated Online / UPI Checkout (Demo)</strong>
-                  <span>Records a test order through the Sportify backend API with no real payment.</span>
+                  <span>Records a test order through the DISEK backend API with no real payment.</span>
                 </div>
               </label>
             </section>

@@ -28,6 +28,7 @@ import {
 import { useTranslation } from "react-i18next";
 import { useAuth, useToast } from "../../../hooks";
 import { ThemeToggle } from "../../../components/ThemeToggle";
+import { SignOutConfirmModal } from "../../../components/SignOutConfirmModal";
 import { useAdminData } from "../context/AdminDataContext";
 import "../styles/admin-portal.css";
 const NAV_ITEMS = [
@@ -143,10 +144,16 @@ export function AdminLayout() {
   );
   const currentSection = activeNav ? t(activeNav.labelKey, { defaultValue: activeNav.label }) : "Operations";
 
-  const handleLogout = async () => {
+  const [confirmOpen, setConfirmOpen] = useState(false);
+  const [signingOut, setSigningOut] = useState(false);
+
+  const handleConfirmLogout = async () => {
+    setSigningOut(true);
     await logout();
+    setSigningOut(false);
+    setConfirmOpen(false);
     showToast("Signed out of Administration Portal.", "info");
-    navigate("/login");
+    navigate("/");
   };
 
   return (
@@ -167,7 +174,7 @@ export function AdminLayout() {
             <ShieldCheck size={20} style={{ color: "var(--tricolour-saffron)", flexShrink: 0 }} />
             {!collapsed && (
               <div>
-                <strong>SPORTIFY INDIA</strong>
+                <strong>DISEK INDIA</strong>
                 <small>ADMIN PORTAL</small>
               </div>
             )}
@@ -219,7 +226,7 @@ export function AdminLayout() {
             <Box size={16} />
             {!collapsed && <span>{t("admin.studio3d")}</span>}
           </Link>
-          <button type="button" className="si-admin-nav-link si-admin-logout" onClick={handleLogout}>
+          <button type="button" className="si-admin-nav-link si-admin-logout" onClick={() => setConfirmOpen(true)}>
             <LogOut size={16} />
             {!collapsed && <span>{t("admin.signOut")}</span>}
           </button>
@@ -305,6 +312,12 @@ export function AdminLayout() {
           <Outlet />
         </main>
       </div>
+      <SignOutConfirmModal
+        open={confirmOpen}
+        busy={signingOut}
+        onCancel={() => setConfirmOpen(false)}
+        onConfirm={handleConfirmLogout}
+      />
     </div>
   );
 }

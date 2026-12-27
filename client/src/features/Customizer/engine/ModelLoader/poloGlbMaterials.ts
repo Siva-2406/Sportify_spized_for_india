@@ -23,7 +23,7 @@ export const BASE_GLB_PATHS = {
   dress: "/models/base_dress.glb"
 } as const;
 export const PREMIUM_FULL_GLB_ATTRIBUTION = {
-  title: "Sweater Pack (adapted by Sportify Studio)",
+  title: "Sweater Pack (adapted by DISEK Studio)",
   author: "MadeByYeshe",
   authorUrl: "https://sketchfab.com/MadeByYeshe",
   license: "CC BY 4.0",
@@ -232,7 +232,7 @@ export function resolvePoloMaterialRegion(materialName: string): PoloMaterialMap
       label: materialName,
       finish: "fabric",
       diagnosticColor: "#64748B",
-      description: "Sportify Studio base garment region",
+      description: "DISEK Studio base garment region",
       mappedReliably: true
     };
   }

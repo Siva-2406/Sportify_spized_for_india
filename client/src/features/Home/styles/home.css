@@ -21,10 +21,10 @@
   position: absolute;
   inset: 0;
   background: linear-gradient(
-    95deg,
-    rgba(0, 0, 0, 0.58) 0%,
-    rgba(0, 0, 0, 0.24) 52%,
-    rgba(0, 0, 0, 0.04) 100%
+    98deg,
+    rgba(15, 23, 42, 0.78) 0%,
+    rgba(15, 23, 42, 0.44) 50%,
+    rgba(15, 23, 42, 0.12) 100%
   );
 }
 
@@ -113,13 +113,22 @@
   overflow: hidden;
   display: flex;
   flex-direction: column;
+  border-radius: var(--radius-lg);
   transition: transform var(--transition-fast), box-shadow var(--transition-fast), border-color var(--transition-fast);
 }
 
 .si-home-sport-tile:hover {
-  transform: translateY(-3px);
+  transform: translateY(-4px);
   box-shadow: var(--shadow-lift);
   border-color: var(--tricolour-saffron);
+}
+
+.si-home-sport-tile img {
+  transition: transform 320ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.si-home-sport-tile:hover img {
+  transform: scale(1.04);
 }
 
 .si-home-sport-art {

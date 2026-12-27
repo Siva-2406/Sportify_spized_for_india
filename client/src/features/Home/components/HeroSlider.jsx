@@ -8,9 +8,9 @@ const HERO_SLIDES = [
   {
     id: "slide-identity",
     image: MEDIA_ASSETS.heroTricolourTeam,
-    alt: "Indian athletes in custom saffron, navy, and green Sportify team jerseys under stadium floodlights",
+    alt: "Indian athletes in custom saffron, navy, and green DISEK team jerseys under stadium floodlights",
     kickerKey: "hero.kicker",
-    kickerDefault: "Sportify · SPIZED FOR INDIA",
+    kickerDefault: "DISEK · SPIZED FOR INDIA",
     titleKey: "hero.title",
     titleDefault: "DESIGN YOUR GAME. WEAR YOUR IDENTITY.",
     subtitleKey: "hero.subtitle",
@@ -22,7 +22,7 @@ const HERO_SLIDES = [
   {
     id: "slide-studio",
     image: MEDIA_ASSETS.heroCustomStudio,
-    alt: "Tailored breathable mesh Indian sports jerseys displayed in the Sportify custom design studio",
+    alt: "Tailored breathable mesh Indian sports jerseys displayed in the DISEK custom design studio",
     kickerKey: "heroSlider.slide2Kicker",
     kickerDefault: "INTERACTIVE 360° 3D GARMENT STUDIO",
     titleKey: "heroSlider.slide2Title",
@@ -109,7 +109,7 @@ export function HeroSlider() {
     <section
       className="si-hero si-hero-slider"
       aria-roledescription="carousel"
-      aria-label="Sportify Highlights"
+      aria-label="DISEK Highlights"
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
       onFocusCapture={() => setIsPaused(true)}

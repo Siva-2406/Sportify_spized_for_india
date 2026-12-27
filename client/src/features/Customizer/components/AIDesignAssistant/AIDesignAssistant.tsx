@@ -129,7 +129,7 @@ export function AIDesignAssistant({
                 className={`cust-ai-turn ${turn.role === "user" ? "user" : "assistant"}`}
               >
                 <span className="cust-ai-turn-role">
-                  {turn.role === "user" ? "You" : "Sportify AI"}
+                  {turn.role === "user" ? "You" : "DISEK AI"}
                 </span>
                 <p>{turn.content}</p>
               </div>

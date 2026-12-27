@@ -21,7 +21,7 @@ const WELCOME_MESSAGE = {
   id: "WELCOME-1",
   role: "assistant",
   content:
-    "Hi! Welcome to Sportify! 👋\n\nI'm Disek, your AI sportswear assistant.\n\nI can help you explore our 15 sports, discover products, customize jerseys in 3D, understand pricing, track orders and answer your questions.\n\nWhat would you like to know today?",
+    "Hi! Welcome to DISEK! 👋\n\nI'm Disek, your AI sportswear assistant.\n\nI can help you explore our 15 sports, discover products, customize jerseys in 3D, understand pricing, track orders and answer your questions.\n\nWhat would you like to know today?",
   createdAt: new Date().toISOString()
 };
 
@@ -407,7 +407,7 @@ export function ChatWindow({
                   : !chatbotEnabled
                     ? "Temporarily Unavailable"
                     : aiConfigured
-                      ? "Your Sportify AI Assistant"
+                      ? "Your DISEK AI Assistant"
                       : "Product Search & Order Tracking"}
               </p>
             </div>
@@ -583,7 +583,7 @@ export function ChatWindow({
           {showEscalateForm && (
             <form className="dk-escalate-card" onSubmit={handleSubmitEscalation}>
               <div className="dk-escalate-card-head">
-                <strong>Contact Sportify Support</strong>
+                <strong>Contact DISEK Support</strong>
                 <button
                   type="button"
                   onClick={() => setShowEscalateForm(false)}

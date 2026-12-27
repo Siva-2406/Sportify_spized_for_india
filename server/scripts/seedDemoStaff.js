@@ -26,10 +26,10 @@ if (process.env.NODE_ENV === "production") {
 }
 
 const DEMO_ACCOUNTS = [
-  { name: "Sportify Demo Admin", email: "admin@disek.demo", role: "admin" },
-  { name: "Sportify Demo Production", email: "production@disek.demo", role: "production" },
-  { name: "Sportify Demo Team", email: "team@disek.demo", role: "team" },
-  { name: "Sportify Demo Support", email: "support@disek.demo", role: "support" }
+  { name: "DISEK Demo Admin", email: "admin@disek.demo", role: "admin" },
+  { name: "DISEK Demo Production", email: "production@disek.demo", role: "production" },
+  { name: "DISEK Demo Team", email: "team@disek.demo", role: "team" },
+  { name: "DISEK Demo Support", email: "support@disek.demo", role: "support" }
 ];
 
 async function main() {
