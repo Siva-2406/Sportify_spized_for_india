@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { GoogleLogin } from "@react-oauth/google";
 import { Loader2 } from "lucide-react";
 
@@ -12,6 +12,25 @@ export const isGoogleAuthEnabled = Boolean(GOOGLE_CLIENT_ID);
 export function GoogleSignInButton({ mode = "login", onCredential, disabled = false }) {
   const [loading, setLoading] = useState(false);
   const [notice, setNotice] = useState("");
+  const hostRef = useRef(null);
+  const [btnWidth, setBtnWidth] = useState(280);
+
+  useEffect(() => {
+    const el = hostRef.current;
+    if (!el) return undefined;
+    const measure = () => {
+      const next = Math.max(200, Math.min(320, Math.floor(el.clientWidth || 280)));
+      setBtnWidth(next);
+    };
+    measure();
+    if (typeof ResizeObserver !== "undefined") {
+      const ro = new ResizeObserver(measure);
+      ro.observe(el);
+      return () => ro.disconnect();
+    }
+    window.addEventListener("resize", measure);
+    return () => window.removeEventListener("resize", measure);
+  }, []);
 
   // Hide cleanly when VITE_GOOGLE_CLIENT_ID is not configured
   if (!GOOGLE_CLIENT_ID) {
@@ -52,7 +71,7 @@ export function GoogleSignInButton({ mode = "login", onCredential, disabled = fa
 
   return (
     <div className="si-google-auth-wrap" aria-busy={loading}>
-      <div className={`si-google-oauth-host ${isBusy ? "is-busy" : ""}`}>
+      <div ref={hostRef} className={`si-google-oauth-host ${isBusy ? "is-busy" : ""}`}>
         <GoogleLogin
           onSuccess={handleSuccess}
           onError={handleError}
@@ -63,7 +82,7 @@ export function GoogleSignInButton({ mode = "login", onCredential, disabled = fa
           size="large"
           theme="outline"
           logo_alignment="left"
-          width="360"
+          width={String(btnWidth)}
         />
         {loading && (
           <div className="si-google-loading-mask" role="status">

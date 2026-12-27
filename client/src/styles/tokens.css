@@ -10,6 +10,7 @@
   --tricolour-green-soft: #E9F6EE;
   --tricolour-chakra: #101D35;
   --accent-ink: #101D35;            /* AAA contrast on #FFD629 yellow */
+  --accent-text: #8F6400;           /* 5.3:1 AA contrast on #FFFFFF white */
 
   /* Semantic Brand Tokens — Light Mode */
   --brand-navy: #101D35;
@@ -45,7 +46,7 @@
   --ink-inverse: #FFFFFF;
 
   --border-hairline: #E1E5EB;       /* Borders */
-  --border-strong: #E1E5EB;
+  --border-strong: #CBD3DF;         /* Crisp input & button borders */
 
   /* Status Tokens */
   --status-success: #16834A;        /* Success */
@@ -147,13 +148,11 @@
   --transition-base: 240ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* Smooth theme colour transitions (never affects transforms or 3D canvas) */
-html,
-body,
+/* Subtle card border/surface transitions (instant html/body prevents grey flash on theme switch) */
 .si-header,
 .si-footer,
 .si-card {
-  transition: background-color 200ms ease, color 200ms ease, border-color 200ms ease;
+  transition: background-color 140ms ease, border-color 140ms ease;
 }
 
 :root.dark {
@@ -168,6 +167,7 @@ body,
   --tricolour-green-soft: rgba(22, 131, 74, 0.18);
   --tricolour-chakra: #FFD629;
   --accent-ink: #101D35;              /* AAA contrast on #FFD629 yellow */
+  --accent-text: #FFD629;             /* High contrast on dark surfaces */
 
   --brand-navy: #0C1424;              /* Primary background */
   --brand-navy-light: #17243A;        /* Card background */
@@ -217,7 +217,7 @@ body,
   --ink-secondary: #59677D;
   --ink-muted: #59677D;
   --border-hairline: #DCE4F0;
-  --border-strong: #DCE4F0;
+  --border-strong: #C3D0E3;
   --brand-navy: #174EA6;
   --brand-navy-light: #1F5FC4;
   --tricolour-saffron: #FF8A24;
@@ -226,6 +226,7 @@ body,
   --tricolour-saffron-soft: rgba(255, 138, 36, 0.15);
   --tricolour-chakra: #174EA6;
   --accent-ink: #101D35;
+  --accent-text: #B94E00;
 }
 
 :root[data-color-theme="royal-sport"].dark {
@@ -246,6 +247,7 @@ body,
   --tricolour-saffron-soft: rgba(255, 138, 36, 0.18);
   --tricolour-chakra: #FF8A24;
   --accent-ink: #0B1530;
+  --accent-text: #FF9D42;
 }
 
 /* ==========================================================================
@@ -260,7 +262,7 @@ body,
   --ink-secondary: #56616A;
   --ink-muted: #56616A;
   --border-hairline: #E1E7E5;
-  --border-strong: #E1E7E5;
+  --border-strong: #C5D0CC;
   --brand-navy: #151C24;
   --brand-navy-light: #24303B;
   --tricolour-saffron: #C5F542;
@@ -269,6 +271,7 @@ body,
   --tricolour-saffron-soft: rgba(197, 245, 66, 0.22);
   --tricolour-chakra: #151C24;
   --accent-ink: #151C24;
+  --accent-text: #3F6212;
 }
 
 :root[data-color-theme="carbon-velocity"].dark {
@@ -289,6 +292,7 @@ body,
   --tricolour-saffron-soft: rgba(197, 245, 66, 0.16);
   --tricolour-chakra: #C5F542;
   --accent-ink: #101418;
+  --accent-text: #C5F542;
 }
 
 /* ==========================================================================
@@ -315,6 +319,7 @@ body,
   --tricolour-green-soft: #E9F6EE;
   --tricolour-chakra: #06038D;
   --accent-ink: #FFFFFF;
+  --accent-text: #C2410C;
 }
 
 :root[data-color-theme="indian-tricolour"].dark {
@@ -338,6 +343,7 @@ body,
   --tricolour-green-soft: rgba(22, 163, 74, 0.18);
   --tricolour-chakra: #FF671F;
   --accent-ink: #FFFFFF;
+  --accent-text: #FF8144;
 }
 
 :root[data-color-theme="indian-tricolour"] .tricolour-bar {

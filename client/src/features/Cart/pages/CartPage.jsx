@@ -53,8 +53,10 @@ export function CartPage() {
         </div>
 
         {items.length === 0 ? (
-          <div className="si-card si-empty-box">
-            <ShoppingBag size={36} style={{ color: "var(--tricolour-saffron)", marginBottom: 12 }} />
+          <div className="si-card si-cart-empty-box">
+            <div className="si-cart-empty-icon" aria-hidden="true">
+              <ShoppingBag size={30} />
+            </div>
             <h3>{t("cart.emptyTitle")}</h3>
             <p>{t("cart.emptyDesc")}</p>
             <div className="si-hero-actions" style={{ justifyContent: "center" }}>

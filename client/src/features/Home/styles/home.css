@@ -127,19 +127,34 @@
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
-  gap: 18px;
-  padding: 12px 18px;
+  gap: 18px 28px;
+  padding: 13px 22px;
   border-radius: 14px;
-  background: rgba(12, 20, 36, 0.78);
+  background: rgba(12, 20, 36, 0.80);
   border: 1px solid rgba(255, 255, 255, 0.16);
-  backdrop-filter: blur(10px);
+  backdrop-filter: blur(12px);
 }
 
 .si-hero-metrics {
-  display: flex;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: max-content;
   align-items: center;
-  gap: 24px;
-  flex-wrap: wrap;
+  gap: 28px;
+}
+
+.si-hero-metrics > div {
+  position: relative;
+}
+
+.si-hero-metrics > div:not(:first-child)::before {
+  content: "";
+  position: absolute;
+  left: -14px;
+  top: 4px;
+  bottom: 4px;
+  width: 1px;
+  background: rgba(255, 255, 255, 0.16);
 }
 
 .si-hero-metrics strong {
@@ -240,7 +255,14 @@
 }
 
 .si-step-card {
-  padding: 22px;
+  padding: 24px 22px;
+  border-top: 3px solid var(--tricolour-saffron);
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.si-step-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-lift);
 }
 
 .si-step-num {
@@ -248,7 +270,7 @@
   font-family: var(--font-display);
   font-size: 28px;
   font-weight: 800;
-  color: var(--tricolour-saffron);
+  color: var(--accent-text);
   margin-bottom: 8px;
 }
 
@@ -327,12 +349,15 @@
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 20px;
+  align-items: stretch;
 }
 
 .si-featured-card {
   display: flex;
   flex-direction: column;
+  height: 100%;
   overflow: hidden;
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast), border-color var(--transition-fast);
 }
 
 .si-featured-card:hover {
@@ -364,10 +389,15 @@
 .si-featured-body h3 {
   margin: 0 0 12px;
   font-family: var(--font-body);
-  font-size: 16px;
+  font-size: 15.5px;
   font-weight: 600;
   line-height: 1.38;
   letter-spacing: 0;
+  min-height: 2.76em;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
   flex: 1;
 }
 
@@ -441,6 +471,86 @@
   color: var(--ink-secondary);
 }
 
+/* AI Designer Teaser & FAQ Accordion */
+.si-ai-teaser {
+  padding: clamp(24px, 4vw, 40px);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px 36px;
+  border-left: 4px solid var(--tricolour-saffron);
+  background: linear-gradient(120deg, var(--bg-surface) 0%, var(--bg-subtle) 60%, var(--tricolour-saffron-soft) 100%);
+}
+
+.si-ai-teaser-copy {
+  flex: 1 1 420px;
+  max-width: 720px;
+}
+
+.si-ai-teaser-copy .si-section-title {
+  margin-top: 6px;
+  margin-bottom: 10px;
+}
+
+.si-ai-teaser-copy .si-section-subtitle {
+  margin: 0;
+  max-width: 680px;
+}
+
+.si-faq-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.si-faq-item {
+  padding: 16px 20px;
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.si-faq-item:hover,
+.si-faq-item[open] {
+  border-color: var(--tricolour-saffron);
+}
+
+.si-faq-item summary {
+  cursor: pointer;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 15.5px;
+  color: var(--ink-primary);
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.si-faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.si-faq-item summary::after {
+  content: "+";
+  font-size: 19px;
+  font-weight: 600;
+  color: var(--accent-text);
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.si-faq-item[open] summary::after {
+  content: "−";
+}
+
+.si-faq-item p {
+  margin: 12px 0 0;
+  font-size: 14px;
+  color: var(--ink-secondary);
+  line-height: 1.62;
+}
+
 /* Trust Band */
 .si-trust-band {
   background: var(--bg-surface);
@@ -488,7 +598,16 @@
     grid-template-columns: 1fr;
   }
   .si-hero-metrics {
+    grid-auto-flow: row;
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px 22px;
+    width: 100%;
+  }
+  .si-hero-metrics > div::before {
+    display: none;
+  }
+  .si-faq-grid {
+    grid-template-columns: 1fr;
   }
   .si-studio-promo-copy {
     padding: 24px;

@@ -191,11 +191,13 @@
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 24px;
+  align-items: stretch;
 }
 
 .sport-product-card {
   display: flex;
   flex-direction: column;
+  height: 100%;
   overflow: hidden;
   transition: transform var(--transition-fast), box-shadow var(--transition-fast), border-color var(--transition-fast);
 }
@@ -253,7 +255,13 @@
 
 .sport-product-info h3 {
   margin: 0 0 6px;
-  font-size: 22px;
+  font-size: 20px;
+  line-height: 1.28;
+  min-height: 2.56em;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
   color: var(--ink-primary);
 }
 

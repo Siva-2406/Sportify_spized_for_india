@@ -64,7 +64,7 @@
   display: inline-flex;
   align-items: center;
   gap: 3px;
-  color: var(--tricolour-saffron);
+  color: var(--accent-text);
 }
 
 .si-breakdown-list {
@@ -259,7 +259,7 @@
 .si-review-action-btn.active {
   border-color: var(--tricolour-saffron);
   background: var(--tricolour-saffron-soft);
-  color: var(--tricolour-saffron);
+  color: var(--accent-text);
 }
 
 .si-review-report-box {
@@ -350,7 +350,7 @@
 .si-star-pick-btn.active {
   border-color: var(--tricolour-saffron);
   background: var(--tricolour-saffron-soft);
-  color: var(--tricolour-saffron);
+  color: var(--accent-text);
 }
 
 .si-review-form {

@@ -142,12 +142,23 @@
 
 .si-nav a.si-nav-studio {
   color: var(--ink-primary);
-  background: var(--tricolour-saffron-soft);
+  background: transparent;
+  border: 1px solid var(--border-strong);
+}
+
+.si-nav a.si-nav-studio svg {
+  color: var(--accent-text);
 }
 
 .si-nav a.si-nav-studio:hover,
 .si-nav a.si-nav-studio.active {
   background: var(--tricolour-saffron);
+  border-color: var(--tricolour-saffron);
+  color: var(--accent-ink, #101D35);
+}
+
+.si-nav a.si-nav-studio:hover svg,
+.si-nav a.si-nav-studio.active svg {
   color: var(--accent-ink, #101D35);
 }
 
@@ -176,7 +187,7 @@
 
 .si-icon-btn:hover {
   border-color: var(--tricolour-saffron);
-  color: var(--tricolour-saffron);
+  color: var(--accent-text);
 }
 
 .si-count-dot {

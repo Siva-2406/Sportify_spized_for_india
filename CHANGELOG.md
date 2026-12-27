@@ -2,6 +2,16 @@
 
 All changes made while merging **Repo A (`sportify_studio`)** and **Repo B (`Sportify_spized_for_india`)** into the `disek/` monorepo.
 
+## [Full Website UI/UX & Accessibility Overhaul] (2026-12-27)
+
+### Fixed & Improved
+- **WCAG AA Light/Dark Contrast (`tokens.css`, `global.css`):** Added dedicated `--accent-text` token across all 4 themes × Light/Dark modes (`#8F6400` Solar Light / `#FFD629` Dark, `#B94E00` Royal Light / `#FF9D42` Dark, `#3F6212` Carbon Light / `#C5F542` Dark, `#C2410C` Tricolour Light / `#FF8144` Dark) so kickers, step numbers, ratings, reset links, and active icons stay razor-sharp on white and dark surfaces. Sharpened Light Mode `--border-strong` tokens, removed `html`/`body` background cross-fade (eliminates mid-grey flash on theme toggle), and themed `input[type="range"]` globally with `accent-color: var(--tricolour-saffron)`.
+- **Header Nav Hierarchy (`header.css`):** Replaced the competing permanent yellow fill on `"3D Studio"` with a crisp bordered nav link (solid yellow reserved for hover/active route).
+- **Homepage Flow & Balanced Cards (`HomePage.jsx`, `home.css`, `translation.json`):** Fixed orphan 7th slot in `Popular Team Kits` (`kabaddi-pro-jersey` → `kabaddi-comp-jersey`, now a balanced 8-card 4×2 grid with equal heights & 2-line title clamp), removed the redundant duplicate 15-sport grid (Bento Grid + L→R marquee remain right below the Hero), tightened hero frosted bar with subtle metric dividers + 2×2 mobile grid, aligned bulk CTA to primary brand yellow, styled AI Designer teaser & FAQ accordions with dedicated themed classes, and fixed Slide 5 copy (`"Complete Team Roster Ordering."`).
+- **Cart Empty State & Pluralization (`CartPage.jsx`, `cart.css`, `translation.json`):** Centered bag icon badge in `.si-cart-empty-box`, fixed i18next pluralization (`_one`/`_other`: `"0 items"`), and replaced hardcoded `#9A3412` shipping hint ink with `var(--ink-primary)`.
+- **Products, Sports & Reviews (`products.css`, `sports.css`, `reviews.css`):** Unified active size/category filter pills to yellow accent, equalized card heights across rows, added crisp top breathing room, and fixed star/action contrast.
+- **Auth Google Button Overflow (`GoogleSignInButton.jsx`, `auth.css`):** Dynamically measures container width (`ResizeObserver`, clamped `200–320px`) instead of hardcoded `360px` so the Google button never overflows inside `/login` or `/register` cards, with brightened `#C8D4E6` panel text.
+
 ## [Hero Slider Campaign Refresh & Cleaner Controls] (2026-12-27)
 
 ### Changed

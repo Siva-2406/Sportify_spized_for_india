@@ -1,5 +1,5 @@
 .si-products-page {
-  padding-bottom: 64px;
+  padding: 20px 0 64px;
 }
 
 .si-products-head {
@@ -61,7 +61,7 @@
   display: inline-flex;
   align-items: center;
   gap: 3px;
-  color: var(--tricolour-saffron);
+  color: var(--accent-text);
   font-weight: 700;
 }
 
@@ -119,7 +119,7 @@
   gap: 4px;
   border: none;
   background: transparent;
-  color: var(--tricolour-saffron);
+  color: var(--accent-text);
   font-size: 12px;
   font-weight: 700;
   cursor: pointer;
@@ -189,15 +189,22 @@
 }
 
 .si-size-btn.active {
-  background: var(--tricolour-green);
-  border-color: var(--tricolour-green);
-  color: #FFFFFF;
+  background: var(--tricolour-saffron);
+  border-color: var(--tricolour-saffron);
+  color: var(--accent-ink, #101D35);
 }
 
 .si-catalog-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 20px;
+  align-items: stretch;
+}
+
+.si-catalog-grid > article {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
 }
 
 .si-empty-box {

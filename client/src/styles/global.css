@@ -59,6 +59,11 @@ textarea {
   font-family: var(--font-body);
 }
 
+input[type="range"] {
+  accent-color: var(--tricolour-saffron);
+  cursor: pointer;
+}
+
 .tabular-nums {
   font-family: var(--font-body);
   font-variant-numeric: tabular-nums;
@@ -204,7 +209,7 @@ textarea:focus-visible {
   font-weight: 700;
   letter-spacing: var(--tracking-kicker);
   text-transform: uppercase;
-  color: var(--tricolour-saffron);
+  color: var(--accent-text);
   margin-bottom: 6px;
 }
 

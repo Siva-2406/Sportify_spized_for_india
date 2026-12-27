@@ -10,12 +10,10 @@ import {
   Sparkles,
   Users
 } from "lucide-react";
-import { MEDIA_ASSETS, SPORT_EDITORIAL_GALLERY, getCategoryPreviewImage } from "../../../constants/mediaAssets";
+import { MEDIA_ASSETS, getCategoryPreviewImage } from "../../../constants/mediaAssets";
 import { CATEGORY_LIST } from "../../../constants/customerCategories";
 import { formatINR } from "../../../utils/formatters";
 import { useCatalogue } from "../../../hooks";
-import { SportImage } from "../../../components/ui";
-import { SportIcon } from "../../../components/SportIcon";
 import { GarmentIllustration2D } from "../../Customizer";
 import { HeroSlider } from "../components/HeroSlider";
 import { DedicatedSportDivisions } from "../components/DedicatedSportDivisions";
@@ -42,7 +40,7 @@ const HOME_FAQS = [
 
 const FEATURED_PRODUCT_IDS = [
   "cricket-match-jersey",
-  "kabaddi-pro-jersey",
+  "kabaddi-comp-jersey",
   "football-home-jersey",
   "basketball-sleeveless-jersey",
   "swimming-womens-swimsuit",
@@ -60,9 +58,8 @@ const REVEAL_PROPS = {
 
 export function HomePage() {
   const { t } = useTranslation();
-    const {
+  const {
     products: ALL_CATALOG_PRODUCTS,
-    sports: ALL_SPORTS,
     loading,
     error,
     refreshCatalogue
@@ -158,59 +155,8 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* 2. 15-Sport Modular Explorer */}
-      <motion.section {...REVEAL_PROPS} className="si-container si-section">
-        <div className="si-section-header">
-          <div>
-            <span className="si-kicker">{t("home.sportsKicker")}</span>
-            <h2 className="si-section-title">{t("home.sportsTitle")}</h2>
-            <p className="si-section-subtitle">{t("home.sportsSubtitle")}</p>
-          </div>
-          <Link to="/sports" className="si-btn si-btn-outline">
-            {t("home.viewDirectory")}
-            <ArrowRight size={15} />
-          </Link>
-        </div>
-
-        <div className="si-home-sports-grid">
-          {ALL_SPORTS.filter(
-            (sport) => sport.products.length > 0
-          ).map((sport) => {
-            const sportDisplayName = t(`sports.names.${sport.slug}`, { defaultValue: sport.name });
-            const heroSrc = SPORT_EDITORIAL_GALLERY[sport.slug]?.[0] || null;
-            return (
-              <Link
-                key={sport.id}
-                to={`/sports/${sport.slug}`}
-                className="si-home-sport-tile si-card"
-                style={{ overflow: "hidden" }}
-              >
-                <div className="si-home-sport-art" style={{ padding: 0 }}>
-                  <SportImage
-                    sportSlug={sport.slug}
-                    sportName={sportDisplayName}
-                    src={heroSrc}
-                    alt={`${sportDisplayName} custom sportswear kits`}
-                    aspectRatio="4 / 3"
-                  />
-                </div>
-                <div className="si-home-sport-copy">
-                  <h3 style={{ display: "flex", alignItems: "center", gap: 8 }}>
-                    <SportIcon slug={sport.slug} size={22} />
-                    <span>{sportDisplayName}</span>
-                  </h3>
-                  <span>
-                    {sport.categoryTag} · {t("common.kitsCount", { count: sport.products.length })}
-                  </span>
-                </div>
-              </Link>
-            );
-          })}
-        </div>
-      </motion.section>
-
-      {/* 3. How It Works (4-Step Flow) */}
-      <section className="si-steps-band">
+      {/* 2. How It Works (4-Step Flow) */}
+      <motion.section {...REVEAL_PROPS} className="si-steps-band">
         <div className="si-container">
           <span className="si-kicker">{t("home.stepsKicker")}</span>
           <h2 className="si-section-title">{t("home.stepsTitle")}</h2>
@@ -238,7 +184,7 @@ export function HomePage() {
             </div>
           </div>
         </div>
-      </section>
+      </motion.section>
 
       {/* 4. 3D Studio Showcase Banner */}
       <section className="si-container si-section">
@@ -256,7 +202,7 @@ export function HomePage() {
               <Link to="/customize/cricket/cricket-match-jersey" className="si-btn si-btn-primary">
                 {t("home.promoBtnCricket")}
               </Link>
-              <Link to="/customize/kabaddi/kabaddi-pro-jersey" className="si-btn si-btn-outline">
+              <Link to="/customize/kabaddi/kabaddi-comp-jersey" className="si-btn si-btn-outline">
                 {t("home.promoBtnKabaddi")}
               </Link>
             </div>
@@ -359,8 +305,8 @@ export function HomePage() {
               <span className="si-kicker">{t("home.editorialBulkKicker")}</span>
               <h3>{t("home.editorialBulkTitle")}</h3>
               <p>{t("home.editorialBulkDesc")}</p>
-              <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
-                <Link to="/team" className="si-btn si-btn-green si-btn-sm">
+              <div className="si-hero-actions">
+                <Link to="/team" className="si-btn si-btn-primary si-btn-sm">
                   <Users size={15} />
                   {t("home.editorialBulkBtn")}
                 </Link>
@@ -375,29 +321,18 @@ export function HomePage() {
 
       {/* 6B. Try the AI Design Assistant Teaser */}
       <section className="si-container si-section">
-        <div
-          className="si-card"
-          style={{
-            padding: "28px clamp(20px, 4vw, 40px)",
-            display: "flex",
-            flexWrap: "wrap",
-            alignItems: "center",
-            justifyContent: "space-between",
-            gap: 20,
-            background: "linear-gradient(135deg, var(--bg-subtle) 0%, var(--tricolour-saffron-soft) 100%)"
-          }}
-        >
-          <div style={{ maxWidth: 620 }}>
+        <div className="si-ai-teaser si-card">
+          <div className="si-ai-teaser-copy">
             <span className="si-kicker">AI-ASSISTED DESIGN</span>
-            <h2 className="si-section-title" style={{ marginTop: 6, marginBottom: 8 }}>
+            <h2 className="si-section-title">
               Describe your kit, preview it in seconds
             </h2>
-            <p className="si-section-subtitle" style={{ margin: 0 }}>
+            <p className="si-section-subtitle">
               Open the 3D Studio and try prompts like &ldquo;Navy and yellow cricket jersey with chevron pattern, number 18&rdquo;.
               All colour and pattern outputs are strictly validated before applying to your kit.
             </p>
           </div>
-          <Link to="/customize/cricket" className="si-btn si-btn-primary">
+          <Link to="/customize/cricket" className="si-btn si-btn-primary si-btn-lg">
             <Sparkles size={16} aria-hidden="true" />
             Try AI Designer in Studio
           </Link>
@@ -415,19 +350,11 @@ export function HomePage() {
             Full FAQ <ArrowRight size={14} />
           </Link>
         </div>
-        <div style={{ display: "grid", gap: 10 }}>
+        <div className="si-faq-grid">
           {HOME_FAQS.map((item) => (
-            <details
-              key={item.q}
-              className="si-card"
-              style={{ padding: "14px 18px" }}
-            >
-              <summary style={{ cursor: "pointer", fontWeight: 700, fontSize: 15 }}>
-                {item.q}
-              </summary>
-              <p style={{ margin: "10px 0 0", fontSize: 14, color: "var(--ink-secondary)", lineHeight: 1.6 }}>
-                {item.a}
-              </p>
+            <details key={item.q} className="si-card si-faq-item">
+              <summary>{item.q}</summary>
+              <p>{item.a}</p>
             </details>
           ))}
         </div>
