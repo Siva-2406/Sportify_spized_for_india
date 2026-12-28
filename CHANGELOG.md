@@ -2,6 +2,11 @@
 
 All changes made while merging **Repo A (`sportify_studio`)** and **Repo B (`Sportify_spized_for_india`)** into the `disek/` monorepo.
 
+## [New DiSEK Opening Animation] (2026-12-28)
+
+### Changed
+- **Opening Intro (`SportifyIntro.jsx`, `intro.css`, `index.html`):** Implemented the exact cinematic `DiSEK` opening animation supplied in `DiSEK_ design your sportswear in 3D.html` — midnight navy `#0f1420` backdrop, staggered `D i S E K` blur/slide/scale-pop reveal (`Jost` geometric font), slow cinematic zoom (`5.6s` + `0.8s` fade-out), 5 sweeping `#a8864a` gold speedlines, click-anywhere / `Escape` / `Skip Intro` dismissal, `prefers-reduced-motion` support, and bumped session key (`disek_intro_seen_v2`) so visitors see the new intro once per session (and `?replayIntro=1` replays on demand).
+
 ## [DISEK AI Chatbot — Guest Support, RAG Knowledge Base, Copy & Bottom-Right UI] (2026-12-27)
 
 ### Changed & Added
